@@ -632,8 +632,6 @@ std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entri
   }
   for (const auto& [i, j] : jumps) {
     if (before.contains(j) || closes_loop(i, j)) continue;
-    // A chain is laid down where its `fixed` entries are, so two chains
-    // that hold some join only where they already meet.
     if (j != i + 1 && holds_fixed(i) && holds_fixed(j)) continue;
     after.emplace(i, j);
     before.emplace(j, i);

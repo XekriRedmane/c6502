@@ -131,8 +131,7 @@ std::optional<std::string> tail_jump(const elf::SectionPtr& sec,
 // is paired with false, since it has no jump to drop. The `fixed`
 // entries keep their order and their places among the others, and no
 // function moves between two `joined` ones. The comment in
-// link_layout.cpp gives the rules.
-// Throws
+// link_layout.cpp gives the rules. Throws
 // `CompileError("LayoutError", ...)` when an `into` names no function
 // of `entries`, or when two of them name one function or close a loop.
 std::vector<std::pair<Entry, bool>> fall_through(const std::vector<Entry>& entries,

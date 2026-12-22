@@ -234,8 +234,8 @@ TEST_CASE("fall_through keeps a unit's into pairs together and ahead of its own"
 }
 
 TEST_CASE("fall_through keeps the items of a unit without link metadata in place") {
-  // `fixed` marks an item of a unit without link metadata, and `joined`
-  // one that the next item of the same unit follows.
+  // `fixed` marks a function of a unit without link metadata, and
+  // `joined` one that the unit's next function comes right after.
   const auto entry = [](std::string name, std::optional<std::string> tail, bool fixed = false,
                         bool joined = false) {
     ll::Entry e;
@@ -255,19 +255,20 @@ TEST_CASE("fall_through keeps the items of a unit without link metadata in place
   CHECK(order(ll::fall_through({entry("a1", std::nullopt, true, true),
                                 entry("b1", std::nullopt, true), entry("c1", "b1")})) ==
         "a1 b1 c1 ");
-  // A function moves to the first of them, and they stay where they are.
+  // `x` moves in front of `a1`, and `a1` and `b1` stay ahead of `y`.
   CHECK(order(ll::fall_through({entry("a1", std::nullopt, true, true),
                                 entry("b1", std::nullopt, true), entry("y", std::nullopt),
                                 entry("x", "a1")})) == "x- a1 b1 y ");
-  // One of them loses a jump to the next, and the last of them stays
-  // where it is and takes the function it jumps to after it, before or
-  // after it in the script.
+  // `a1` loses its jump to the next function of its unit. `b1`, the
+  // unit's last, stays where it is, and the function it jumps to moves
+  // right after it. The same happens when that function comes first in
+  // the script, as `g` does before `p`.
   CHECK(order(ll::fall_through({entry("a1", "b1", true, true), entry("b1", "g", true),
                                 entry("y", std::nullopt), entry("g", std::nullopt)})) ==
         "a1- b1- g y ");
   CHECK(order(ll::fall_through({entry("g", std::nullopt), entry("y", std::nullopt),
                                 entry("p", "g", true)})) == "y p- g ");
-  // Two units' items join only where they meet.
+  // Functions of two such units join only when nothing is between them.
   CHECK(order(ll::fall_through({entry("p", "q", true), entry("y", std::nullopt),
                                 entry("q", std::nullopt, true)})) == "p y q ");
   CHECK(order(ll::fall_through({entry("p", "q", true), entry("q", std::nullopt, true)})) ==

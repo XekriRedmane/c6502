@@ -510,6 +510,7 @@ main:
    LDA   #$01
    RTS
 .if_end@15:
+   STA   __zpabi_test_sign_extend__arg_0
    LDA   #$FF
    STA   __zpabi_test_sign_extend__arg_1
    LDX   #$00

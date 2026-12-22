@@ -846,6 +846,45 @@ std::map<std::size_t, std::string> copy_sources(Instrs instrs,
   return copies;
 }
 
+NameSet copied_params(Instrs instrs, std::string_view fn_name) {
+  const std::string params = zpabi_slot_prefix(fn_name);
+  const std::string locals = local_slot_prefix(fn_name);
+  NameSet names_set;
+  bool any_param = false;
+  for (const auto& ins : instrs) {
+    for (const auto& op : instruction_operands(ins)) {
+      if (const auto* d = as<ir::Data>(op)) {
+        if (d->name.starts_with(params)) {
+          names_set.insert(d->name);
+          any_param = true;
+        } else if (d->name.starts_with(locals)) {
+          names_set.insert(d->name);
+        }
+      }
+    }
+  }
+  if (!any_param) {
+    return {};
+  }
+  const NameIndex names(names_set);
+  NameSet out;
+  for (const auto& [k, src] : copy_sources(instrs, names_set)) {
+    const Bits writes = direct_reads_writes(instrs[k], names).writes;
+    for (std::size_t i = 0; i < names.size(); ++i) {
+      if (!writes.test(i)) {
+        continue;
+      }
+      const std::string& dst = names.name(i);
+      if (src.starts_with(params) && dst.starts_with(locals)) {
+        out.insert(src);
+      } else if (src.starts_with(locals) && dst.starts_with(params)) {
+        out.insert(dst);
+      }
+    }
+  }
+  return out;
+}
+
 }  // namespace slot_coalescing
 
 std::pair<asm_ast::Program, WrittenSlots> apply_slot_coalescing(

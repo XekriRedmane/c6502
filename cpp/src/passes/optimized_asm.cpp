@@ -20,6 +20,7 @@
 #include "passes/asm_dump.h"
 #include "passes/asm_licm.h"
 #include "passes/bcd_in_place.h"
+#include "passes/call_writes.h"
 #include "passes/branch_known_a.h"
 #include "passes/carry_known.h"
 #include "passes/copy_through_index.h"
@@ -63,13 +64,22 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   }
   const std::vector<SweepPass> sweep =
       peephole_sweep(ctx, &args.slot_symbols, &args.zp_addrs, args.noreturn);
+  // The call summaries that the sweeps read, narrowed to what each of
+  // them held, against which `check_call_writes` checks the final code.
+  CallWrites summaries_read;
+  const auto run_sweep = [&](asm_ast::Program p) {
+    narrow_promises(summaries_read, call_writes(p, args.noreturn));
+    p = run_to_fixed_point(std::move(p), sweep);
+    narrow_promises(summaries_read, call_writes(p, args.noreturn));
+    return p;
+  };
   RegionResult out;
   const pass_order::Run pass_run("optimized_asm");
   asm_dump::section("optimized_region", prog);
   pass_order::ran("licm");
   prog = apply_licm(std::move(prog), ctx, &pointer_symbols, &args.slot_symbols);
   asm_dump::after("licm", prog);
-  prog = run_to_fixed_point(std::move(prog), sweep);
+  prog = run_sweep(std::move(prog));
   pass_order::ran("promote_loop_carried_to_a");
   prog = apply_promote_loop_carried_to_a(std::move(prog));
   asm_dump::after("promote_loop_carried_to_a", prog);
@@ -82,11 +92,11 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("x_save_slot_load");
   prog = apply_x_save_slot_load(std::move(prog), ctx, &args.slot_symbols);
   asm_dump::after("x_save_slot_load", prog);
-  prog = run_to_fixed_point(std::move(prog), sweep);
+  prog = run_sweep(std::move(prog));
   pass_order::ran("dual_index_promotion");
   prog = apply_dual_index_promotion(std::move(prog));
   asm_dump::after("dual_index_promotion", prog);
-  prog = run_to_fixed_point(std::move(prog), sweep);
+  prog = run_sweep(std::move(prog));
   pass_order::ran("carry_known");
   prog = apply_carry_known(std::move(prog));
   asm_dump::after("carry_known", prog);
@@ -106,7 +116,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("rotate_loop_test");
   prog = apply_rotate_loop_test(std::move(prog), ctx);
   asm_dump::after("rotate_loop_test", prog);
-  prog = run_to_fixed_point(std::move(prog), sweep);
+  prog = run_sweep(std::move(prog));
   // The sweeps reduce the byte of a 16-bit operation that an operand
   // leaves unchanged, such as the low byte of `p ^ 0x2000`, to a copy,
   // and the rotation takes the loops' tests out of their headers, so
@@ -122,7 +132,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("walking_y");
   prog = apply_walking_y(std::move(prog), &pointer_symbols);
   asm_dump::after("walking_y", prog);
-  prog = run_to_fixed_point(std::move(prog), sweep);
+  prog = run_sweep(std::move(prog));
   pass_order::ran("carry_known");
   prog = apply_carry_known(std::move(prog));
   asm_dump::after("carry_known", prog);
@@ -264,6 +274,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
                             &out.new_functions, &sections);
   asm_dump::after("outline_runs", prog);
   check_nz_returns(prog, promised, noreturn);
+  check_call_writes(prog, summaries_read);
   check_inline_string_jumps(prog, args.abi);
   // The entries go in after every pass that moves code, so that the
   // `JSR inline_args` of the helper form stays first in its entry.

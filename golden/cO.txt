@@ -8901,9 +8901,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `d2i` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=d2i=0x9000", "--defsym=d2ul=0x9002", "--defsym=l2d=0x9004", "--defsym=u2d=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 b8bfb78237a50932be20a0c441d8b674399b1d0b30d8f2f8fd8a33d9b68cc822 15416
+file prog_t sha256 d0ae4361c7428e68c62448aa5ad3c8e83c635631742e6ece91270011ab565cbb 15416
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 a39fd1a121248cf2405479b5b322242082adb711c33be62b775d6ac5c70964af 42724
+file unit.o sha256 1f47d1de300c58e682cf82022adc5f21273695b883dc9dd60c507a15f499b6d2 42780
 end
 job tests/chapter_19/dead_store_elimination/all_types/dont_elim/use_and_update.c
 run ["c6502", "tests/chapter_19/dead_store_elimination/all_types/dont_elim/use_and_update.c", "-c", "-O", "-o", "unit.o"]

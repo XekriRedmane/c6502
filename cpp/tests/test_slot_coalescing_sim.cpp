@@ -116,5 +116,41 @@ TEST_CASE("slot_coalescing: the high byte a LoadAddress writes keeps its slot") 
   }
 }
 
+TEST_CASE("slot_coalescing: a caller doesn't rely on a parameter slot the pass writes") {
+  // The sweeps dropped main's second store of w's high byte, since f0
+  // only read the slot then. slot_coalescing gave the counter `i`, a
+  // copy of that byte, the slot, so the second call started with the
+  // count the first left there (d1 of the second loops review).
+  const char* src = R"c(#include <stdint.h>
+uint8_t out[8];
+uint8_t g0 = 1;
+static uint8_t f0(uint8_t a, uint16_t w, uint8_t b) {
+  uint8_t i = w >> 8;
+  uint8_t n = (uint8_t)w;
+  do {
+    out[n & 7] += b;
+    out[(i ^ a) & 7] += n;
+    n += g0;
+    i -= 1;
+    g0 ^= i;
+  } while (i != 0);
+  return n;
+}
+int main(void) {
+  uint8_t x = f0(3, 0x0303u, 1);
+  uint8_t y = f0(1, 0x0303u, 7);
+  uint16_t acc = x + 3 * y;
+  for (uint8_t i = 0; i < 8; i++) acc = acc * 3 + out[i];
+  return acc & 0x7FFF;
+}
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    auto r = build_sim(src, optimize).run();
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 4588);
+  }
+}
+
 }  // namespace
 }  // namespace c6502::suite

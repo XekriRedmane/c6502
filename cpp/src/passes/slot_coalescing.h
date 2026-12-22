@@ -4,6 +4,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -55,6 +56,14 @@ std::vector<std::size_t> successors(Instrs instrs, std::size_t k,
 // it.
 std::map<std::size_t, std::string> copy_sources(Instrs instrs,
                                                 const NameSet& names);
+
+// Returns the parameter bytes of the function `fn_name` that an
+// instruction of its body `instrs` copies into one of its locals or
+// from one, by `copy_sources`. The pass may give such a byte's local
+// the byte's own slot, which adds writes of the slot, and it gives no
+// other parameter byte a local. call_writes.h counts these bytes as
+// written by the function.
+NameSet copied_params(Instrs instrs, std::string_view fn_name);
 
 }  // namespace slot_coalescing
 

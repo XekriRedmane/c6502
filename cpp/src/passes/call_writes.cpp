@@ -5,8 +5,10 @@
 #include <set>
 #include <utility>
 
+#include "errors.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
+#include "passes/slot_coalescing.h"
 
 namespace c6502::passes {
 
@@ -36,6 +38,13 @@ Own own_writes(const ir::Function& fn, const std::set<std::string, std::less<>>&
                const NameSet& noreturn) {
   Own out;
   const LabelMap labels(fn.instructions);
+  // slot_coalescing, which runs after sweeps that read the summaries,
+  // can give a local that copies a parameter the parameter's own slot,
+  // which adds writes of that slot.
+  for (const std::string& param : slot_coalescing::copied_params(fn.instructions, fn.name)) {
+    add(out.writes, MemLoc{.kind = MemLoc::Kind::kOperand,
+                           .op = ir::Data{.name = param, .offset = 0}});
+  }
   const auto callee = [&](const std::string& name) {
     if (noreturn.contains(name)) {
       return;
@@ -172,6 +181,68 @@ CallWrites call_writes(const ir::Program& prog, const NameSet& noreturn, Summary
   }
   memo.summaries = after;
   return after;
+}
+
+void narrow_promises(CallWrites& promised, const CallWrites& summaries) {
+  for (const auto& [name, writes] : summaries) {
+    const auto it = promised.find(name);
+    if (it == promised.end()) {
+      promised.emplace(name, writes);
+      continue;
+    }
+    std::erase_if(it->second, [&](const MemLoc& loc) {
+      return std::find(writes.begin(), writes.end(), loc) == writes.end();
+    });
+  }
+}
+
+void check_call_writes(const ir::Program& prog, const CallWrites& promised) {
+  for (const auto& tl : prog.top_level) {
+    const auto* fn = as<ir::Function>(tl);
+    if (fn == nullptr) {
+      continue;
+    }
+    const auto it = promised.find(fn->name);
+    if (it == promised.end()) {
+      continue;
+    }
+    const std::vector<MemLoc>& allowed = it->second;
+    const auto object_allowed = [&](const std::string& name) {
+      return std::find(allowed.begin(), allowed.end(),
+                       MemLoc{.kind = MemLoc::Kind::kObject,
+                              .op = ir::Data{.name = name, .offset = 0}}) != allowed.end();
+    };
+    for (const auto& ins : fn->instructions) {
+      for (const MemLoc& w : memory_effects(ins).writes) {
+        std::string name;
+        bool ok = false;
+        if (const auto* d = w.kind == MemLoc::Kind::kOperand ? as<ir::Data>(w.op) : nullptr) {
+          name = d->name;
+          ok = object_allowed(name) ||
+               std::find(allowed.begin(), allowed.end(), w) != allowed.end();
+        } else if (const auto* x = w.kind == MemLoc::Kind::kOperand ? as<ir::IndexedData>(w.op)
+                                                                     : nullptr) {
+          name = x->name;
+          ok = object_allowed(name);
+        } else if (const auto* o = w.kind == MemLoc::Kind::kObject ? as<ir::Data>(w.op)
+                                                                    : nullptr) {
+          name = o->name;
+          ok = object_allowed(name);
+        } else {
+          continue;
+        }
+        if (!ok && name.starts_with("__zpabi_")) {
+          std::string text = asdl::dump(ins);
+          while (!text.empty() && text.back() == '\n') {
+            text.pop_back();
+          }
+          throw InternalError("function '" + fn->name + "' writes the parameter slot '" + name +
+                              "', which its call summary left alone when callers were "
+                              "rewritten (" + text + ")");
+        }
+      }
+    }
+  }
 }
 
 }  // namespace c6502::passes

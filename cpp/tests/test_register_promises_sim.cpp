@@ -368,5 +368,29 @@ TEST_CASE("check_register_promises follows the registers to each exit") {
                   InternalError);
 }
 
+// The `BCC` after `CLC` is what `short_jumps` makes of a `JMP`. Its way
+// past the branch, which a run never takes, has one more byte on the
+// stack than the way into `.join`, so the entry's X, two bytes down,
+// would be lost where the two meet (`fuzz.loops` seed 242785).
+TEST_CASE("check_register_promises doesn't follow a branch past itself when its flag is known") {
+  const std::vector<ir::Type_instruction> instrs{mov(kRegX, kRegA),
+                    ir::Push{.src = kRegA},
+                    mov(imm(1), kRegX),
+                    ir::ClearCarry{},
+                    ir::Push{.src = kRegA},
+                    ir::Branch{.cond = ir::CC{}, .target = ".join"},
+                    ir::Push{.src = kRegA},
+                    ir::Label{.name = ".join"},
+                    ir::Pop{.dst = kRegA},
+                    ir::Pop{.dst = kRegA},
+                    mov(kRegA, kRegX),
+                    ret()};
+  AsmContext ctx;
+  ctx.promises = std::make_shared<const RegisterPromises>(RegisterPromises{{"b", NameSet{"X"}}});
+  const ir::Program prog{
+      .top_level = {ir::Function{.name = "b", .is_global = true, .instructions = instrs}}};
+  CHECK_NOTHROW(passes::check_register_promises(prog, ctx, {}));
+}
+
 }  // namespace
 }  // namespace c6502::suite

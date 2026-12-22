@@ -15,6 +15,7 @@
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
+#include "passes/known_state.h"
 #include "rtlib/helpers.h"
 
 namespace c6502::passes {
@@ -538,6 +539,12 @@ class PromiseCheck {
   // into that function's code, since `shared_tails` can move the end of
   // a promising function, its restore included, into a function of its
   // own.
+  //
+  // A branch whose flags are known never falls through, as when
+  // `short_jumps` makes a `BCC` of a `JMP` where C is clear. Following
+  // that way brought the stack of the code before the branch into the
+  // code after it, which a run never does, and a meet there lost the
+  // saved registers (`fuzz.loops` seed 242785).
   void walk(const ir::Function& fn, const State& entry, const NameSet& promised,
             const std::string& owner, int depth) {
     const Instructions& instrs = fn.instructions;
@@ -545,6 +552,7 @@ class PromiseCheck {
       return;
     }
     const LabelMap labels(instrs);
+    const KnownStateAnalysis known(instrs);
     std::vector<std::optional<State>> in(instrs.size());
     std::vector<std::size_t> work{0};
     in[0] = entry;
@@ -559,6 +567,9 @@ class PromiseCheck {
       std::vector<std::size_t> next = asm_dead_store::successors(instrs, i, labels);
       if (const auto* call = as<ir::Call>(ins); call != nullptr && noreturn_.contains(call->name)) {
         next.clear();
+      }
+      if (isa<ir::Branch>(ins) && known.before(i).reached && !known.after(i).reached) {
+        std::erase(next, i + 1);
       }
       for (const std::size_t j : next) {
         const State merged = in[j] ? meet(*in[j], s) : s;

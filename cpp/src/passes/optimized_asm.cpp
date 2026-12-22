@@ -229,7 +229,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = apply_late_select_constant(std::move(prog), promised);
   asm_dump::after("late_select_constant", prog);
   pass_order::ran("branch_known_a");
-  prog = apply_branch_known_a(std::move(prog), promised);
+  prog = apply_branch_known_a(std::move(prog), promised, noreturn);
   asm_dump::after("branch_known_a", prog);
   pass_order::ran("reach_layout");
   prog = apply_reach_layout(std::move(prog));

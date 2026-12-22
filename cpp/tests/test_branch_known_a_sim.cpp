@@ -221,6 +221,35 @@ TEST_CASE("branch_known_a drops a transfer between registers that hold the same 
     const std::string text = kLdaX + tax + "Inc(Reg(X)) " + txa + sta_x + kRet;
     CHECK(run(text) == expect(text));
   }
+  // `0 >> n` in a function that promises N and Z from A. Both ways to the
+  // return leave 0 in A and X and N and Z set from X, and the promise
+  // takes the `TAX` that nz_returns put there to set them from A.
+  SUBCASE("kept before a promised return where N and Z come from the other register") {
+    const std::string text =
+        kLdaX + "And(Imm(7) Reg(A)) " + tax + kLda0 +
+        R"(Compare(Reg(X) Imm(0)) Branch(EQ ".done") Label(".loop") LogicalShiftRight(Reg(A)) Dec(Reg(X)) )"
+        R"(Branch(NE ".loop") Label(".done") )" +
+        tax + kRetA;
+    CHECK(run(text, {"f"}) == expect(text));
+  }
+}
+
+TEST_CASE("branch_known_a keeps a promise of N and Z on a shift of 0") {
+  const std::string src = R"c(
+unsigned long g0 = 170;
+[[c6502::preserves_y]] signed char f1(void) {
+    return ((!255)) >> ((g0) & 7);
+}
+int main(void) {
+    return f1();
+}
+)c";
+  for (const Pipeline pipeline : {Pipeline::kUnoptimized, Pipeline::kOptimized}) {
+    auto s = build_sim(src, pipeline);
+    const auto r = s.run(200'000);
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 0);
+  }
 }
 
 TEST_CASE("branch_known_a settles a branch that the known flags decide") {

@@ -5,10 +5,12 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_dead_store.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/branch_to_next_drop.h"
 #include "passes/known_state.h"
+#include "passes/nz_return.h"
 #include "passes/redundant_load_after_rmw.h"
 
 namespace c6502::passes {
@@ -47,6 +49,31 @@ struct Rewrite {
   std::optional<ir::Type_instruction> next;
 };
 
+// Returns whether the N and Z at `instrs[idx]` can reach a return
+// before an instruction sets them again.
+bool nz_reach_return(const Instructions& instrs, const LabelMap& labels, std::size_t idx) {
+  std::vector<char> seen(instrs.size(), 0);
+  std::vector<std::size_t> work{idx};
+  while (!work.empty()) {
+    const std::size_t p = work.back();
+    work.pop_back();
+    if (p >= instrs.size() || seen[p] != 0) {
+      continue;
+    }
+    seen[p] = 1;
+    if (isa<ir::Ret, ir::Return>(instrs[p])) {
+      return true;
+    }
+    if ((effects(instrs[p]).writes & kLocNZ) == kLocNZ) {
+      continue;
+    }
+    for (std::size_t q : asm_dead_store::successors(instrs, p, labels)) {
+      work.push_back(q);
+    }
+  }
+  return false;
+}
+
 // Returns `STA m` for `LDX #k; STX m` or `LDY #k; STY m` at `i`, where
 // the register is dead after the store, or none.
 std::optional<ir::Type_instruction> store_through_a(const Instructions& instrs,
@@ -71,10 +98,23 @@ std::optional<ir::Type_instruction> store_through_a(const Instructions& instrs,
 // Returns the rewrite of `instrs[i]` in the state `s`, or none. With
 // `flags_may_change`, it may also be a drop or a store that leaves N and
 // Z different, where they are dead.
+//
+// `promise` holds a promised function's `NzStates`, and is null in any
+// other function. `check_nz_returns` takes such a function's return to
+// need N and Z set from A by the last instruction that set them, and
+// `KnownStateAnalysis` also counts N and Z set from another register
+// that holds A's value. So where the N and Z that a rewrite leaves reach
+// a return, the rewrite is made only where the check's walk finds them
+// set from A before `instrs[i]`.
 std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& labels,
                                   std::size_t i, const KnownStateAnalysis& known,
-                                  bool flags_may_change) {
+                                  bool flags_may_change, const NzStates* promise) {
   const KnownState& s = known.before(i);
+  const auto nz_kept = [&](Locs reg) {
+    return (s.nz & reg) != 0 &&
+           (promise == nullptr || (*promise)[i][0].value_or(true) ||
+            !nz_reach_return(instrs, labels, i + 1));
+  };
   if (const auto* c = as<ir::Compare>(instrs[i]);
       c != nullptr && known.value(s, kLocA) && is_reg_a(c->left)) {
     // With N and Z dead, `CMP #k` only sets C to A >= k.
@@ -93,7 +133,7 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
       (is_reg_a(m->src) || is_reg_a(m->dst)) && known.holds(s, loc_of(m->dst), m->src)) {
     // A transfer between two registers that already hold the same value
     // changes only N and Z, which it sets from that value.
-    if ((s.nz & loc_of(m->dst)) != 0 ||
+    if (nz_kept(loc_of(m->dst)) ||
         (flags_may_change && flags_dead_at(instrs, labels, i + 1))) {
       return Rewrite{};
     }
@@ -102,7 +142,7 @@ std::optional<Rewrite> rewrite_at(const Instructions& instrs, const LabelMap& la
   if (m == nullptr || !is_known_value(m->src) || !known.holds(s, kLocA, m->src)) {
     return std::nullopt;
   }
-  const bool nz_from_a = (s.nz & kLocA) != 0;
+  const bool nz_from_a = nz_kept(kLocA);
   if (is_reg_x(m->dst) || is_reg_y(m->dst)) {
     // The pair sets N and Z from k, and `STA m` sets neither, so the
     // flags must already hold k's or be dead.
@@ -171,17 +211,28 @@ bool settle_branches(Instructions& instrs, const KnownStateAnalysis& known) {
 // first rewrite that needs them dead when there is none, since the
 // states after that one no longer hold. Returns whether it changed
 // anything.
-bool rewrite_once(Instructions& instrs, const NameSet& promised, bool flags_may_change) {
+bool rewrite_once(Instructions& instrs, const std::string& name, const NameSet& promised,
+                  const NameSet& noreturn) {
+  const bool flags_may_change = !promised.contains(name);
   const KnownStateAnalysis known(instrs, KnownStateOptions{.nz_returns = &promised});
   if (settle_branches(instrs, known)) {
     return true;
   }
+  // The other functions are left out, and a call of one counts as
+  // keeping the promise when it's promised. Its own check covers it.
+  std::optional<NzStates> promise;
+  if (!flags_may_change) {
+    const ir::Program one{.top_level = {ir::Function{
+                              .name = name, .is_global = false, .instructions = instrs}}};
+    promise = nz_states(one, promised, noreturn).at(name);
+  }
+  const NzStates* states = promise ? &*promise : nullptr;
   const LabelMap labels(instrs);
   Instructions out;
   out.reserve(instrs.size());
   bool changed = false;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
-    std::optional<Rewrite> r = rewrite_at(instrs, labels, i, known, false);
+    std::optional<Rewrite> r = rewrite_at(instrs, labels, i, known, false, states);
     if (r) {
       changed = true;
       if (r->replacement) {
@@ -203,7 +254,7 @@ bool rewrite_once(Instructions& instrs, const NameSet& promised, bool flags_may_
     return false;
   }
   for (std::size_t i = 0; i < instrs.size(); ++i) {
-    if (std::optional<Rewrite> r = rewrite_at(instrs, labels, i, known, true)) {
+    if (std::optional<Rewrite> r = rewrite_at(instrs, labels, i, known, true, states)) {
       if (r->next) {
         instrs[i + 1] = std::move(*r->next);
       }
@@ -220,17 +271,18 @@ bool rewrite_once(Instructions& instrs, const NameSet& promised, bool flags_may_
 
 }  // namespace
 
-asm_ast::Program apply_branch_known_a(asm_ast::Program prog, const NameSet& promised) {
+asm_ast::Program apply_branch_known_a(asm_ast::Program prog, const NameSet& promised,
+                                      const NameSet& noreturn) {
   for (auto& tl : prog.top_level) {
     auto* fn = as<ir::Function>(tl);
     if (fn == nullptr) {
       continue;
     }
     // A promised function's N and Z are live at its returns, which
-    // `flags_dead_at` takes to read no flag.
-    const bool flags_may_change = !promised.contains(fn->name);
+    // `flags_dead_at` takes to read no flag, so `rewrite_once` changes
+    // them nowhere in such a function.
     bool changed = false;
-    while (rewrite_once(fn->instructions, promised, flags_may_change)) {
+    while (rewrite_once(fn->instructions, fn->name, promised, noreturn)) {
       changed = true;
     }
     if (changed) {

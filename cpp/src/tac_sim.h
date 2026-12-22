@@ -79,8 +79,14 @@ class Memory {
  public:
   explicit Memory(std::int64_t base = 0x1000) : next_addr_(base) {}
 
-  // Returns the address of `size` new bytes. Nothing is ever freed.
+  // Returns the address of `size` new bytes.
   std::int64_t allocate(std::int64_t size);
+  // Keeps every byte allocated so far from `release_to`.
+  void keep() { kept_ = next_addr_; }
+  // Frees the bytes allocated since `next_addr()` returned `mark`, except
+  // those that `keep` kept, and zeroes them, so that the next allocation
+  // reads as 0 as new memory does.
+  void release_to(std::int64_t mark);
 
   // Writes the `width` low bytes of `value`, low byte first. The bytes
   // past the eighth are 0.
@@ -102,6 +108,7 @@ class Memory {
 
  private:
   std::int64_t next_addr_;
+  std::int64_t kept_ = 0;
   // The bytes below 16 MiB, which hold every address that `allocate`
   // gives out in practice, and those of any other address.
   std::vector<std::uint8_t> low_;

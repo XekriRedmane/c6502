@@ -55,6 +55,21 @@ TEST_CASE("prologue_synthesis saves Y around the prologue when Y is read") {
                          "Mov(Reg(Y) Data(\"r\" 0) true) Ret(1 0 false false [] false false)"));
 }
 
+TEST_CASE("prologue_synthesis puts a copy whose N and Z a branch reads after the prologue") {
+  // `TXA` tests the parameter for the `BNE`, and the prologue's
+  // arithmetic would change Z between them, so the `TXA` goes after the
+  // prologue. The `TAX` before it stays in front (fuzz program p20868 of
+  // the loops faults, whose `if (a)` took the wrong way).
+  CHECK(run("Mov(Reg(A) Reg(X) false) Mov(Reg(X) Reg(A) false) Branch(NE \".e\") "
+            "Mov(Imm(7) Reg(X) false) Label(\".e\") Mov(Reg(X) Data(\"g\" 0) false) "
+            "Return(false false false false)",
+            FrameDims{.local_bytes = 1}) ==
+        asm_text::expect("Mov(Reg(A) Reg(X) false) FunctionPrologue(0 1 []) "
+                         "Mov(Reg(X) Reg(A) false) Branch(NE \".e\") "
+                         "Mov(Imm(7) Reg(X) false) Label(\".e\") Mov(Reg(X) Data(\"g\" 0) false) "
+                         "Ret(0 1 false false [] false false)"));
+}
+
 TEST_CASE("prologue_synthesis rejects a function without dimensions or with a Ret") {
   CHECK_THROWS_AS(synthesize_program(asm_text::program("Return(false false false false)"),
                                      FrameDimsByFunction{}),

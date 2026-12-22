@@ -159,11 +159,13 @@ bytes saved. Units +0.1% in bytes and +1.4% in cycles, `stuph_draw`
 
 The reviews of LOOP_INV compiled random loop programs and found wrong
 code that main already had, which the four fuzzers don't reach. The
-programs are in C:/w/u1loop/loopfaults. Branch in progress on 22 Dec
-2026: fixes for the phi copies that clobber Y, `counter_to_index_reg`
-relying on A, a compile that never ends, and three faults of
-branch_known_a.cpp, and a `loops` generator for the fuzzer. The size
-loop waits for it. Next after it: LSR32_NIBBLE (rank 7) for
+programs are in C:/w/u1loop/loopfaults, loopfaults2, and loopfaults3.
+The fixes and a `loops` generator for the fuzzer were merged on 22 Dec
+2026 with no measurable cost. Three faults were still open then: only
+byte 0 of a multi-byte parameter counts as address-taken,
+`preserves_y` breaks through a tail call of a function that saves X,
+and ReduceByteInduction reads a value before its definition. The size
+loop waits for their fixes. Next after them: LSR32_NIBBLE (rank 7) for
 `engine_text`.
 C:/w/u1loop/measure_cycles.sh OUTDIR prints the table.
 

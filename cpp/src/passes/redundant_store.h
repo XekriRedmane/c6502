@@ -9,8 +9,10 @@ namespace c6502::passes {
 // byte into a byte known to hold a copy of it already, keeping the
 // `LDA` when A is read after the pair. The comment at the top of
 // redundant_store.cpp gives the rules. `ctx` gives the runtime's
-// zero-page layout.
+// zero-page layout, and `zp_slot_symbols`, which may be null, the
+// address of each slot.
 asm_ast::Program apply_redundant_store_elimination(asm_ast::Program prog,
-                                                   const AsmContext& ctx);
+                                                   const AsmContext& ctx,
+                                                   const SymbolAddrs* zp_slot_symbols = nullptr);
 
 }  // namespace c6502::passes

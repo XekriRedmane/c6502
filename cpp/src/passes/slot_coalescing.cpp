@@ -846,11 +846,51 @@ std::map<std::size_t, std::string> copy_sources(Instrs instrs,
   return copies;
 }
 
+NameSet copied_params(Instrs instrs, std::string_view fn_name) {
+  const std::string params = zpabi_slot_prefix(fn_name);
+  const std::string locals = local_slot_prefix(fn_name);
+  NameSet names_set;
+  bool any_param = false;
+  for (const auto& ins : instrs) {
+    for (const auto& op : instruction_operands(ins)) {
+      if (const auto* d = as<ir::Data>(op)) {
+        if (d->name.starts_with(params)) {
+          names_set.insert(d->name);
+          any_param = true;
+        } else if (d->name.starts_with(locals)) {
+          names_set.insert(d->name);
+        }
+      }
+    }
+  }
+  if (!any_param) {
+    return {};
+  }
+  const NameIndex names(names_set);
+  NameSet out;
+  for (const auto& [k, src] : copy_sources(instrs, names_set)) {
+    const Bits writes = direct_reads_writes(instrs[k], names).writes;
+    for (std::size_t i = 0; i < names.size(); ++i) {
+      if (!writes.test(i)) {
+        continue;
+      }
+      const std::string& dst = names.name(i);
+      if (src.starts_with(params) && dst.starts_with(locals)) {
+        out.insert(src);
+      } else if (src.starts_with(locals) && dst.starts_with(params)) {
+        out.insert(dst);
+      }
+    }
+  }
+  return out;
+}
+
 }  // namespace slot_coalescing
 
 std::pair<asm_ast::Program, WrittenSlots> apply_slot_coalescing(
     asm_ast::Program prog, const AbiLayouts& abi,
-    const std::vector<SlotShare>& shares, const SymbolAddrs& slot_symbols) {
+    const std::vector<SlotShare>& shares, const SymbolAddrs& slot_symbols,
+    const CallWrites* promised) {
   const NameSet unreachable = unreachable_by_pointer(prog);
   NameSet shared;
   for (const auto& share : shares) {
@@ -876,10 +916,30 @@ std::pair<asm_ast::Program, WrittenSlots> apply_slot_coalescing(
     if (layout == nullptr) {
       continue;
     }
+    // A caller may have dropped a store of an argument because the
+    // function's summary left that parameter byte alone, so a local
+    // renamed to the byte would change what the caller reads.
+    const std::vector<MemLoc>* allowed = nullptr;
+    if (promised != nullptr) {
+      if (const auto it = promised->find(fn->name); it != promised->end()) {
+        allowed = &it->second;
+      }
+    }
+    const auto may_write = [&](const std::string& s) {
+      if (allowed == nullptr) {
+        return true;
+      }
+      const ir::Data d{.name = s, .offset = 0};
+      return std::find(allowed->begin(), allowed->end(),
+                       MemLoc{.kind = MemLoc::Kind::kOperand, .op = d}) != allowed->end() ||
+             std::find(allowed->begin(), allowed->end(),
+                       MemLoc{.kind = MemLoc::Kind::kObject, .op = d}) != allowed->end();
+    };
     std::vector<std::string> slots;
     for (std::size_t k = 0; k < layout->slot_symbols.size(); ++k) {
       const std::string& s = layout->slot_symbols[k];
-      if (plain_slot(*layout, k) && !shared.contains(s) && unreachable.contains(s)) {
+      if (plain_slot(*layout, k) && !shared.contains(s) && unreachable.contains(s) &&
+          may_write(s)) {
         slots.push_back(s);
       }
     }

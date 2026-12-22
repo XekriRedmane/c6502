@@ -15,6 +15,11 @@
 //     whose flags are overwritten before any later branch.
 //   * The body contains a `Branch` whose target is the loop-start
 //     label, the back edge that closes the carry path.
+//   * No jump from outside the loop, from its label to that back edge,
+//     lands inside it, and A is dead wherever a path leaves it. Before
+//     the rewrite, A held on leaving whatever it held before the loop.
+//   * The carry is dead at the INC, which leaves it alone, where the
+//     `ADC #1` that replaces it writes it.
 //
 // When all of them pass, the entry STA becomes TAY, a TYA goes just
 // before the loop-start label, the in-loop LDY becomes TAY, and the
@@ -191,6 +196,59 @@ bool a_safe_across_carry(const std::vector<ir::Type_instruction>& instrs,
   return true;
 }
 
+// Returns the label that a `Branch` or `Jump` goes to, or nullptr for
+// any other instruction.
+const std::string* jump_target(const ir::Type_instruction& instr) {
+  if (const auto* b = as<ir::Branch>(instr)) {
+    return &b->target;
+  }
+  if (const auto* j = as<ir::Jump>(instr)) {
+    return &j->target;
+  }
+  return nullptr;
+}
+
+// Returns whether A holds the counter nowhere but in the loop, from
+// `loop_start` to the back edge at `back_edge`. No jump from outside
+// that range lands in it, so A holds the counter wherever the loop
+// starts a pass, and A is dead wherever a path leaves the range, by a
+// jump, a return, a tail call, or the fall-through past a conditional
+// back edge. Before the rewrite, A on leaving held what it held before
+// the loop.
+bool a_private_to_loop(Instrs instrs, const LabelMap& labels, std::size_t loop_start,
+                       std::size_t back_edge) {
+  const auto inside = [&](long at) {
+    return at >= static_cast<long>(loop_start) && at <= static_cast<long>(back_edge);
+  };
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    if (isa<ir::JumpTable>(instrs[k])) {
+      return false;
+    }
+    const bool from_inside = inside(static_cast<long>(k));
+    const std::string* target = jump_target(instrs[k]);
+    if (target == nullptr) {
+      if (from_inside && isa<ir::Ret, ir::Return>(instrs[k]) && !a_dead_at(instrs, labels, k)) {
+        return false;
+      }
+      continue;
+    }
+    const long at = labels.find(*target);
+    if (!from_inside) {
+      if (inside(at)) {
+        return false;
+      }
+      continue;
+    }
+    // A jump to a name that isn't a label is a tail call.
+    const std::size_t leaves = at < 0 ? k : static_cast<std::size_t>(at);
+    if (!inside(at) && !a_dead_at(instrs, labels, leaves)) {
+      return false;
+    }
+  }
+  return !isa<ir::Branch>(instrs[back_edge]) || back_edge + 1 >= instrs.size() ||
+         a_dead_at(instrs, labels, back_edge + 1);
+}
+
 void rewrite(ir::Function& fn, std::size_t entry_sta_idx, std::size_t loop_start_idx,
              std::size_t pair_idx) {
   auto& instrs = fn.instructions;
@@ -252,6 +310,15 @@ void promote_function(ir::Function& fn) {
     return;
   }
   if (!a_safe_across_carry(instrs, *pair_idx + 2, *back_edge_idx)) {
+    return;
+  }
+  const LabelMap labels(instrs);
+  if (!a_private_to_loop(instrs, labels, *loop_start_idx, *back_edge_idx)) {
+    return;
+  }
+  // `INC` leaves the carry alone, and the `ADC #1` that replaces it
+  // writes it.
+  if (!c_dead_at(instrs, labels, *pair_idx + 1)) {
     return;
   }
   rewrite(fn, *entry_sta_idx, *loop_start_idx, *pair_idx);

@@ -241,8 +241,14 @@ class PageLoops {
     for (const int bid : cfg_.block_order) {
       const auto& instrs = cfg_.blocks.at(bid).instructions;
       for (std::size_t i = 0; i < instrs.size(); ++i) {
+        // Only an SSA name's one definition is its value everywhere. A
+        // global's definition may come after a read of it, and two
+        // copies such as `b0 = g1; g1 = b0` would send a walk through
+        // the copies around the pair forever.
         for (const std::string_view d : defs_in(instrs[i])) {
-          def_at_.emplace(std::string(d), std::pair{bid, i});
+          if (ctx.ssa_dsts->contains(d)) {
+            def_at_.emplace(std::string(d), std::pair{bid, i});
+          }
         }
         for (const std::string_view u : uses_in(instrs[i])) {
           uses_[std::string(u)].emplace_back(bid, i);
@@ -329,7 +335,7 @@ class PageLoops {
   std::optional<Form> form_of_def(const std::string& name);
   std::optional<std::pair<std::int64_t, std::int64_t>> interval(const Form& f) const;
   std::optional<ir::Type_val> clone(const std::string& name, Instrs& out);
-  std::optional<ir::Type_val> emit_sum(const Form& f, const c99::Type_data_type& type,
+  std::optional<ir::Type_val> emit_sum(const Form& f, c99::Type_data_type type,
                                        const std::string& like, Instrs& out);
   void rebuild_header(const Counted& loop, Instrs head, const std::set<std::string, std::less<>>& drop);
   std::set<std::pair<int, std::size_t>> control_of(const Counted& loop) const;
@@ -886,8 +892,10 @@ std::optional<ir::Type_val> PageLoops::clone(const std::string& name, Instrs& ou
 
 // Appends to `out` the instructions that compute the terms and the
 // constant of `f`, leaving out its counters, into temporaries of `type`
-// named after `like`, and returns the sum.
-std::optional<ir::Type_val> PageLoops::emit_sum(const Form& f, const c99::Type_data_type& type,
+// named after `like`, and returns the sum. `type` is taken by value,
+// since a temporary that `fresh` adds can move the symbol table's
+// entries, which leaves a reference to one of their types dangling.
+std::optional<ir::Type_val> PageLoops::emit_sum(const Form& f, c99::Type_data_type type,
                                                 const std::string& like, Instrs& out) {
   const c99::Type_data_type uint_type = c99::UInt{};
   const auto uconst = [](std::int64_t k) {
@@ -1293,7 +1301,9 @@ bool PageLoops::page_loop(int header, const PyIntSet& body) {
   std::vector<ir::Var> pointers;
   for (std::size_t k = 0; k < bases.size(); ++k) {
     const std::string& r = bases[k].second;
-    const c99::Type_data_type& type = symbols_.at(r).type;
+    // A copy, since `fresh` adds symbols, which can move the entries of
+    // the table.
+    const c99::Type_data_type type = symbols_.at(r).type;
     ir::Type_val start = base_vals[k];
     if (const auto sk = const_value(s_wide); !sk || *sk != 0) {
       const ir::Var biased{.name = fresh(r + ".pl", type)};

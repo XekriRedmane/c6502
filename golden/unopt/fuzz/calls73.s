@@ -1416,11 +1416,10 @@ f1:
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$04
-   INY
+   LDY   #$0C
    STA   (FP),Y
-   TXA
-   INY
+   LDA   #$04
+   DEY
    STA   (FP),Y
    LDY   #$89
    LDA   (FP),Y

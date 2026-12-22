@@ -66,8 +66,9 @@ __local_mix__2	EQU	$9E
 ; item fin2 section=.text local=false zero=false
 ; item f10 section=.text local=false zero=false
 ; item f14 section=.text local=false zero=false
-; item f14@run3 section=.text local=true zero=false into=fin0@run2
+; item f14@run4 section=.text local=true zero=false into=fin0@run2
 ; item fin0@run2 section=.text local=true zero=false
+; item f14@run3 section=.text local=true zero=false
 ; item f23 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item acc section=.bss local=false zero=true
@@ -306,7 +307,8 @@ f10:
 .case@5:
    LDA   gs7+1
    AND   #$03
-   STX   gs7+2
+   LDY   #$00
+   STY   gs7+2
    STA   gs7+1
    AND   z5
 .xjump@0:
@@ -324,13 +326,11 @@ f14:
    STA   __local_f14__l21
    LDA   #$02
    STA   __local_f14__l21
-   LDA   gs7+3
-   AND   #$01
+   JSR   f14@run3
    STA   gs7+3
    STA   __zpabi_mix__v_0
-   LDA   #$00
-   STA   gs7+4
-   JSR   f14@run3
+   TYA
+   JSR   f14@run4
    JSR   f10
    LDX   HARGS+9
    LDA   z3
@@ -360,7 +360,7 @@ f14:
    LDA   HARGS+8
    RTS
 
-f14@run3:
+f14@run4:
    SUBROUTINE
 
    STA   __zpabi_mix__v_1
@@ -371,6 +371,15 @@ fin0@run2:
 
    STA   __zpabi_mix__v_3
    JMP   mix
+
+f14@run3:
+   SUBROUTINE
+
+   LDA   gs7+3
+   AND   #$01
+   LDY   #$00
+   STY   gs7+4
+   RTS
 
 f23:
    SUBROUTINE
@@ -492,9 +501,8 @@ main:
    LDA   #$01
    ORA   __local_main__1
    STA   __local_main__l31+1
-   LDA   gs7+3
-   AND   #$01
-   STX   gs7+4
+   JSR   f14@run3
+   ORA   #$00
    STA   gs7+3
    BNE   .lb_skip@1
    JMP   .if_end@11
@@ -505,9 +513,9 @@ main:
    AND   #$07
    CMP   #$07
    BNE   .switch@9_break
-   STX   __zpabi_mix__v_0
    TXA
-   JSR   f14@run3
+   STA   __zpabi_mix__v_0
+   JSR   f14@run4
 .switch@9_break:
    LDY   #$01
    LDA   (gp8),Y

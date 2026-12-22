@@ -287,6 +287,21 @@ TEST_CASE("tail_call makes a call and a return a jump") {
   CHECK(dump(apply_tail_call(in)) == dump(want));
 }
 
+TEST_CASE("tail_call keeps a call whose callee preserves a register the return hands back") {
+  // X, the result's high byte, comes from the `LDX #0` before the call,
+  // since h0 leaves X alone. Liveness takes X to be dead at a jump out of
+  // the function, so a `JMP h0` would let a later pass drop the load.
+  const auto kept = function(R"(
+    Mov(Imm(0) Reg(X) false) Call("h0" [] ["X"] None) Return(true true false false))");
+  CHECK(dump(apply_tail_call(kept)) == dump(kept));
+  // A callee that changes X hands back its own X, so the jump is right.
+  const auto in = function(R"(
+    Mov(Imm(0) Reg(X) false) Call("h0" [] [] None) Return(true true false false))");
+  const auto want = function(R"(
+    Mov(Imm(0) Reg(X) false) Jump("h0" []))");
+  CHECK(dump(apply_tail_call(in)) == dump(want));
+}
+
 TEST_CASE("tail_merge branches to one copy of a return tail") {
   const auto in = function(R"(
     Compare(Reg(A) Imm(1)) Branch(CS ".L") Mov(Imm(0) Reg(X) false)
@@ -833,6 +848,21 @@ TEST_CASE("slot_coalescing gives a copy of a parameter the parameter's slot") {
     auto [same, none] = apply_slot_coalescing(in, abi, shares, slots);
     CHECK(dump(same) == dump(in));
     CHECK(none.empty());
+  }
+  // A sweep can make the copy after callers of m were rewritten on the
+  // strength of m's summary, which then left the slot alone.
+  SUBCASE("a slot that m's callers were promised it leaves alone") {
+    const CallWrites promised = {{"m", {MemLoc{.kind = MemLoc::Kind::kHardwareStack}}}};
+    auto [same, none] = apply_slot_coalescing(in, abi, {}, slots, &promised);
+    CHECK(dump(same) == dump(in));
+    CHECK(none.empty());
+  }
+  SUBCASE("a slot that m's summary already counts as written") {
+    const CallWrites promised = {
+        {"m", {MemLoc{.kind = MemLoc::Kind::kOperand,
+                      .op = ir::Data{.name = "__zpabi_m__a_0", .offset = 0}}}}};
+    auto [merged, slots_written] = apply_slot_coalescing(in, abi, {}, slots, &promised);
+    CHECK(dump(merged) == dump(want));
   }
 }
 

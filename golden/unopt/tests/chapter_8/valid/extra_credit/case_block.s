@@ -60,8 +60,8 @@ main:
    LDA   #$00
    INY
    STA   (FP),Y
-   LDA   #$01
    SEC
+   LDA   #$01
    INY
    STA   (FP),Y
    LDA   #$00

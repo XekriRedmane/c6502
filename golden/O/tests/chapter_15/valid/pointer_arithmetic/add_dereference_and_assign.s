@@ -12,6 +12,6 @@ DPTR	EQU	$24
 main:
    SUBROUTINE
 
-   LDA   #$00
-   TAX
+   LDX   #$00
+   TXA
    RTS

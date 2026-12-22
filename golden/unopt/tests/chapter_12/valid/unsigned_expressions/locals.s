@@ -190,9 +190,6 @@ main:
    INY
    STA   (FP),Y
    SEC
-   SEC
-   SEC
-   SEC
    INY
    STA   (FP),Y
    INY

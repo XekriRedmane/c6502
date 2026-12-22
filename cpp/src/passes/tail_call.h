@@ -12,7 +12,9 @@ namespace c6502::passes {
 // So does a call in a function that `ctx.promises` says gives a register
 // back, unless the callee gives that register back too and doesn't take
 // an argument in it, since otherwise the function would have to restore
-// the register after the call (register_promises.h).
+// the register after the call (register_promises.h). So does a call of a
+// callee that preserves X or Y where the return hands that register
+// back, since the register's value then comes from this function.
 asm_ast::Program apply_tail_call(asm_ast::Program prog, const AsmContext& ctx = {});
 
 // Throws `CompileError("AbiSelectionError", ...)` for a call that is

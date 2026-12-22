@@ -605,11 +605,11 @@ f2:
    LDA   $8B
    ADC   $84
    STA   $84
-   LDA   $80
-   LDY   #$08
-   STA   (FP),Y
    LDA   $81
-   DEY
+   LDY   #$07
+   STA   (FP),Y
+   LDA   $80
+   INY
    STA   (FP),Y
    LDA   #<f3
    STA   $82
@@ -713,9 +713,10 @@ f2:
 .sx_done@15:
    STA   $82
    STA   $81
+   STA   $80
    LDA   (FP),Y
    STA   $84
-   LDA   $82
+   LDA   $80
    AND   #$3F
    STA   $80
    LDA   g0
@@ -1218,9 +1219,10 @@ f0:
    STA   $83
    STA   $82
    STA   $81
+   STA   $80
    LDA   (FP),Y
    STA   $84
-   LDA   $83
+   LDA   $80
    AND   #$3F
    STA   $80
    LDA   $84

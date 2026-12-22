@@ -127,9 +127,11 @@ std::string run_counter_to_index_reg(asm_ast::Program input, const AsmContext&,
       apply_counter_to_index_reg(std::move(input), addrs ? &*addrs : nullptr));
 }
 
-std::string run_x_save_slot_load(asm_ast::Program input, const AsmContext&,
-                                 const json::Value&, const json::Value&) {
-  return asdl::dump(apply_x_save_slot_load(std::move(input)));
+std::string run_x_save_slot_load(asm_ast::Program input, const AsmContext& ctx,
+                                 const json::Value&, const json::Value& kwargs) {
+  const auto slots = capture_args::symbol_addrs(kwargs.get("zp_slot_symbols"));
+  return asdl::dump(
+      apply_x_save_slot_load(std::move(input), ctx, slots ? &*slots : nullptr));
 }
 
 std::string run_dual_index_promotion(asm_ast::Program input, const AsmContext&,
@@ -165,8 +167,10 @@ std::string run_redundant_load(asm_ast::Program input, const AsmContext& ctx,
 }
 
 std::string run_redundant_store(asm_ast::Program input, const AsmContext& ctx,
-                                const json::Value&, const json::Value&) {
-  return asdl::dump(apply_redundant_store_elimination(std::move(input), ctx));
+                                const json::Value&, const json::Value& kwargs) {
+  const auto slots = capture_args::symbol_addrs(kwargs.get("zp_slot_symbols"));
+  return asdl::dump(
+      apply_redundant_store_elimination(std::move(input), ctx, slots ? &*slots : nullptr));
 }
 
 std::string run_remat(asm_ast::Program input, const AsmContext& ctx,

@@ -8941,3 +8941,103 @@ run ["c6502", "golden/fuzz/exprs99.c", "-S", "-o", "out.s"]
 status 0
 file out.s text unopt/fuzz/exprs99.s
 end
+job golden/fuzz/loops0.c
+run ["c6502", "golden/fuzz/loops0.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops0.s
+end
+job golden/fuzz/loops1.c
+run ["c6502", "golden/fuzz/loops1.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops1.s
+end
+job golden/fuzz/loops2.c
+run ["c6502", "golden/fuzz/loops2.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops2.s
+end
+job golden/fuzz/loops3.c
+run ["c6502", "golden/fuzz/loops3.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops3.s
+end
+job golden/fuzz/loops4.c
+run ["c6502", "golden/fuzz/loops4.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops4.s
+end
+job golden/fuzz/loops5.c
+run ["c6502", "golden/fuzz/loops5.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops5.s
+end
+job golden/fuzz/loops6.c
+run ["c6502", "golden/fuzz/loops6.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops6.s
+end
+job golden/fuzz/loops7.c
+run ["c6502", "golden/fuzz/loops7.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops7.s
+end
+job golden/fuzz/loops8.c
+run ["c6502", "golden/fuzz/loops8.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops8.s
+end
+job golden/fuzz/loops9.c
+run ["c6502", "golden/fuzz/loops9.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops9.s
+end
+job golden/fuzz/loops10.c
+run ["c6502", "golden/fuzz/loops10.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops10.s
+end
+job golden/fuzz/loops11.c
+run ["c6502", "golden/fuzz/loops11.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops11.s
+end
+job golden/fuzz/loops12.c
+run ["c6502", "golden/fuzz/loops12.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops12.s
+end
+job golden/fuzz/loops13.c
+run ["c6502", "golden/fuzz/loops13.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops13.s
+end
+job golden/fuzz/loops14.c
+run ["c6502", "golden/fuzz/loops14.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops14.s
+end
+job golden/fuzz/loops15.c
+run ["c6502", "golden/fuzz/loops15.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops15.s
+end
+job golden/fuzz/loops16.c
+run ["c6502", "golden/fuzz/loops16.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops16.s
+end
+job golden/fuzz/loops17.c
+run ["c6502", "golden/fuzz/loops17.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops17.s
+end
+job golden/fuzz/loops18.c
+run ["c6502", "golden/fuzz/loops18.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops18.s
+end
+job golden/fuzz/loops19.c
+run ["c6502", "golden/fuzz/loops19.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/fuzz/loops19.s
+end

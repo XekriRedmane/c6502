@@ -8940,3 +8940,103 @@ run ["c6502", "golden/fuzz/exprs99.c", "--tac", "-o", "out.txt"]
 status 0
 file out.txt sha256 fa5789b92b67f03aef984c4b9075d49ea59d465418302e8d25fa2db772ae0faa 44598
 end
+job golden/fuzz/loops0.c
+run ["c6502", "golden/fuzz/loops0.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 901fbcb448a635f5fb0eb5d5fde8779f9d04b14751328f164cedee5cabd52f4f 80466
+end
+job golden/fuzz/loops1.c
+run ["c6502", "golden/fuzz/loops1.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 2879895493fe8ee1ecd811143fcca11a8ca9a43cd3a719b56620fec0b1ed46d3 64587
+end
+job golden/fuzz/loops2.c
+run ["c6502", "golden/fuzz/loops2.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 38aab3d8c9031a2d5fb69cccd1a932de4becbbfe18cd170e8d4b339ed6bb5277 28057
+end
+job golden/fuzz/loops3.c
+run ["c6502", "golden/fuzz/loops3.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 cb18ceba862671be557242cd28957e9b2a4fbcd4e583d56e03cf221300eb605d 95206
+end
+job golden/fuzz/loops4.c
+run ["c6502", "golden/fuzz/loops4.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 121b98665c883bde92b933aa853f974393b2895ca5458fc742b531c82e9475df 44484
+end
+job golden/fuzz/loops5.c
+run ["c6502", "golden/fuzz/loops5.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 37cf12019ce66b6fb048f6e74c0cff95c4bbc46a5bd375641d6eedc58c4f7403 30253
+end
+job golden/fuzz/loops6.c
+run ["c6502", "golden/fuzz/loops6.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 d62e89a70d97c4e225e26cf5b74f8d93184d43d2148f2249b336e73a335a3a37 51335
+end
+job golden/fuzz/loops7.c
+run ["c6502", "golden/fuzz/loops7.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 bac9d29c0466bf32262026f7545f2a8eb06758954b3007750302f05776fee1af 45725
+end
+job golden/fuzz/loops8.c
+run ["c6502", "golden/fuzz/loops8.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 da2aeec05a9302b331e2745d416e4ca95eeccbb156bb37d3dc8a87134f98c748 34293
+end
+job golden/fuzz/loops9.c
+run ["c6502", "golden/fuzz/loops9.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 2ee7dca221e42b73647c777d358881231f892e3e18f9000e9c639d36c7d61067 68235
+end
+job golden/fuzz/loops10.c
+run ["c6502", "golden/fuzz/loops10.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 8f226b1140f65be2a94dee2952bfc36383bd7821a22f13346be4c64a6ccd5a20 31621
+end
+job golden/fuzz/loops11.c
+run ["c6502", "golden/fuzz/loops11.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 88a2ccb8e034eb9f971363cc81d9fb103dd84a448bedcfb4fd7244051cdc4c59 43902
+end
+job golden/fuzz/loops12.c
+run ["c6502", "golden/fuzz/loops12.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 a27dc9e6dd257b76a7c8e2b2369692a1306ce476bac365c5d0c5aedf1880d1eb 44797
+end
+job golden/fuzz/loops13.c
+run ["c6502", "golden/fuzz/loops13.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 eecf9a883cb16f8540aa7f6b698dfbd658f15df79291e84ca82371f117e917c8 47707
+end
+job golden/fuzz/loops14.c
+run ["c6502", "golden/fuzz/loops14.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 4dd3302ded2c6a52a11804bedb2f91d2a7e18357e4c3488146890e850349165f 36966
+end
+job golden/fuzz/loops15.c
+run ["c6502", "golden/fuzz/loops15.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 517743714a66405570ef16e3eba46bed893e1f94ff73e41047b80e617f9ea893 33908
+end
+job golden/fuzz/loops16.c
+run ["c6502", "golden/fuzz/loops16.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 f5394d907a24342b096bacb060a708a28116b27f0708f348aefa13624e3894ce 41767
+end
+job golden/fuzz/loops17.c
+run ["c6502", "golden/fuzz/loops17.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 10abaf17d4874ca3267f92a954a34371a94ea2c47bb11aa5f659c93d2a4c65f5 55060
+end
+job golden/fuzz/loops18.c
+run ["c6502", "golden/fuzz/loops18.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 a98070324296d760ce88689055cfd88be5f54d06f990957ba06c88fcfc3a4373 64031
+end
+job golden/fuzz/loops19.c
+run ["c6502", "golden/fuzz/loops19.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 9f4da69366d4a0124525f88beea7a30cfcb63d09b6f5d1660b095bf9d3720b3f 86303
+end

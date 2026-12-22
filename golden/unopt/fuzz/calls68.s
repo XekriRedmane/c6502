@@ -2566,12 +2566,10 @@ f1:
    AND   (FP),Y
    LDY   #$2D
    STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$2F
+   STA   (FP),Y
+   TXA
+   DEY
    STA   (FP),Y
    CLC
    LDA   FP

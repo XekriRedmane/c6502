@@ -74,16 +74,20 @@
 //       value is read after the range.
 //     - A `Call` instruction (save and restore handled).
 //   * Other X-writers (INX, DEX, TAX) disqualify.
-//   * M is one of the compiler's own slots: a body-local (`__local_*`),
-//     a parameter slot (`__zpabi_*`), or a `ZP` byte the regalloc
-//     chose. A user global or static keeps its value after the function
-//     returns and has one when it starts, but the promoted counter
-//     lives in X and `DEX` / `INX` leave M stale. Before this rule,
-//     `--z` in one loop and `z++` after it, on a zero-page
+//   * No code outside the function reads M
+//     (`asm_dead_store::private_to_function`). That is, M is one of the
+//     function's own `__local_` or `__zpabi_` slots whose address it
+//     never takes, or a pool byte. The promoted counter lives in X and
+//     `DEX` / `INX` leave M stale, which a user global, another
+//     function's slot, or a read through a pointer would see. Before
+//     this rule, `--z` in one loop and `z++` after it, on a zero-page
 //     `unsigned long z`, became a counter in X that nothing loaded
 //     (fuzz.stmts seed 1549).
 //   * The init comes before every other access to M on every path from
 //     the function's entry, so no read sees M's value at entry.
+//   * X is dead after the step. A read of X there would see the value
+//     of the last `LDX M` before the step, and `DEX` or `INX` changes
+//     it.
 //
 // Soundness sketch
 //
@@ -151,6 +155,7 @@
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_dead_store.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
@@ -246,6 +251,11 @@ Roles operand_roles(const ir::Type_instruction& instr) {
       }
       if (!isa<ir::Reg>(m.dst)) {
         out.emplace_back(Role::kInit, m.dst);
+        // A move between two bytes of memory reads its source through A,
+        // and that read finds M stale once X holds the counter.
+        if (!src_is_reg) {
+          out.emplace_back(Role::kOther, m.src);
+        }
         return out;
       }
       if (!src_is_reg) {
@@ -438,12 +448,6 @@ std::optional<std::size_t> try_collect_pivot_range(Instrs instrs, std::size_t st
   return j;
 }
 
-bool is_compiler_slot(const Key& k) {
-  if (k.is_zp) {
-    return true;
-  }
-  return k.name.starts_with("__local_") || k.name.starts_with("__zpabi_");
-}
 
 bool init_comes_first(Instrs instrs, const LabelMap& labels, std::size_t init_idx,
                       const std::vector<std::size_t>& uses) {
@@ -564,8 +568,10 @@ struct Uses {
 };
 
 std::optional<Candidate> find_counter_candidate(Instrs instrs, const LabelMap& labels,
+                                                std::string_view fn_name,
                                                 const SymbolAddrs* zp_symbol_addrs) {
   const std::set<asdl::Int> pointer_addrs = pointer_byte_addresses(instrs);
+  const NameSet address_taken = asm_dead_store::collect_address_taken_names(instrs);
   std::map<Key, Uses> uses;
   std::vector<Key> init_order;
   for (std::size_t i = 0; i < instrs.size(); ++i) {
@@ -608,7 +614,11 @@ std::optional<Candidate> find_counter_candidate(Instrs instrs, const LabelMap& l
   }
   for (const Key& key : init_order) {
     const Uses& u = uses.at(key);
-    if (u.disqualified || !is_compiler_slot(key)) {
+    // X holds the counter in place of memory, which is written only
+    // before a call that changes X, so the memory may be stale wherever
+    // code outside the function could read it.
+    if (u.disqualified ||
+        !asm_dead_store::private_to_function(mem_op_from_key(key), fn_name, address_taken)) {
       continue;
     }
     if (u.init_count != 1) {
@@ -655,14 +665,19 @@ struct Plan {
   std::vector<std::size_t> call_indices;
 };
 
-std::optional<Plan> plan_promotion(Instrs instrs, const SymbolAddrs* zp_symbol_addrs) {
+std::optional<Plan> plan_promotion(Instrs instrs, std::string_view fn_name,
+                                   const SymbolAddrs* zp_symbol_addrs) {
   const LabelMap labels(instrs);
-  std::optional<Candidate> cand = find_counter_candidate(instrs, labels, zp_symbol_addrs);
+  std::optional<Candidate> cand =
+      find_counter_candidate(instrs, labels, fn_name, zp_symbol_addrs);
   if (!cand) {
     return std::nullopt;
   }
   const Key& m_key = cand->m_key;
   if (!x_dead_at(instrs, labels, cand->init_idx + 1)) {
+    return std::nullopt;
+  }
+  if (!x_dead_at(instrs, labels, cand->dec_idx + 1)) {
     return std::nullopt;
   }
 
@@ -796,7 +811,7 @@ asm_ast::Program apply_loop_counter_to_x(asm_ast::Program prog,
                                          const SymbolAddrs* zp_symbol_addrs) {
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      if (std::optional<Plan> plan = plan_promotion(fn->instructions, zp_symbol_addrs)) {
+      if (std::optional<Plan> plan = plan_promotion(fn->instructions, fn->name, zp_symbol_addrs)) {
         fn->instructions = apply_plan(fn->instructions, *plan);
       }
     }

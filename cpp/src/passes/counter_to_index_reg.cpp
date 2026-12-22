@@ -6,10 +6,13 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
 #include "passes/asm_aliasing.h"
+#include "passes/asm_dead_store.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/decimal_arith.h"
 
@@ -233,9 +236,10 @@ std::optional<std::vector<bool>> loop_region(Instrs instrs, std::size_t init_i,
   return loop;
 }
 
-bool rewrite_one(std::vector<ir::Type_instruction>& instrs,
+bool rewrite_one(std::vector<ir::Type_instruction>& instrs, std::string_view fn_name,
                  const SymbolAddrs* zp_symbol_addrs) {
   const Instrs view(instrs);
+  const NameSet address_taken = asm_dead_store::collect_address_taken_names(view);
   const std::set<asdl::Int> pointer_addrs = pointer_byte_addresses(view);
   std::vector<std::pair<Key, std::vector<std::size_t>>> refs;
   std::map<Key, std::size_t> ref_index;
@@ -268,7 +272,10 @@ bool rewrite_one(std::vector<ir::Type_instruction>& instrs,
     const std::size_t dec_i = idxs[1];
     const auto* init = as<ir::Mov>(instrs[init_i]);
     const auto* dec = as<ir::Dec>(instrs[dec_i]);
+    // The rewrite leaves the byte with its value from before the loop,
+    // so the byte must be one that no other code reads.
     if (!(init != nullptr && !init->is_volatile && key(init->dst) == k &&
+          asm_dead_store::private_to_function(init->dst, fn_name, address_taken) &&
           isa<ir::Imm, ir::Data, ir::ZP, ir::Reg, ir::IndexedData>(init->src) &&
           dec != nullptr && key(dec->dst) == k && dec_i + 1 < instrs.size())) {
       continue;
@@ -321,7 +328,14 @@ bool rewrite_one(std::vector<ir::Type_instruction>& instrs,
       if (!dead_at(init_i)) {
         continue;
       }
-      instrs[init_i] = ir::Mov{.src = src, .dst = reg, .is_volatile = false};
+      // A move into memory goes through A, and later code may read the
+      // value it left there. The load into the index register leaves A
+      // alone.
+      const ir::Type_instruction load = ir::Mov{.src = src, .dst = reg, .is_volatile = false};
+      if (writes_a(instrs[init_i]) && !writes_a(load) && !a_dead_at(view, labels, init_i + 1)) {
+        continue;
+      }
+      instrs[init_i] = load;
       instrs[dec_i] = ir::Dec{.dst = reg};
       return true;
     }
@@ -335,7 +349,7 @@ asm_ast::Program apply_counter_to_index_reg(asm_ast::Program prog,
                                             const SymbolAddrs* zp_symbol_addrs) {
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      while (rewrite_one(fn->instructions, zp_symbol_addrs)) {
+      while (rewrite_one(fn->instructions, fn->name, zp_symbol_addrs)) {
       }
     }
   }

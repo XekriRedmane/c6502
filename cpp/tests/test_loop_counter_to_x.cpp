@@ -150,6 +150,14 @@ TEST_CASE("loop_counter_to_x promotes a loop counter to X") {
     const Instrs instrs = canonical(m("b"), true);
     CHECK(run(instrs) == instrs);
   }
+  SUBCASE("a read of X after the step isn't promoted") {
+    // The `STX g` after the loop stores the counter as the last `LDX b`
+    // loaded it, before the `DEC b`. A `DEX` in place of the `DEC`
+    // would store the counter after the step.
+    const Instrs instrs =
+        loop({}, {mov(kX, ir::Data{.name = "g", .offset = 0}), ir::Return{.save_a = false}});
+    CHECK(run(instrs) == instrs);
+  }
   SUBCASE("another use of M disqualifies it") {
     const Instrs instrs{
         mov(m("p"), kA),
@@ -161,6 +169,14 @@ TEST_CASE("loop_counter_to_x promotes a loop counter to X") {
         bpl(".loop_start"),
         ir::Return{.save_a = false},
     };
+    CHECK(run(instrs) == instrs);
+  }
+  SUBCASE("a copy of M into memory disqualifies it") {
+    // `LDA b; STA arg` reads M after the DEX of the round before, so
+    // with the counter in X it would copy the value from before the
+    // step.
+    const Instrs instrs = loop({mov(m("b"), ir::Data{.name = "arg", .offset = 0}),
+                                ir::Call{.name = "g"}});
     CHECK(run(instrs) == instrs);
   }
   SUBCASE("a passive label between the DEC and the branch is allowed") {

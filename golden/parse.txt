@@ -8940,3 +8940,103 @@ run ["c6502", "golden/fuzz/exprs99.c", "--parse", "-o", "out.txt"]
 status 0
 file out.txt sha256 10c499d528b2fe94381f6b255614c0ed34aa5d7f89a6a3a7968623dc51da5eaf 56981
 end
+job golden/fuzz/loops0.c
+run ["c6502", "golden/fuzz/loops0.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 46c1913d1a3fc3ad43f79a3b5350e7a29b5bdd17c00c00067927a1a96bbc569c 97785
+end
+job golden/fuzz/loops1.c
+run ["c6502", "golden/fuzz/loops1.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 b6df3cd53386a1919b91ce1b33073f8249369cca4c04113366f13e4ede2a6c19 78817
+end
+job golden/fuzz/loops2.c
+run ["c6502", "golden/fuzz/loops2.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 5188c7eba16de5a29fbdd2c8f04434ced02f011446fdac57fbbd353b4efcea71 34129
+end
+job golden/fuzz/loops3.c
+run ["c6502", "golden/fuzz/loops3.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 7643638bf1b3829d94bdad1e50e660ec2a1cc0b16d46052b360f6a842c8c1ddd 170898
+end
+job golden/fuzz/loops4.c
+run ["c6502", "golden/fuzz/loops4.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 12a10e967d1dd8f7f086ccce0d9bd4b0a07dc8821b0604b5e412385f04dfce87 73445
+end
+job golden/fuzz/loops5.c
+run ["c6502", "golden/fuzz/loops5.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 24a2c32d44966b987e7aa46e3afd57ce3fefaafa513ebb54cfb3f1ba469c7047 36692
+end
+job golden/fuzz/loops6.c
+run ["c6502", "golden/fuzz/loops6.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 cfd77cac560a84d7d2c48271c6e49c561973c6f0f12cbe9117cd21bcf3b4cfa4 74464
+end
+job golden/fuzz/loops7.c
+run ["c6502", "golden/fuzz/loops7.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 03604d19782db0a74499deec6875e3d1b48240fd842c790d6893f5dec3f2c8e9 54584
+end
+job golden/fuzz/loops8.c
+run ["c6502", "golden/fuzz/loops8.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 5bcb8bd7162c5537e4adfd5630e3968bd9254db0c045bc4d547f27a420e88839 42953
+end
+job golden/fuzz/loops9.c
+run ["c6502", "golden/fuzz/loops9.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 147f40ab259ea1514ac54159d3a030ef892e9fbd43927de29bfc8c06891ef310 100739
+end
+job golden/fuzz/loops10.c
+run ["c6502", "golden/fuzz/loops10.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 da0048277f2f2b78e9843c81aab6c411f5562bf84055a066a78078ca3a8a877b 38900
+end
+job golden/fuzz/loops11.c
+run ["c6502", "golden/fuzz/loops11.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 f5da627c84336e6a3cef9f991978621de824add46aa837e93e40690799fc2737 52968
+end
+job golden/fuzz/loops12.c
+run ["c6502", "golden/fuzz/loops12.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 ae7321778078057bbe3f8fadb8a514ad6702ac2d6539cacc83c859bada32e659 54599
+end
+job golden/fuzz/loops13.c
+run ["c6502", "golden/fuzz/loops13.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 722cbdffc6303c81aee12b0fd23de44cbfaaf89d8e1ca4e0d56bcd7827742a34 57929
+end
+job golden/fuzz/loops14.c
+run ["c6502", "golden/fuzz/loops14.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 9e098eb67ea40a38eefe42a8a2870f37e6df8ea5cf6d6c6643330795d355ba22 53227
+end
+job golden/fuzz/loops15.c
+run ["c6502", "golden/fuzz/loops15.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 0769c82d895ec2bdedb876965e8dcacb4491c8383c3e751667f63ccfb4d05e0c 49682
+end
+job golden/fuzz/loops16.c
+run ["c6502", "golden/fuzz/loops16.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 470939cf5b3aa0591a7c2ed9be735afc1f9f5de77f13a3a1eb16c6db62c974e8 62515
+end
+job golden/fuzz/loops17.c
+run ["c6502", "golden/fuzz/loops17.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 d08f4ecc0f0afe88b97f2159d7e40bba85c96f790087dd9767f8bbaf8a92df69 70893
+end
+job golden/fuzz/loops18.c
+run ["c6502", "golden/fuzz/loops18.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 f747f2709d58d1394fb0ac887bc4ac4d932a6fa08bc22141108cac8cc9becc39 80160
+end
+job golden/fuzz/loops19.c
+run ["c6502", "golden/fuzz/loops19.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 d91db7dd0db47e1d98fed296da3592a7723c86c3c808bef557bd6c40ed643ef6 124087
+end

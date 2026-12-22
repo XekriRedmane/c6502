@@ -480,14 +480,14 @@ main:
    LDA   #$64
    LDY   #$27
    STA   (FP),Y
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
+   SEC
    LDA   #$00
-   SEC
-   SEC
-   SEC
-   SEC
-   SEC
-   SEC
-   SEC
    LDY   #$2F
    STA   (FP),Y
    INY

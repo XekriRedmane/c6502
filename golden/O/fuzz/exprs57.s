@@ -639,7 +639,7 @@ check:
    STA   HARGS+15
    JSR   mul64
    LDX   HARGS+16
-   BEQ   .vthread@2
+   BEQ   .vthread@1
 .shift_loop@19:
    ASL   __local_check__0
    ROL   __local_check__1
@@ -647,7 +647,7 @@ check:
    BNE   .shift_loop@19
    LDA   __local_check__1
    BNE   .jcmp_skip@21
-.vthread@2:
+.vthread@1:
    LDA   __local_check__0
    CMP   #$01
    BEQ   .if_end@22

@@ -505,13 +505,12 @@ check:
 .sx_neg@12:
    LDA   #$FF
 .sx_done@13:
-   LDY   #$FF
-   STY   HARGS
-   STY   HARGS+1
    STA   HARGS+2
    STA   HARGS+3
+   LDA   #$FF
+   STA   HARGS
+   STA   HARGS+1
    LDX   #$03
-   TYA
    JSR   udivmod_by8
    EOR   #$FF
    CMP   #$FF

@@ -1,20 +1,22 @@
 // `c6502cpp fuzz`, the command line of the fuzzers.
 //
-//     c6502cpp fuzz GENERATOR [--start N] [--count N] [--out DIR] [-j N] [--verbose]
+//     c6502cpp fuzz GENERATOR [--start N] [--count N] [--out DIR] [-j N]
+//                             [--time-limit SECONDS] [--verbose]
 //     c6502cpp fuzz programs GENERATOR [--start N] [--count N] --out DIR
 //     c6502cpp fuzz run PATH...
 //     c6502cpp fuzz reduce [--tac-opt] PATH
 //     c6502cpp fuzz tac-passes PATH...
 //
-// GENERATOR is exprs, calls, stmts, or yarpgen. The first form generates
-// the programs of seeds N to N + count - 1 (0 to 99 by default), runs
-// each on every path, and writes each program that some path gets wrong
-// to DIR (fuzz_out/<generator> by default) as <generator><seed>.c. A
-// program that only an asm path rejects with a backend limit, while the
-// TAC result is right, counts as rejected and isn't saved. `-j N` runs
-// the seeds in N processes, one seed to a process, with the output in
-// seed order. `--verbose` also writes a line for each program that
-// passed.
+// GENERATOR is exprs, calls, stmts, loops, or yarpgen. The first form
+// generates the programs of seeds N to N + count - 1 (0 to 99 by
+// default), runs each on every path, and writes each program that some
+// path gets wrong to DIR (fuzz_out/<generator> by default) as
+// <generator><seed>.c. A program that only an asm path rejects with a
+// backend limit, while the TAC result is right, counts as rejected and
+// isn't saved. A seed that takes longer than `--time-limit` (300 seconds
+// by default) is stopped and counts as wrong. `-j N` runs the seeds in N
+// processes, one seed to a process, with the output in seed order.
+// `--verbose` also writes a line for each program that passed.
 //
 // `programs` writes the programs without running them, with a line per
 // seed giving main's expected return or `None`. `run` runs the given

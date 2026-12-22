@@ -562,7 +562,7 @@ f24:
    JSR   f6@run4
    JMP   .loop@10_continue
 .if_else@2:
-   STX   __local_f24__l28+1
+   STA   __local_f24__l28+1
    LDA   __local_f24__l28
    AND   #$07
    CMP   #$03

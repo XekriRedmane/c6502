@@ -198,6 +198,8 @@ fib:
    STA   FP
    RTS
 .fib@asm_ssa_split@0:
+   TYA
+   PHA
    LDA   __local_fib__n0_0
    LDY   #$01
    STA   (FP),Y
@@ -254,6 +256,8 @@ fib:
    STA   __local_fib__n0_7
    LDA   (FP),Y
    STA   __local_fib__n1_7
+   PLA
+   TAY
    JMP   .loop@0_start
 
 main:

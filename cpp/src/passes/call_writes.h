@@ -21,6 +21,14 @@
 //     byte of its object, whatever the index holds.
 //   * The passes that run after the summaries were taken add no write
 //     to a function that its callers' rewrites depend on.
+//     `check_call_writes` checks this for the parameter slots. A
+//     function counts as writing each of its own parameter bytes that
+//     one of its locals copies, since slot_coalescing, which runs after
+//     the sweeps, may give such a local the parameter's own slot. A
+//     sweep can make that copy after callers were rewritten under a
+//     summary without it, so slot_coalescing also takes the summaries
+//     the callers were rewritten under, and renames a local only to a
+//     parameter byte that they all count as written.
 //
 // cpp/tests/test_known_state.cpp proves the analysis's facts across a
 // call of a function that has a summary, by running the callee's code
@@ -61,5 +69,19 @@ struct SummaryMemo {
 // the one the last run took, since a function's rewrites follow from
 // its callees' summaries.
 CallWrites call_writes(const asm_ast::Program& prog, const NameSet& noreturn, SummaryMemo& memo);
+
+// Narrows `promised`, the summaries that passes have read so far, by
+// `summaries`, a later set of them. A function's entry keeps the
+// locations that both hold, since a caller rewritten under either one
+// relies on the function leaving every other byte alone. A function
+// with no entry yet takes its summary from `summaries`.
+void narrow_promises(CallWrites& promised, const CallWrites& summaries);
+
+// Throws `InternalError` when an instruction of a function of `prog`
+// writes a byte of a parameter slot (`__zpabi_`) that the function's
+// entry in `promised` doesn't hold. That is, a pass after the summaries
+// were read added a write that a caller's rewrite may have taken to be
+// absent, which breaks the last convention at the top of this file.
+void check_call_writes(const asm_ast::Program& prog, const CallWrites& promised);
 
 }  // namespace c6502::passes

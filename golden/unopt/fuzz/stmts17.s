@@ -1297,14 +1297,12 @@ f7:
    AND   #$03
    LDY   #$57
    STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$59
    STA   (FP),Y
    STA   HARGS
+   TXA
+   DEY
+   STA   (FP),Y
    LDA   #$04
    STA   HARGS+1
    JSR   mul8

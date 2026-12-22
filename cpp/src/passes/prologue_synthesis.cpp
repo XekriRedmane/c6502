@@ -28,6 +28,7 @@
 // `Return`s, which become a bare RTS.
 #include "passes/prologue_synthesis.h"
 
+#include <iterator>
 #include <utility>
 #include <vector>
 
@@ -96,6 +97,22 @@ void synthesize_function(ir::Function& fn, const FrameDims& dims) {
     return;
   }
   auto [stubs, body] = split_entry_stubs(std::move(fn.instructions));
+  // A stub that moves a value into A or X sets N and Z, and a branch in
+  // the body can read them, but the prologue's arithmetic changes them.
+  // When N or Z is live where the body starts, the last such stub and
+  // the stubs after it go after the prologue. The prologue writes no X,
+  // and the saves below keep A and Y.
+  if (!flags_dead_at(body, 0)) {
+    auto from = stubs.end();
+    for (auto it = stubs.begin(); it != stubs.end(); ++it) {
+      if (asdl::isa<ir::Reg>(std::get<ir::Mov>(*it).dst)) {
+        from = it;
+      }
+    }
+    body.insert(body.begin(), std::make_move_iterator(from),
+                std::make_move_iterator(stubs.end()));
+    stubs.erase(from, stubs.end());
+  }
   std::vector<ir::Type_instruction> out = std::move(stubs);
   const bool a_live = !a_dead_at(body, 0);
   const bool y_live = !y_dead_at(body, 0);

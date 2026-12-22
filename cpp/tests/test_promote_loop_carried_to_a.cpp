@@ -130,6 +130,28 @@ TEST_CASE("promote_loop_carried_to_a leaves the slot alone") {
     instrs.insert(instrs.begin() + 1, mov(ir::Frame{.offset = 3}, kA));
     CHECK(run(instrs) == instrs);
   }
+  SUBCASE("a read after the loop of the A that the preamble loaded") {
+    // The loop leaves A as the preamble's `LDA DPTR+1` set it, and the
+    // `STA g` after the loop stores that byte. In A, the counter would
+    // take its place.
+    Instrs instrs = shape({ir::Dec{.dst = kX}});
+    instrs.insert(instrs.end() - 1, mov(kA, data("g")));
+    CHECK(run(instrs) == instrs);
+  }
+  SUBCASE("a branch on the carry that the INC leaves alone") {
+    // The `ADC #1` that would replace `INC pitch` writes the carry that
+    // the `BCS` reads.
+    Instrs instrs = shape({ir::Branch{.cond = ir::CS{}, .target = ".out"}, ir::Dec{.dst = kX}});
+    instrs.insert(instrs.end() - 1, ir::Label{.name = ".out"});
+    CHECK(run(instrs) == instrs);
+  }
+  SUBCASE("a second jump to the loop's start after A is written") {
+    // The `JMP .loop` after the `LDA g` would start the next pass with
+    // g's byte in A as the counter.
+    Instrs instrs = shape({ir::Dec{.dst = kX}});
+    instrs.insert(instrs.end() - 1, {mov(data("g"), kA), ir::Jump{.target = ".loop"}});
+    CHECK(run(instrs) == instrs);
+  }
 }
 
 TEST_CASE("promote_loop_carried_to_a keeps the pitch across a call that preserves Y") {

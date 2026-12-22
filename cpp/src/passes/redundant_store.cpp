@@ -13,6 +13,11 @@
 //   * `Data(name, off)` with `name` one of SSP, FP, HARGS, and DPTR, the
 //     runtime's symbols, which resolve to known zero-page bytes
 //     (`runtime_zp_addrs`).
+//   * `Data(name, off)` with `name` a slot that `zp_slot_symbols` places,
+//     followed as the zero-page byte at its address. The plan gives the
+//     slots of functions that never run at once the same bytes, so one
+//     function can name a byte by two slots, such as the parameters it
+//     passes to two callees, and a store to either writes both.
 //   * `Data(name, off)` with `name` a user static, whose link-time
 //     address isn't known here. It is followed by `(name, off)` and
 //     taken to overlap no other static and no zero-page byte.
@@ -90,7 +95,14 @@ bool is_stable_mem(const ir::Type_operand& op) { return isa<ir::ZP, ir::Data>(op
 
 class Pass {
  public:
-  explicit Pass(const AsmContext& ctx) : runtime_(runtime_zp_addrs(ctx)) {}
+  Pass(const AsmContext& ctx, const SymbolAddrs* zp_slot_symbols)
+      : zp_bytes_(runtime_zp_addrs(ctx)) {
+    if (zp_slot_symbols != nullptr) {
+      for (const auto& [name, addr] : *zp_slot_symbols) {
+        zp_bytes_.emplace(name, addr);
+      }
+    }
+  }
 
   void rewrite_function(ir::Function& fn) const;
 
@@ -101,8 +113,8 @@ class Pass {
                     .addr = static_cast<long long>(z->address + z->offset)};
     }
     if (const auto* d = as<ir::Data>(op)) {
-      const auto it = runtime_.find(d->name);
-      if (it != runtime_.end()) {
+      const auto it = zp_bytes_.find(d->name);
+      if (it != zp_bytes_.end()) {
         return AddrId{.kind = AddrId::kByte,
                       .addr = static_cast<long long>(it->second + d->offset)};
       }
@@ -117,8 +129,8 @@ class Pass {
     if (op.name.empty()) {
       return static_cast<long long>(op.offset);
     }
-    const auto it = runtime_.find(op.name);
-    if (it != runtime_.end()) {
+    const auto it = zp_bytes_.find(op.name);
+    if (it != zp_bytes_.end()) {
       return static_cast<long long>(it->second + op.offset);
     }
     return std::nullopt;
@@ -174,7 +186,7 @@ class Pass {
     return {WriteId{.unknown = true}};
   }
 
-  SymbolAddrs runtime_;
+  SymbolAddrs zp_bytes_;
 };
 
 bool aliases(const AddrId& id, const WriteId& w) {
@@ -297,8 +309,9 @@ void Pass::rewrite_function(ir::Function& fn) const {
 }  // namespace
 
 asm_ast::Program apply_redundant_store_elimination(asm_ast::Program prog,
-                                                   const AsmContext& ctx) {
-  const Pass pass(ctx);
+                                                   const AsmContext& ctx,
+                                                   const SymbolAddrs* zp_slot_symbols) {
+  const Pass pass(ctx, zp_slot_symbols);
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
       pass.rewrite_function(*fn);

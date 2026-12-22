@@ -507,7 +507,7 @@ check:
    LDA   #$00
    STA   __local_check__r_1
    LDX   v3
-   BEQ   .vthread@4
+   BEQ   .vthread@5
 .shift_loop@27:
    ASL   __local_check__r_2
    ROL   __local_check__r_1
@@ -515,7 +515,7 @@ check:
    BNE   .shift_loop@27
    LDA   __local_check__r_1
    BNE   .if_end@15
-.vthread@4:
+.vthread@5:
    LDA   __local_check__r_2
    CMP   v5
    BNE   .if_end@15

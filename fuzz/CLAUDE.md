@@ -7,7 +7,8 @@ register allocator.
 
 - A seed must keep naming the same program, since the tests, brain/,
   and docs/ cite seeds as reproductions of their bugs.
-  cpp/tests/test_fuzz_generators.cpp checks only seeds 0 to 99 against
+  cpp/tests/test_fuzz_generators.cpp checks only seeds 0 to 99 of
+  `exprs`, `calls`, and `stmts`, and 0 to 19 of `loops`, against
   golden/fuzz/. A new random choice in a generator therefore draws
   from a random stream of its own, as `choose_bit_precise`, `crng`,
   `arng`, and `stmts`'s `volatile` RNG do, so that the older draws
@@ -18,9 +19,11 @@ register allocator.
   ABI eligibility rules in cpp/src/passes/abi_selection.cpp change,
   update `soft_stack_functions` to match, or the fuzzer reports the
   compiler's rejections as failures.
-- `-j` runs one process per seed on purpose. The compiler keeps the
-  IR checks' switch, the TAC optimizer's observer, and some caches in
-  globals, so the seeds can't share a process's threads.
+- Each seed runs in a worker process of its own on purpose, with any
+  `-j`. The compiler keeps the IR checks' switch, the TAC optimizer's
+  observer, and some caches in globals, so the seeds can't share a
+  process's threads, and a worker that runs past `--time-limit` can be
+  stopped without stopping the run.
 
 ## Triaging a failure
 

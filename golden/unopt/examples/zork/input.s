@@ -3124,12 +3124,10 @@ ascii_to_zchar:
    AND   #$03
    LDY   #$80
    STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$82
+   STA   (FP),Y
+   TXA
+   DEY
    STA   (FP),Y
    LDY   #$11
    LDA   (FP),Y

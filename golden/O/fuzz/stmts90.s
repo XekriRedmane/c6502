@@ -465,9 +465,9 @@ f20:
    LDA   g1
    SEC
    SBC   #$01
-   BCS   .carry_inc@1
+   BCS   .carry_inc@2
    DEC   g1+1
-.carry_inc@1:
+.carry_inc@2:
    STA   g1
    CLC
    ADC   @13.s26

@@ -2323,10 +2323,10 @@ check:
    STA   (FP),Y
    LDY   #$B5
    STA   (FP),Y
+   SEC
+   SEC
+   SEC
    LDA   #$00
-   SEC
-   SEC
-   SEC
    LDY   #$B9
    STA   (FP),Y
    INY

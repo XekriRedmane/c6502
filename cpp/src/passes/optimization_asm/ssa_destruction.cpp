@@ -25,7 +25,9 @@
 // cycle with a new temporary `.<funcname>@asm_cycle_tmp@<N>`. A move of
 // a frame byte loads Y with the slot's offset, so `keep_y_through_copies`
 // then puts the move into Y after it and the moves that read Y before
-// it.
+// it. When no move gives Y a value of its own and the code after the
+// edge reads Y, the moves go between a push and a pull of Y
+// (`keep_live_y`).
 #include "passes/optimization_asm/ssa_destruction.h"
 
 #include <algorithm>
@@ -39,6 +41,8 @@
 #include <vector>
 
 #include "ordered_map.h"
+#include "passes/asm_effects.h"
+#include "passes/asm_liveness.h"
 #include "passes/optimization_asm/owned_cfg.h"
 #include "passes/optimization_asm/parallel_copies.h"
 
@@ -331,6 +335,46 @@ std::vector<ir::Mov> safe_dst_xy_split(std::vector<ir::Mov> movs) {
   return out;
 }
 
+// Returns the moves of one edge, with Y saved on the hardware stack
+// around them when Y holds a value that the code after the edge reads
+// and a move writes Y. The allocator sees a `Phi` as its moves, so it
+// keeps a value out of Y across one whose moves load Y with a slot's
+// offset, but a cycle's temporary is made after the allocation and
+// takes a frame byte, whose `LDY #off` would overwrite that value. A
+// move into Y from another place gives Y the value the code after the
+// edge reads, and `keep_y_through_copies` has ordered the moves around
+// it. A move of Y to itself emits nothing, so it gives Y no value. No
+// `Phi` writes A, and every move of memory goes through A, so A is free.
+std::vector<ir::Type_instruction> keep_live_y(const std::vector<ir::Mov>& movs, bool y_live_after,
+                                              PseudoHomes homes) {
+  std::vector<ir::Type_instruction> out(movs.begin(), movs.end());
+  if (!y_live_after) {
+    return out;
+  }
+  bool writes_y = false;
+  for (const ir::Mov& m : movs) {
+    if (is_reg_y(m.dst) && !is_reg_y(m.src)) {
+      return out;
+    }
+    for (const ir::Type_operand* op : {&m.src, &m.dst}) {
+      const auto* p = as<ir::Pseudo>(*op);
+      if (p != nullptr && p->name.find("@asm_cycle_tmp@") != std::string::npos) {
+        homes.named.insert_or_assign(p->name, kHomeFrame);
+      }
+    }
+    writes_y = writes_y || (effects(m, homes).writes & kLocY) != 0;
+  }
+  if (!writes_y) {
+    return out;
+  }
+  const ir::Reg a{.reg = ir::A{}};
+  const ir::Reg y{.reg = ir::Y{}};
+  out.insert(out.begin(), {ir::Mov{.src = y, .dst = a}, ir::Push{.src = a}});
+  out.push_back(ir::Pop{.dst = a});
+  out.push_back(ir::Mov{.src = a, .dst = y});
+  return out;
+}
+
 }  // namespace
 
 ir::Function from_ssa(const ir::Function& input, const NameSet* frame) {
@@ -346,6 +390,24 @@ ir::Function from_ssa(const ir::Function& input, const NameSet* frame) {
     }
   }
   int cycle_counter = 0;
+  // The homes the allocator gave: a frame byte for each name in
+  // `frame`, and an absolute address or a register for the others.
+  PseudoHomes homes{.others = kHomeAbsolute};
+  if (frame != nullptr) {
+    for (const std::string& name : *frame) {
+      homes.named.insert_or_assign(name, kHomeFrame);
+    }
+  }
+  const LabelMap labels(fn.instructions);
+  // Returns whether Y is live after the `Phi`s of the block that starts
+  // at the label `name`.
+  const auto y_live_after_phis = [&](const std::string& name) {
+    std::size_t at = static_cast<std::size_t>(labels.find(name)) + 1;
+    while (at < fn.instructions.size() && isa<ir::Phi>(fn.instructions[at])) {
+      ++at;
+    }
+    return at < fn.instructions.size() && !y_dead_at(fn.instructions, labels, at, homes);
+  };
 
   for (const int id : cfg.graph.block_order) {
     std::vector<ir::Phi> phis;
@@ -357,6 +419,8 @@ ir::Function from_ssa(const ir::Function& input, const NameSet* frame) {
     if (phis.empty()) {
       continue;
     }
+    const auto* head = as<ir::Label>(cfg.code[id][0]);
+    const bool y_live = frame != nullptr && (head == nullptr || y_live_after_phis(head->name));
     OrderedMap<std::string, std::vector<ir::Mov>> per_pred;
     for (const auto& phi : phis) {
       for (const auto& a : phi.args) {
@@ -379,6 +443,7 @@ ir::Function from_ssa(const ir::Function& input, const NameSet* frame) {
         ordered = keep_y_through_copies(std::move(ordered), *frame, fn.name, cycle_counter);
       }
       ordered = safe_dst_xy_split(std::move(ordered));
+      const std::vector<ir::Type_instruction> copies = keep_live_y(ordered, y_live, homes);
       auto& pred_code = cfg.code[it->second];
       std::size_t insert_pos = pred_code.size();
       if (!pred_code.empty() && is_terminator(pred_code.back())) {
@@ -390,7 +455,7 @@ ir::Function from_ssa(const ir::Function& input, const NameSet* frame) {
         --insert_pos;
       }
       pred_code.insert(pred_code.begin() + static_cast<std::ptrdiff_t>(insert_pos),
-                       ordered.begin(), ordered.end());
+                       copies.begin(), copies.end());
     }
     auto& code = cfg.code[id];
     std::erase_if(code, [](const ir::Type_instruction& i) { return isa<ir::Phi>(i); });

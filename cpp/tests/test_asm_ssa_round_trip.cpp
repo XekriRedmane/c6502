@@ -42,6 +42,31 @@ TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaDiamond.test_diamond_in
       "");
 }
 
+// The loop at L1 is reachable only from itself. Kept, its copies would
+// keep their names, each with two definitions, which `copy_propagate`
+// rewrites back and forth forever.
+TEST_CASE("to_ssa: a loop that no path from the entry reaches is dropped") {
+  check_stage_case(
+      "to_ssa",
+      "{\"args\": [], \"kwargs\": {}}",
+      "Function(\"main\" true [] [\n"
+      "  Mov(Imm(1) Pseudo(\"%x\" 0) false)\n"
+      "  Mov(Pseudo(\"%x\" 0) Reg(A) false)\n"
+      "  Return(true false false false)\n"
+      "  Label(\"L1\")\n"
+      "  Mov(Pseudo(\"%x\" 0) Pseudo(\"%y\" 0) false)\n"
+      "  Mov(Pseudo(\"%y\" 0) Pseudo(\"%x\" 0) false)\n"
+      "  Jump(\"L1\" [])\n"
+      "])\n",
+      "Function(\"main\" true [] [\n"
+      "  Label(\".main@asm_ssa_block@0\")\n"
+      "  Mov(Imm(1) Pseudo(\"%x.b0.v1\" 0) false)\n"
+      "  Mov(Pseudo(\"%x.b0.v1\" 0) Reg(A) false)\n"
+      "  Return(true false false false)\n"
+      "])\n",
+      "");
+}
+
 TEST_CASE("to_ssa: test_asm_ssa_construction.TestAsmToSsaExclusions.test_address_taken_name_not_renamed (1)") {
   check_stage_case(
       "to_ssa",

@@ -327,9 +327,9 @@ check:
    CMP   __local_check__fail_0
    BEQ   .cmp_true@6
 .thread@0:
-   BNE   .vthread@0
+   BNE   .vthread@1
 .cmp_true@6:
-.vthread@0:
+.vthread@1:
    LDA   #$00
    STA   __local_check__fail_0
    LDA   __zpabi_check__v5_0

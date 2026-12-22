@@ -398,13 +398,16 @@ selection, or the register allocator.
 cpp/build/bin/c6502cpp fuzz exprs --start 0 --count 300 -j 12  # expressions, in 12 processes
 cpp/build/bin/c6502cpp fuzz calls --start 0 --count 300        # calling conventions
 cpp/build/bin/c6502cpp fuzz stmts --start 0 --count 300        # control flow and storage
+cpp/build/bin/c6502cpp fuzz loops --start 0 --count 300 -j 12  # loops and goto graphs
 bash fuzz/build_yarpgen.sh                                     # once, before the next line
 cpp/build/bin/c6502cpp fuzz yarpgen --start 0 --count 100      # YARPGen's programs
 cpp/build/bin/c6502cpp fuzz reduce fuzz_out/calls/calls534.c   # shrink a failing program
 ```
 
-Failing programs land in `fuzz_out/`. `c6502cpp fuzz` with no
-arguments prints the usage of each of its forms.
+Failing programs land in `fuzz_out/`. A seed whose compile and runs
+take longer than `--time-limit` seconds (300 by default) is stopped and
+counts as wrong. `c6502cpp fuzz` with no arguments prints the usage of
+each of its forms.
 
 ### The IR classes
 

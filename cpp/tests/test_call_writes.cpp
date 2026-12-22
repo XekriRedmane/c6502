@@ -5,6 +5,7 @@
 
 #include "asm_ast.h"
 #include "doctest.h"
+#include "errors.h"
 #include "passes/asm_aliasing.h"
 #include "passes/call_writes.h"
 
@@ -93,4 +94,34 @@ TEST_CASE("call_writes: the alias query takes a direct call to write only its su
   // write any byte.
   CHECK(may_alias(g, kO, ctx, {}));
   CHECK(may_alias(other, kO, ctx, with));
+}
+
+TEST_CASE("call_writes: a parameter byte copied into a local counts as written") {
+  // slot_coalescing may later give `__local_g__n` the slot
+  // `__zpabi_g__w_0` it copies, and the DEC of the local then writes the
+  // slot. `__zpabi_g__w_1`, which g only compares, can't be given a
+  // local.
+  const ir::Type_operand w0 = ir::Data{.name = "__zpabi_g__w_0", .offset = 0};
+  const ir::Type_operand w1 = ir::Data{.name = "__zpabi_g__w_1", .offset = 0};
+  const ir::Type_operand n = ir::Data{.name = "__local_g__n", .offset = 0};
+  const ir::Program prog{.top_level = {function_of(
+                             "g", {ir::Mov{.src = w0, .dst = kA}, store(n), ir::Dec{.dst = n},
+                                   ir::Compare{.left = kA, .right = w1}, ir::Return{}})}};
+  CHECK(call_writes(prog, {}).at("g") == std::vector<MemLoc>{kStack, byte(w0), byte(n)});
+}
+
+TEST_CASE("call_writes: the final code writes no parameter slot that a summary left alone") {
+  const ir::Type_operand w0 = ir::Data{.name = "__zpabi_g__w_0", .offset = 0};
+  const ir::Program prog{.top_level = {function_of("g", {store(w0), store(kM), ir::Return{}})}};
+  CallWrites promised;
+  narrow_promises(promised, {{"g", {kStack, byte(w0), byte(kM)}}});
+  CHECK_NOTHROW(check_call_writes(prog, promised));
+  // A later summary without the slot narrows the promise, and the store
+  // breaks it. The store to `m`, which isn't a parameter slot, isn't
+  // checked.
+  narrow_promises(promised, {{"g", {kStack}}});
+  CHECK(promised.at("g") == std::vector<MemLoc>{kStack});
+  CHECK_THROWS_AS(check_call_writes(prog, promised), c6502::InternalError);
+  // A function with no summary promised nothing.
+  CHECK_NOTHROW(check_call_writes(prog, {}));
 }

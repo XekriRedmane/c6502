@@ -61,12 +61,12 @@ main:
    BNE   .jcmp_skip@0
    LDA   __local_main__8
    CMP   __local_main__8
-   BEQ   .vthread@0
+   BEQ   .if_end@0
 .jcmp_skip@0:
    LDX   #$00
    LDA   #$01
    RTS
-.vthread@0:
+.if_end@0:
    AND   #$07
    BEQ   .if_end@2
    LDX   #$00

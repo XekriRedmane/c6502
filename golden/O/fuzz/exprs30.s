@@ -238,13 +238,13 @@ check:
 .shift_done@11:
    LDA   v2
    ORA   v2+1
-   BEQ   .vthread@6
+   BEQ   .vthread@2
    LDA   v5
-   BEQ   .vthread@6
+   BEQ   .vthread@2
    LDX   #$01
    DEX
    TXA
-.vthread@6:
+.vthread@2:
    STA   __local_check__fail_0
    LDA   v3+3
    CMP   #$22

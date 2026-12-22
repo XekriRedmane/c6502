@@ -208,6 +208,21 @@ TEST_CASE("dual_index_promotion leaves functions that aren't eligible") {
     const Instrs instrs = promotable_around({ir::Call{.name = "g"}});
     CHECK(run(instrs) == instrs);
   }
+  SUBCASE("a volatile load of the symbol") {
+    // A volatile byte may change between the two loads with no store
+    // in the function, so each load has to read it again.
+    const Instrs instrs = {label(".entry"),
+                           ldx(data("k")),
+                           lda(ix_x("t")),
+                           ir::Mov{.src = data("d"), .dst = kX, .is_volatile = true},
+                           lda(ix_x("u")),
+                           ldx(data("k")),
+                           lda(ix_x("t")),
+                           ir::Mov{.src = data("d"), .dst = kX, .is_volatile = true},
+                           sta(ix_x("w")),
+                           ret()};
+    CHECK(run(instrs) == instrs);
+  }
 }
 
 TEST_CASE("dual_index_promotion rewrites only where X holds the symbol") {

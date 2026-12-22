@@ -336,5 +336,40 @@ int main(void) {
   CHECK_FALSE(contains(text.substr(start, end - start), "LDA   #$00"));
 }
 
+// The `TAX` makes X dead after `STX m`, so `LDX #5; STX m` becomes `STA
+// m`. The `TAX` then sets X to 5 for the store through X, and the states
+// from before the rewrite still said that X held 5 there, so the walk
+// dropped the `TAX` too.
+TEST_CASE("branch_known_a keeps a transfer that a dropped load of X made needed") {
+  const std::string lda5 = "Mov(Imm(5) Reg(A) false) ";
+  const std::string tax_sta = R"(Mov(Reg(A) Reg(X) false) Mov(Reg(A) IndexedData("t" 0 X) false) )";
+  CHECK(run(lda5 + R"(Mov(Imm(5) Reg(X) false) Mov(Reg(X) Data("m" 0) false) )" + tax_sta + kRet) ==
+        expect(lda5 + R"(Mov(Reg(A) Data("m" 0) false) )" + tax_sta + kRet));
+}
+
+// A function that a promised function reaches by a tail call or a call
+// returns the N and Z that the promised function returns, so the pass
+// keeps them in it as in a promised function. In each program the
+// second `LDA #0` sets N and Z from A after a `CPX #0` that sets them
+// from X, and the promise breaks without it.
+TEST_CASE("branch_known_a keeps the N and Z that a promised function returns through a call") {
+  const std::string cpx = "Mov(Imm(0) Reg(A) false) Mov(Reg(A) Reg(X) false) Compare(Reg(X) Imm(0)) " + kLda0;
+  for (const std::string& text : {
+           // The promised `f` jumps to `g`, which sets N and Z.
+           R"(Function("f" true [] [Jump("g" ["A"])]) Function("g" true [] [)" + cpx + kRetA + "])",
+           // `f` sets N and Z before a jump to `g`, which keeps them.
+           R"(Function("f" true [] [)" + cpx + R"(Jump("g" ["A"])]) Function("g" true [] [)" + kStaY +
+               kRetA + "])",
+           // `f` sets N and Z before a call of `g`, which keeps them.
+           R"(Function("f" true [] [)" + cpx + R"(Call("g" ["A"] [] None) )" + kRetA +
+               R"(]) Function("g" true [] [)" + kStaY + kRetA + "])",
+       }) {
+    INFO(text);
+    const asm_ast::Program before = asm_text::top_level(text);
+    REQUIRE_FALSE(passes::broken_nz_return(before, {"f"}));
+    CHECK_FALSE(passes::broken_nz_return(passes::apply_branch_known_a(before, {"f"}), {"f"}));
+  }
+}
+
 }  // namespace
 }  // namespace c6502::suite

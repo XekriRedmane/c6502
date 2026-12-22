@@ -238,17 +238,16 @@ load_map_tiles:
    AND   #$03
    LDY   #$05
    STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$07
    STA   (FP),Y
    INY
    STA   (FP),Y
+   TXA
+   LDY   #$06
+   STA   (FP),Y
    LDA   TILE_BLINK_CHAR
    STA   BLINK_ALT_CHAR
+   LDY   #$08
    LDA   (FP),Y
    INY
    STA   (FP),Y

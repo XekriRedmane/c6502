@@ -2664,17 +2664,14 @@ f21:
    AND   #$03
    LDY   #$A9
    STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$AB
    STA   (FP),Y
    INY
    STA   (FP),Y
-   LDA   #$00
-   INY
+   TXA
+   LDY   #$AA
+   STA   (FP),Y
+   LDY   #$AD
    STA   (FP),Y
    LDY   #$A3
    LDA   (FP),Y

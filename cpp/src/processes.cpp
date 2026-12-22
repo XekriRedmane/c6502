@@ -11,6 +11,7 @@
 #include <windows.h>
 #else
 #include <fcntl.h>
+#include <signal.h>
 #include <spawn.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -138,6 +139,12 @@ std::vector<int> run_all(const std::vector<std::vector<std::string>>& commands) 
   return statuses;
 }
 
+std::uint32_t wait_ms(std::chrono::milliseconds left) {
+  constexpr std::int64_t kLongest = 0xFFFFFFFE;
+  const std::int64_t ms = left.count();
+  return static_cast<std::uint32_t>(ms < 0 ? 0 : ms > kLongest ? kLongest : ms);
+}
+
 std::size_t max_children() {
 #ifdef _WIN32
   return MAXIMUM_WAIT_OBJECTS;
@@ -147,44 +154,82 @@ std::size_t max_children() {
 }
 
 Children::~Children() {
-  for (const auto& [id, p] : running_) wait_for(p);
+  for (const auto& [id, c] : running_) wait_for(c.process);
 }
 
 std::size_t Children::start(const std::vector<std::string>& argv) {
   if (running_.size() >= max_children()) throw std::runtime_error("too many child processes");
-  running_[next_] = spawn(argv, Output::kInherit);
+  running_[next_] = Child{.process = spawn(argv, Output::kInherit), .started = Clock::now()};
   return next_++;
 }
 
-Children::Exit Children::wait_any() {
+Children::Exit Children::wait_any() { return wait_any(std::chrono::milliseconds::max()); }
+
+Children::Exit Children::wait_any(std::chrono::milliseconds limit) {
   if (running_.empty()) throw std::logic_error("wait_any with no child running");
-#ifdef _WIN32
-  std::vector<HANDLE> handles;
-  std::vector<std::size_t> ids;
-  for (const auto& [id, p] : running_) {
-    handles.push_back(p);
-    ids.push_back(id);
-  }
-  const DWORD r = WaitForMultipleObjects(static_cast<DWORD>(handles.size()), handles.data(), FALSE,
-                                         INFINITE);
-  if (r >= WAIT_OBJECT_0 + handles.size()) throw std::runtime_error("can't wait for a child process");
-  const std::size_t i = r - WAIT_OBJECT_0;
-  running_.erase(ids[i]);
-  return {ids[i], wait_for(handles[i])};
-#else
-  int status = 0;
+  // The first deadline among the children, or none when the limit is
+  // too far off to add to a time point.
+  const bool unlimited = limit >= std::chrono::hours(24 * 365);
   while (true) {
-    const pid_t pid = waitpid(-1, &status, 0);
-    if (pid < 0) throw std::runtime_error("can't wait for a child process");
-    for (auto it = running_.begin(); it != running_.end(); ++it) {
-      if (it->second == pid) {
-        const std::size_t id = it->first;
-        running_.erase(it);
-        return {id, status_of(status)};
+    Clock::time_point first = Clock::time_point::max();
+    std::size_t first_id = running_.begin()->first;
+    if (!unlimited) {
+      for (const auto& [id, c] : running_) {
+        if (c.started + limit < first) {
+          first = c.started + limit;
+          first_id = id;
+        }
+      }
+      if (Clock::now() >= first) {
+        const Process p = running_.at(first_id).process;
+        running_.erase(first_id);
+#ifdef _WIN32
+        TerminateProcess(p, 1);
+#else
+        kill(p, SIGKILL);
+#endif
+        wait_for(p);
+        return {first_id, 1, true};
       }
     }
-  }
+#ifdef _WIN32
+    std::vector<HANDLE> handles;
+    std::vector<std::size_t> ids;
+    for (const auto& [id, c] : running_) {
+      handles.push_back(c.process);
+      ids.push_back(id);
+    }
+    DWORD ms = INFINITE;
+    if (!unlimited) {
+      ms = wait_ms(std::chrono::ceil<std::chrono::milliseconds>(first - Clock::now()));
+    }
+    const DWORD r =
+        WaitForMultipleObjects(static_cast<DWORD>(handles.size()), handles.data(), FALSE, ms);
+    if (r == WAIT_TIMEOUT) continue;
+    if (r >= WAIT_OBJECT_0 + handles.size()) {
+      throw std::runtime_error("can't wait for a child process");
+    }
+    const std::size_t i = r - WAIT_OBJECT_0;
+    running_.erase(ids[i]);
+    return {ids[i], wait_for(handles[i]), false};
+#else
+    int status = 0;
+    // `waitpid` takes no time limit, so a limited wait polls.
+    const pid_t pid = waitpid(-1, &status, unlimited ? 0 : WNOHANG);
+    if (pid < 0) throw std::runtime_error("can't wait for a child process");
+    if (pid == 0) {
+      usleep(10000);
+      continue;
+    }
+    for (auto it = running_.begin(); it != running_.end(); ++it) {
+      if (it->second.process == pid) {
+        const std::size_t id = it->first;
+        running_.erase(it);
+        return {id, status_of(status), false};
+      }
+    }
 #endif
+  }
 }
 
 }  // namespace c6502::processes

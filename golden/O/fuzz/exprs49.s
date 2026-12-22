@@ -426,16 +426,16 @@ check:
    LDA   v1+1
    SBC   v3+1
    ORA   __local_check__3
-   BEQ   .vthread@0
+   BEQ   .vthread@1
    LDA   v3
-   BEQ   .vthread@0
+   BEQ   .vthread@1
    LDX   #$01
    ASL   __local_check__0
    ROL   __local_check__1
    DEX
    LDA   __local_check__1
    BNE   .jcmp_skip@29
-.vthread@0:
+.vthread@1:
    LDA   __local_check__0
    CMP   #$01
    BEQ   .if_end@18

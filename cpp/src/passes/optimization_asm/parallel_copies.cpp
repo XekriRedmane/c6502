@@ -129,6 +129,11 @@ std::vector<ir::Mov> keep_y_through_copies(std::vector<ir::Mov> movs,
     }
     break;
   }
+  // The copy of Y that a blocked move reads. Its own move loads Y, since
+  // the temporary goes in the frame, so the move goes just before the
+  // first move that loads Y, after every move that reads Y there, and
+  // each blocked move shares it.
+  std::optional<ir::Pseudo> y_copy;
   for (std::size_t i = 0; i < movs.size(); ++i) {
     if (!is_y(movs[i].src)) {
       continue;
@@ -155,11 +160,15 @@ std::vector<ir::Mov> keep_y_through_copies(std::vector<ir::Mov> movs,
       movs.insert(movs.begin() + static_cast<std::ptrdiff_t>(*first_load), std::move(m));
       continue;
     }
-    ++cycle_counter;
-    const ir::Pseudo tmp{.name = "." + fn_name + "@asm_cycle_tmp@" + std::to_string(cycle_counter),
-                         .offset = 0};
-    movs[i] = ir::Mov{.src = tmp, .dst = movs[i].dst};
-    movs.insert(movs.begin(), ir::Mov{.src = ir::Reg{.reg = ir::Y{}}, .dst = tmp});
+    if (!y_copy) {
+      ++cycle_counter;
+      y_copy = ir::Pseudo{
+          .name = "." + fn_name + "@asm_cycle_tmp@" + std::to_string(cycle_counter), .offset = 0};
+      movs.insert(movs.begin() + static_cast<std::ptrdiff_t>(*first_load),
+                  ir::Mov{.src = ir::Reg{.reg = ir::Y{}}, .dst = *y_copy});
+      ++i;
+    }
+    movs[i] = ir::Mov{.src = *y_copy, .dst = movs[i].dst};
   }
   return movs;
 }

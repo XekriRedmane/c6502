@@ -1217,14 +1217,12 @@ f10:
    AND   #$03
    LDY   #$4F
    STA   (FP),Y
-   TXA
-   INY
-   STA   (FP),Y
-   DEY
-   LDA   (FP),Y
    LDY   #$51
    STA   (FP),Y
    STA   HARGS
+   TXA
+   DEY
+   STA   (FP),Y
    LDA   #$02
    STA   HARGS+1
    JSR   mul8

@@ -39,6 +39,19 @@ those stop at the call, and
 `whole_pipeline/all_types/fold_cast_to_double.c` returns 4 before it
 reaches its call of `copysign`.
 
+The simulator also runs the 153 programs that return a value in the
+TAC interpreter, in both pipelines, and checks each against that value
+(`expected_returns()` in cpp/tests/sim_chapters.cpp). Three of them
+aren't run, and `sim_skips()` gives the reason for each.
+`copy_propagation/all_types/store_doesnt_kill.c` and
+`fold_cast_to_double.c` call a function that nothing defines, and
+`whole_pipeline/all_types/extra_credit/nan.c` depends on IEEE 754's
+`==`, where c6502 compares the bit patterns. Two more,
+`constant_folding/int_only/fold_binary.c` and
+`dead_store_elimination/all_types/dont_elim/recognize_all_uses.c`,
+need a frame larger than 253 bytes without `-O`, so only their
+optimized runs are checked.
+
 ---
 
 ## Frame larger than 253 bytes (`valid`, rejected)

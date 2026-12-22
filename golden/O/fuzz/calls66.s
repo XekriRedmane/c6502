@@ -368,13 +368,14 @@ f0:
    LDA   #$FF
 .sx_done@8:
    STA   $8A
+   STA   $89
    LDY   #$11
    LDA   (FP),Y
    STA   $8C
    INY
    LDA   (FP),Y
    STA   $8B
-   LDA   $8A
+   LDA   $89
    AND   #$07
    STA   $89
    LDA   $8C

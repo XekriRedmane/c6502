@@ -445,3 +445,44 @@ TEST_CASE("redundant_store: TestRedundantStoreKeepsLiveLoad.test_load_kept_when_
       "  ])\n"
       "])\n");
 }
+
+// The parameter slots of two callees that never run at once may share a
+// byte, so a store to one of them writes the other.
+TEST_CASE("redundant_store: a store to another slot at the same address invalidates the copy") {
+  const char* program =
+      "Program([\n"
+      "  Function(\"f\" true [] [\n"
+      "    Mov(Data(\"s\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"__zpabi_g__a\" 0) false)\n"
+      "    Mov(Data(\"t\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"__zpabi_h__b\" 0) false)\n"
+      "    Mov(Data(\"s\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"__zpabi_g__a\" 0) false)\n"
+      "    Return(false false false false)\n"
+      "  ])\n"
+      "])\n";
+  check_pass_case(
+      "redundant_store",
+      "{\"args\": [], \"kwargs\": {\"zp_slot_symbols\": {\"dict\": [[\"__zpabi_g__a\", 144], "
+      "[\"__zpabi_h__b\", 144]]}}}",
+      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}", program, program);
+}
+
+TEST_CASE("redundant_store: a store to a zero-page byte at a slot's address invalidates the copy") {
+  const char* program =
+      "Program([\n"
+      "  Function(\"f\" true [] [\n"
+      "    Mov(Data(\"s\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"__local_f__x\" 0) false)\n"
+      "    Mov(Data(\"t\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) ZP(144 0) false)\n"
+      "    Mov(Data(\"s\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"__local_f__x\" 0) false)\n"
+      "    Return(false false false false)\n"
+      "  ])\n"
+      "])\n";
+  check_pass_case(
+      "redundant_store",
+      "{\"args\": [], \"kwargs\": {\"zp_slot_symbols\": {\"dict\": [[\"__local_f__x\", 144]]}}}",
+      "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}", program, program);
+}

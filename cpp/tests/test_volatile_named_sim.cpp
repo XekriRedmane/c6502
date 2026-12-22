@@ -106,6 +106,17 @@ TEST_CASE("volatile_named sim: an automatic object") {
 )c", 8);
 }
 
+TEST_CASE("volatile_named sim: an eight-byte object compared with itself") {
+  // The compare of each byte becomes `LDA #0; BNE`, and the peephole
+  // sweep took three sweeps to remove one byte's compare, so the eight
+  // bytes ran past `kPeepholeFixedpointCap` (stmts seed 5200356).
+  check_both(R"c(int main(void) {
+  volatile unsigned long long x = 1;
+  return x != x;
+}
+)c", 0);
+}
+
 TEST_CASE("volatile_named sim: an assignment's value is the value stored") {
   const char* src = R"c(volatile unsigned char g;
 unsigned char set(void) { return g = 7; }

@@ -150,7 +150,21 @@ added. The functions of a hand-written unit keep their places, since
 one may run on into the next. Open: `fall_through` tries each pair
 once, so a `JMP` to the next instruction can stay when functions of
 two hand-written units chain with a compiled one (3 bytes, seen only
-in made-up layouts). Next: LOOP_INV (rank 6) for `stuph_draw`.
+in made-up layouts).
+
+Then LOOP_INV (rank 6), as a second run of licm after the loop rotation
+and as `loop_constant_a` with a byte of memory: 1.86M cycles and 7
+bytes saved. Units +0.1% in bytes and +1.4% in cycles, `stuph_draw`
++22.5%, and the same 28 units are over.
+
+The reviews of LOOP_INV compiled random loop programs and found wrong
+code that main already had, which the four fuzzers don't reach. The
+programs are in C:/w/u1loop/loopfaults. Branch in progress on 22 Dec
+2026: fixes for the phi copies that clobber Y, `counter_to_index_reg`
+relying on A, a compile that never ends, and three faults of
+branch_known_a.cpp, and a `loops` generator for the fuzzer. The size
+loop waits for it. Next after it: LSR32_NIBBLE (rank 7) for
+`engine_text`.
 C:/w/u1loop/measure_cycles.sh OUTDIR prints the table.
 
 A comment edit broke size_table.sh, and the merge script had neither

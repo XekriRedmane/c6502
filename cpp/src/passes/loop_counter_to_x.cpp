@@ -84,6 +84,10 @@
 //     (fuzz.stmts seed 1549).
 //   * The init comes before every other access to M on every path from
 //     the function's entry, so no read sees M's value at entry.
+//   * X is dead after the step. A read of X there would see the value
+//     of the last `LDX M` before the step, and `DEX` or `INX` changes
+//     it (fuzz program loops3480, whose `g0 = t0` after the loop stored
+//     the counter's final 0 where `t0` held 1).
 //
 // Soundness sketch
 //
@@ -663,6 +667,11 @@ std::optional<Plan> plan_promotion(Instrs instrs, const SymbolAddrs* zp_symbol_a
   }
   const Key& m_key = cand->m_key;
   if (!x_dead_at(instrs, labels, cand->init_idx + 1)) {
+    return std::nullopt;
+  }
+  // The step becomes `DEX` or `INX`, so X has M's new value after it,
+  // where an earlier `LDX M` left the old one.
+  if (!x_dead_at(instrs, labels, cand->dec_idx + 1)) {
     return std::nullopt;
   }
 

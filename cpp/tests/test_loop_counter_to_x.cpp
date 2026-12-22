@@ -150,6 +150,14 @@ TEST_CASE("loop_counter_to_x promotes a loop counter to X") {
     const Instrs instrs = canonical(m("b"), true);
     CHECK(run(instrs) == instrs);
   }
+  SUBCASE("a read of X after the step isn't promoted") {
+    // The `STX g` after the loop stores the counter as the last `LDX b`
+    // loaded it, before the `DEC b`. A `DEX` in place of the `DEC`
+    // would store the counter after the step.
+    const Instrs instrs =
+        loop({}, {mov(kX, ir::Data{.name = "g", .offset = 0}), ir::Return{.save_a = false}});
+    CHECK(run(instrs) == instrs);
+  }
   SUBCASE("another use of M disqualifies it") {
     const Instrs instrs{
         mov(m("p"), kA),

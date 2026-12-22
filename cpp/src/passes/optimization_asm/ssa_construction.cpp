@@ -760,10 +760,9 @@ ExcludedNames excluded_pseudo_names(const ir::Function& fn) {
 // renaming walks only the dominator tree, so a name defined in such a
 // block keeps its original name and can have several definitions, and
 // the passes after `to_ssa`, which take each name to have one, then
-// rewrite the copies in it back and forth forever. A TAC pass after the
-// TAC optimizer's last unreachable-code sweep can leave such a block, as
-// a folded test of a counter that a loop before it has run to zero
-// does.
+// rewrite the copies in it back and forth forever. The TAC optimizer can
+// leave such a block, for example when it folds the test of a counter
+// that an earlier loop has run down to zero.
 ir::Function drop_unreachable_blocks(const ir::Function& fn) {
   OwnedCfg cfg = build_owned_cfg(fn);
   std::vector<bool> reached(cfg.graph.blocks.size(), false);

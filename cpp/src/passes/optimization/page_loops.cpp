@@ -887,8 +887,8 @@ std::optional<ir::Type_val> PageLoops::clone(const std::string& name, Instrs& ou
 // Appends to `out` the instructions that compute the terms and the
 // constant of `f`, leaving out its counters, into temporaries of `type`
 // named after `like`, and returns the sum. `type` is taken by value,
-// since a reference into the symbol table would move with each
-// temporary that `fresh` adds.
+// since a temporary that `fresh` adds can move the symbol table's
+// entries, which leaves a reference to one of their types dangling.
 std::optional<ir::Type_val> PageLoops::emit_sum(const Form& f, c99::Type_data_type type,
                                                 const std::string& like, Instrs& out) {
   const c99::Type_data_type uint_type = c99::UInt{};
@@ -1295,7 +1295,7 @@ bool PageLoops::page_loop(int header, const PyIntSet& body) {
   std::vector<ir::Var> pointers;
   for (std::size_t k = 0; k < bases.size(); ++k) {
     const std::string& r = bases[k].second;
-    // A copy, since `fresh` adds symbols, which moves the entries of
+    // A copy, since `fresh` adds symbols, which can move the entries of
     // the table.
     const c99::Type_data_type type = symbols_.at(r).type;
     ir::Type_val start = base_vals[k];

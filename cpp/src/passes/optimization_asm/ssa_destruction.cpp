@@ -25,8 +25,9 @@
 // cycle with a new temporary `.<funcname>@asm_cycle_tmp@<N>`. A move of
 // a frame byte loads Y with the slot's offset, so `keep_y_through_copies`
 // then puts the move into Y after it and the moves that read Y before
-// it. When no move writes Y and the code after the edge reads it, the
-// moves go between a push and a pull of Y (`keep_live_y`).
+// it. When no move gives Y a value of its own and the code after the
+// edge reads Y, the moves go between a push and a pull of Y
+// (`keep_live_y`).
 #include "passes/optimization_asm/ssa_destruction.h"
 
 #include <algorithm>

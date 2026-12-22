@@ -419,9 +419,10 @@ asm_ast::Program apply_branch_value_thread(asm_ast::Program prog, const AsmConte
                                            UnchangedFunctions* unchanged) {
   asdl::Int counter = next_label_number(prog, {".vthread@"});
   return rewrite_functions(std::move(prog), ctx, unchanged, [&](ir::Function& fn, const AsmContext& inner) {
-    // Each rewrite sends a branch or `JMP` further along the code its
-    // facts decide, so the rewrites run out. A function that takes more
-    // rounds than four per instruction is cycling.
+    // In a loop whose tests the facts all decide, each round can give a
+    // branch another target around the loop, so the rewrites may never
+    // run out. More rounds than four per instruction are taken as a sign
+    // of that.
     const std::size_t limit = 4 * fn.instructions.size() + 4;
     const asdl::Int first = counter;
     std::size_t rounds = 0;
@@ -430,8 +431,8 @@ asm_ast::Program apply_branch_value_thread(asm_ast::Program prog, const AsmConte
         throw InternalError("branch_value_thread: the rewrites of '" + fn.name + "' don't end");
       }
     }
-    // A later round can send every branch to a label that an earlier
-    // round added elsewhere, and the label then only splits the code.
+    // A later round can retarget every branch to a label that an earlier
+    // round added, and the unused label then only splits the code.
     std::set<std::string> added;
     for (asdl::Int n = first; n < counter; ++n) {
       added.insert(".vthread@" + asdl::int_to_string(n));

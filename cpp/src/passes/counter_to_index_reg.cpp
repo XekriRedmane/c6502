@@ -322,9 +322,9 @@ bool rewrite_one(std::vector<ir::Type_instruction>& instrs,
       if (!dead_at(init_i)) {
         continue;
       }
-      // A move into memory goes through A, which a later pass may read
-      // for the value the move left there, and the load into the index
-      // register leaves A alone.
+      // A move into memory goes through A, and later code may read the
+      // value it left there. The load into the index register leaves A
+      // alone.
       const ir::Type_instruction load = ir::Mov{.src = src, .dst = reg, .is_volatile = false};
       if (writes_a(instrs[init_i]) && !writes_a(load) && !a_dead_at(view, labels, init_i + 1)) {
         continue;

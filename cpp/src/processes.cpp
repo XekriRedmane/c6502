@@ -175,7 +175,6 @@ Children::Exit Children::wait_any(std::chrono::milliseconds limit) {
         }
       }
       if (Clock::now() >= first) {
-        // The child has run past the limit.
         const Process p = running_.at(first_id).process;
         running_.erase(first_id);
 #ifdef _WIN32
@@ -210,7 +209,7 @@ Children::Exit Children::wait_any(std::chrono::milliseconds limit) {
     return {ids[i], wait_for(handles[i]), false};
 #else
     int status = 0;
-    // POSIX has no wait with a time limit, so a limited wait polls.
+    // `waitpid` takes no time limit, so a limited wait polls.
     const pid_t pid = waitpid(-1, &status, unlimited ? 0 : WNOHANG);
     if (pid < 0) throw std::runtime_error("can't wait for a child process");
     if (pid == 0) {

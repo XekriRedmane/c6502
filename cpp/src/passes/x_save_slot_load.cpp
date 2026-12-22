@@ -225,9 +225,9 @@ void rewrite_function(ir::Function& fn) {
     if (mov == nullptr || !holds[k] || !has_key(mov->src, key)) {
       continue;
     }
-    // A move into memory goes through A, and a later pass may read the
-    // value it left in A or the N and Z its load set, which `STX` sets
-    // neither of.
+    // A move into memory goes through A, and later code may read the
+    // value it left in A or the N and Z that its load set. `STX` changes
+    // neither A nor the flags.
     if (is_reg_a(mov->dst) ||
         (isa<ir::Data, ir::ZP>(mov->dst) && a_dead_at(fn.instructions, labels, k + 1) &&
          flags_dead_at(fn.instructions, labels, k + 1))) {

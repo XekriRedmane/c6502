@@ -669,8 +669,6 @@ std::optional<Plan> plan_promotion(Instrs instrs, const SymbolAddrs* zp_symbol_a
   if (!x_dead_at(instrs, labels, cand->init_idx + 1)) {
     return std::nullopt;
   }
-  // The step becomes `DEX` or `INX`, so X has M's new value after it,
-  // where an earlier `LDX M` left the old one.
   if (!x_dead_at(instrs, labels, cand->dec_idx + 1)) {
     return std::nullopt;
   }

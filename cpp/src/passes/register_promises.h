@@ -67,4 +67,15 @@ asm_ast::Program apply_register_promises(asm_ast::Program prog, const AsmContext
                                          bool optimized, const NameSet& noreturn = {},
                                          const NameSet& takes_text = {});
 
+// Throws an `InternalError` when a function of `prog` that `ctx.promises`
+// names may return, or tail-call a function that doesn't give the
+// register back, with a register it promises changed. It follows A, X,
+// Y, and the bytes the function pushes from its start, with each call
+// taken to change the registers its callee doesn't keep, and a tail
+// call of a function of the unit followed into its code. It runs on the
+// finished program of `-O`, after every pass that adds code to a
+// promising function or moves code out of it.
+void check_register_promises(const asm_ast::Program& prog, const AsmContext& ctx,
+                             const NameSet& noreturn);
+
 }  // namespace c6502::passes

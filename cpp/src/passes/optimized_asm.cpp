@@ -276,6 +276,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
                             &out.new_functions, &sections);
   asm_dump::after("outline_runs", prog);
   check_nz_returns(prog, promised, noreturn);
+  check_register_promises(prog, ctx, noreturn);
   check_call_writes(prog, summaries_read);
   check_inline_string_jumps(prog, args.abi);
   // The entries go in after every pass that moves code, so that the

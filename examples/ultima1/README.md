@@ -207,35 +207,35 @@ bash ../../.claude/skills/port-size-loop/size_table.sh sizes.txt <listings> <obj
 | `cas_king.c` | 573 | 860 | 1422 | 8 | -0.2% | 246 | 220 | -10.6% |
 | *cas* | *3654* | *1870* | *5269* | *188* | *-1.2%* | *194883* | *270151* | *+38.6%* |
 | `dng_main.c` | 745 | 376 | 1023 | 70 | -2.5% | 22964 | 8964 | -61.0% |
-| `dng_view.c` | 1915 | 287 | 1748 | 194 | -11.8% | 48463 | 92222 | +90.3% |
+| `dng_view.c` | 1915 | 287 | 1758 | 194 | -11.4% | 48463 | 87913 | +81.4% |
 | `dng_gen.c` | 360 | 187 | 375 | 185 | +2.4% | 7017 | 8900 | +26.8% |
 | `dng_combat.c` | 1570 | 514 | 1880 | 113 | -4.4% | 846 | 912 | +7.8% |
 | `dng_monsters.c` | 1072 | 130 | 1108 | 1 | -7.7% | 50186 | 59494 | +18.5% |
 | `dng_shape.c` | 159 | 2568 | 161 | 2567 | +0.0% | 24475 | 16450 | -32.8% |
-| *dng* | *5821* | *4062* | *6295* | *3130* | *-4.6%* | *153951* | *186942* | *+21.4%* |
+| *dng* | *5821* | *4062* | *6305* | *3130* | *-4.5%* | *153951* | *182633* | *+18.6%* |
 | `spa_main.c` | 1082 | 729 | 1736 | 130 | +3.0% | 23843 | 29043 | +21.8% |
 | `spa_flight.c` | 1278 | 366 | 1530 | 136 | +1.3% | 1973977 | 2360139 | +19.6% |
 | `spa_combat.c` | 1248 | 235 | 1381 | 0 | -6.9% | 18120 | 21362 | +17.9% |
 | `spa_draw.c` | 1299 | 3693 | 1194 | 3669 | -2.6% | 1686264 | 2373582 | +40.8% |
 | *spa* | *4907* | *5023* | *5841* | *3935* | *-1.6%* | *3702204* | *4784126* | *+29.2%* |
-| `gen_main.c` | 1150 | 933 | 1984 | 146 | +2.3% | 387555 | 391127 | +0.9% |
-| `gen_format.c` | 1107 | 1298 | 1408 | 1049 | +2.2% | 0 | 0 | n/a |
+| `gen_main.c` | 1150 | 933 | 1984 | 146 | +2.3% | 387555 | 391259 | +1.0% |
+| `gen_format.c` | 1107 | 1298 | 1410 | 1049 | +2.2% | 0 | 0 | n/a |
 | `gen_image.c` | 0 | 3289 | 0 | 3328 | +1.2% | 0 | 0 | n/a |
-| `gen_rwts.c` | 1028 | 54 | 957 | 24 | -9.3% | 0 | 0 | n/a |
-| *gen* | *3285* | *5574* | *4349* | *4547* | *+0.4%* | *387555* | *391127* | *+0.9%* |
+| `gen_rwts.c` | 1028 | 54 | 971 | 24 | -8.0% | 0 | 0 | n/a |
+| *gen* | *3285* | *5574* | *4365* | *4547* | *+0.6%* | *387555* | *391259* | *+1.0%* |
 | `tm_main.c` | 404 | 874 | 1283 | 0 | +0.4% | 341736 | 364752 | +6.7% |
 | `tm_math.c` | 370 | 12 | 329 | 0 | -13.9% | 850 | 0 | -100.0% |
-| `tm_attack.c` | 700 | 171 | 898 | 43 | +8.0% | 163 | 194 | +19.0% |
+| `tm_attack.c` | 700 | 171 | 884 | 43 | +6.4% | 163 | 194 | +19.0% |
 | `tm_spells.c` | 706 | 386 | 1015 | 8 | -6.3% | 0 | 0 | n/a |
-| `tm_mondain.c` | 953 | 310 | 1184 | 0 | -6.3% | 187818 | 206604 | +10.0% |
-| `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% | 25402 | 28060 | +10.5% |
-| `tm_render.c` | 1046 | 1193 | 1078 | 1121 | -1.8% | 168064243 | 169136051 | +0.6% |
-| *tm* | *4865* | *3258* | *6373* | *1453* | *-3.7%* | *168620212* | *169735661* | *+0.7%* |
-| **Total** | **38844** | **47186** | **48632** | **37455** | **+0.1%** | **595690936** | **618865656** | **+3.9%** |
+| `tm_mondain.c` | 953 | 310 | 1184 | 0 | -6.3% | 187818 | 206608 | +10.0% |
+| `tm_cells.c` | 686 | 312 | 586 | 281 | -13.1% | 25402 | 28042 | +10.4% |
+| `tm_render.c` | 1046 | 1193 | 1093 | 1121 | -1.1% | 168064243 | 158024390 | -6.0% |
+| *tm* | *4865* | *3258* | *6374* | *1453* | *-3.6%* | *168620212* | *158623986* | *-5.9%* |
+| **Total** | **38844** | **47186** | **48659** | **37455** | **+0.1%** | **595690936** | **607749804** | **+2.0%** |
 | `prodos_mli.asm`, in no program | | | | | | | 6072 | |
 | *The Monitor and MLI hooks* | | | | | | 4518 | 4518 | +0.0% |
 | *In no unit* | | | | | | 0 | 1228 | |
-| *All of the runs* | | | | | | 595978837 | 618877474 | +3.8% |
+| *All of the runs* | | | | | | 595978837 | 607761622 | +2.0% |
 | *The runtime's helpers, counted in the rows above* | | | | | | | 2702525 | |
 | `lsr32` | | | | | | | 1486944 | |
 | `bin16_to_bcd` | | | | | | | 1055544 | |
@@ -283,10 +283,9 @@ the index into Y through a zero-page byte on every pass. In `stuph_draw.c`
 the compiler's loops also redo work whose result doesn't change from
 one pass to the next, such as copying the low byte of `dst1` into
 `dst2` in `font_draw` and loading `background` in
-`clear_row_from_cursor`. `tm_render.c` calls `hgr1_row`, a 12-byte
-function, for each scanline it draws, where BLIT_LINE reads the tables
-of row addresses in line, and two backward branches of its blit loop
-cross a page, which costs 1.95 million cycles over the scripts.
+`clear_row_from_cursor`. In `tm_render.c`, two backward branches of
+the blit loop cross a page, which costs 1.95 million cycles over the
+scripts.
 `makeindata.c` computes the address of each screen line from its
 three bit fields, `(line & 7) * 0x400 + (line >> 3 & 7) * 0x80 +
 (line >> 6) * 0x28`, for each of the 38,400 bytes it decodes, where

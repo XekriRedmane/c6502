@@ -130,9 +130,17 @@ in bytes and +5.0% in cycles, `tm_render` +4.2%, `stuph_input` +38.6%.
 
 Then RELOAD_Z (rank 4), as `counter_step_sink`: 6.7M cycles and 65
 bytes saved. Units +0.1% in bytes and +3.9% in cycles, and the same 28
-units are over. Next: TINY_CALL (rank 2). Robert decided on 21 Dec 2026 that `-O` may spend a few
-bytes (about 8 a site) to inline a very small function that's called
-inside a loop. Elsewhere size still comes first.
+units are over.
+
+Robert decided on 21 Dec 2026 that `-O` may spend a few bytes (about 8
+a site) to inline a very small function that's called inside a loop.
+Elsewhere size still comes first. That is TINY_CALL (rank 2), in
+inline_functions.cpp: 11.1M cycles saved for 27 bytes. Units +0.1% in
+bytes and +2.0% in cycles, `tm_render` -6.0%, and the same 28 units
+are over. Its limits were set to admit `hgr1_row`, so they rest on one
+function. Next: PAGE_CROSS (rank 15), worth 2.1M cycles, 1.95M of them
+in `anim_frame`, and `intro_show` is over in cycles by one such branch.
+Then LOOP_INV (rank 6) for `stuph_draw`.
 C:/w/u1loop/measure_cycles.sh OUTDIR prints the table.
 
 A comment edit broke size_table.sh, and the merge script had neither

@@ -251,11 +251,23 @@ one, and drops the `JMP`. When several functions end by jumping to
 the same one, the first of them in the section's order is the one
 placed in front of it, and the others keep their `JMP`s. A chain of
 such functions is laid down where its first function would have
-been, and everything else keeps the script's order. A function
-whose jump would close a loop, such as two functions that each end
-by jumping to the other, keeps its `JMP`. No item moves across an
-assignment inside the section (`. = ...` or `sym = .;`), since an
-assignment marks an address.
+been. Apart from these chains, the only functions that move are those
+the linker reorders to keep loops off the ends of pages, which a
+section below describes. A function whose jump would close a loop,
+such as two functions that each end by jumping to the other, keeps its
+`JMP`. No item moves across an assignment inside the section
+(`. = ...` or `sym = .;`), since an assignment marks an address.
+
+A hand-written assembly file has no link metadata, so nothing tells
+the linker which of its functions run on into the next with no `JMP`.
+Its functions keep their order and the places the script gives them,
+and nothing goes between two of them. A function of another file that
+ends with a `JMP` to the first of them still moves in front of them
+and loses the `JMP`, and the last of them still loses a `JMP` to a
+function that may move, which then follows it. A chain that holds
+them is laid down where they are. A `.s` file that `-S` writes holds
+its link metadata as comments, which assembling it keeps, so its
+functions move as a compiled file's do.
 
 Under `-O` the compiler makes the same pairs inside each file before
 the link, from the functions that end with a `JMP` to a function of
@@ -331,21 +343,25 @@ record of its link metadata. A branch's depth is the number of loops
 that hold both the branch and its target. A branch in no loop weighs
 nothing, a forward branch at depth 1 weighs 1, a backward branch, which
 a loop takes on every pass but its last, weighs twice as much, and each
-level of nesting multiplies the weight by 8, up to a depth of 6. A file
-compiled without `-O`, and an assembled file, has no such records, and
-the linker lays its functions out as the script gives them.
+level of nesting multiplies the weight by 8, up to a depth of 6. A `.s`
+file that `-S -O` writes holds the records too, and assembling it keeps
+them. A file compiled without `-O` has none, so the linker reorders
+nothing for the loops of a program whose files are all compiled
+without `-O`. A hand-written assembly file has no link metadata at
+all, and its functions stay where the script puts them, as the section
+on functions that fall into each other gives.
 
 The linker moves only whole chains of functions that fall into each
 other, so every `JMP` it drops stays dropped, and it moves a chain only
 among the chains around it that come from the same input statement of
 the script. An object, a function with a `keep` loop or with the
-pointer of a `JMP (addr)`, and the first item of an output section or
-after an assignment, stay where they are, and the chains between two of
-them take the same bytes in any order, so nothing else moves. A
-`(NOREORDER)` section keeps its order. The search starts from the
-script's order and makes the best single move of a chain while one
-lowers the crossing weight, up to 64 moves, so a group of functions
-with no crossing branch keeps its order.
+pointer of a `JMP (addr)`, a function of a hand-written assembly file,
+and the first item of an output section or after an assignment, stay
+where they are, and the chains between two of them take the same bytes
+in any order, so nothing else moves. A `(NOREORDER)` section keeps its
+order. The search starts from the script's order and makes the best
+single move of a chain while one lowers the crossing weight, up to 64
+moves, so a group of functions with no crossing branch keeps its order.
 
 In Ultima I (examples/ultima1), the order takes the cycles that the
 five game sessions spend on taken branches crossing a page in the C

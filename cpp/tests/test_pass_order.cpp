@@ -76,10 +76,11 @@ TEST_CASE("pass_order: the listing holds each driver's passes in its order") {
   CHECK(*passes_of(drivers, "tac") == tac);
 
   // `optimize_program` around the round trip of each function, and the
-  // region's second runs of two passes.
+  // region's second runs of three passes.
   CHECK(*passes_of(drivers, "asm_optimizer") ==
         std::vector<std::string>{"fold_const_statics", "dead_static_elimination"});
   const auto& region = *passes_of(drivers, "optimized_asm");
+  CHECK(std::count(region.begin(), region.end(), "licm") == 2);
   CHECK(std::count(region.begin(), region.end(), "counter_to_index_reg") == 2);
   CHECK(std::count(region.begin(), region.end(), "carry_known") == 2);
   CHECK(region.front() == "licm");

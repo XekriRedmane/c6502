@@ -1,0 +1,144 @@
+// Loops that store or load a byte that doesn't change in the loop, which
+// asm_licm and loop_constant_a move in front of the loop, run in both
+// pipelines.
+#include "doctest.h"
+#include "sim_case.h"
+
+namespace c6502::suite {
+
+TEST_CASE("loop invariant bytes sim: the hoisted stores and loads keep the results") {
+  const char* src = R"c(
+    #include <stdint.h>
+    /* A buffer that starts a page, so that flipping a bit of a pointer's
+     * high byte stays in it. */
+    #define buf ((uint8_t *)0x5000)
+    uint8_t zero = 0;
+    uint8_t width = 6;
+    uint8_t bg = 0xA0;
+    volatile uint8_t port;
+    /* dst2's low byte is dst1's, and dst1 moves by whole pages. */
+    static void two_copies(uint8_t v, uint8_t n) {
+        uint8_t *dst1 = buf + 3;
+        for (uint8_t i = 0; i < n; i++) {
+            uint8_t *dst2 = (uint8_t *)((uint16_t)dst1 ^ 0x0200);
+            *dst1 = v + i;
+            *dst2 = v - i;
+            dst1 += 0x100;
+        }
+    }
+    /* The pointer's high byte is the outer counter. */
+    static void pages(uint8_t base, uint8_t v) {
+        for (uint8_t hi = 0; hi < 4; hi++) {
+            uint8_t *page = buf + (uint16_t)hi * 0x100;
+            for (uint8_t i = base; i < base + 8; i++)
+                page[i] = v + hi;
+        }
+    }
+    /* The background is loaded once in front of the inner loop. */
+    static void fill_rows(uint8_t from) {
+        uint8_t *dst1 = buf + 0x40;
+        for (uint8_t n = 2; n != 0; n--) {
+            uint8_t *dst2 = (uint8_t *)((uint16_t)dst1 ^ 0x0100);
+            uint8_t x = from;
+            do {
+                dst1[x] = bg;
+                dst2[x] = bg;
+            } while (++x < width);
+            dst1 += 0x200;
+        }
+    }
+    /* A store through the pointer reaches bg, so bg is loaded again in
+     * each pass. */
+    static void self_alias(uint8_t *p) {
+        for (uint8_t x = 0; x < 4; x++) {
+            buf[0x80 + x] = bg;
+            *p += 1;
+        }
+    }
+    /* A loop entered at its middle by a goto. */
+    static uint8_t entered(uint8_t n) {
+        uint8_t s = 0;
+        uint8_t k = bg;
+        goto mid;
+        do {
+            s += k;
+        mid:
+            buf[0x90 + n] = k;
+        } while (n-- != 0);
+        return s;
+    }
+    /* The volatile store happens on every pass. */
+    static void ticks(uint8_t n) {
+        uint8_t v = bg;
+        while (n-- != 0) port = v;
+    }
+    int main(void) {
+        for (uint16_t i = 0; i < 0x400; i++) buf[i] = 0;
+        two_copies(0x10, 3);
+        two_copies(0x55, zero);
+        pages(0x78, 1);
+        fill_rows(2);
+        fill_rows(width);
+        self_alias(&bg);
+        uint8_t e = entered(2);
+        ticks(3);
+        uint16_t sum = 0;
+        for (uint16_t i = 0; i < 0x400; i++) sum += buf[i] * (uint8_t)(i | 1);
+        return (sum ^ e) + port;
+    }
+    )c";
+  // The C below computes the same buffer on the host.
+  unsigned char buf[0x400] = {};
+  unsigned char bg = 0xA0;
+  {
+    unsigned d = 3;
+    for (unsigned i = 0; i < 3; i++) {
+      buf[d] = static_cast<unsigned char>(0x10 + i);
+      buf[d ^ 0x200] = static_cast<unsigned char>(0x10 - i);
+      d += 0x100;
+    }
+  }
+  for (unsigned hi = 0; hi < 4; hi++) {
+    for (unsigned i = 0x78; i < 0x80; i++) buf[hi * 0x100 + i] = static_cast<unsigned char>(1 + hi);
+  }
+  {
+    unsigned d = 0x40;
+    for (int n = 2; n != 0; n--) {
+      for (unsigned x = 2; x < 6; x++) {
+        buf[d + x] = bg;
+        buf[(d ^ 0x100) + x] = bg;
+      }
+      d += 0x200;
+    }
+  }
+  {
+    // fill_rows(width) still stores once at x = 6, since it's a do loop.
+    unsigned d = 0x40;
+    for (int n = 2; n != 0; n--) {
+      buf[d + 6] = bg;
+      buf[(d ^ 0x100) + 6] = bg;
+      d += 0x200;
+    }
+  }
+  for (unsigned x = 0; x < 4; x++) {
+    buf[0x80 + x] = bg;
+    bg = static_cast<unsigned char>(bg + 1);
+  }
+  unsigned e = 0;
+  for (int n = 2;; n--) {
+    buf[0x90 + n] = bg;
+    if (n == 0) break;
+    e += bg;
+  }
+  unsigned sum = 0;
+  for (unsigned i = 0; i < 0x400; i++) sum += buf[i] * ((i | 1) & 0xFF);
+  const unsigned expected = (((sum & 0xFFFF) ^ (e & 0xFF)) + bg) & 0xFFFF;
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const sim::SimResult out = build_sim(src, optimize).run(20'000'000);
+    CHECK_FALSE(out.timed_out);
+    CHECK((out.return_int() & 0xFFFF) == static_cast<int>(expected));
+  }
+}
+
+}  // namespace c6502::suite

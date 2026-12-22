@@ -330,6 +330,7 @@ main:
    STA   __local_main__8
    LDY   #$00
    CLC
+   STA   g1+1
 .main@rot@1:
    LDA   __local_main__l21
    LDX   __local_main__6
@@ -357,8 +358,6 @@ main:
    LDA   #$00
    ROL
    STA   g1
-   LDA   #$00
-   STA   g1+1
    LDA   gs5+5
    AND   #$5A
    STA   __zpabi_mix__v_1

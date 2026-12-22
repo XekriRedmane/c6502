@@ -338,3 +338,231 @@ TEST_CASE("licm sends a branch into the loop's header to the hoisted store") {
   };
   CHECK(run(instrs) == expected);
 }
+
+namespace {
+
+const ir::Type_operand kX = ir::Reg{.reg = ir::X{}};
+const ir::Type_operand kY = ir::Reg{.reg = ir::Y{}};
+
+// The nested loop of `for (hi = 0x40; hi < 0x60; hi++) for (i = 0x78;
+// i < 0x80; i++) ((uint8_t *)(hi << 8))[i] = 0;` once the rotation and
+// the sweeps have run. The pointer is $81 and $82, and its high byte is
+// X, which the inner loop stores on every pass.
+Instrs page_clear(ir::Type_instruction inner_extra) {
+  return {
+      imm_mov(0x40, kX),
+      ir::Label{.name = ".outer"},
+      imm_mov(0x78, ir::ZP{.address = 0x81}),
+      imm_mov(0, kA),
+      ir::Label{.name = ".inner"},
+      mov(kX, ir::ZP{.address = 0x82}),
+      mov(kA, ir::IndirectZpY{.address = 0x81}),
+      std::move(inner_extra),
+      ir::Inc{.dst = ir::ZP{.address = 0x81}},
+      ir::Branch{.cond = ir::PL{}, .target = ".inner"},
+      ir::Inc{.dst = kX},
+      ir::Compare{.left = kX, .right = ir::Imm{.value = 0x60}},
+      ir::Branch{.cond = ir::CC{}, .target = ".outer"},
+      ir::Return{},
+  };
+}
+
+}  // namespace
+
+TEST_CASE("licm hoists a store of X that the loop doesn't change") {
+  // A holds the 0 that the inner loop stores, and the `STX` moves in
+  // front of the inner loop past the `LDA #0` without touching it. The
+  // outer loop's `INX` keeps the store in the outer loop.
+  const Instrs out = run(page_clear(ir::Label{.name = ".mid"}));
+  const Instrs expected = {
+      imm_mov(0x40, kX),
+      ir::Label{.name = ".outer"},
+      imm_mov(0x78, ir::ZP{.address = 0x81}),
+      imm_mov(0, kA),
+      mov(kX, ir::ZP{.address = 0x82}),
+      ir::Label{.name = ".inner"},
+      mov(kA, ir::IndirectZpY{.address = 0x81}),
+      ir::Label{.name = ".mid"},
+      ir::Inc{.dst = ir::ZP{.address = 0x81}},
+      ir::Branch{.cond = ir::PL{}, .target = ".inner"},
+      ir::Inc{.dst = kX},
+      ir::Compare{.left = kX, .right = ir::Imm{.value = 0x60}},
+      ir::Branch{.cond = ir::CC{}, .target = ".outer"},
+      ir::Return{},
+  };
+  CHECK(out == expected);
+}
+
+TEST_CASE("licm leaves a store of X when the loop writes X") {
+  const Instrs instrs = page_clear(ir::Dec{.dst = kX});
+  CHECK(run(instrs) == instrs);
+}
+
+TEST_CASE("licm leaves a store of Y when an operand's setup in the loop writes Y") {
+  // `LDA 3,FP` loads Y with the offset before the read, so Y doesn't
+  // hold the same value on each pass.
+  const Instrs instrs = {
+      ir::Label{.name = ".loop"},
+      mov(kY, data("slot")),
+      mov(ir::Frame{.offset = 3}, kA),
+      mov(kA, data("out")),
+      ir::Dec{.dst = data("n")},
+      ir::Branch{.cond = ir::NE{}, .target = ".loop"},
+      ir::Return{},
+  };
+  CHECK(run(instrs) == instrs);
+}
+
+TEST_CASE("licm leaves a volatile store of X") {
+  const Instrs instrs = {
+      ir::Label{.name = ".loop"},
+      mov(kX, data("port"), /*is_volatile=*/true),
+      ir::Dec{.dst = data("n")},
+      ir::Branch{.cond = ir::NE{}, .target = ".loop"},
+      ir::Return{},
+  };
+  CHECK(run(instrs) == instrs);
+}
+
+TEST_CASE("licm moves a store of X past a test at the header that reads the flags") {
+  // The `STX` sets no flag, so the `BEQ` still reads the `DEC` before it.
+  const Instrs instrs = {
+      ir::Dec{.dst = data("n")},
+      ir::Label{.name = ".loop"},
+      ir::Branch{.cond = ir::EQ{}, .target = ".done"},
+      mov(kX, data("__local_f__slot")),
+      ir::Dec{.dst = data("n")},
+      ir::Jump{.target = ".loop"},
+      ir::Label{.name = ".done"},
+      ir::Return{},
+  };
+  const Instrs out = run(instrs);
+  CHECK(stores_to(out, 0, label_index(out, ".loop"), "__local_f__slot"));
+  CHECK_FALSE(stores_to(out, label_index(out, ".loop"), out.size(), "__local_f__slot"));
+}
+
+TEST_CASE("licm leaves a copy whose store would clobber the flags a header test reads") {
+  // The same loop with `LDA src; STA slot`, which sets N and Z.
+  const Instrs instrs = {
+      ir::Dec{.dst = data("n")},
+      ir::Label{.name = ".loop"},
+      ir::Branch{.cond = ir::EQ{}, .target = ".done"},
+      mov(data("src"), kA),
+      mov(kA, data("__local_f__slot")),
+      ir::Dec{.dst = data("n")},
+      ir::Jump{.target = ".loop"},
+      ir::Label{.name = ".done"},
+      ir::Return{},
+  };
+  CHECK(run(instrs) == instrs);
+}
+
+TEST_CASE("licm leaves a store of X that a loop run zero times would skip") {
+  // `slot` is read after the loop, and when the loop exits at once it
+  // holds the value from before the loop.
+  const Instrs instrs = {
+      ir::Label{.name = ".loop"},
+      mov(data("n"), kA),
+      ir::Branch{.cond = ir::EQ{}, .target = ".done"},
+      mov(kX, data("__local_f__slot")),
+      ir::Dec{.dst = data("n")},
+      ir::Jump{.target = ".loop"},
+      ir::Label{.name = ".done"},
+      mov(data("__local_f__slot"), kA),
+      ir::Return{.save_a = true},
+  };
+  CHECK(run(instrs) == instrs);
+}
+
+TEST_CASE("licm hoists a store that a continue skips, and leaves one read before it") {
+  // A `continue` goes back to the header before the store. The store
+  // writes the same byte on every pass, so the passes after the first
+  // see it either way, as long as nothing in the loop reads `slot`
+  // before the store.
+  const auto loop = [](bool read_first) {
+    Instrs instrs = {ir::Label{.name = ".loop"}};
+    if (read_first) {
+      instrs.push_back(mov(data("__local_f__slot"), kA));
+      instrs.push_back(mov(kA, data("out")));
+    }
+    for (auto ins : Instrs{
+             ir::Dec{.dst = data("n")},
+             ir::Branch{.cond = ir::EQ{}, .target = ".done"},
+             mov(data("m"), kA),
+             ir::Branch{.cond = ir::MI{}, .target = ".loop"},
+             mov(kX, data("__local_f__slot")),
+             mov(data("__local_f__slot"), kA),
+             mov(kA, ir::IndexedData{.name = "buf", .index = ir::Y{}}),
+             ir::Jump{.target = ".loop"},
+             ir::Label{.name = ".done"},
+             ir::Return{},
+         }) {
+      instrs.push_back(std::move(ins));
+    }
+    return instrs;
+  };
+  const Instrs hoisted = run(loop(false));
+  CHECK(stores_to(hoisted, 0, label_index(hoisted, ".loop"), "__local_f__slot"));
+  CHECK_FALSE(stores_to(hoisted, label_index(hoisted, ".loop"), hoisted.size(), "__local_f__slot"));
+  // The copy to `out` may still move, since the range up to the
+  // `continue` is a loop of its own that the `JMP` enters again.
+  const Instrs kept = run(loop(true));
+  CHECK_FALSE(stores_to(kept, 0, label_index(kept, ".loop"), "__local_f__slot"));
+  CHECK(stores_to(kept, label_index(kept, ".loop"), kept.size(), "__local_f__slot"));
+}
+
+TEST_CASE("licm leaves a copy from a byte that a store through a pointer may write") {
+  // `buf` is an ordinary global, which the pointer at $81 may point to.
+  const Instrs instrs = {
+      ir::Label{.name = ".loop"},
+      mov(data("buf"), kA),
+      mov(kA, data("slot")),
+      mov(data("slot"), kA),
+      mov(kA, ir::IndirectZpY{.address = 0x81}),
+      ir::Inc{.dst = ir::ZP{.address = 0x81}},
+      ir::Branch{.cond = ir::NE{}, .target = ".loop"},
+      ir::Return{},
+  };
+  CHECK(run(instrs) == instrs);
+}
+
+TEST_CASE("licm leaves a keep loop alone") {
+  Instrs instrs = page_clear(ir::Label{.name = ".mid"});
+  instrs[4] = ir::Label{.name = ".loop@1_keep1_start"};
+  instrs[9] = ir::Branch{.cond = ir::PL{}, .target = ".loop@1_keep1_start"};
+  CHECK(run(instrs) == instrs);
+}
+
+TEST_CASE("licm hoists a copy into the function's own slot past a store through a pointer") {
+  // `dst2 = dst1 ^ 0x2000` in `for (...) { *dst1 = b; *dst2 = b; dst1 +=
+  // 0x400; }`: the low byte of dst2 is a copy of dst1's, and no pointer
+  // reaches the slots, whose address the function doesn't take. With
+  // `&lo` taken, the store through the pointer may write it.
+  const auto loop = [](bool taken) {
+    Instrs instrs;
+    if (taken) {
+      instrs.push_back(ir::LoadAddress{.src = data("__local_f__lo"), .dst = data("out")});
+    }
+    for (auto ins : Instrs{
+             imm_mov(8, kX),
+             ir::Label{.name = ".loop"},
+             mov(data("__local_f__lo"), kA),
+             mov(kA, data("__local_f__p")),
+             mov(data("__local_f__hi"), kA),
+             ir::Xor{.src1 = kA, .src2 = data("tgl"), .dst = kA},
+             mov(kA, ir::Data{.name = "__local_f__p", .offset = 1}),
+             mov(data("b"), kA),
+             mov(kA, ir::IndirectZpY{.address = 0x86}),
+             ir::Dec{.dst = kX},
+             ir::Branch{.cond = ir::NE{}, .target = ".loop"},
+             ir::Return{},
+         }) {
+      instrs.push_back(std::move(ins));
+    }
+    return instrs;
+  };
+  const Instrs out = run(loop(false));
+  CHECK(stores_to(out, 0, label_index(out, ".loop"), "__local_f__p"));
+  const Instrs taken = loop(true);
+  CHECK(run(taken) == taken);
+}

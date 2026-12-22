@@ -635,7 +635,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=__story=0x9
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 d821859bdf8181c46400bae8d48b2da3ec314fc2dc7e84021728e3b61f4b1bd5 26372
+file unit.o sha256 0fe5eb657d0fb2e5fe449c050667b313c906bdc30d31c4a387a3057a61865746 26372
 end
 job examples/zork/numbers.c
 run ["c6502", "examples/zork/numbers.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -15161,10 +15161,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 05b0c640743a7ceff9716ca93565cc98ecc12b0054e40287ab2eb96d1e8a4e4a 4872
-file prog_t sha256 9024bc93f7bf8ad585deece1ec2f848a7fa2ca2354b563239c3baa506c402e6e 6588
+file prog sha256 c021d16ed9f03b425392268d84e005a7f733091531ff00dac7c2155f26652c7c 4868
+file prog_t sha256 67ad4d8c8811a7e84eefda8f41c1706cced9ea00620d645cd877e5fc5ad8baa6 6588
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 6c4831bcb50f9e7586703699662dfac1fc1f1b6a7f98d1238a557c88cf478687 17724
+file unit.o sha256 0476ee88fdad0ea213b593f662d9c42f6eab2ca3874fea9a8fc315e81172aa0a 17708
 end
 job golden/fuzz/stmts70.c
 run ["c6502", "golden/fuzz/stmts70.c", "-c", "-O", "-o", "unit.o"]
@@ -15551,10 +15551,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 c78d88e528268eca9dc415be9e104dac86db43d69446808bfdf87006c541ea14 7048
-file prog_t sha256 e428f9a40ec4062549edffe61936448013abc56d4aaa8ca957ffda6d26d46876 8632
+file prog sha256 d839ce035e174ac0c314f36d48686dc3c3b2ce571d1d916f653a6b0789747195 7044
+file prog_t sha256 fea8baa1f1283951d644389bcb07bec87e1d2d83e617574ad9dcad684807bfaa 8632
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 5a466d3bedbbe74b5440fdcd91e4d2c1546a66974ad7e96fe73233228c1e2715 27056
+file unit.o sha256 c7dd41379f748c9ee0ce532f208dfac8bd6072a2fca84af947ca0b1c538f2e4f 27040
 end
 job golden/fuzz/calls0.c
 run ["c6502", "golden/fuzz/calls0.c", "-c", "-O", "-o", "unit.o"]

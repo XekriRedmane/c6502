@@ -11,7 +11,10 @@
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
+#include "passes/keep_loops.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -66,9 +69,9 @@ std::optional<ir::Type_operand> written_key(const MemLoc& w) {
 // Returns whether `inst` may write `cell` other than as a `Data` or
 // `ZP` byte, whose writes are counted exactly by key.
 bool may_write(const ir::Type_instruction& inst, const ir::Type_operand& cell,
-               const AsmContext& ctx) {
+               const AsmContext& ctx, const MayAliasOptions& alias) {
   for (const MemLoc& w : memory_effects(inst).writes) {
-    if (!written_key(w) && may_alias(w, cell, ctx)) {
+    if (!written_key(w) && may_alias(w, cell, ctx, alias)) {
       return true;
     }
   }
@@ -76,12 +79,15 @@ bool may_write(const ir::Type_instruction& inst, const ir::Type_operand& cell,
 }
 
 // A hoistable store found at an index: the number of instructions it
-// spans, the key of the cell it writes, and for shape (3) the key of
-// the cell it reads, which must not be written in the loop.
+// spans, the key of the cell it writes, the key of the cell it reads
+// for a copy of a byte, and the register it stores for a `STX` or
+// `STY`. Nothing in the loop may write the cell or the register it
+// reads.
 struct Candidate {
   std::size_t span_len;
   ir::Type_operand dst_key;
   std::optional<ir::Type_operand> src_key;
+  Locs src_reg = 0;
 };
 
 // Returns the hoistable store at `instrs[start]`, or nothing.
@@ -94,6 +100,11 @@ std::optional<Candidate> match_candidate(Instrs instrs, std::size_t start,
   if (isa<ir::Imm>(inst->src)) {
     if (auto key = operand_key(inst->dst)) {
       return Candidate{1, *key, std::nullopt};
+    }
+  }
+  if (const auto* r = as<ir::Reg>(inst->src); r != nullptr && isa<ir::X, ir::Y>(r->reg)) {
+    if (auto key = operand_key(inst->dst)) {
+      return Candidate{1, *key, std::nullopt, loc_of(r->reg)};
     }
   }
   if (is_reg_a(inst->dst) && start + 1 <= last) {
@@ -119,12 +130,25 @@ std::optional<Candidate> match_candidate(Instrs instrs, std::size_t start,
 bool hoist_preserves_values(Instrs instrs, const LabelMap& labels,
                             std::size_t header_idx, std::size_t back_edge_idx,
                             std::size_t k, std::size_t span_len,
-                            const std::string& fn_name, const AsmContext& ctx) {
+                            const std::string& fn_name, const AsmContext& ctx,
+                            const MayAliasOptions& alias) {
   const std::size_t last = k + span_len - 1;
   const ir::Type_operand& dst = std::get<ir::Mov>(instrs[last]).dst;
-  if (!(a_dead_at(instrs, labels, header_idx) &&
-        flags_dead_at(instrs, labels, header_idx) &&
-        a_dead_at(instrs, labels, last + 1) &&
+  // A `STX` or `STY` leaves A and the flags alone, so it can move past
+  // code that reads them.
+  Locs writes = 0;
+  for (std::size_t p = k; p <= last; ++p) {
+    writes |= effects(instrs[p]).writes;
+  }
+  if ((writes & (kLocX | kLocY)) != 0) {
+    return false;
+  }
+  if ((writes & kLocA) != 0 &&
+      !(a_dead_at(instrs, labels, header_idx) && a_dead_at(instrs, labels, last + 1))) {
+    return false;
+  }
+  if ((writes & (kLocNZ | kLocC | kLocV)) != 0 &&
+      !(flags_dead_at(instrs, labels, header_idx) &&
         flags_dead_at(instrs, labels, last + 1))) {
     return false;
   }
@@ -155,7 +179,7 @@ bool hoist_preserves_values(Instrs instrs, const LabelMap& labels,
     }
     const bool done_p = done[p - header_idx] != 0;
     const bool out = p == last ? true : done_p;
-    if (!done_p && reads_memory(instrs[p], dst, ctx)) {
+    if (!done_p && reads_memory(instrs[p], dst, ctx, alias)) {
       return false;
     }
     if (isa<ir::Ret, ir::Return>(instrs[p])) {
@@ -191,14 +215,24 @@ std::optional<InstrVec> try_hoist_one(const InstrVec& instrs, const LabelMap& la
                                       const std::string& header_name,
                                       const std::string& fn_name,
                                       const SymbolAddrs& zp_cells,
-                                      const AsmContext& ctx) {
+                                      const AsmContext& ctx,
+                                      const MayAliasOptions& alias) {
   if (!asm_licm::is_single_entry(instrs, header_idx, back_edge_idx, header_name)) {
     return std::nullopt;
   }
+  // A `keep` loop is kept as it's written, since its time is its effect.
   for (std::size_t k = header_idx; k <= back_edge_idx; ++k) {
     if (isa<ir::Call, ir::DecimalArith>(instrs[k])) {
       return std::nullopt;
     }
+    if (const auto* label = as<ir::Label>(instrs[k]);
+        label != nullptr && keep_loops::anchor_loop(label->name)) {
+      return std::nullopt;
+    }
+  }
+  Locs reg_writes = 0;
+  for (std::size_t k = header_idx; k <= back_edge_idx; ++k) {
+    reg_writes |= effects(instrs[k]).writes;
   }
   std::vector<std::pair<ir::Type_operand, int>> write_count;
   const auto count_of = [&](const ir::Type_operand& key) {
@@ -236,6 +270,9 @@ std::optional<InstrVec> try_hoist_one(const InstrVec& instrs, const LabelMap& la
     if (candidate->src_key && count_of(*candidate->src_key) != 0) {
       continue;
     }
+    if ((reg_writes & candidate->src_reg) != 0) {
+      continue;
+    }
     const ir::Type_operand& last_dst = std::get<ir::Mov>(instrs[k + span_len - 1]).dst;
     const ir::Type_operand& first_src = std::get<ir::Mov>(instrs[k]).src;
     if (candidate->src_key && zp_pointer_staging(first_src, last_dst, zp_cells)) {
@@ -251,7 +288,7 @@ std::optional<InstrVec> try_hoist_one(const InstrVec& instrs, const LabelMap& la
         continue;
       }
       for (const auto& cell : cells) {
-        if (may_write(instrs[j], cell, ctx)) {
+        if (may_write(instrs[j], cell, ctx, alias)) {
           written = true;
           break;
         }
@@ -261,7 +298,7 @@ std::optional<InstrVec> try_hoist_one(const InstrVec& instrs, const LabelMap& la
       continue;
     }
     if (!hoist_preserves_values(instrs, labels, header_idx, back_edge_idx, k,
-                                span_len, fn_name, ctx)) {
+                                span_len, fn_name, ctx, alias)) {
       continue;
     }
     // A jump from outside the loop to the header would skip the hoisted
@@ -321,6 +358,11 @@ struct BackEdge {
 std::optional<InstrVec> one_pass(const InstrVec& instrs, const std::string& fn_name,
                                  const SymbolAddrs& zp_cells, const AsmContext& ctx) {
   const LabelMap labels(instrs);
+  // No pointer reaches the function's own slots whose address it
+  // doesn't take, so a store through one in the loop leaves them alone.
+  const std::string local_prefix = local_slot_prefix(fn_name);
+  const NameSet address_taken = asm_dead_store::collect_address_taken_names(instrs);
+  const MayAliasOptions alias{.local_prefix = local_prefix, .address_taken = &address_taken};
   std::vector<BackEdge> back_edges;
   for (std::size_t k = 0; k < instrs.size(); ++k) {
     const auto target = asm_licm::branch_or_jump_target(instrs[k]);
@@ -343,7 +385,7 @@ std::optional<InstrVec> one_pass(const InstrVec& instrs, const std::string& fn_n
                    });
   for (const BackEdge& edge : back_edges) {
     if (auto hoisted = try_hoist_one(instrs, labels, edge.header_idx, edge.jump_idx,
-                                     edge.header_name, fn_name, zp_cells, ctx)) {
+                                     edge.header_name, fn_name, zp_cells, ctx, alias)) {
       return hoisted;
     }
   }

@@ -326,10 +326,12 @@ const ir::Type_operand* instr_destination(const ir::Type_instruction& instr) {
 
 // Returns whether `instr` ends the run that may be rewritten after the
 // chain of transfers. The run goes on while `instr` writes neither
-// `Reg(dst_reg)`, which would define the register being rewritten
-// again, nor `Reg(src_reg)`, which would change the value, and isn't a
-// call, a label, a branch, a jump, a return, a prologue, an allocation
-// of the stack, or a `DecimalArith`.
+// `dst_reg`, which would define the register being rewritten again, nor
+// `src_reg`, which would change the value, and isn't a call, a label, a
+// branch, a jump, a return, a prologue, an allocation of the stack, or a
+// `DecimalArith`. The writes include the `LDY #off` before an access of
+// a pseudo left for the frame, as in `LDA p2` for a parameter `p2` in
+// the soft-stack frame, which is `LDY #7; LDA (FP),Y`.
 //
 // A write of A doesn't break the chain. One is common, since every read
 // of an `IndexedData` goes through A, and the rewrite of an index stays
@@ -351,12 +353,8 @@ bool instr_breaks_transfer_chain(const ir::Type_instruction& instr, char dst_reg
     default:
       break;
   }
-  const ir::Type_operand* dst = instr_destination(instr);
-  if (dst != nullptr && isa<ir::Reg>(*dst)) {
-    const char letter = reg_letter(*dst);
-    return letter == dst_reg || letter == src_reg;
-  }
-  return false;
+  const auto loc = [](char r) { return r == 'X' ? kLocX : kLocY; };
+  return (effects(instr, PseudoHomes{}).writes & (loc(dst_reg) | loc(src_reg))) != 0;
 }
 
 // Returns whether index register `r` ('X' or 'Y') is dead at

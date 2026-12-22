@@ -133,4 +133,34 @@ int main(void) {
   }
 }
 
+TEST_CASE("asm_regalloc sim: an index moved from Y to X survives a parameter read") {
+  // `f` calls itself, so it reads `p2` from its frame. `p0 & 7` is kept
+  // in Y, and the store of `p2` to `a1[p0 & 7]` was `TYA; TAX; LDY #off;
+  // LDA (FP),Y; STA a1,X`. apply_coloring dropped the `TYA; TAX` and
+  // indexed the store by Y, which by then held the frame offset of `p2`
+  // (`fuzz.mixed` seed 238790).
+  const char* src = R"c(#include <stdint.h>
+uint8_t a1[8] = {1, 2, 3, 4, 5, 6, 7, 8};
+uint8_t g2 = 3;
+uint8_t f(uint8_t p0, uint8_t p2) {
+    if (!p0) return 0;
+    uint8_t r = a1[p0 & 7];
+    for (uint8_t i = 0; i < 4; i++) g2 ^= a1[g2 & 7];
+    a1[p0 & 7] = p2;
+    f((uint8_t)(p0 - 1), r);
+    return r;
+}
+int main(void) {
+    f(5, 40);
+    uint16_t s = 0;
+    for (uint8_t i = 0; i < 8; i++) s = (uint16_t)(s * 3 + a1[i]);
+    return s + g2;
+}
+)c";
+  for (const bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(src, optimize).run().return_int_signed() == 6317);
+  }
+}
+
 }  // namespace c6502::suite

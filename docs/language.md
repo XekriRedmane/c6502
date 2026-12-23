@@ -19,8 +19,7 @@ braces, as in `int x = {5};`.
 A static object's initializer may convert the address of an object or
 a function to an integer of 16 bits, which holds the whole address,
 or of 8 bits, which holds its low byte, as in `unsigned char lo =
-(unsigned char)&x;`. Only the linker knows the address, and the object
-file can hold an address only whole or as its low byte, so a
+(unsigned char)&x;`. Only the linker knows the address, so a
 conversion of an address to any other integer or floating type there
 is an error.
 

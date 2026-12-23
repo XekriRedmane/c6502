@@ -222,8 +222,8 @@ TEST_CASE("adc_commute leaves a volatile byte stored to the temporary for late_v
   const string sub = sta(data("x")) + lda_v + sta(tmp) + lda(data("x")) + kSec + "Sub(" + tmp +
                      " Reg(A)) " + kRtsA;
   CHECK(run(sub) == expect(sub));
-  // A volatile byte the program owns stays a load, which the fold
-  // leaves, so the rewrite goes ahead.
+  // The fold leaves a volatile load from a byte the compiler owns, such
+  // as a volatile local, so the rewrite goes ahead.
   const string own = sta(data("x")) + "Mov(Data(\"__local_f__v\" 0) Reg(A) true) " + sta(tmp) +
                      lda(data("x")) + kClc + adc(tmp) + kRtsA;
   CHECK(run(own) != expect(own));

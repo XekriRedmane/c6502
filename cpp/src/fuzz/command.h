@@ -7,9 +7,9 @@
 //     c6502cpp fuzz reduce [--tac-opt] PATH
 //     c6502cpp fuzz tac-passes PATH...
 //
-// GENERATOR is exprs, calls, stmts, loops, mixed, or yarpgen. The
-// `mixed` seeds from `mixed::kFieldSeeds` (1000000000) on also read a
-// few bits of a wide value at a variable shift. The first form
+// GENERATOR is exprs, calls, stmts, loops, mixed, aggregates, or
+// yarpgen. The `mixed` seeds from `mixed::kFieldSeeds` (1000000000) on
+// also read a few bits of a wide value at a variable shift. The first form
 // generates the programs of seeds N to N + count - 1 (0 to 99 by
 // default), runs each on every path, and writes each program that some
 // path gets wrong to DIR (fuzz_out/<generator> by default) as
@@ -18,8 +18,9 @@
 // isn't saved. A program over the limit (`over_limit` in fuzz/runner.h)
 // is written to DIR/over_limit, and the summary counts these programs by
 // which paths ran past which limit. A seed that takes longer than
-// `--time-limit` (300 seconds by default) is stopped, and counts as
-// wrong unless it was stopped in the unoptimized run. `-j N` runs the seeds in N
+// `--time-limit` (300 seconds by default) is stopped. It counts as over
+// the limit when it was stopped in the unoptimized run and `-O` gave the
+// TAC result, and as wrong otherwise. `-j N` runs the seeds in N
 // processes, one seed to a process, with the output in seed order.
 // `--verbose` also writes a line for each program that passed.
 //

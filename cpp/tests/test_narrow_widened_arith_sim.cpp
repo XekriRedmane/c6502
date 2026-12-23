@@ -307,10 +307,10 @@ TEST_CASE("narrow_widened_arith sim: a few bits of a wide value at a variable sh
 }
 
 TEST_CASE("narrow_widened_arith sim: a bit of a 3-byte value at a variable shift reads one byte") {
-  // The call of `lsr32` copies x to HARGS and fills HARGS+3 with 0, 26
-  // bytes in all, and the read of one byte of x indexed by Y takes 23.
-  // `bit` has external linkage and is called with a volatile input, so
-  // no constant reaches it.
+  // With a call of `lsr32`, which needs x copied to HARGS and a 0 in
+  // HARGS+3, `bit` takes 26 bytes. With a read of one byte of x indexed
+  // by Y it takes 23. `bit` has external linkage and is called with a
+  // volatile input, so no constant reaches it.
   const std::string src =
       "#include <stdint.h>\n"
       "volatile unsigned _BitInt(24) in = 0xA5C3E1;\n"

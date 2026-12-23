@@ -657,12 +657,12 @@ std::optional<ScaledByte> scaled_byte(const ir::Type_val& count, const DefUseEnv
 // byte. A signed x takes 5 bytes more for its sign, which the estimate
 // leaves out. The load is indexed by Y, so it takes 3 bytes in zero page
 // as well as at an absolute address, since `LDA` has no zp,Y form. A
-// function that calls itself keeps x in a
-// soft-stack frame when x is a parameter or has its address taken. The
-// copy there is 5 bytes a byte (`LDA (FP),Y`, `STA`, `INY`), and the
-// load first puts the address of x in DPTR (15 bytes in all). The read
-// is also charged 3 bytes a byte there, which was determined
-// empirically, on a thousand generated programs that shift wide values.
+// function that calls itself keeps x in a soft-stack frame when x is a
+// parameter or has its address taken. The copy there is 5 bytes a byte
+// (`LDA (FP),Y`, `STA`, `INY`), and the load first puts the address of x
+// in DPTR (15 bytes in all). The read is also charged 3 bytes a byte
+// there, which was determined empirically, on a thousand generated
+// programs that shift wide values.
 //
 // The read needs x in memory, where a parameter's first value, a
 // static, and a local that isn't in SSA form already are. An x that an

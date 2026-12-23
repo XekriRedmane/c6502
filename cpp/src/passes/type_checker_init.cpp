@@ -107,10 +107,10 @@ Int floating_bits_to_int(Int bits, bool single, const Type& target) {
 // static initializer such as `unsigned char lo = (unsigned
 // char)(unsigned)&x;` makes. An address isn't null, so it converts to a
 // `bool` as 1 (C99 §6.3.1.2). A pointer or a 16-bit integer holds the
-// whole address, and an 8-bit integer its low byte, which the object
-// format writes as `DC.B <(x)`. Any other conversion needs the address's
-// value as a number, which only the linker knows, and the object format
-// has no way to write it.
+// whole address, and an 8-bit integer its low byte, which the assembly
+// writes as `DC.B <(x)`. Any other conversion is an error, since only the
+// linker knows the address's value, and no `static_init` holds the
+// converted value.
 ValueTree converted_address(const ValueTree& value, const Type& target_type) {
   const Type& target = strip_quals(target_type);
   const bool whole = value.kind == ValueTree::Kind::kAddress;

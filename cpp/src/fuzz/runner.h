@@ -11,9 +11,9 @@
 // CPU's error), with the message cut to 120 characters, or `TIMEOUT`
 // when the path ran past `kMaxCycles` or `kMaxTacSteps`, or
 // `kCompileTimeout` when a fuzz worker was stopped at its time limit
-// while the path compiled. A rejection
-// is named by its error class, a failed IR check or another compiler bug
-// is `InternalError`, and the CPU's error is `CpuError`. The IR checks
+// while the unoptimized path compiled. A rejection is named by its error
+// class, a failed IR check or another compiler bug is `InternalError`,
+// and the CPU's error is `CpuError`. The IR checks
 // are on in every path, so a pass that breaks the IR fails there even
 // when the program's result comes out right.
 #pragma once
@@ -37,9 +37,10 @@ inline constexpr std::uint64_t kMaxCycles = 20'000'000;
 // ends within this many instructions too.
 inline constexpr std::uint64_t kMaxTacSteps = 20'000'000;
 
-// The result of a path whose compile a fuzz worker's time limit stopped.
-// A compile that doesn't end is a fault of the compiler, so this result
-// disagrees with every other and doesn't count as over the limit.
+// The unoptimized path's result when a fuzz worker's time limit stopped
+// its compile. A compile that doesn't end is a fault of the compiler, so
+// this result disagrees with every other and doesn't count as over the
+// limit.
 inline constexpr const char* kCompileTimeout = "COMPILE TIMEOUT";
 
 enum class Mode { kTac, kUnopt, kOpt };

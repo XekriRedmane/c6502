@@ -232,10 +232,11 @@ bool writes_pointer(const Place& dst, const Place& src, const AsmContext& ctx) {
 // `addr`. The runtime's block has no address in the program, so no
 // pointer reaches it. A byte of a user zero-page object may be reached,
 // and so may a byte of a compiler slot unless the pointer proof names
-// its object. That object is the slot at the highest address at or
-// below `addr`, or each of the slots there when functions that never
-// run at once share the byte. Without `slots`, every other byte may be
-// reached.
+// its object. That object is taken to be the slot at the highest address
+// at or below `addr`, or each of the slots there when functions that
+// never run at once share the byte. A longer slot of another function
+// that starts below that one and also holds the byte isn't looked at.
+// Without `slots`, every other byte may be reached.
 bool pointer_may_reach(Int addr, const AsmContext& ctx, const SymbolAddrs* slots) {
   if (ctx.is_user_zp_byte(addr)) {
     return true;

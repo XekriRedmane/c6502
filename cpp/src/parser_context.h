@@ -115,9 +115,9 @@ struct Scope {
   OrderedMap<std::string, EnumTag> enum_tags;
   // True for the scope of a parameter list (C99 §6.2.1p4's function
   // prototype scope), which holds the parameters declared so far, so
-  // that a later parameter's declarator can name them. A tag that a
-  // parameter's type introduces goes in the scope around the list,
-  // where identifier resolution places it too.
+  // that a later parameter's declarator can name them. A struct or union
+  // tag that a parameter's type introduces goes in the scope around the
+  // list, where identifier resolution places it too.
   bool prototype = false;
 };
 

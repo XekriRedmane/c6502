@@ -105,12 +105,11 @@ TEST_CASE("volatile reads: a volatile local that holds a constant") {
   }
 }
 
-// cpx_cpy folded a read of v in the else arm into `CPX __local_main__v`,
-// which carries no volatile bit, so known_state took v for ordinary
-// memory, and memory_value_propagation then took the reads of `v != v`
-// to give the 16 stored before them, and the else arm ran. With the
-// reads answered 1 and 2, the then arm runs, and its `v--` reads v once
-// more.
+// A read of v in the else arm folded into `CPX __local_main__v`, which
+// carries no volatile bit, would make known_state take v for ordinary
+// memory, and memory_value_propagation would then give both reads of
+// `v != v` the 16 stored before them. The device here gives 1 and 2 for
+// those reads, so the then arm runs, and its `v--` reads v once more.
 TEST_CASE("volatile reads: a volatile local read by a compare in another arm") {
   const std::string src = R"c(
       unsigned char g = 5, h = 129;

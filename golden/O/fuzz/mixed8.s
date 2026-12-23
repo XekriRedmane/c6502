@@ -655,8 +655,7 @@ f2:
    ASL
    ASL
    ASL
-   CLC
-   ADC   __local_f2__compound_literal_7
+   ORA   __local_f2__compound_literal_7
    CLC
    ADC   #<ae
    STA   __local_f2__compound_literal_7

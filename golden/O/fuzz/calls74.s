@@ -293,8 +293,7 @@ f2:
    ROL
    STA   $81
    ASL
-   CLC
-   ADC   $81
+   ORA   $81
 
    ; epilogue
    PHA

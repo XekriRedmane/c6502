@@ -256,8 +256,7 @@ f2:
 .cond_else@1:
    LDA   #$02
 .cond_end@2:
-   CLC
-   ADC   __local_f2__0
+   ORA   __local_f2__0
    STA   __local_f2__l0
    LDY   #$00
    BEQ   .loop@0_start

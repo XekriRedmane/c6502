@@ -584,12 +584,10 @@ render_font_char_direct:
    ADC   #$01
    STA   s_PRINT_FONT_CHAR+5
    LDA   s_PRINT_FONT_CHAR+4
-   CLC
-   ADC   #$02
+   ORA   #$02
    STA   s_PRINT_FONT_CHAR+7
    LDA   s_PRINT_FONT_CHAR+4
-   CLC
-   ADC   #$03
+   ORA   #$03
    STA   s_PRINT_FONT_CHAR+8
    LDX   #>s_PRINT_FONT_CHAR
    LDA   #<s_PRINT_FONT_CHAR
@@ -738,7 +736,7 @@ appearance_to_fontchar:
    TXA
    BEQ   .if_end@23
    LDA   __local_appearance_to_fontchar__sprite
-   ADC   #$20
+   ORA   #$20
    STA   __local_appearance_to_fontchar__sprite
 .if_end@23:
    LDA   __local_appearance_to_fontchar__sprite

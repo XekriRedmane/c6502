@@ -176,7 +176,10 @@ is `const`, and its name is a constant, so after `constexpr int N =
 initializer. So can a member of a `constexpr` structure, such as
 `S.n`. The initializer must be a constant whose value the object's
 type holds exactly, so `constexpr unsigned u = -1;` and `constexpr
-float f = 0.1;` are errors, and a pointer must be null. A `constexpr`
+float f = 0.1;` are errors, and a pointer must be null. The
+initializer may name the object only in the operand of `sizeof`, as
+in `constexpr int x = sizeof x;`, since its value isn't known until
+the initializer ends. A `constexpr`
 object at file scope has internal linkage, and c6502 takes its
 `constexpr` declaration only as the one declaration of its name.
 `restrict` isn't checked, since c6502 drops it. A static initializer

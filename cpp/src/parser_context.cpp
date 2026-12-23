@@ -180,7 +180,11 @@ void ParseContext::declare(const std::string& name, Binding binding, ScopePtr sc
 
 void ParseContext::introduce_tag(const std::string& tag) {
   if (tag_scope(tag) == nullptr) {
-    scopes.back()->tags.insert(tag);
+    auto it = scopes.rbegin();
+    while ((*it)->prototype) {
+      ++it;
+    }
+    (*it)->tags.insert(tag);
   }
 }
 
@@ -199,7 +203,8 @@ TokenStream::TokenStream(std::string_view source, ParseContext& ctx, std::string
       typedef_name_(terminal(table_, "TYPEDEF_NAME")),
       lbrace_(terminal(table_, "LBRACE")),
       rbrace_(terminal(table_, "RBRACE")),
-      for_(terminal(table_, "FOR")) {
+      for_(terminal(table_, "FOR")),
+      auto_(terminal(table_, "AUTO")) {
   if (!hooks_.typedef_query) {
     hooks_.typedef_query = [this](const TokenStream&, std::string_view name, bool) {
       const Binding* b = ctx_.lookup(name);
@@ -207,6 +212,18 @@ TokenStream::TokenStream(std::string_view source, ParseContext& ctx, std::string
     };
   }
   lex_next();
+}
+
+bool TokenStream::declares_inferred(const lark::Token& name) const {
+  if (ctx_.recent.second != auto_) {
+    return false;
+  }
+  std::size_t at = name.end_pos;
+  while (at < text_.size() && (text_[at] == U' ' || text_[at] == U'\t' || text_[at] == U'\n' ||
+                               text_[at] == U'\r' || text_[at] == U'\f' || text_[at] == U'\v')) {
+    ++at;
+  }
+  return at < text_.size() && text_[at] == U'=' && (at + 1 >= text_.size() || text_[at + 1] != U'=');
 }
 
 void TokenStream::lex_next() {
@@ -224,7 +241,7 @@ void TokenStream::lex_next() {
   ctx_.body_scope = nullptr;
   retyped_at_lex_ = false;
   if (lt->type == identifier_ && hooks_.typedef_query(*this, lt->value, false) &&
-      recognizer_.can_shift(typedef_name_)) {
+      recognizer_.can_shift(typedef_name_) && !declares_inferred(*lt)) {
     // Lark's `Token.new_borrow_pos` makes a new token, so the lexer's
     // `last_token` stays the IDENTIFIER.
     lt->type = typedef_name_;

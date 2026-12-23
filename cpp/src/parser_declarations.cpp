@@ -9,6 +9,7 @@
 // that the actions share, and parser_declarators.cpp the walks over
 // declarator trees.
 #include <algorithm>
+#include <exception>
 #include <memory>
 #include <set>
 #include <string>
@@ -38,16 +39,23 @@ std::string class_name(const Type& t) {
   return r.substr(0, r.find('('));
 }
 
-// What `init_declarator` returns for `var_decl`: the declarator, the
-// initializer, the attributes after the declarator's name, the
-// struct/union tags a typedef's type introduces in this scope, and the
-// type `auto` inferred.
+// What `begin_declarator` and `init_declarator` give `var_decl`: the
+// declarator, the initializer, the attributes after the declarator's
+// name, the struct/union tags a typedef's type introduces in this scope,
+// and the type `auto` inferred. For an object or a function, `applied`
+// is the declarator applied to the specifiers' type at the end of the
+// declarator, where its array sizes are folded, or `apply_error` is what
+// that threw, which `var_decl` throws in its turn. `scope` is the scope
+// the name went into.
 struct InitDecl {
   Declarator declarator;
   std::optional<Exp> init;
   std::optional<Attributes> postfix;
   std::vector<std::pair<std::string, bool>> forward_tags;
   std::optional<Type> inferred;
+  std::optional<Applied> applied;
+  std::exception_ptr apply_error;
+  ScopePtr scope;
 };
 
 // The value of `enumerator_list` so far: the last constant's value, and
@@ -302,7 +310,8 @@ class Declarations {
   DeclList tag_only_decl(const std::optional<Attributes>& prefix);
   DeclList function_decl(const std::optional<Attributes>& prefix, const Declarator& d,
                          ir::Block block);
-  InitDecl init_declarator(Declarator d, std::optional<Exp> init);
+  InitDecl begin_declarator(Declarator d);
+  void init_declarator(InitDecl& id, std::optional<Exp> init);
   DeclList var_decl_action(std::optional<Attributes> prefix, std::vector<InitDecl>& inits);
   Type inferred_type(const SplitSpecs& marker, const Declarator& d,
                      const std::optional<Exp>& init, bool constexpr_);
@@ -909,8 +918,20 @@ FunctionSuffix Declarations::function_suffix(bool abstract) {
 }
 
 std::vector<Param> Declarations::parameter_type_list(std::optional<lark::Token> first) {
+  // A parameter's scope begins at the end of its declarator (C23
+  // §6.2.1p7), so a later parameter's array size can name it, as in
+  // `int f(int a, int b[sizeof a])`, and the list's scope ends before
+  // the `)` is taken, so that the token after it is lexed outside.
+  ScopePtr scope = ctx_.push_scope();
+  scope->prototype = true;
   std::vector<Param> params;
-  params.push_back(parameter_declaration(std::move(first)));
+  const auto declare = [&](Param param) {
+    if (param.name && scope->names.find(*param.name) == nullptr) {
+      ctx_.declare(*param.name, object_binding(ctx_, param.type), scope);
+    }
+    params.push_back(std::move(param));
+  };
+  declare(parameter_declaration(std::move(first)));
   while (p_.at(t_.COMMA)) {
     p_.take();
     if (p_.at(t_.ELLIPSIS)) {
@@ -920,8 +941,9 @@ std::vector<Param> Declarations::parameter_type_list(std::optional<lark::Token> 
         throw ParserError("variadic functions ('...') aren't supported yet");
       });
     }
-    params.push_back(parameter_declaration(std::nullopt));
+    declare(parameter_declaration(std::nullopt));
   }
+  ctx_.remove_scope(scope);
   return params;
 }
 
@@ -1198,12 +1220,14 @@ DeclList Declarations::after_specifiers(std::optional<Attributes> prefix, bool f
   }
   std::vector<InitDecl> inits;
   while (true) {
+    InitDecl id = begin_declarator(std::move(d));
     std::optional<Exp> init;
     if (p_.at(t_.ASSIGN)) {
       p_.take();
       init = p_.parse_initializer();
     }
-    inits.push_back(init_declarator(std::move(d), std::move(init)));
+    init_declarator(id, std::move(init));
+    inits.push_back(std::move(id));
     if (!p_.at(t_.COMMA)) {
       break;
     }
@@ -1384,65 +1408,46 @@ Type Declarations::inferred_type(const SplitSpecs& marker, const Declarator& d,
   return constexpr_ ? p_.constexpr_type(type) : type;
 }
 
-InitDecl Declarations::init_declarator(Declarator d, std::optional<Exp> init) {
-  return p_.action("init_declarator", [&] {
-    // Declares the name now, so the lexer knows it from the next token
-    // on: a typedef name, or a name that hides one. A typedef also lists
-    // the tags of its type that live in this scope, which
+InitDecl Declarations::begin_declarator(Declarator d) {
+  return p_.action("declarator", [&] {
+    // A name's scope begins at the end of its declarator (C23 §6.2.1p7),
+    // so the name is declared here, before its initializer, and the
+    // lexer reads it as an object or a typedef name from the next token
+    // on. The declarator's array sizes are folded here too, where the
+    // name is still the outer one, as in `int x[x];`. A typedef also
+    // lists the tags of its type that live in this scope, which
     // `typedef_declaration` makes forward declarations of.
-    InitDecl out{.declarator = d, .init = init, .postfix = declarator_attributes(d)};
+    InitDecl out{.declarator = d, .postfix = declarator_attributes(d), .scope = ctx_.scopes.back()};
     if (ctx_.decl_specs.empty()) {
-      throw InternalError("parser: init_declarator without specifiers");
+      throw InternalError("parser: a declarator without specifiers");
     }
     const DeclSpecs& specs = *ctx_.decl_specs.back();
     const std::string name = declarator_name(d);
+    const SplitSpecs split = split_specifiers(specs.specs);
     if (!specs.is_typedef()) {
-      // The object's or function's type, for a `typeof` that names it,
-      // and its value when it's a named constant (C23 §6.6p7), which the
-      // constant expressions the parser folds may use. A type `auto`
-      // infers is worked out here, before the name is declared, and goes
-      // back to `var_decl`.
-      const SplitSpecs split = split_specifiers(specs.specs);
-      const bool constexpr_ = has_constexpr(specs.specs);
+      // The object's or function's type, for a `typeof` that names it.
+      // A type `auto` infers isn't known until the initializer ends, and
+      // until then the name has no type (`init_declarator`).
       if (split.inferred) {
-        Type inferred = inferred_type(split, d, init, constexpr_);
-        std::optional<std::pair<Type, passes::ValueTree>> constant;
-        if (constexpr_) {
-          constant = p_.fold_named_constant(inferred, *init);
-        }
-        ctx_.declare(name, object_binding(ctx_, inferred, std::move(constant)));
-        out.inferred = std::move(inferred);
+        ctx_.declare(name, object_binding(ctx_, std::nullopt));
         return out;
       }
       std::optional<Type> composed;
       try {
-        composed = apply_declarator(p_, d, *split.type).type;
+        out.applied = apply_declarator(p_, d, *split.type);
+        composed = out.applied->type;
       } catch (const CompileError& e) {
         if (e.python_type() != "ParserError" && e.python_type() != "NotImplementedError") {
           throw;
         }
+        out.apply_error = std::current_exception();
       }
-      std::optional<std::pair<Type, passes::ValueTree>> constant;
-      if (composed && init) {
-        // `int a[] = {1, 2};` takes its size from the initializer (C99
-        // §6.7.8p22), so `typeof(a)` has it.
-        if (const auto* arr = std::get_if<ir::Array>(&*composed); arr != nullptr && arr->size == 0) {
-          try {
-            composed = tct::size_from_initializer(*composed, &*init, "the array");
-          } catch (const tct::TypeCheckError&) {
-          }
-        }
-      }
-      if (composed && constexpr_) {
+      if (composed && has_constexpr(specs.specs)) {
         composed = p_.constexpr_type(*composed);
-        if (init && !std::holds_alternative<ir::FunType>(*composed)) {
-          constant = p_.fold_named_constant(*composed, *init);
-        }
       }
-      ctx_.declare(name, object_binding(ctx_, composed, std::move(constant)));
+      ctx_.declare(name, object_binding(ctx_, composed));
       return out;
     }
-    const SplitSpecs split = split_specifiers(specs.specs);
     const Applied a = apply_declarator(p_, d, *split.type);
     Binding b;
     b.data_type = a.type;
@@ -1464,6 +1469,54 @@ InitDecl Declarations::init_declarator(Declarator d, std::optional<Exp> init) {
     }
     ctx_.declare(a.name, std::move(b));
     return out;
+  });
+}
+
+void Declarations::init_declarator(InitDecl& id, std::optional<Exp> init) {
+  p_.action("init_declarator", [&] {
+    // Completes the binding `begin_declarator` made, now that the
+    // initializer has ended: the type `auto` infers, which goes back to
+    // `var_decl`, the size an array takes from its initializer, as in
+    // `int a[] = {1, 2};` (C99 §6.7.8p22), so that `typeof(a)` has it,
+    // and a named constant's value (C23 §6.6p7), which the constant
+    // expressions the parser folds may use.
+    id.init = std::move(init);
+    const DeclSpecs& specs = *ctx_.decl_specs.back();
+    if (specs.is_typedef()) {
+      return;
+    }
+    const std::string name = declarator_name(id.declarator);
+    const SplitSpecs split = split_specifiers(specs.specs);
+    const bool constexpr_ = has_constexpr(specs.specs);
+    const std::optional<Exp>& value = id.init;
+    if (split.inferred) {
+      Type inferred = inferred_type(split, id.declarator, value, constexpr_);
+      std::optional<std::pair<Type, passes::ValueTree>> constant;
+      if (constexpr_) {
+        constant = p_.fold_named_constant(inferred, *value);
+      }
+      ctx_.declare(name, object_binding(ctx_, inferred, std::move(constant)), id.scope);
+      id.inferred = std::move(inferred);
+      return;
+    }
+    if (!id.applied || !value) {
+      return;
+    }
+    std::optional<Type> composed = id.applied->type;
+    if (const auto* arr = std::get_if<ir::Array>(&*composed); arr != nullptr && arr->size == 0) {
+      try {
+        composed = tct::size_from_initializer(*composed, &*value, "the array");
+      } catch (const tct::TypeCheckError&) {
+      }
+    }
+    std::optional<std::pair<Type, passes::ValueTree>> constant;
+    if (constexpr_) {
+      composed = p_.constexpr_type(*composed);
+      if (!std::holds_alternative<ir::FunType>(*composed)) {
+        constant = p_.fold_named_constant(*composed, *value);
+      }
+    }
+    ctx_.declare(name, object_binding(ctx_, composed, std::move(constant)), id.scope);
   });
 }
 
@@ -1541,7 +1594,10 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
         name = declarator_name(id.declarator);
         composed = *id.inferred;
       } else {
-        Applied a = apply_declarator(p_, id.declarator, *split.type);
+        if (id.apply_error) {
+          std::rethrow_exception(id.apply_error);
+        }
+        Applied a = std::move(*id.applied);
         name = std::move(a.name);
         composed = std::move(a.type);
         param_names = std::move(a.params);

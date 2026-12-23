@@ -1163,21 +1163,26 @@ std::optional<ValueTree> TypeChecker::structure_constant_init(ir::Type_var_decl&
   return named->value;
 }
 
-bool TypeChecker::init_names_itself(const ir::Type_var_decl& vd) {
-  bool named = false;
-  if (vd.init) {
-    parser::walk_exp(*vd.init, [&](const Exp& e) {
-      if (const auto* v = std::get_if<ir::Var>(&e)) {
-        named = named || v->name == vd.name;
-      }
-    });
+bool TypeChecker::init_names_itself(const ir::Type_var_decl& vd, bool evaluated_only) {
+  if (!vd.init) {
+    return false;
   }
+  Exp init = *vd.init;
+  bool named = false;
+  parser::walk_exp(init, [&](Exp& e) {
+    if (auto* s = std::get_if<ir::SizeOfExp>(&e); s != nullptr && evaluated_only) {
+      // The operand of `sizeof` isn't evaluated, so the walk skips it.
+      *s->exp = ir::Constant{.const_ = ir::ConstInt{.value = 0}};
+    } else if (const auto* v = std::get_if<ir::Var>(&e)) {
+      named = named || v->name == vd.name;
+    }
+  });
   return named;
 }
 
 void TypeChecker::begin_constexpr(ir::Type_var_decl& vd) {
   const std::string name = display_name(vd.name);
-  if (init_names_itself(vd)) {
+  if (init_names_itself(vd, true)) {
     fail("the initializer of `constexpr` object " + pyrepr::string(name) + " names " +
          pyrepr::string(name) +
          ", whose value isn't known until the initializer ends, and c6502 takes no use of it "
@@ -1191,7 +1196,20 @@ void TypeChecker::begin_constexpr(ir::Type_var_decl& vd) {
   if (!vd.init) {
     throw InternalError("a constexpr object without an initializer");
   }
+  // An initializer that names the object only in `sizeof`, as in
+  // `constexpr int x = sizeof x;`, is checked with the object's type,
+  // and the declaration that `check_block_var_body` or
+  // `check_file_scope_var_body` makes comes after the check. No symbol
+  // of that name exists yet, since a constexpr object is the one
+  // declaration of its name, so one stands in for the check.
+  const bool named = init_names_itself(vd) && symbols.find(vd.name) == nullptr;
+  if (named) {
+    symbols.insert_or_assign(vd.name, Symbol{.type = vd.data_type, .attrs = LocalAttr{}});
+  }
   check_constexpr_init(*vd.init, vd.data_type, name);
+  if (named) {
+    symbols.erase(vd.name);
+  }
 }
 
 void TypeChecker::end_constexpr(ir::Type_var_decl& vd) {

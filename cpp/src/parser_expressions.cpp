@@ -316,6 +316,14 @@ Exp Descent::identifier_exp(const lark::Token& name) {
     if (binding != nullptr && binding->is_enumerator()) {
       return enum_constant(*binding->enum_value, binding->enum_type);
     }
+    // The lexer keeps a typedef name an IDENTIFIER where the grammar has
+    // no place for a type, as in `typedef int T; return T;`. Typedefs
+    // never reach the AST, so identifier resolution would take such a
+    // name for an object that the typedef hides.
+    if (binding != nullptr && binding->is_typedef()) {
+      throw ParserError(pyrepr::string(name.value) +
+                        " is a typedef name here, and an expression can't use a type as a value");
+    }
     return ir::Var{.name = name.value};
   });
 }

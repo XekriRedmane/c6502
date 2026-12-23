@@ -113,6 +113,12 @@ struct Scope {
   // Each enum tag's type (Int, or a fixed underlying type) and how it
   // was declared.
   OrderedMap<std::string, EnumTag> enum_tags;
+  // True for the scope of a parameter list (C99 §6.2.1p4's function
+  // prototype scope), which holds the parameters declared so far, so
+  // that a later parameter's declarator can name them. A tag that a
+  // parameter's type introduces goes in the scope around the list,
+  // where identifier resolution places it too.
+  bool prototype = false;
 };
 
 // Follows the tokens from `struct`, `union`, or `enum` to the `{` of its
@@ -335,6 +341,14 @@ class TokenStream {
 
  private:
   void lex_next();
+  // Returns whether the typedef name `name`, just after `auto`, is the
+  // name that a declaration with an inferred type declares, as in
+  // `typedef long T; ... auto T = 1;`, which clang 20 takes in C23 mode.
+  // The `=` after the name tells it from `auto T x;`, where T is the
+  // type, and it's the next character of the text, since the lexer reads
+  // one token ahead of the parser and the decision is made as the name
+  // is lexed.
+  bool declares_inferred(const lark::Token& name) const;
 
   const lark_table::Table& table_;
   std::string source_;
@@ -350,7 +364,7 @@ class TokenStream {
   // Lark's `last_token` an IDENTIFIER.
   bool retyped_at_lex_ = false;
   std::optional<lark::Token> last_real_;
-  int identifier_, typedef_name_, lbrace_, rbrace_, for_;
+  int identifier_, typedef_name_, lbrace_, rbrace_, for_, auto_;
 };
 
 // Returns the message for the syntax error `e` when it's `bool`,

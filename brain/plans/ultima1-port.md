@@ -161,12 +161,14 @@ The reviews of LOOP_INV compiled random loop programs and found wrong
 code that main already had, which the four fuzzers don't reach. The
 programs are in C:/w/u1loop/loopfaults, loopfaults2, and loopfaults3.
 The fixes and a `loops` generator for the fuzzer were merged on 22 Dec
-2026 with no measurable cost. Three faults were still open then: only
-byte 0 of a multi-byte parameter counts as address-taken,
-`preserves_y` breaks through a tail call of a function that saves X,
-and ReduceByteInduction reads a value before its definition. The size
-loop waits for their fixes. Next after them: LSR32_NIBBLE (rank 7) for
-`engine_text`.
+2026 with no measurable cost, and a second set of fixes with a `mixed`
+generator after it, for 1 byte. Its review left these open, with
+programs in C:/w/u1loop/loopfaults4: `adc_commute` past a store to its
+own pointer, a DPTR that isn't set again after a call, a volatile
+global's read dropped by `cmp_through_tmp_fold`, `byte_index_sum`
+defining a name twice, `void *q = &q;` rejected, and preserves_x
+functions that save a register they needn't. A follow-up branch has
+them, beside LSR32_NIBBLE (rank 7) for `engine_text`.
 C:/w/u1loop/measure_cycles.sh OUTDIR prints the table.
 
 A comment edit broke size_table.sh, and the merge script had neither

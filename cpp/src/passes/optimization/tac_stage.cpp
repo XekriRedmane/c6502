@@ -264,6 +264,7 @@ std::vector<StageSignature> signatures() {
       tac_pass("tac_fold_into_constant_phi", &run_tac_pass<&fold_into_constant_phis>),
       tac_pass("tac_reduce_strength", &run_tac_pass<&reduce_strength>),
       tac_pass("tac_fold_producer_jumps", &run_tac_pass<&fold_producer_jumps>),
+      tac_pass("tac_fold_counter_exit_values", &run_tac_pass<&fold_counter_exit_values>),
       tac_pass("tac_eliminate_dead_loops", &run_tac_pass<&eliminate_dead_loops>),
       tac_pass("tac_thread_constant_jumps", &run_tac_pass<&thread_constant_jumps>),
       tac_pass("tac_eliminate_unreachable_code", &run_tac_pass<&eliminate_unreachable_code>),

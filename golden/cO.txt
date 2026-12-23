@@ -18635,7 +18635,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
 stderr "c6502: link error: function(s) on a cycle in their own TU's call graph (recursion is supported only when every call in the cycle is marked `[[c6502::save_hardware_stack]]`): ['f1']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 ec5eb27ef1e6d47ae84bb29306311a4b43553f69f36d9e1c4ce6f9f38191b2d4 34148
+file unit.o sha256 0da277823c3da7c76b8be6bf565135c86a74ef474f1ae56d7b1831ab2ca51cd6 34068
 end
 job golden/fuzz/mixed17.c
 run ["c6502", "golden/fuzz/mixed17.c", "-c", "-O", "-o", "unit.o"]

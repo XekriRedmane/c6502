@@ -28,6 +28,18 @@ void dec_top_ext(const uint8_t *src, uint8_t *dst) {
     do { x--; dst[x] = src[x]; } while (x != 0);
 }
 void keep(void) { [[c6502::keep]] for (uint8_t i = 99; i != 0xFF; i--) buf[i] = 2; }
+uint8_t exit_u(void) {
+    uint8_t i = 4;
+    while (i != 0xFF) { i--; use(i); }
+    use(7);
+    return i & 3;
+}
+int8_t exit_s(void) {
+    int8_t s = 4;
+    do use(s); while (--s >= 0);
+    use(7);
+    return s;
+}
 )c";
 
 // Returns the text of the function `name` in `text`, up to the next
@@ -62,6 +74,19 @@ TEST_CASE("countdown_test: a counter with no known range, and a keep loop, keep 
   CHECK(function_text(text, "do_call_191").find("CMP   #$FF") != std::string::npos);
   CHECK(function_text(text, "dec_top_ext").find("TYA") != std::string::npos);
   CHECK(function_text(text, "keep").find("CPX   #$FF") != std::string::npos);
+}
+
+TEST_CASE("countdown_test: a counter read after its loop reads as -1") {
+  // The call between the loop and the read leaves nothing that the asm
+  // passes know about the counter, so each constant comes from the TAC.
+  const std::string text = codegen(kLoops, true);
+  const std::string u = function_text(text, "exit_u");
+  INFO(u);
+  CHECK(u.find("LDA   #$03\n   RTS") != std::string::npos);
+  CHECK(u.find("AND") == std::string::npos);
+  const std::string s = function_text(text, "exit_s");
+  INFO(s);
+  CHECK(s.find("LDA   #$FF\n   RTS") != std::string::npos);
 }
 
 }  // namespace c6502::suite

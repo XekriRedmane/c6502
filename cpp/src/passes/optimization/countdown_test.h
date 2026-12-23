@@ -32,4 +32,12 @@ namespace c6502::passes {
 tac_ast::Function move_countdown_steps_down(tac_ast::Function fn,
                                            const framework::PassContext& ctx);
 
+// Returns `fn` with each read of a byte counter that `value_range` puts
+// at -1 where it's read replaced by -1, which is 255 in an unsigned
+// byte. A counter that counts down through 0 holds -1 after its loop,
+// whose end is a test of the counter's sign. It does nothing without a
+// symbol table or SSA names.
+tac_ast::Function fold_counter_exit_values(tac_ast::Function fn,
+                                          const framework::PassContext& ctx);
+
 }  // namespace c6502::passes

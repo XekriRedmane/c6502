@@ -9123,7 +9123,7 @@ end
 job golden/fuzz/mixed16.c
 run ["c6502", "golden/fuzz/mixed16.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 68374c43fc51395b99b4138d84d57017b379dd2c1e475a2957a563e079564115 81731
+file out.txt sha256 306de92a3e3e0c213e63b8c16cc5bc33631133a8c3c3f9c216b1e595e40e6211 81221
 end
 job golden/fuzz/mixed17.c
 run ["c6502", "golden/fuzz/mixed17.c", "--tac", "-O", "-o", "out.txt"]

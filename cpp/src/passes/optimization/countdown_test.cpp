@@ -1,11 +1,13 @@
 #include "passes/optimization/countdown_test.h"
 
+#include <algorithm>
 #include <map>
 #include <string>
 #include <utility>
 
 #include "bit_precise.h"
 #include "c99_ast.h"
+#include "c99_to_tac.h"
 #include "passes/keep_loops.h"
 #include "passes/optimization/cfg.h"
 #include "passes/optimization/value_range.h"
@@ -457,6 +459,73 @@ ir::Function move_countdown_steps_down(ir::Function fn, const PassContext& ctx) 
     changed = true;
   }
   return changed ? framework::with_instructions(fn, std::move(instrs)) : fn;
+}
+
+ir::Function fold_counter_exit_values(ir::Function fn, const PassContext& ctx) {
+  if (ctx.symbols == nullptr || ctx.ssa_dsts == nullptr) {
+    return fn;
+  }
+  // A counter is a Phi, or a step of one, so a function with no Phi has
+  // none.
+  const auto is_phi = [](const ir::Type_instruction& ins) {
+    return std::holds_alternative<ir::Phi>(ins);
+  };
+  if (std::none_of(fn.instructions.begin(), fn.instructions.end(), is_phi)) {
+    return fn;
+  }
+  const Instrs& instrs = fn.instructions;
+  const auto def_idx = framework::build_def_idx(instrs);
+  const value_range::DefOf def_of = [&](const ir::Var& v) -> const ir::Type_instruction* {
+    const auto it = def_idx.find(v.name);
+    return it == def_idx.end() ? nullptr : &instrs[it->second];
+  };
+  const value_range::Guards guards(
+      instrs.size(), [&](std::size_t k) { return &instrs[k]; }, ctx.symbols, ctx.ssa_dsts);
+  Instrs out = instrs;
+  bool changed = false;
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    // A Phi reads each argument on its edge, where the jumps prove
+    // other facts.
+    if (std::holds_alternative<ir::Phi>(instrs[k])) {
+      continue;
+    }
+    const int block = guards.block_at(k);
+    const value_range::Site site{.guards = &guards, .at = k};
+    const auto replaced = rewrite_uses_in(
+        instrs[k], [&](const ir::Type_val& v) -> std::optional<ir::Type_val> {
+          const auto* var = std::get_if<ir::Var>(&v);
+          if (var == nullptr || !ctx.is_ssa(var->name) || !guards.fact(var->name, block)) {
+            return std::nullopt;
+          }
+          const auto it = def_idx.find(var->name);
+          if (it == def_idx.end()) {
+            return std::nullopt;
+          }
+          // Only a counter takes its one value from the countdown rules,
+          // and a counter is a Phi or the `x - 1` that steps one.
+          const ir::Type_instruction& def = instrs[it->second];
+          const auto* sub = std::get_if<ir::Binary>(&def);
+          if (!std::holds_alternative<ir::Phi>(def) &&
+              (sub == nullptr || !std::holds_alternative<ir::Subtract>(sub->op))) {
+            return std::nullopt;
+          }
+          const Symbol* sym = ctx.symbols->find(var->name);
+          if (sym == nullptr || value_range::int_width(sym->type) != 1) {
+            return std::nullopt;
+          }
+          // A counter ends at -1, which is 255 in an unsigned byte.
+          const auto r = value_range::range(v, def_of, ctx.symbols, ctx.ssa_dsts, &site);
+          if (!r || r->lo != r->hi || (r->lo != -1 && r->lo != 255)) {
+            return std::nullopt;
+          }
+          return ir::Constant{.const_ = c99_to_tac::tac_const_for(sym->type, r->lo)};
+        });
+    if (replaced) {
+      out[k] = *replaced;
+      changed = true;
+    }
+  }
+  return changed ? framework::with_instructions(fn, std::move(out)) : fn;
 }
 
 }  // namespace c6502::passes

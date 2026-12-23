@@ -255,6 +255,15 @@ struct Walk {
     if (by_def && within(*by_def, *by_type)) {
       r = meet(r, *by_def);
     }
+    // A byte that counts down through 0 to 255 never holds 128 to 254,
+    // so where the jumps show it at 128 or more, as the test of bit 7 on
+    // its loop's way out does, it holds 255.
+    if (r.lo >= 128 && r.lo < r.hi && by_type->hi == 255) {
+      const Range c = countdown_def(var, *ins, block, depth + 1, inner);
+      if (c && c->lo == -1 && c->hi <= 127) {
+        r = Interval{255, 255};
+      }
+    }
     return r;
   }
 
@@ -1115,6 +1124,18 @@ Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
       const BK op = ir::kind(j->op);
       if (is_compare(op)) {
         add_test(taken ? op : negated(op), &j->src1, &j->src2, head);
+      }
+      return;
+    }
+    // A test of a byte's bit 7 is a test of its sign.
+    if (const auto* m = std::get_if<ir::JumpIfMasked>(last)) {
+      const auto* v = std::get_if<ir::Var>(&m->val);
+      const auto cls = operand_class(m->val, symbols);
+      if (m->mask == 0x80 && v != nullptr && cls && cls->first == 1) {
+        const bool negative = taken == m->jump_when_nonzero;
+        const Interval r = cls->second ? (negative ? Interval{-128, -1} : Interval{0, 127})
+                                       : (negative ? Interval{128, 255} : Interval{0, 127});
+        add(add, v->name, r, head, 0);
       }
       return;
     }

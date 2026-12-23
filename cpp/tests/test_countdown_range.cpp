@@ -173,6 +173,26 @@ TEST_CASE("countdown_range: an unknown start or an unguarded step gives no range
   CHECK_FALSE(forever.countdown("p").has_value());
 }
 
+// `for (p = 99; p != 255; p--)` with its test made one of bit 7. The edge
+// into the step shows p from 0 to 127, and the jump out shows it from 128
+// up, where the counter holds only 255.
+TEST_CASE("countdown_range: a counter tested on its bit 7 holds 255 after its loop") {
+  const char* const body =
+      "  Label(\"a\")\n"
+      "  Label(\"h\")\n"
+      "  Phi(Var(\"p\") [PhiArg(\"a\" Constant(ConstUChar(99))) PhiArg(\"l\" Var(\"d\"))])\n"
+      "  JumpIfMasked(Var(\"p\") 128 true \"x\")\n"
+      "  Label(\"l\")\n"
+      "  Binary(Subtract Var(\"p\") Constant(ConstUChar(1)) Var(\"d\"))\n"
+      "  Jump(\"h\")\n"
+      "  Label(\"x\")\n"
+      "  Copy(Var(\"p\") Var(\"n\"))\n";
+  const Query at_phi(body, "p");
+  CHECK(at_phi.countdown("p") == Iv{-1, 99});
+  const Query after(body, "n");
+  CHECK(after.range("p") == Iv{255, 255});
+}
+
 // A step of 2 isn't a step by one, so the edge back counts as a value
 // from outside the loop, which may be anything.
 TEST_CASE("countdown_range: a step of two gives no range") {

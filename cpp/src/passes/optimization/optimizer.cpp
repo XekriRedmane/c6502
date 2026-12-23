@@ -71,6 +71,7 @@ PhaseDriver make_driver() {
       {"fold_into_constant_phi", &fold_into_constant_phis, "FoldIntoConstantPhi"},
       {"reduce_strength", &reduce_strength, "RuleSet"},
       {"fold_producer_jumps", &fold_producer_jumps, "RuleSet"},
+      {"fold_counter_exit_values", &fold_counter_exit_values, "FoldCounterExitValues"},
       {"eliminate_dead_loops", &eliminate_dead_loops, "EliminateDeadLoops"},
       {"thread_constant_jumps", &thread_constant_jumps, "ThreadConstantJumps"},
       {"eliminate_unreachable_code", &eliminate_unreachable_code, "EliminateUnreachableCode"},

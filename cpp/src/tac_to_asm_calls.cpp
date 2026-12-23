@@ -588,6 +588,24 @@ Instrs Translator::translate_indexed_load(const tac::IndexedLoad& instr) {
     }
     return out;
   }
+  if (!is_static_storage(*this, instr.name)) {
+    // A byte of an automatic object at a variable index, which
+    // `narrow_widened_arith` makes for a few bits of a wide integer at a
+    // variable shift. The object has no label to index, so it's read
+    // through its address as `((uint8_t *)&x)[i]` is, and the asm
+    // optimizer folds the address into `LDA x,Y` when x is in memory
+    // with a fixed address.
+    if (n != 1 || planes != nullptr || instr.plane != 0) {
+      throw InternalError("an IndexedLoad of the automatic object " + instr.name +
+                          " at a variable index has to read one byte");
+    }
+    Instrs out{ir::LoadAddress{.src = ir::Pseudo{instr.name, instr.offset},
+                               .dst = ir::Data{kDptr, 0}}};
+    append(out, load_y_index(index_op));
+    out.push_back(ir::Mov{.src = ir::IndirectY{}, .dst = reg_a(), .is_volatile = instr.is_volatile});
+    out.push_back(ir::Mov{.src = reg_a(), .dst = dst_op});
+    return out;
+  }
   Instrs out{ir::Mov{.src = index_op, .dst = reg_a()}, ir::Mov{.src = reg_a(), .dst = reg_x()}};
   for (int k = 0; k < n; ++k) {
     const auto [obj, off] = byte(k, instr.offset);

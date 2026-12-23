@@ -23,9 +23,11 @@ bool var_unchanged(const tac_ast::Var& var, std::size_t start, std::size_t end,
 // Returns `fn` with each `Truncate` of a wide Binary on promoted
 // operands, whose wide result nothing else reads, replaced by the Binary
 // at the Truncate's width, and each `(x >> s) & M` with a mask of one
-// byte computed from the bytes of x that the mask keeps, or `fn` itself
-// when nothing changes. Outside SSA form, or without a symbol table, it
-// returns `fn`. A wide operand read through a new Truncate adds the
+// byte computed from the bytes of x that the mask keeps. A mask or a
+// byte truncate of `x >> s` with a variable `s`, whose bits lie in one
+// byte of x at every count, becomes an `IndexedLoad` of that byte. It
+// returns `fn` itself when nothing changes, and outside SSA form or
+// without a symbol table. A wide operand read through a new Truncate adds the
 // temporary `<src>.lo1` or `<src>.lo2` to the symbols and the SSA
 // names, and a rewritten AND adds its temporaries as `<dst>.` followed
 // by one letter.

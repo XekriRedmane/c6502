@@ -532,12 +532,255 @@ std::optional<DefUseRewrite> narrow_masked_shift(const ir::Binary& bin, std::siz
   return rw;
 }
 
+// Returns the byte width of the integer object `x`, a bit-precise type's
+// storage included, or none for any other type and for a volatile `x`.
+std::optional<int> integer_object_width(const ir::Var& x, const PassContext& ctx) {
+  const Symbol* sym = ctx.symbols->find(x.name);
+  if (sym == nullptr || is_volatile_type(sym->type)) {
+    return std::nullopt;
+  }
+  if (const auto* b = std::get_if<c99::BitInt>(&strip(sym->type))) {
+    return static_cast<int>(b->width / 8);
+  }
+  if (!is_unsigned(x, ctx.symbols)) {
+    return std::nullopt;
+  }
+  return byte_width(x, ctx.symbols);
+}
+
+// A shift count `v << c`, with `v` a byte of an unsigned type that the
+// count reads at `at`.
+struct ScaledByte {
+  ir::Var v;
+  int c = 0;
+  std::size_t at = 0;
+};
+
+std::optional<asdl::Int> constant_of(const ir::Type_val& val) {
+  const auto* c = std::get_if<ir::Constant>(&val);
+  return c != nullptr ? bit_precise::raw_value(c->const_) : std::nullopt;
+}
+
+// Returns the byte `v` and the power `c` of a shift count that is
+// `ZeroExtend(v)` times 2^c, computed at a width of at least 2 bytes,
+// where `255 << c` can't wrap for a `c` up to 7.
+std::optional<ScaledByte> scaled_byte(const ir::Type_val& count, const DefUseEnv& env,
+                                      const PassContext& ctx, int depth = 0) {
+  const auto* s = std::get_if<ir::Var>(&count);
+  if (s == nullptr || depth > 4 || !ctx.ssa_dsts->contains(s->name)) {
+    return std::nullopt;
+  }
+  const auto at = env.def_idx.find(s->name);
+  const ir::Type_instruction* def = env.def_of(*s);
+  if (def == nullptr || at == env.def_idx.end()) {
+    return std::nullopt;
+  }
+  if (byte_width(*s, ctx.symbols) == 1) {
+    if (is_unsigned(*s, ctx.symbols) != true) {
+      return std::nullopt;
+    }
+    return ScaledByte{.v = *s, .c = 0, .at = at->second};
+  }
+  if (const auto* z = std::get_if<ir::ZeroExtend>(def)) {
+    const auto* v = std::get_if<ir::Var>(&z->src);
+    if (v == nullptr || byte_width(*v, ctx.symbols) != 1 || is_unsigned(*v, ctx.symbols) != true) {
+      return std::nullopt;
+    }
+    return ScaledByte{.v = *v, .c = 0, .at = at->second};
+  }
+  if (const auto* cp = std::get_if<ir::Copy>(def)) {
+    return scaled_byte(cp->src, env, ctx, depth + 1);
+  }
+  const auto* bin = std::get_if<ir::Binary>(def);
+  if (bin == nullptr || byte_width(*s, ctx.symbols).value_or(1) < 2) {
+    return std::nullopt;
+  }
+  std::optional<asdl::Int> k;
+  const ir::Type_val* inner = &bin->src1;
+  if (ir::kind(bin->op) == BK::LeftShift) {
+    k = constant_of(bin->src2);
+  } else if (ir::kind(bin->op) == BK::Multiply) {
+    std::optional<asdl::Int> m = constant_of(bin->src2);
+    if (!m) {
+      m = constant_of(bin->src1);
+      inner = &bin->src2;
+    }
+    if (m && *m > 0 && (*m & (*m - 1)) == 0) {
+      k = bit_length(*m) - 1;
+    }
+  }
+  if (!k || *k < 0 || *k > 7) {
+    return std::nullopt;
+  }
+  std::optional<ScaledByte> got = scaled_byte(*inner, env, ctx, depth + 1);
+  if (!got || got->c + *k > 7) {
+    return std::nullopt;
+  }
+  got->c += static_cast<int>(*k);
+  return got;
+}
+
+// Rewrites a few bits of a wide integer taken at a variable shift, `(x
+// >> s) & M` or `(uint8_t)(x >> s)` (M = 0xFF), to read one byte of the
+// object x at an index. The shift count is `s = v * 2^c` with `v` a byte,
+// so s % 8 is a multiple of 2^min(c, 3) and at most 8 - 2^c for c < 3.
+// When that most plus bit_length(M) is at most 8, bits s to
+// s + bit_length(M) - 1 lie in byte s / 8 of x whatever v is, and every
+// bit lies inside x, so an arithmetic shift brings no sign bit in.
+// A count of 32 or more for a 4-byte x is undefined, so the index stays
+// inside x.
+//
+//   d = (x >> 4 * i) & 0x0F, x 4 bytes, v = i, c = 2:
+//     d.t = v << 2                 (left out for c = 0 and for c >= 3)
+//     d.r = d.t & 7                (left out for c >= 3)
+//     d.q = v >> 1                 (v << (c - 3) for c > 3, v for c = 3)
+//     d.B = IndexedLoad(x, d.q)
+//     d.s = d.B >> d.r             (left out for c >= 3)
+//     d.m = d.s & 0x0F             (left out for M = 0xFF)
+//     d = ZeroExtend(d.m)          (a Copy when d is a byte)
+//
+// A 4- or 8-byte shift by a variable count is a call of a helper that
+// shifts one bit at a time. A 2-byte one is an inline loop, which the
+// byte shift's loop would only shorten, so a 2-byte x is read this way
+// only when no bit shift is left (c >= 3). x has to be kept in memory to
+// be indexed, which tac_to_asm arranges for an automatic x
+// (`translate_indexed_load`).
+std::optional<DefUseRewrite> index_shifted_byte(const ir::Var& dst, const ir::Var& shifted,
+                                                asdl::Int mask, std::size_t at,
+                                                std::vector<std::string> also_drop,
+                                                const DefUseEnv& env, Run& run) {
+  const PassContext& ctx = run.ctx;
+  if (mask <= 0 || mask > 0xFF || !ctx.ssa_dsts->contains(shifted.name)) {
+    return std::nullopt;
+  }
+  const ir::Type_instruction* def = env.def_of(shifted);
+  const auto* shift = def ? std::get_if<ir::Binary>(def) : nullptr;
+  if (shift == nullptr || ir::kind(shift->op) != BK::RightShift ||
+      std::holds_alternative<ir::Constant>(shift->src2)) {
+    return std::nullopt;
+  }
+  const auto* x = std::get_if<ir::Var>(&shift->src1);
+  if (x == nullptr) {
+    return std::nullopt;
+  }
+  const std::optional<int> width = integer_object_width(*x, ctx);
+  const std::optional<ScaledByte> count = scaled_byte(shift->src2, env, ctx);
+  if (!width || *width < 2 || !count) {
+    return std::nullopt;
+  }
+  const int c = count->c;
+  const int max_r = c < 3 ? 8 - (1 << c) : 0;
+  if (max_r + bit_length(mask) > 8 || (*width == 2 && c < 3)) {
+    return std::nullopt;
+  }
+  const auto shift_at = env.def_idx.find(shifted.name);
+  if (shift_at == env.def_idx.end() || !var_unchanged(*x, shift_at->second, at, env, ctx) ||
+      !var_unchanged(count->v, count->at, at, env, ctx)) {
+    return std::nullopt;
+  }
+  const auto temp = [&](const std::string& suffix) {
+    ir::Var t{.name = fresh_name(ctx, dst.name + suffix)};
+    ctx.symbols->insert_or_assign(t.name, Symbol{.type = c99::UChar{}, .attrs = LocalAttr{}});
+    ctx.ssa_dsts->insert(t.name);
+    return t;
+  };
+  const auto byte_const = [](int value) {
+    return ir::Type_val{ir::Constant{.const_ = ir::ConstUChar{.value = value}}};
+  };
+  // The bit count comes first, so that the byte is read last and the
+  // shift's loop can shift it in A.
+  Instrs out;
+  std::optional<ir::Var> r;
+  if (c < 3) {
+    ir::Type_val scaled = count->v;
+    if (c != 0) {
+      const ir::Var t = temp(".t");
+      out.push_back(
+          ir::Binary{.op = ir::LeftShift{}, .src1 = count->v, .src2 = byte_const(c), .dst = t});
+      scaled = t;
+    }
+    r = temp(".r");
+    out.push_back(
+        ir::Binary{.op = ir::BitwiseAnd{}, .src1 = scaled, .src2 = byte_const(7), .dst = *r});
+  }
+  ir::Type_val index = count->v;
+  if (c != 3) {
+    const ir::Var q = temp(".q");
+    out.push_back(ir::Binary{.op = c < 3 ? ir::Type_binary_operator{ir::RightShift{}}
+                                         : ir::Type_binary_operator{ir::LeftShift{}},
+                             .src1 = count->v,
+                             .src2 = byte_const(c < 3 ? 3 - c : c - 3),
+                             .dst = q});
+    index = q;
+  }
+  const ir::Var b = temp(".B");
+  out.push_back(ir::IndexedLoad{.name = x->name, .index = index, .dst = b});
+  ir::Type_val src = b;
+  if (r) {
+    const ir::Var s = temp(".s");
+    out.push_back(ir::Binary{.op = ir::RightShift{}, .src1 = src, .src2 = *r, .dst = s});
+    src = s;
+  }
+  if (mask != 0xFF) {
+    const ir::Var m = temp(".m");
+    out.push_back(ir::Binary{.op = ir::BitwiseAnd{},
+                             .src1 = src,
+                             .src2 = byte_const(static_cast<int>(mask)),
+                             .dst = m});
+    src = m;
+  }
+  if (byte_width(dst, ctx.symbols) == 1) {
+    out.push_back(ir::Copy{.src = src, .dst = dst});
+  } else {
+    out.push_back(ir::ZeroExtend{.src = src, .dst = dst});
+  }
+  DefUseRewrite rw;
+  rw.is_rewrite = true;
+  rw.is_list = true;
+  rw.replacement = std::move(out);
+  rw.drop_defs = std::move(also_drop);
+  if (count_of(run.counts, shifted.name) == 1) {
+    rw.drop_defs.push_back(shifted.name);
+  }
+  count_new_uses(run.counts, rw.replacement);
+  return rw;
+}
+
+// `index_shifted_byte` at `d = t & M`, where `t` is either the shift
+// itself or a byte truncated from it that nothing else reads.
+std::optional<DefUseRewrite> index_masked_shift(const ir::Binary& bin, std::size_t at,
+                                                const DefUseEnv& env, Run& run) {
+  const PassContext& ctx = run.ctx;
+  if (ir::kind(bin.op) != BK::BitwiseAnd || ctx.ssa_dsts == nullptr || ctx.symbols == nullptr) {
+    return std::nullopt;
+  }
+  const auto* dst = std::get_if<ir::Var>(&bin.dst);
+  const auto* src = std::get_if<ir::Var>(&bin.src1);
+  const std::optional<asdl::Int> mask = constant_of(bin.src2);
+  if (dst == nullptr || src == nullptr || !mask || !ctx.ssa_dsts->contains(src->name)) {
+    return std::nullopt;
+  }
+  const ir::Type_instruction* def = env.def_of(*src);
+  if (const auto* t = def ? std::get_if<ir::Truncate>(def) : nullptr) {
+    const auto* wide = std::get_if<ir::Var>(&t->src);
+    if (wide == nullptr || byte_width(*src, ctx.symbols) != 1 ||
+        count_of(run.counts, src->name) != 1) {
+      return std::nullopt;
+    }
+    return index_shifted_byte(*dst, *wide, *mask, at, {src->name}, env, run);
+  }
+  return index_shifted_byte(*dst, *src, *mask, at, {}, env, run);
+}
+
 std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const DefUseEnv& env,
                                      Run& run) {
   const std::size_t trunc_idx = run.at++;
   const PassContext& ctx = run.ctx;
   if (const auto* bin = std::get_if<ir::Binary>(&instr)) {
-    return narrow_masked_shift(*bin, trunc_idx, env, run);
+    if (auto r = narrow_masked_shift(*bin, trunc_idx, env, run)) {
+      return r;
+    }
+    return index_masked_shift(*bin, trunc_idx, env, run);
   }
   const auto* trunc = std::get_if<ir::Truncate>(&instr);
   if (trunc == nullptr) {
@@ -558,6 +801,11 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
   const auto* bin = def ? std::get_if<ir::Binary>(def) : nullptr;
   if (bin == nullptr) {
     return std::nullopt;
+  }
+  if (byte_width(*dst, ctx.symbols) == 1) {
+    if (auto r = index_shifted_byte(*dst, *trunc_src, 0xFF, trunc_idx, {}, env, run)) {
+      return r;
+    }
   }
   if (is_compare_op(bin->op)) {
     return narrow_compare(*bin, *trunc_src, *dst, trunc_idx, env, run);

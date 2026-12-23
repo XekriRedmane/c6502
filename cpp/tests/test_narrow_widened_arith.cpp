@@ -93,6 +93,53 @@ int main(void) { coins(); return out[0] + out[1]; }
   CHECK_FALSE(suite::contains(body, "   LSR\n   AND"));
 }
 
+TEST_CASE("narrow_widened_arith: a nibble of a 32-bit value at a variable shift reads one byte") {
+  // `bcd` is a zp_abi parameter, read at `bcd,Y` with Y = i >> 1, and
+  // the odd digits are shifted right by four in a loop of `LSR`s.
+  const std::string src = R"(#include <stdint.h>
+void print_digit(uint8_t d);
+void print_digits(uint32_t bcd, uint8_t ndigits)
+{
+    for (uint8_t i = ndigits; i-- != 0;)
+        print_digit((bcd >> (4 * i)) & 0x0F);
+}
+volatile uint32_t vbcd;
+void print_volatile(uint8_t i) { print_digit((vbcd >> (4 * i)) & 0x0F); }
+uint8_t bit16(uint16_t x, uint8_t i) { return (x >> i) & 1; }
+uint8_t byte16(uint16_t x, uint8_t i) { return (uint8_t)(x >> (8 * i)); }
+)";
+  const std::string text = suite::codegen(src, true);
+  const auto body = [&](const std::string& from, const std::string& to) {
+    const std::size_t start = text.find(from);
+    const std::size_t end = text.find(to, start);
+    REQUIRE(start != std::string::npos);
+    REQUIRE(end != std::string::npos);
+    return text.substr(start, end - start);
+  };
+  const std::string digits = body("\nprint_digits:", "\nprint_volatile:");
+  INFO(digits);
+  CHECK_FALSE(suite::contains(digits, "lsr32"));
+  CHECK(suite::contains(digits, "   LDA   __zpabi_print_digits__bcd_0,Y\n"));
+  // A volatile source is read whole into a temporary, each byte once,
+  // and the temporary is indexed.
+  const std::string vol = body("\nprint_volatile:", "\nbit16:");
+  INFO(vol);
+  CHECK(suite::count(vol, "   LDA   vbcd\n") == 1);
+  CHECK(suite::count(vol, "   LDA   vbcd+1\n") == 1);
+  CHECK(suite::count(vol, "   LDA   vbcd+2\n") == 1);
+  CHECK(suite::count(vol, "   LDA   vbcd+3\n") == 1);
+  CHECK_FALSE(suite::contains(vol, "vbcd,"));
+  // A 16-bit shift is a loop already, and a bit of it isn't indexed.
+  const std::string bit = body("\nbit16:", "\nbyte16:");
+  INFO(bit);
+  CHECK(suite::contains(bit, "ROR"));
+  CHECK_FALSE(suite::contains(bit, ",Y"));
+  // A whole byte of it is.
+  const std::string byte = body("\nbyte16:", "\n\n");
+  INFO(byte);
+  CHECK_FALSE(suite::contains(byte, "ROR"));
+}
+
 // narrow_byte_range makes a compare of `v5 & 127` a byte compare through
 // truncates named `%4.1.lo0` and `%4.1.lo1`. The narrowing of a
 // truncate of `%4.1` would name its own truncate `%4.1.lo1` as well,

@@ -55,7 +55,8 @@ constexpr const char* kUsage =
     "       c6502cpp fuzz tac-passes PATH...\n"
     "GENERATOR is exprs, calls, stmts, loops, mixed, aggregates, or yarpgen. The\n"
     "mixed seeds from 1000000000 on also read a few bits of a wide value at a\n"
-    "variable shift.\n";
+    "variable shift, and those from 2000000000 on also sum bit fields of a\n"
+    "byte.\n";
 
 enum class Generator { kExprs, kCalls, kStmts, kLoops, kMixed, kAggregates, kYarpgen };
 

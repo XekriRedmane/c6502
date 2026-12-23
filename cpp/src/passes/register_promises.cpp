@@ -555,11 +555,10 @@ class PromiseCheck {
   // a promising function, its restore included, into a function of its
   // own.
   //
-  // A branch whose flags are known never falls through, as when
-  // `short_jumps` makes a `BCC` of a `JMP` where C is clear. Following
-  // that way brought the stack of the code before the branch into the
-  // code after it, which a run never does, and a meet there lost the
-  // saved registers (`fuzz.loops` seed 242785).
+  // A branch that the known flags always take isn't followed past
+  // itself, as when `short_jumps` makes a `BCC` of a `JMP` where C is
+  // clear. The code after it can expect a different depth of the stack,
+  // and a meet of the two depths would lose the saved registers.
   void walk(const ir::Function& fn, const State& entry, const NameSet& promised,
             const std::string& owner, int depth) {
     const Instructions& instrs = fn.instructions;

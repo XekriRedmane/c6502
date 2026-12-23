@@ -618,9 +618,9 @@ struct Simulator::Frame {
   // While a callee runs, the destination of the call's result.
   const std::optional<ir::Type_val>* call_dst = nullptr;
   // The memory's `next_addr()` before the frame's first allocation. The
-  // frame's memory is released at its return. A pointer holds only 16
-  // bits, and without the release, enough calls took the addresses past
-  // 0xFFFF, where a pointer to a local wrapped onto the statics.
+  // frame's memory is released at its return, since a pointer holds only
+  // 16 bits and would wrap onto the statics once the calls of a run had
+  // taken the addresses past 0xFFFF.
   std::int64_t memory_mark = 0;
 };
 

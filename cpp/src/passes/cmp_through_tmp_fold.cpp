@@ -180,12 +180,12 @@ bool matches_pattern(const ir::Type_instruction& a, const ir::Type_instruction& 
   const auto* lda = as<ir::Mov>(a);
   const auto* sta = as<ir::Mov>(b);
   const auto* ldo = as<ir::Mov>(c);
-  // A volatile load of a byte of the compiler's own, a volatile local,
-  // stays a `Mov`, the one instruction whose volatile bit the passes
-  // after this one read. Folded into a compare, the read came out as
-  // the value stored before it, which known_state follows for such a
-  // byte (`compiler_owned`), and `x != x` as a constant 0. A device's
-  // register can fold, since no pass follows what it holds.
+  // A volatile load of a volatile local (`compiler_owned`) stays a
+  // `Mov`, which carries the volatile bit. The folded compare has none,
+  // and known_state would take its operand for the value stored last,
+  // which makes `x != x` a constant 0. A volatile load of any other byte
+  // folds and loses the bit too, so dead_a_arith drops that read when
+  // nothing uses the result.
   if (!(lda != nullptr && (!lda->is_volatile || !compiler_owned(lda->src)) &&
         (!lda->is_volatile || (ldo != nullptr && !ldo->is_volatile)) &&
         is_reg_a(lda->dst) && sta != nullptr && !sta->is_volatile && is_reg_a(sta->src) &&

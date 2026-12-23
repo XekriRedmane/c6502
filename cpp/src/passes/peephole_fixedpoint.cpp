@@ -25,14 +25,14 @@
 //
 // The cap
 //
-// The peepholes delete or fuse instructions and never grow a program,
-// so the number of sweeps that shorten it is bounded by the number of
-// instructions that can go. A dead chain of shifts over the bytes of a
-// wide value can lose one instruction a sweep, which took seed 227093 of
-// `fuzz mixed` past 16 sweeps, so those sweeps don't count toward the
-// cap. The cap of 16 sweeps that change the program and leave it no
-// shorter exists to surface a bug, such as two passes that undo each
-// other's rewrites, and is never reached by a sound sweep on the corpus.
+// The fixed point stops with an error after 16 sweeps that change the
+// program and leave it no shorter, which happens when two passes undo
+// each other's rewrites, and never on the corpus. A sweep that shortens
+// the program doesn't count, since a dead chain of shifts over the bytes
+// of a wide value can lose one instruction a sweep for more than 16
+// sweeps (seed 227093 of `fuzz mixed`). The loop still ends, because a
+// program can only be shortened as often as it has instructions, and a
+// cycle of rewrites has to lengthen it again.
 //
 // The IR checks
 //

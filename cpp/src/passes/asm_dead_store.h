@@ -16,7 +16,7 @@ namespace c6502::passes::asm_dead_store {
 // names whose address the function takes. A `Compare` with a label's
 // half puts no address in a register or in memory, so it doesn't count.
 // Every byte of a parameter counts when one does, or when an operand
-// names the parameter's first byte with an offset or an index
+// names one of the parameter's bytes with an offset or an index
 // (`whole_objects` in asm_aliasing.h).
 NameSet collect_address_taken_names(Instrs instrs);
 

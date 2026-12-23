@@ -110,9 +110,8 @@ FunctionNames function_names(Instrs instrs);
 
 // Adds to `objects` the object (`slot_object`) of each parameter slot
 // that `ins` names with an offset or an index. Such an operand names
-// the first byte's symbol and reaches the bytes after it, which have
-// symbols of their own, so a pass that follows those bytes by name
-// can't see the access.
+// one byte's symbol and reaches bytes that have symbols of their own, so
+// a pass that follows those bytes by name can't see the access.
 void note_slots_reached_by_offset(const asm_ast::Type_instruction& ins, NameSet& objects);
 
 // Returns `taken` with each name of `names` added whose object

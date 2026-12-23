@@ -11,8 +11,8 @@
 
 namespace c6502::passes {
 
-// The most sweeps that change the program without making it shorter
-// that the fixed point runs before it reports that it didn't converge.
+// The number of sweeps that change the program and leave it no shorter
+// at which the fixed point reports that it didn't converge.
 inline constexpr int kPeepholeFixedpointCap = 16;
 
 // One pass of the sweep, under its name in the sweep, with its

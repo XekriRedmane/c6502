@@ -20,10 +20,11 @@
 // first parameter, may take a parameter's or a local's address into a
 // pointer `q` that reads and writes it in pieces, may have a volatile
 // local, may leave a loop by `goto`, and may be
-// `[[c6502::preserves_x]]`, `preserves_y`, or both. Each global is in
-// zero page in one seed in three, and a volatile global is added in half
-// of the seeds. `main` calls each function twice and folds each result
-// and every global into a checksum with `mix()`.
+// `[[c6502::preserves_x]]`, `preserves_y`, or both. Each global that
+// isn't an array is in zero page with a chance of one in three, and a
+// volatile global is added in half of the seeds. `main` calls each
+// function twice and folds each result and every global into a checksum
+// with `mix()`.
 //
 // A program of call chains has three to seven functions of one to six
 // byte, word, long, and signed byte parameters, which assign to their

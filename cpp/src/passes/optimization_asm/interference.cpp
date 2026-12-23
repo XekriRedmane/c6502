@@ -222,10 +222,8 @@ InterferenceGraph build_interference(const ir::Function& fn, const Liveness& liv
   }
   // A volatile local keeps its bytes to itself, even where it is dead.
   // known_state takes a byte that a non-volatile access names to belong
-  // to no volatile object, and with a temporary in the byte of a
-  // volatile local after its last read, it carried the value stored
-  // before a volatile read past the read (`x + x` came out twice the
-  // stored value whatever the reads gave). A `Mov`'s volatile bit
+  // to no volatile object. A temporary in the byte would therefore make
+  // it carry a stored value past a volatile read. A `Mov`'s volatile bit
   // doesn't say which operand is volatile, so a volatile local is taken
   // to be a pseudo that a volatile `Mov` reads and that only volatile
   // `Mov`s name. The temporary that a volatile load writes is read by

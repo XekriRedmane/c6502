@@ -98,7 +98,7 @@ Phi names as predecessors.
 #include <utility>
 #include <vector>
 
-#include "passes/recursion_saves.h"
+#include "passes/optimization/var_visit.h"
 
 namespace c6502::passes {
 
@@ -305,7 +305,7 @@ struct Analysis {
 
   explicit Analysis(const Instrs& in) : instrs(in), uses(count_uses(in)) {
     for (std::size_t k = 0; k < in.size(); ++k) {
-      for (const std::string_view d : recursion_saves::defs_in(in[k])) {
+      for (const std::string_view d : defs_in(in[k])) {
         defs[std::string(d)].push_back(k);
       }
     }

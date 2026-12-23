@@ -9,7 +9,6 @@
 #include "helper_checks.h"
 #include "passes/optimization/cfg.h"
 #include "passes/optimization/var_visit.h"
-#include "passes/recursion_saves.h"
 #include "passes/replace_pseudoregisters.h"
 #include "passes/slot_sharing.h"
 #include "passes/zp_slot_naming.h"
@@ -105,7 +104,7 @@ Values cfg_values(const std::vector<const tac::Function*>& fns,
   };
   std::vector<std::string> defs;
   for (const auto* i : instrs) {
-    defs.push_back(join(recursion_saves::defs_in(*i), str));
+    defs.push_back(join(passes::defs_in(*i), str));
   }
   return {
       {"tac_cfg", per_fn(graph)},

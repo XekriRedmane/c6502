@@ -17,7 +17,6 @@
 #include "passes/optimization/cfg.h"
 #include "passes/optimization/var_visit.h"
 #include "passes/optimization_asm/all_operands.h"
-#include "passes/recursion_saves.h"
 #include "rtlib/helpers.h"
 
 namespace c6502::passes::ir_check {
@@ -331,7 +330,7 @@ std::vector<std::string> tac_problems(const tac::Function& fn, const SymbolTable
   defs.reserve(instrs.size());
   for (const auto& instr : instrs) {
     uses.push_back(passes::uses_in(instr));
-    defs.push_back(recursion_saves::defs_in(instr));
+    defs.push_back(defs_in(instr));
   }
   if (symbols != nullptr) {
     std::set<std::string_view> names;

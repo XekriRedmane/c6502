@@ -1,13 +1,19 @@
 #include "fuzz/runner.h"
 
 #include <algorithm>
+#include <atomic>
 #include <cctype>
+#include <chrono>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <iterator>
 #include <stdexcept>
+#include <string_view>
 #include <utility>
 #include <vector>
 
+#include "compile_command.h"
 #include "diagnostics.h"
 #include "errors.h"
 #include "passes/ir_check.h"
@@ -97,7 +103,94 @@ Result Runner::run_tac(const std::string& src) const {
   return s16(static_cast<std::int64_t>(*o.value & 0xFFFF));
 }
 
+std::vector<std::string> units_of(const std::string& src) {
+  std::vector<std::size_t> starts;
+  for (std::size_t at = 0; at < src.size();) {
+    const std::size_t nl = src.find('\n', at);
+    const std::size_t end = nl == std::string::npos ? src.size() : nl;
+    std::string_view line(src.data() + at, end - at);
+    if (!line.empty() && line.back() == '\r') line.remove_suffix(1);
+    if (line == kUnitMarker) starts.push_back(at);
+    at = end + 1;
+  }
+  if (starts.size() < 2) return {src};
+  std::vector<std::string> out;
+  for (std::size_t k = 0; k < starts.size(); ++k) {
+    const std::size_t end = k + 1 < starts.size() ? starts[k + 1] : src.size();
+    out.push_back(src.substr(starts[k], end - starts[k]));
+  }
+  return out;
+}
+
+Result Runner::run_linked(const std::vector<std::string>& units, bool optimize) const {
+  namespace fs = std::filesystem;
+  static std::atomic<unsigned> counter{0};
+  const fs::path dir =
+      fs::temp_directory_path() /
+      ("c6502-units-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()) +
+       "-" + std::to_string(counter++));
+  fs::create_directories(dir);
+  struct Remove {
+    fs::path dir;
+    ~Remove() {
+      std::error_code ec;
+      fs::remove_all(dir, ec);
+    }
+  } remove{dir};
+  compile_command::Options options;
+  options.include_dir = include_dir_;
+  options.check_ir = true;
+  // Returns the outcome's error as a result of the class `type`, or none
+  // when it succeeded. The message starts after the `PATH: error: ` that
+  // the command puts first, so that the part a result keeps holds the
+  // error itself, such as the `local_bytes` of a frame over the limit.
+  const auto failed = [](const compile_command::Outcome& o,
+                         const std::string& type) -> std::optional<Result> {
+    if (o.raised) return error_result(o.raised->type, o.raised->message);
+    if (o.status == 0) return std::nullopt;
+    std::string message = o.err();
+    constexpr std::string_view kError = "error: ";
+    if (const std::size_t at = message.find(kError); at != std::string::npos) {
+      message.erase(0, at + kError.size());
+    }
+    return error_result(type, message);
+  };
+  std::vector<std::string> link_argv{"c6502"};
+  for (std::size_t k = 0; k < units.size(); ++k) {
+    const std::string c = compile_command::path_text(dir / ("u" + std::to_string(k) + ".c"));
+    const std::string o = compile_command::path_text(dir / ("u" + std::to_string(k) + ".o"));
+    if (compile_command::write_bytes(c, units[k]) != 0) return std::string("ERR can't write " + c);
+    std::vector<std::string> argv{"c6502", "-c"};
+    if (optimize) argv.push_back("-O");
+    argv.insert(argv.end(), {c, "-o", o});
+    if (const auto e = failed(compile_command::run(argv, options), "CompileError")) return *e;
+    link_argv.push_back(o);
+  }
+  const std::string exe = compile_command::path_text(dir / "a.out");
+  link_argv.insert(link_argv.end(), {"-o", exe});
+  for (std::string& d : sim::defsym_args()) link_argv.push_back(std::move(d));
+  if (const auto e = failed(compile_command::run(link_argv, options), "LinkError")) return *e;
+  sim::SimResult result;
+  try {
+    std::ifstream in(compile_command::utf8_path(exe), std::ios::binary);
+    const std::string bytes((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    sim::Simulation s = sim::build_linked_sim(bytes);
+    result = s.run(kMaxCycles, sim::AtLimit::kReturn);
+  } catch (const sim::HookError& e) {
+    return error_result(e.python_type(), e.what());
+  } catch (const sim::CpuError& e) {
+    return error_result("CpuError", e.what());
+  } catch (const std::exception& e) {
+    return error_result("std::exception", e.what());
+  }
+  if (result.timed_out) return std::string("TIMEOUT");
+  return result.return_int_signed();
+}
+
 Result Runner::run_asm(const std::string& src, bool optimize) const {
+  if (const std::vector<std::string> units = units_of(src); units.size() > 1) {
+    return run_linked(units, optimize);
+  }
   sim::SourceOptions options;
   options.include_dir = include_dir_;
   options.optimize = optimize;

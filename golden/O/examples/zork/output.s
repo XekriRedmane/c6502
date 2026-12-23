@@ -355,10 +355,8 @@ dump_buffer_with_more:
    SUBROUTINE
 
    INC   CURR_LINE
-   LDA   WNDBTM
-   STA   __local_dump_buffer_with_more__0
    LDA   CURR_LINE
-   CMP   __local_dump_buffer_with_more__0
+   CMP   WNDBTM
    BCC   .if_end@11
    LDA   #$3F
    STA   INVFLG
@@ -384,10 +382,8 @@ dump_buffer_with_more:
    LDA   BUFF_END
    PHA
    JSR   dump_buffer_line
-   LDA   WNDWDTH
-   STA   __local_dump_buffer_with_more__0
    PLA
-   CMP   __local_dump_buffer_with_more__0
+   CMP   WNDWDTH
    BEQ   .if_end@12
    LDA   #$8D
    JSR   COUT1

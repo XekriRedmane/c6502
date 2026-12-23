@@ -366,10 +366,8 @@ f1:
    STA   e2+1
 .if_else@8:
    LDA   __local_f1__vv
-   STA   __local_f1__1
-   LDA   vg
    CLC
-   ADC   __local_f1__1
+   ADC   vg
    TAY
    LDA   __local_f1__vv
    JSR   f0@run0

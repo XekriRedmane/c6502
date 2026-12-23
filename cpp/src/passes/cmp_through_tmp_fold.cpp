@@ -1,14 +1,19 @@
 #include "passes/cmp_through_tmp_fold.h"
 
+#include <cstddef>
+#include <optional>
 #include <set>
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
+#include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
+#include "passes/known_state.h"
 #include "passes/slot_prefix.h"
 
 namespace c6502::passes {
@@ -173,33 +178,76 @@ bool alu_src_eligible(const ir::Type_operand& src) {
              ir::IndirectZpY>(src);
 }
 
-bool matches_pattern(const ir::Type_instruction& a, const ir::Type_instruction& b,
-                     const ir::Type_instruction& c, const ir::Type_instruction& d) {
+// Which loads a run folds. The sweep folds the plain loads, and the late
+// run folds the volatile ones (`apply_late_volatile_fold`).
+enum class Loads { kPlain, kVolatile };
+
+// Which load of `LDA src; STA tmp; LDA other; OP tmp` a fold takes into
+// `OP`. `kSrc` gives `LDA other; OP src`. `kOther`, for an `OP` whose
+// operands commute, gives `LDA src; OP other`, which reads the two in
+// the order the code did.
+enum class Fold { kSrc, kOther };
+
+// Returns whether `ins` loads A without reading memory that a volatile
+// load could be moved past: a `PLA`, or a `TXA` or `TYA` when the load
+// of `src` doesn't set Y up (`sets_up_y`) first.
+bool register_load_of_a(const ir::Type_instruction& ins, const ir::Type_instruction& lda) {
+  if (const auto* pop = as<ir::Pop>(ins)) {
+    return is_reg_a(pop->dst);
+  }
+  const auto* m = as<ir::Mov>(ins);
+  const auto* r = m != nullptr ? as<ir::Reg>(m->src) : nullptr;
+  return r != nullptr && is_reg_a(m->dst) &&
+         (isa<ir::X>(r->reg) || (isa<ir::Y>(r->reg) && !sets_up_y(lda)));
+}
+
+// Returns whether a volatile load of `op` may fold, which a byte the
+// compiler owns (`compiler_owned`), such as a volatile local, may not,
+// since known_state takes a compare's operand there for the value stored
+// last, which makes `x != x` a constant 0.
+bool volatile_foldable(const ir::Mov& load) {
+  return load.is_volatile && !compiler_owned(load.src);
+}
+
+std::optional<Fold> matches_pattern(const ir::Type_instruction& a, const ir::Type_instruction& b,
+                                    const ir::Type_instruction& c, const ir::Type_instruction& d,
+                                    Loads loads, const AsmContext& ctx) {
   const ir::Type_operand* tmp_cmp = tmp_read(d);
   const auto* lda = as<ir::Mov>(a);
   const auto* sta = as<ir::Mov>(b);
   const auto* ldo = as<ir::Mov>(c);
   // A volatile load stays a `Mov`, the one instruction that carries a
-  // volatile bit. The folded compare or operation has none, so
-  // dead_a_arith dropped the read when nothing used its result (`g = v +
-  // (3 ^ v); g = 1;` read `v` once), and known_state took a volatile
-  // local's read for the value stored last, which made `x != x` a
-  // constant 0.
-  if (!(lda != nullptr && !lda->is_volatile && is_reg_a(lda->dst) && sta != nullptr &&
-        !sta->is_volatile && is_reg_a(sta->src) &&
-        is_stable_mem(sta->dst) && ldo != nullptr && !ldo->is_volatile && is_reg_a(ldo->dst) &&
-        tmp_cmp != nullptr && is_stable_mem(*tmp_cmp))) {
-    return false;
+  // volatile bit, until the late run. The folded compare or operation
+  // has none, so in the sweep dead_a_arith dropped the read when nothing
+  // used its result (`g = v + (3 ^ v); g = 1;` read `v` once).
+  if (!(lda != nullptr && is_reg_a(lda->dst) && sta != nullptr && !sta->is_volatile &&
+        is_reg_a(sta->src) && is_stable_mem(sta->dst) && tmp_cmp != nullptr &&
+        is_stable_mem(*tmp_cmp) && operands_equal(sta->dst, *tmp_cmp))) {
+    return std::nullopt;
   }
+  if (loads == Loads::kVolatile && ldo != nullptr && is_reg_a(ldo->dst) &&
+      volatile_foldable(*ldo) && isa<ir::Add, ir::And, ir::Or, ir::Xor>(d)) {
+    // The store to `tmp` goes, and `other` was read after it.
+    if (alu_src_eligible(ldo->src) && !writes_memory(b, ldo->src, ctx) &&
+        !moves_address(b, ldo->src, ctx)) {
+      return Fold::kOther;
+    }
+    return std::nullopt;
+  }
+  const bool wanted =
+      loads == Loads::kVolatile ? volatile_foldable(*lda) : !lda->is_volatile;
   const ir::Type_operand& src = lda->src;
-  const ir::Type_operand& other = ldo->src;
-  if (!operands_equal(sta->dst, *tmp_cmp) || !src_eligible(src)) {
-    return false;
+  if (!wanted || !src_eligible(src) || (!isa<ir::Compare>(d) && !alu_src_eligible(src))) {
+    return std::nullopt;
   }
-  if (!isa<ir::Compare>(d) && !alu_src_eligible(src)) {
-    return false;
+  if (ldo != nullptr && !ldo->is_volatile && is_reg_a(ldo->dst) &&
+      other_alias_safe(ldo->src, sta->dst, src)) {
+    return Fold::kSrc;
   }
-  return other_alias_safe(other, sta->dst, src);
+  if (loads == Loads::kVolatile && register_load_of_a(c, a)) {
+    return Fold::kSrc;
+  }
+  return std::nullopt;
 }
 
 std::set<std::string> own_private_slots(const ir::Function& fn) {
@@ -228,14 +276,36 @@ std::set<std::string> own_private_slots(const ir::Function& fn) {
 struct Candidate {
   std::size_t start;
   std::size_t op;
+  Fold fold;
 };
 
+// Returns where `TAX` (`TAY` for `r` Y) stands in `out` when only stores
+// of A that don't read `r` follow it, or none. Such a copy and the `TXA`
+// after the stores leave A as it was.
+std::optional<std::size_t> copy_before_stores(const std::vector<ir::Type_instruction>& out,
+                                              const ir::Type_reg& r) {
+  const Locs reg = loc_of(r);
+  for (std::size_t k = out.size(); k-- > 0;) {
+    const auto* m = as<ir::Mov>(out[k]);
+    if (m == nullptr || !is_reg_a(m->src)) {
+      return std::nullopt;
+    }
+    if (const auto* dst = as<ir::Reg>(m->dst)) {
+      return dst->reg == r ? std::optional<std::size_t>(k) : std::nullopt;
+    }
+    if ((effects(out[k]).reads & reg) != 0) {
+      return std::nullopt;
+    }
+  }
+  return std::nullopt;
+}
+
 void rewrite_function(ir::Function& fn, const AsmContext& ctx,
-                      const SymbolAddrs* zp_slot_symbols) {
+                      const SymbolAddrs* zp_slot_symbols, Loads loads) {
   const Instrs instrs = fn.instructions;
   const std::size_t n = instrs.size();
   auto src_of = [&](const Candidate& c) -> const ir::Type_operand& {
-    return std::get<ir::Mov>(instrs[c.start]).src;
+    return std::get<ir::Mov>(instrs[c.fold == Fold::kSrc ? c.start : c.start + 2]).src;
   };
   auto tmp_of = [&](const Candidate& c) -> const ir::Type_operand& {
     return std::get<ir::Mov>(instrs[c.start + 1]).dst;
@@ -248,8 +318,9 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx,
         !isa<ir::Compare>(instrs[j + 1])) {
       ++j;
     }
-    if (matches_pattern(instrs[i], instrs[i + 1], instrs[i + 2], instrs[j])) {
-      candidates.push_back({i, j});
+    if (const std::optional<Fold> fold =
+            matches_pattern(instrs[i], instrs[i + 1], instrs[i + 2], instrs[j], loads, ctx)) {
+      candidates.push_back({i, j, *fold});
     }
   }
   if (candidates.empty()) {
@@ -312,9 +383,22 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx,
   std::size_t i = 0;
   while (i < n) {
     if (const Candidate* c = by_start[i]) {
-      out.push_back(ir::Mov{.src = std::get<ir::Mov>(instrs[i + 2]).src,
-                            .dst = ir::Reg{.reg = ir::A{}},
-                            .is_volatile = false});
+      const ir::Type_instruction& load = instrs[c->fold == Fold::kSrc ? i + 2 : i];
+      // `TAX; STA m...; LDA src; STA tmp; TXA; OP tmp` keeps A from the
+      // copy, so with X dead after `OP` the copy and the `TXA` go too.
+      const auto* back = as<ir::Mov>(load);
+      const auto* r = back != nullptr ? as<ir::Reg>(back->src) : nullptr;
+      std::optional<std::size_t> copy;
+      if (r != nullptr && !is_reg_a(back->src) &&
+          (isa<ir::X>(r->reg) ? x_dead_at(instrs, labels, c->op + 1)
+                              : y_dead_at(instrs, labels, c->op + 1))) {
+        copy = copy_before_stores(out, r->reg);
+      }
+      if (copy) {
+        out.erase(out.begin() + static_cast<std::ptrdiff_t>(*copy));
+      } else {
+        out.push_back(load);
+      }
       for (std::size_t k = i + 3; k < c->op; ++k) {
         out.push_back(instrs[k]);
       }
@@ -334,7 +418,17 @@ asm_ast::Program apply_cmp_through_tmp_fold(asm_ast::Program prog, const AsmCont
                                             const SymbolAddrs* zp_slot_symbols) {
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn, ctx, zp_slot_symbols);
+      rewrite_function(*fn, ctx, zp_slot_symbols, Loads::kPlain);
+    }
+  }
+  return prog;
+}
+
+asm_ast::Program apply_late_volatile_fold(asm_ast::Program prog, const AsmContext& ctx,
+                                          const SymbolAddrs* zp_slot_symbols) {
+  for (auto& tl : prog.top_level) {
+    if (auto* fn = as<ir::Function>(tl)) {
+      rewrite_function(*fn, ctx, zp_slot_symbols, Loads::kVolatile);
     }
   }
   return prog;

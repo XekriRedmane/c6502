@@ -30,6 +30,74 @@ const std::string kRet = "Return(false false false false) ";
 
 }  // namespace
 
+TEST_CASE("late_volatile_fold folds only a volatile load of a byte the program owns") {
+  const auto late = [](const std::string& instrs) {
+    return instructions(c6502::passes::apply_late_volatile_fold(program(instrs),
+                                                                c6502::passes::AsmContext{}));
+  };
+  const auto lda_v = [](const std::string& src) { return "Mov(" + src + " Reg(A) true) "; };
+  SUBCASE("a volatile device byte") {
+    // `++CURR_LINE >= WNDBTM`, with the Monitor's volatile WNDBTM. The
+    // `CMP WNDBTM` reads the byte once, as the load did.
+    const std::string tmp = data("tmp");
+    CHECK(late(lda_v(data("WNDBTM")) + sta(tmp) + lda(data("line")) + cmp(tmp)) ==
+          expect(lda(data("line")) + cmp(data("WNDBTM"))));
+  }
+  SUBCASE("a plain load is left to the sweep") {
+    const std::string text = lda(kS) + sta(kT) + lda(kO) + cmp(kT);
+    CHECK(late(text) == expect(text));
+  }
+  SUBCASE("a volatile local") {
+    // known_state would take the compare's operand for the value stored
+    // last.
+    const std::string text =
+        lda_v(data("__local_f__v")) + sta(kT) + lda(kO) + cmp(kT);
+    CHECK(late(text) == expect(text));
+  }
+  SUBCASE("two volatile loads into a compare") {
+    // Folding would read the second volatile byte first.
+    const std::string text = lda_v(data("WNDBTM")) + sta(kT) + lda_v(data("KBD")) + cmp(kT);
+    CHECK(late(text) == expect(text));
+  }
+  SUBCASE("two volatile loads into an operation whose operands commute") {
+    // `PADDL[0] | PADDL[1]` in Lode Runner's read_paddles: the second
+    // load folds, so the reads keep their order.
+    const std::string lo = data("PADDL");
+    const std::string hi = data("PADDL", 1);
+    CHECK(late(lda_v(lo) + sta(kT) + lda_v(hi) + "Or(" + kT + " Reg(A)) ") ==
+          expect(lda_v(lo) + "Or(" + hi + " Reg(A)) "));
+    // A subtract's operands don't commute.
+    const std::string sub = lda_v(lo) + sta(kT) + lda_v(hi) + "SetCarry Sub(" + kT + " Reg(A)) ";
+    CHECK(late(sub) == expect(sub));
+  }
+  SUBCASE("a store into the pointer of the second load") {
+    // The second load read through the pointer that the store changed.
+    const std::string ptr = "ZP(128 0)";
+    const std::string text = lda_v(data("PADDL")) + sta(ptr) + lda_v("IndirectZpY(128)") +
+                             "Or(" + ptr + " Reg(A)) ";
+    CHECK(late(text) == expect(text));
+  }
+  SUBCASE("a pull of A as the other load") {
+    // `PLA; CMP WNDWDTH` in Zork's dump_buffer_with_more.
+    const std::string tmp = data("tmp");
+    CHECK(late(lda_v(data("WNDWDTH")) + sta(tmp) + "Pop(Reg(A)) " + cmp(tmp)) ==
+          expect("Pop(Reg(A)) " + cmp(data("WNDWDTH"))));
+  }
+  SUBCASE("a copy of A in X as the other load") {
+    // `TAX; STA o; LDA v; STA tmp; TXA; CMP tmp` keeps A from the copy, so
+    // with X dead after the compare the copy goes with the `TXA`.
+    const std::string tax = "Mov(Reg(A) Reg(X) false) ";
+    const std::string txa = "Mov(Reg(X) Reg(A) false) ";
+    // A byte of the function's own, dead at its return.
+    const std::string tmp = data("__local_f__0");
+    const std::string head = tax + sta(kO) + lda_v(data("WNDBTM")) + sta(tmp) + txa + cmp(tmp);
+    CHECK(late(head + kRet) == expect(sta(kO) + cmp(data("WNDBTM")) + kRet));
+    // X is live at a return that gives it back.
+    const std::string ret_x = "Return(false true false false) ";
+    CHECK(late(head + ret_x) == expect(tax + sta(kO) + txa + cmp(data("WNDBTM")) + ret_x));
+  }
+}
+
 TEST_CASE("cmp_through_tmp_fold folds a compare through a temporary") {
   SUBCASE("an element indexed by X") {
     // The beam_target_tick shape: LDA floor_y_table,X; STA tmp; LDA

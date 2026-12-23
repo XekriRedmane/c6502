@@ -477,9 +477,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `put_status_lives`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=clear_hgr2=0x9000", "--defsym=draw_sprite_page1=0x9002", "--defsym=draw_sprite_page2=0x9004", "--defsym=hi_score_screen=0x9006", "--defsym=put_status_lives=0x9008", "-o", "prog_t"]
 status 0
-file prog_t sha256 527a2869c39f4eed564132e2adb77e73b8c49eca879dff5247428bee0e0f482e 19232
+file prog_t sha256 91be12848131d74d4c58601b8089a96bcd0d1ff26564c8780f42e734b2b25c0b 19076
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 e4b183340f8f522e0cc61a61899e1ce5a5c4225c82875067d29ec58f79134250 45124
+file unit.o sha256 3e17399642a6b0358f7e4eb337526ef9cd61ea4470a1799b0311b195ace5c018 44748
 end
 job examples/lode_runner/level.c
 run ["c6502", "examples/lode_runner/level.c", "-I", "examples/lode_runner", "-c", "-O", "-o", "unit.o"]
@@ -635,7 +635,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=__story=0x9
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 135890c79d4a675c6c1a431e04a46fc6407857967d2b518678d9ae66725a3f2f 26560
+file unit.o sha256 0fe5eb657d0fb2e5fe449c050667b313c906bdc30d31c4a387a3057a61865746 26372
 end
 job examples/zork/numbers.c
 run ["c6502", "examples/zork/numbers.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -674,7 +674,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
 stderr "c6502: link error: zero-page object `disk_buffer` is declared `extern` but no unit defines it\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3c2e88378065b69fbaeac3a8ae11cb86a07dd3a00d051556a2db30ccf081a1d4 29276
+file unit.o sha256 b82c3f90da46ab3ee37ccf41e9e63c6606385cf6cf479186ec6962c7f83d7e4c 29052
 end
 job examples/zork/pages.c
 run ["c6502", "examples/zork/pages.c", "-I", "examples/zork", "-c", "-O", "-o", "unit.o"]
@@ -15434,10 +15434,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 0b93233bf5685e7e053ba4f83850e593b050ad5200706107711035dd3caaaf30 6892
-file prog_t sha256 7df4382afa5a2e376ebeb7ed4bea538dfde6e63465fbe078890410c726d3fb33 8304
+file prog sha256 faa157d1f54987d5d164096a71b4382bdc5fb1f1d28dbee93b3f103cba8b58c5 6888
+file prog_t sha256 b230c1e5a60c9de1920814c4aa5d894b90acf4595c15750b55565ae6783c845a 8300
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 6532b877a524858baebffc750af2aae05dce297ffa2972a638ebe6e29969bcc3 25572
+file unit.o sha256 4921dc2da2fcccfcab73e204b182a2bcb917f1ef0b7b05a0060271af6460cfa0 25488
 end
 job golden/fuzz/stmts91.c
 run ["c6502", "golden/fuzz/stmts91.c", "-c", "-O", "-o", "unit.o"]
@@ -18450,10 +18450,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 0ed12a054db80b84a57b22ba3e700ae1c3bcf043c430be523df2c262efa28445 8396
-file prog_t sha256 64970954a3c8e5d50bb7654a4984f86a1d44ab2b7f97fa1efb4c2d5150b10c05 9780
+file prog sha256 8cd1e9b0ea4d9b68e24104585ce262c2cc928df6cdefce2164a2923d26beb982 8392
+file prog_t sha256 88246b094c94aa1c72a47b68f7c3195beac3741e58481d7ad0c444281d133688 9776
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 05a188d695652184f28f396d7777e6e8b88ca301ae14b45134c4bbbfc33591d2 34564
+file unit.o sha256 122fc0f21f62dfa4583b2608417dbd8810157709e640debf9ef59edda673b4aa 34492
 end
 job golden/fuzz/mixed3.c
 run ["c6502", "golden/fuzz/mixed3.c", "-c", "-O", "-o", "unit.o"]

@@ -102,6 +102,43 @@ Int floating_bits_to_int(Int bits, bool single, const Type& target) {
   throw InternalError("a floating value too large for a 128-bit integer");
 }
 
+// Returns `value`, an address (`kAddress`) or the low byte of one (an
+// `AddressByteInit`), converted to the scalar type `target`, which a
+// static initializer such as `unsigned char lo = (unsigned
+// char)(unsigned)&x;` makes. An address isn't null, so it converts to a
+// `bool` as 1 (C99 §6.3.1.2). A pointer or a 16-bit integer holds the
+// whole address, and an 8-bit integer its low byte, which the object
+// format writes as `DC.B <(x)`. Any other conversion needs the address's
+// value as a number, which only the linker knows, and the object format
+// has no way to write it.
+ValueTree converted_address(const ValueTree& value, const Type& target_type) {
+  const Type& target = strip_quals(target_type);
+  const bool whole = value.kind == ValueTree::Kind::kAddress;
+  const bool integer = is_integer_type(target) && !asdl::isa<ir::Bool>(target);
+  const Int bits = integer ? int_bits(target) : 0;
+  if (whole && asdl::isa<ir::Bool>(target)) {
+    return tree_int(1);
+  }
+  if (whole && (bits == 16 || !(is_integer_type(target) || is_floating_type(target)))) {
+    return value;
+  }
+  if (bits == 8 && !whole) {
+    return value;
+  }
+  if (bits == 8) {
+    ValueTree t;
+    t.kind = ValueTree::Kind::kTacInit;
+    t.tac_init = tac_ast::AddressByteInit{
+        .name = value.address.name, .offset = value.address.offset, .high = false};
+    return t;
+  }
+  fail(std::string("a static initializer converts ") +
+       (whole ? "an address" : "the low byte of an address") + " to " + c_type(target) +
+       ", and c6502 can write an address in a static initializer only as a pointer, a 16-bit "
+       "integer, or the low byte in an 8-bit integer, since the address is known only when the "
+       "program is linked");
+}
+
 ValueTree coerce_tree(const ValueTree& value, const Type& source_type, const Type& target_type) {
   if (value.kind == ValueTree::Kind::kInt) {
     return tree_int(coerce_init_value(value.integer, source_type, target_type));
@@ -110,6 +147,9 @@ ValueTree coerce_tree(const ValueTree& value, const Type& source_type, const Typ
   const Type& target = strip_quals(target_type);
   if (types_equal(source, target)) {
     return value;
+  }
+  if (value.kind == ValueTree::Kind::kAddress || value.kind == ValueTree::Kind::kTacInit) {
+    return converted_address(value, target);
   }
   if (asdl::isa<ir::Bool>(target)) {
     return tree_int(1);
@@ -595,13 +635,8 @@ ValueTree const_init_value(const Exp& exp, const Type& target_type, const std::s
   }
   const std::optional<Type>& t = data_type_of(exp);
   if (asdl::isa<ir::AddressOf, ir::Binary>(exp) && t && is_pointer_type(*t)) {
-    AddressInit address = address_constant(exp, name, symbols, types);
-    if (asdl::isa<ir::Bool>(strip_quals(target_type))) {
-      // The address of an object or function isn't null, so it converts
-      // to 1 (C99 §6.3.1.2).
-      return tree_int(1);
-    }
-    return tree_address(std::move(address));
+    return converted_address(tree_address(address_constant(exp, name, symbols, types)),
+                             target_type);
   }
   if (const auto* u = std::get_if<ir::Unary>(&exp)) {
     if (asdl::isa<ir::Plus>(u->op) && is_fp(t)) {

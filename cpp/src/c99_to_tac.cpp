@@ -715,16 +715,25 @@ asdl::Int truncate_int_for_static(const Type& t, const passes::ValueTree& value)
 // Double apart because their bit patterns differ. A floating static's
 // value is already its IEEE 754 bit pattern, since the type checker's
 // `_const_init_value` converts its initializer. An `AddressInit` value
-// (`&otherstatic`) initializes only a pointer, which the type checker
-// has checked, so another declared type is a bug.
+// (`&otherstatic`) initializes a pointer or a 16-bit integer, and the
+// low byte of an address (an `AddressByteInit`) an 8-bit integer, as
+// the type checker's `converted_address` allows, so another declared
+// type is a bug.
 tac::Type_static_init tac_static_init_for(const Type& t, const passes::ValueTree& value) {
   if (value.kind == passes::ValueTree::Kind::kAddress) {
-    if (!std::holds_alternative<c99::Pointer>(t)) {
+    if (!std::holds_alternative<c99::Pointer>(t) && trunc_bits(t) != 16) {
       throw InternalError(
-          "AddressInit value can only initialize a pointer-typed static; got another "
-          "declared type");
+          "an AddressInit value initializes a static whose type isn't a pointer or a 16-bit "
+          "integer");
     }
     return tac::AddressInit{.name = value.address.name, .offset = value.address.offset};
+  }
+  if (value.kind == passes::ValueTree::Kind::kTacInit) {
+    if (!value.tac_init || !std::holds_alternative<tac::AddressByteInit>(*value.tac_init) ||
+        trunc_bits(t) != 8) {
+      throw InternalError("a TAC initializer of the type checker isn't one byte of an address");
+    }
+    return *value.tac_init;
   }
   switch (c99::kind(t)) {
     case TK::SChar:
@@ -915,8 +924,16 @@ void flat_static_init_raw(const Type& t_in, const passes::ValueTree& value, cons
     // An array of characters, at any depth of nesting, is one
     // `StringInit(str, bytes=N)`, the same bytes as an init per element
     // and more compact in the listing, or a `ZeroInit(N)` when every
-    // byte is zero, which the asm writes as one `ds.b N`.
-    if (is_char_element(*a->element_type)) {
+    // byte is zero, which the asm writes as one `ds.b N`. An array that
+    // holds the low byte of an address, which only the linker knows, is
+    // laid down an element at a time.
+    const auto numbers = [](const auto& self, const passes::ValueTree& v) -> bool {
+      return v.kind == VK::kInt ||
+             (v.kind == VK::kTuple &&
+              std::all_of(v.items.begin(), v.items.end(),
+                          [&](const passes::ValueTree& b) { return self(self, b); }));
+    };
+    if (is_char_element(*a->element_type) && numbers(numbers, value)) {
       std::string s;
       bool all_zero = true;
       for (const passes::ValueTree& b : value.items) {

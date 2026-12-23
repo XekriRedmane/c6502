@@ -8,7 +8,8 @@
 //  2. `runtime_library`, which adds `runtime.o` after the units, and
 //     `global_definitions` for the absolute names.
 //  3. `rename_locals`, with `rename_meta` inside it.
-//  4. `merge`, `validate_eligibility`, and `drop_unused_locals`.
+//  4. `merge`, `add_hand_written_calls`, `validate_eligibility`, and
+//     `drop_unused_locals`.
 //  5. `merge_zp_objects`, `startup_lines` and `member_init_parts` under a script,
 //     `choose_layout`, and `place_zp_objects`.
 //  6. `link_shares`.
@@ -139,6 +140,67 @@ void check_one_convention(const ld::Objects& inputs, const std::vector<LinkMetad
                      "unit to the other would pass its arguments and result in bytes that the "
                      "other side doesn't read. Compile every unit with -O, or every unit "
                      "without it");
+  }
+}
+
+// Adds to `merged.calls` the compiled functions that a call of a
+// hand-written routine can reach. An assembled file carries no link
+// metadata, so without this the call graph would show a compiled
+// function `f` that calls an assembled `cb`, which calls the compiled
+// `g` back, as never running at the same time as `g`, and the linker
+// would give `g` the bytes that `f` keeps its values in. The graph
+// doesn't follow the routines inside an assembled file, so a call of
+// any routine the file defines counts as a call of every compiled
+// function the file refers to, and of everything that another
+// assembled file it refers to reaches the same way. `compiled[k]` is
+// whether `objects[k]` was compiled.
+void add_hand_written_calls(const ld::Objects& objects, const std::vector<bool>& compiled,
+                            LinkMetadata& merged) {
+  NameSet defs;
+  for (const FunctionMeta& d : merged.defs) defs.insert(d.name);
+  struct Assembled {
+    NameSet defines;
+    NameSet refers;
+  };
+  std::vector<Assembled> files;
+  for (std::size_t k = 0; k < objects.size() && k < compiled.size(); ++k) {
+    if (compiled[k]) continue;
+    Assembled a;
+    for (const elf::SymbolPtr& s : objects[k].second.symbols) {
+      if (s->is_global() && s->section != nullptr) a.defines.insert(s->name);
+    }
+    for (const elf::SectionPtr& sec : objects[k].second.sections) {
+      for (const elf::Reloc& r : sec->relocs) {
+        if (!r.symbol->defined()) a.refers.insert(r.symbol->name);
+      }
+    }
+    files.push_back(std::move(a));
+  }
+  // `reaches[i]` is the compiled functions that a call into `files[i]`
+  // can run, grown until no file adds one.
+  std::vector<NameSet> reaches(files.size());
+  for (bool grew = true; grew;) {
+    grew = false;
+    for (std::size_t i = 0; i < files.size(); ++i) {
+      for (const std::string& name : files[i].refers) {
+        if (defs.contains(name)) grew = reaches[i].insert(name).second || grew;
+        for (std::size_t j = 0; j < files.size(); ++j) {
+          if (j == i || !files[j].defines.contains(name)) continue;
+          for (const std::string& g : reaches[j]) grew = reaches[i].insert(g).second || grew;
+        }
+      }
+    }
+  }
+  std::set<std::pair<std::string, std::string>> have(merged.calls.begin(), merged.calls.end());
+  const std::vector<std::pair<std::string, std::string>> calls = merged.calls;
+  for (const auto& [caller, callee] : calls) {
+    if (defs.contains(callee)) continue;
+    for (std::size_t i = 0; i < files.size(); ++i) {
+      if (!files[i].defines.contains(callee)) continue;
+      for (const std::string& g : reaches[i]) {
+        if (have.insert({caller, g}).second) merged.calls.emplace_back(caller, g);
+      }
+    }
   }
 }
 
@@ -354,6 +416,7 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
   for (const auto& [name, _] : ld::global_definitions(objects).absolute) fixed.insert(name);
   const std::vector<Renames> renames = rename_locals(objects, metas, fixed);
   LinkMetadata merged = merge(metas);
+  add_hand_written_calls(objects, compiled, merged);
   validate_eligibility(merged);
   drop_unused_locals(merged, objects);
   const ZpObjects zp_objects = merge_zp_objects(metas);

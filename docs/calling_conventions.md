@@ -974,6 +974,16 @@ metadata also records the calls that each value in the bytes is live
 across, a callee's own parameter included, and the linker repeats the
 check for the whole program.
 
+An assembly file without link metadata, such as a hand-written one,
+gives the linker no record of what its routines call. The linker takes
+a call of any routine the file defines for a call of every compiled
+function the file refers to, directly or through another such file. A
+compiled function that calls a routine that calls back into C then
+keeps its zero-page bytes apart from those of the function called
+back. A routine that runs without a call from C, such as an interrupt
+handler, isn't covered, and a compiled function it calls may be given
+the bytes of the function it interrupts.
+
 Every unit of a program has to be compiled with `-O`, or every one
 without it, because a unit compiled without `-O` passes every call's
 arguments on the soft stack. The linker rejects a program that mixes

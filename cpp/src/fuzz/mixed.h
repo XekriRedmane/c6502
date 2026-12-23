@@ -20,10 +20,12 @@
 // first parameter, may take a parameter's or a local's address into a
 // pointer `q` that reads and writes it in pieces, may have a volatile
 // local, may leave a loop by `goto`, and may be
-// `[[c6502::preserves_x]]`, `preserves_y`, or both. A right shift may
-// have a few bits of a wider value XORed into it, taken at a shift by a
-// variable multiple of 1, 2, 4, or 8 under a mask or a byte truncate,
-// with draws from a stream of their own. Each global that
+// `[[c6502::preserves_x]]`, `preserves_y`, or both. In the seeds from
+// `kFieldSeeds` on, a right shift may also have a few bits of a wider
+// value XORed into it, taken at a shift by a variable multiple of 1, 2,
+// 4, or 8 under a mask or a byte truncate, with draws from a stream of
+// their own, so that every lower seed writes the program it wrote
+// before the shape was added. Each global that
 // isn't an array is in zero page with a chance of one in three, and a
 // volatile global is added in half of the seeds. `main` calls each
 // function twice and folds each result and every global into a checksum
@@ -51,6 +53,11 @@
 #include "fuzz/program.h"
 
 namespace c6502::fuzz::mixed {
+
+// The first seed whose programs of mixed values may read a few bits of
+// a wider value at a variable shift. `c6502cpp fuzz mixed --start
+// 1000000000` reaches them.
+constexpr asdl::Int kFieldSeeds = 1'000'000'000;
 
 // Returns the program for `seed`, with no expected return.
 GeneratedProgram make_program(asdl::Int seed);

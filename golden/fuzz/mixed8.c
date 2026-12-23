@@ -66,7 +66,7 @@ return (struct P3){(uint8_t)(as[g2 & 3].a & 79), e1.w};
 static uint16_t f1(uint8_t p0, struct P9 * p1) {
 int8_t v0 = s0;
 B24 i3 = 0;
-e0.b = (uint8_t)(uint8_t)((uint8_t)((uint8_t)(p0 >> 7) >> 1) ^ (uint8_t)(((uint64_t)(uint8_t)(p0 >> 7) >> 8 * (uint8_t)((g0 & 7) & 7)) & 31u));
+e0.b = (uint8_t)(uint8_t)((uint8_t)(p0 >> 7) >> 1);
 ae[1].n = ae[p0 & 1].n;
 for (i3 = 0; i3 != 320; i3 += 0x40) {
 if (((uint8_t)(0 - g2) & 0x40) || ((uint8_t)(g0 - 2) < g2)) {
@@ -95,7 +95,7 @@ uint8_t v0 = (uint8_t)((uint8_t)(ae[g1 & 1].b + g2) + (uint8_t)~a1[vg & 7]);
 uint8_t v1 = (uint8_t)(g2 | (uint8_t)(ae[g0 & 1].b + 16));
 uint8_t *q = &v1;
 uint8_t i6 = 0;
-if ((uint16_t)((uint16_t)((uint16_t)(w0 + w0) >> (v1 & 7)) ^ (uint16_t)((l0 >> 2 * (uint8_t)((v1 & 7) & 7)) & 3u)) == 32767u) {
+if ((uint16_t)((uint16_t)(w0 + w0) >> (v1 & 7)) == 32767u) {
 as[g1 & 3].a &= 156;
 if ((uint8_t)((uint8_t)~v0 >> 2) < 1) {
 e0 = e0;

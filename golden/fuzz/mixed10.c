@@ -48,7 +48,7 @@ for (i1 = 3; i1; i1--) {
 { B24 t2 = p1; p1 = b0; b0 = t2; }
 }
 ++ae[1].l;
-return (B24)(uint8_t)((uint8_t)(a1[vg & 7] >> 6) ^ (uint8_t)(((uint16_t)a1[vg & 7] >> 2 * (uint8_t)((e1.a & 7) & 7)) & 504u));
+return (B24)(uint8_t)(a1[vg & 7] >> 6);
 }
 uint16_t acc = 1;
 void mix(uint8_t v) { acc = (uint16_t)(acc * 5u + v + (acc >> 9)); }

@@ -7,7 +7,9 @@
 //     c6502cpp fuzz reduce [--tac-opt] PATH
 //     c6502cpp fuzz tac-passes PATH...
 //
-// GENERATOR is exprs, calls, stmts, loops, or yarpgen. The first form
+// GENERATOR is exprs, calls, stmts, loops, mixed, or yarpgen. The
+// `mixed` seeds from `mixed::kFieldSeeds` (1000000000) on also read a
+// few bits of a wide value at a variable shift. The first form
 // generates the programs of seeds N to N + count - 1 (0 to 99 by
 // default), runs each on every path, and writes each program that some
 // path gets wrong to DIR (fuzz_out/<generator> by default) as

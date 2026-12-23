@@ -9078,12 +9078,12 @@ end
 job golden/fuzz/mixed7.c
 run ["c6502", "golden/fuzz/mixed7.c", "--resolve", "-o", "out.txt"]
 status 0
-file out.txt sha256 8903966daeaaa10433e490c51b9c00a9ccd9154cf64f05af1d7f17dee9caec35 312990
+file out.txt sha256 dfd930bead67baba0644be9fddabd172fb6cbe97392b51e96ad06a7dd81863b9 286182
 end
 job golden/fuzz/mixed8.c
 run ["c6502", "golden/fuzz/mixed8.c", "--resolve", "-o", "out.txt"]
 status 0
-file out.txt sha256 628b188a134caef8d5c1ee51f84bb053f0e1b3564987c6fa883fc022a5192053 225803
+file out.txt sha256 83cfa8865ccf6ce5dc8f29ad0b3c126b23b3a20126c9b1f672620f229cee9728 218901
 end
 job golden/fuzz/mixed9.c
 run ["c6502", "golden/fuzz/mixed9.c", "--resolve", "-o", "out.txt"]
@@ -9093,12 +9093,12 @@ end
 job golden/fuzz/mixed10.c
 run ["c6502", "golden/fuzz/mixed10.c", "--resolve", "-o", "out.txt"]
 status 0
-file out.txt sha256 adea7005465998af5e73adb8fdbae1b7b3f17af69af92ce953289eac2885bfcb 88240
+file out.txt sha256 ace92f97a056b7ed20b27b84252b73b29009d7f15bd0e969b6fe5022a187bfbc 84141
 end
 job golden/fuzz/mixed11.c
 run ["c6502", "golden/fuzz/mixed11.c", "--resolve", "-o", "out.txt"]
 status 0
-file out.txt sha256 a7ccf183a82ddcae6684a5e2278e4537ef7ef7b93b4c5fe3e6f84f0d8b02bf49 243499
+file out.txt sha256 bed6e8d69ae8b8ef0173449e1d09632532781d2a0d6878dda8a855d2c2af5499 230466
 end
 job golden/fuzz/mixed12.c
 run ["c6502", "golden/fuzz/mixed12.c", "--resolve", "-o", "out.txt"]
@@ -9108,7 +9108,7 @@ end
 job golden/fuzz/mixed13.c
 run ["c6502", "golden/fuzz/mixed13.c", "--resolve", "-o", "out.txt"]
 status 0
-file out.txt sha256 88400ddf0ed97988954c3885d89c28da9c31d43ecf0301acb23e42132649f965 152654
+file out.txt sha256 33573d0c268ad28c5be81a072a6e5ecdd16532fbc4871564943d177f10fd3737 143811
 end
 job golden/fuzz/mixed14.c
 run ["c6502", "golden/fuzz/mixed14.c", "--resolve", "-o", "out.txt"]
@@ -9118,12 +9118,12 @@ end
 job golden/fuzz/mixed15.c
 run ["c6502", "golden/fuzz/mixed15.c", "--resolve", "-o", "out.txt"]
 status 0
-file out.txt sha256 f4055c19c434d0845f696cfc36e8729e3c7caeb1577dc6f813837300012bcd1e 210215
+file out.txt sha256 af42896bb94fe84cc73d1ed6b208259a740461dec9a00d73c228e166ae988a95 200726
 end
 job golden/fuzz/mixed16.c
 run ["c6502", "golden/fuzz/mixed16.c", "--resolve", "-o", "out.txt"]
 status 0
-file out.txt sha256 766c187b8fa7942020541a5dab31b6a154fdd7d2def7f6e1d481f0f65f7c22e8 172666
+file out.txt sha256 cd4d5b21933e19019ceec90a97f461a3714b28407c43e178b4606da29940ad64 163749
 end
 job golden/fuzz/mixed17.c
 run ["c6502", "golden/fuzz/mixed17.c", "--resolve", "-o", "out.txt"]

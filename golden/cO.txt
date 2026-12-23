@@ -18518,7 +18518,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
 stderr "c6502: link error: function(s) in units compiled with -O that call through a function pointer (the linker can't tell which functions such a call reaches, so it can't keep their zero-page bytes apart; compile those units without -O): ['f4']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 2393ba9916309e5609d6b11c27e3a319461e515e3e799444b71445b4c9612639 45156
+file unit.o sha256 7dc4d3d76e75462082c278a5d005a7e3f4474ed36b2202d5f4384394823e9727 42660
 end
 job golden/fuzz/mixed8.c
 run ["c6502", "golden/fuzz/mixed8.c", "-c", "-O", "-o", "unit.o"]
@@ -18528,10 +18528,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 244e70ae29a75f23cd5a6198dcdfbb32ff367a3a1af0fb4cba806f56f7c02fe7 9140
-file prog_t sha256 b44fe9c961e74d836ee0028f794353870963ee0a424ab07e9e1d3740fa2c818e 10772
+file prog sha256 026d06ba3e9c349815aa31c862b0cf8a117fac149da6200f7dfb3462eee5646c 8664
+file prog_t sha256 5016fde01ff11414601cab9f77c9309c45e1d5a03e106af5871716a49285bc69 10300
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 56a0aad655e5db89a2754e6e5ac765cceff5637e47417b79fd9b0f9d9590af71 37648
+file unit.o sha256 327c998f9f760ffe2ebd18cd48ff55f72a362a3f53aecc1c8ab9a171740d6214 36164
 end
 job golden/fuzz/mixed9.c
 run ["c6502", "golden/fuzz/mixed9.c", "-c", "-O", "-o", "unit.o"]
@@ -18554,10 +18554,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 842426446ef0b4706fc7bb1ff060cc9ae92dcd8ed59ff65946def60d30cceb3e 5796
-file prog_t sha256 b0dab7363d0fbaba7e11a4b3eb5a474008e8144a1c44e7c33c928fb1f2a8619a 7428
+file prog sha256 aac103ee188c54926ead8d78a742f890d0323fd71af0c88113259cdcf5e8cd64 5680
+file prog_t sha256 10d9ebd578f07d7d226257ca7571320dd54fade8f1fc7ef1738c06a54d80a570 7312
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 82617707f59817626c16bb6f5d26e1ec69f7d54833ce9766b86df610273b34d7 23720
+file unit.o sha256 b44dc2b5754427b7e782ae3e8174bcb69c429b380cde6aac9aa6381beeaa576c 22976
 end
 job golden/fuzz/mixed11.c
 run ["c6502", "golden/fuzz/mixed11.c", "-c", "-O", "-o", "unit.o"]
@@ -18570,7 +18570,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
 stderr "c6502: link error: function(s) in units compiled with -O that call through a function pointer (the linker can't tell which functions such a call reaches, so it can't keep their zero-page bytes apart; compile those units without -O): ['f5']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 6fe98744cf1352c3bb7faebc611f3e305ab01dc425a6b0e0ebaffe300e5e5e6a 48692
+file unit.o sha256 c8abb40db55e79efa14a6f19dbe190284f802cee1db0050dd56746c5e84498f5 48516
 end
 job golden/fuzz/mixed12.c
 run ["c6502", "golden/fuzz/mixed12.c", "-c", "-O", "-o", "unit.o"]
@@ -18593,10 +18593,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 36c1a4a2a3d4e6d50ff693efe30943824dfef81921e61d653350f451d4417cfe 5872
-file prog_t sha256 5470d2a9a9a3dc2ef869b837c21634d5b2ba1a49c9887c361181f94b44fec3fc 7504
+file prog sha256 21ea32a7d55de9c806b14978997848a680406571776eb2976ba4793a129c7ded 5824
+file prog_t sha256 a4f69fa77739609a4e8661bb2b6218a7f5fbe85a213df13d6709c2c4434fea33 7456
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 b8c08f1f3d53cbedbd607b28ded33388e84e8a3785ca9e5dd26fdcb7d711c6ab 22736
+file unit.o sha256 61a362843f28e190abb96859ec11c398735e53cf437e51d760d092f4692bc6ea 22680
 end
 job golden/fuzz/mixed14.c
 run ["c6502", "golden/fuzz/mixed14.c", "-c", "-O", "-o", "unit.o"]
@@ -18622,7 +18622,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
 stderr "c6502: link error: function(s) on a cycle in their own TU's call graph (recursion is supported only when every call in the cycle is marked `[[c6502::save_hardware_stack]]`): ['f4']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0ec0811a8ca98aed83fb916c1990afb8ea25768bca9611fa2e5aff96bd2eb648 45456
+file unit.o sha256 671c19106acf01c84f7dedfcd9b3da6cbcd69b6cfb7a9a0b381a04b35fb9abc1 44472
 end
 job golden/fuzz/mixed16.c
 run ["c6502", "golden/fuzz/mixed16.c", "-c", "-O", "-o", "unit.o"]
@@ -18635,7 +18635,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
 stderr "c6502: link error: function(s) on a cycle in their own TU's call graph (recursion is supported only when every call in the cycle is marked `[[c6502::save_hardware_stack]]`): ['f1']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 40a80f103e1cfe2e783b583d2135d5d62cc409ceb27a74ef1dcc271793113444 35104
+file unit.o sha256 9041082dc49ff663dec6bb62a19bfc128cfb3304cb235576a9268062dbede182 34240
 end
 job golden/fuzz/mixed17.c
 run ["c6502", "golden/fuzz/mixed17.c", "-c", "-O", "-o", "unit.o"]

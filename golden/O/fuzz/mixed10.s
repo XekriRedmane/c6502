@@ -52,7 +52,6 @@ __local_mix__v	EQU	$95
 ; call mixl -> mixw
 ; call mixw -> mix
 ; item f0 section=.text local=false zero=false
-; item f0@run5 section=.text local=true zero=false
 ; item f0@run4 section=.text local=true zero=false into=f0@run2
 ; item f0@run2 section=.text local=true zero=false
 ; item dumpg@run3 section=.text local=true zero=false into=mixl
@@ -78,13 +77,13 @@ __local_mix__v	EQU	$95
 ; item ae section=.bss local=false zero=true
 ; item acc section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; branches f0 count=13 weights=6:1,7:2,12:2
+; branches f0 count=11 weights=6:1,7:2
 ; branches dumpg count=6 weights=0:2,1:2,2:2,3:2,4:2,5:2
 ; zp g2 size=1 at=auto def=true init=$67
 ; zp l0 size=4 at=auto def=true init=$2E,$00,$00,$00
 ; zp s0 size=1 at=auto def=true init=$2D local=true
 ; zp e2 size=2 at=auto def=true init=$30,$05
-; zp vg size=1 at=auto def=true init=$44 weight=8 local=true
+; zp vg size=1 at=auto def=true init=$44 weight=7 local=true
 ; zp b0 size=3 at=auto def=true init=$6E,$00,$00 weight=18
 ; zp g0 size=1 at=auto def=true init=$1A weight=3 local=true
 ; runtime hargs_size=32 hargs_need=11
@@ -203,41 +202,18 @@ f0:
    BNE   .inc_done@0
    INC   ae+13
 .inc_done@0:
-   JSR   f0@run5
-   ASL
-   ROL
-   ROL
-   AND   #$03
-   STA   __local_f0__p1_0
-   JSR   f0@run5
-   STA   __local_f0__p1_1
-   LDA   e1
-   AND   #$07
-   AND   #$07
-   ASL
-   TAX
-   BEQ   .shift_done@1
-.shift_loop@0:
-   LSR   __local_f0__p1_1
-   DEX
-   BNE   .shift_loop@0
-.shift_done@1:
-   LDA   __local_f0__p1_1
-   AND   #$F8
-   EOR   __local_f0__p1_0
-   STA   HARGS+8
-   TXA
-   STA   HARGS+9
-   STA   HARGS+10
-   RTS
-
-f0@run5:
-   SUBROUTINE
-
    LDA   vg
    AND   #$07
    TAX
    LDA   a1,X
+   ASL
+   ROL
+   ROL
+   AND   #$03
+   STA   HARGS+8
+   LDA   #$00
+   STA   HARGS+9
+   STA   HARGS+10
    RTS
 
 f0@run4:

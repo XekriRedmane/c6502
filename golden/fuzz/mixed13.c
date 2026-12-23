@@ -52,9 +52,9 @@ if (0 > (uint8_t)(g0 & a0[p0 & 15])) {
 }
 }
 for (i3 = 131; i3 >= 0x80; i3--) {
-switch ((uint8_t)((uint8_t)((uint8_t)(e1.a >> (e2.a & 7)) ^ (uint8_t)((b0 >> 8 * (uint8_t)((e2.a & 7) & 1)) & 112u)) & 15)) {
+switch ((uint8_t)((uint8_t)(e1.a >> (e2.a & 7)) & 15)) {
 case 250: e2 = e2; 
-case 251: e0 = (struct P9){(uint8_t)((uint8_t)(ae[i3 & 1].b >> (e2.a & 7)) ^ (uint8_t)(uint8_t)(q0 >> 1 * (uint8_t)((e2.a & 7) & 7))), (uint32_t)(l0 + l0), (int8_t)e1.a, as[1].w, (uint8_t)(142 | i3)}; break;
+case 251: e0 = (struct P9){(uint8_t)(ae[i3 & 1].b >> (e2.a & 7)), (uint32_t)(l0 + l0), (int8_t)e1.a, as[1].w, (uint8_t)(142 | i3)}; break;
 case 252: ++al[g1 & 3]; break;
 case 253: { uint8_t t4 = e0.a; e0.a = v1; v1 = t4; } break;
 case 254: { uint8_t t5 = v1; v1 = g1; g1 = t5; } break;

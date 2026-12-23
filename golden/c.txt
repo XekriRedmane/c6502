@@ -18238,7 +18238,7 @@ end
 job golden/fuzz/mixed7.c
 run ["c6502", "golden/fuzz/mixed7.c", "-c", "-o", "unit.o"]
 status 1
-stderr "golden/fuzz/mixed7.c: error: function 'f0': its locals need 333 bytes on the soft stack, but a frame holds at most 253 (local_bytes 333 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/mixed7.c: error: function 'f0': its locals need 297 bytes on the soft stack, but a frame holds at most 253 (local_bytes 297 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
@@ -18282,10 +18282,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 92e4c934f80ccd9a0753a500e3c83005b3875acdb3441fe3b7a8683bda2d3f2e 9452
-file prog_t sha256 7f2ee109290eccf8dcaf69112183014de793ed3fdb56abef9fb068ddbb792338 10852
+file prog sha256 a95cbdbf8e9f0b826fba720083f1bdb314f4bb8fef7d9441425c33f6a5a915f4 9148
+file prog_t sha256 623e97b1c071bf22d53c5b77dcad82023b6b80e3bb1f13d69a413d7cb080a945 10548
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 bc5ec086ed2fc48b269bd5dde34a9c24c4604f770cb2f07c8af6e9cc7fe33d8c 74772
+file unit.o sha256 1996c8f1a4be1101ad46c091ef8c98b749bf3ae17bfe70477f175049526fb927 71888
 end
 job golden/fuzz/mixed11.c
 run ["c6502", "golden/fuzz/mixed11.c", "-c", "-o", "unit.o"]
@@ -18295,10 +18295,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
-stderr "c6502: link error: section .text runs past the end of region rom by 7002 bytes\n"
-file prog sha256 9739696b8ea3a7df5c5f4cb3d239fa762ce0fa42f790f52e80640e07ea20f9fa 20792
+stderr "c6502: link error: section .text runs past the end of region rom by 6364 bytes\n"
+file prog sha256 16d4dd80e41a1a356df9e4c6643565a65e91ba2783397fa8cc4ca27adeaa925a 19980
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7663680be10fdb465ae67c5dade2987c2f537f0646bf9ed6f8d58988d1669829 186168
+file unit.o sha256 b879126aa5144cb576ae68d24221e3a4e4fe19d5cd7ed6eab20b81d371b0962d 178508
 end
 job golden/fuzz/mixed12.c
 run ["c6502", "golden/fuzz/mixed12.c", "-c", "-o", "unit.o"]
@@ -18316,7 +18316,7 @@ end
 job golden/fuzz/mixed13.c
 run ["c6502", "golden/fuzz/mixed13.c", "-c", "-o", "unit.o"]
 status 1
-stderr "golden/fuzz/mixed13.c: error: function 'f0': its locals need 400 bytes on the soft stack, but a frame holds at most 253 (local_bytes 400 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/mixed13.c: error: function 'f0': its locals need 342 bytes on the soft stack, but a frame holds at most 253 (local_bytes 342 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
@@ -18342,7 +18342,7 @@ end
 job golden/fuzz/mixed15.c
 run ["c6502", "golden/fuzz/mixed15.c", "-c", "-o", "unit.o"]
 status 1
-stderr "golden/fuzz/mixed15.c: error: function 'f3': its locals need 458 bytes on the soft stack, but a frame holds at most 253 (local_bytes 458 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/mixed15.c: error: function 'f3': its locals need 378 bytes on the soft stack, but a frame holds at most 253 (local_bytes 378 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
@@ -18355,7 +18355,7 @@ end
 job golden/fuzz/mixed16.c
 run ["c6502", "golden/fuzz/mixed16.c", "-c", "-o", "unit.o"]
 status 1
-stderr "golden/fuzz/mixed16.c: error: function 'f1': its locals need 265 bytes on the soft stack, but a frame holds at most 253 (local_bytes 265 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/mixed16.c: error: function 'f1': it reads or writes the byte at frame offset 256, but the `LDY #offset` of each frame access reaches at most 255 (frame offset 256 out of range 1..255); a large array fits better as a `static` or a global\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1

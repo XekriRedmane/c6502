@@ -88,7 +88,7 @@ __local_mix__v	EQU	$90
 ; item __zp_init section=.text local=false zero=false
 ; branches f0 count=12 weights=7:2,8:1,9:1,10:1,11:2
 ; branches f1 count=3 weights=1:1,2:2
-; branches f3 count=26 weights=2:2,10:2,12:2,14:2,16:1,17:1,18:1,19:2,20:16,24:2,25:2
+; branches f3 count=23 weights=8:2,10:2,12:2,14:1,15:1,16:1,17:2,18:16,22:2
 ; branches f4 count=6 weights=1:1,2:1,3:1,5:2
 ; branches dumpg count=6 weights=0:2,1:2,2:2,3:2,4:2,5:2
 ; zp g2 size=1 at=auto def=true init=$2F
@@ -98,7 +98,7 @@ __local_mix__v	EQU	$90
 ; zp s0 size=1 at=auto def=true init=$66 weight=42 local=true
 ; zp g1 size=1 at=auto def=true init=$07 weight=30
 ; zp g0 size=1 at=auto def=true init=$74 weight=17
-; runtime hargs_size=32 hargs_need=9
+; runtime hargs_size=32 hargs_need=5
 ; soft_stack
 ; @zp-link-meta-end
 
@@ -559,24 +559,6 @@ f3:
    LDA   (__local_f3__i7),Y
    BNE   .f3@reach@0
 .case@8:
-   LDA   e2
-   AND   #$07
-   AND   #$07
-   ASL
-   ASL
-   ASL
-   TAX
-   LDA   #$03
-   CPX   #$00
-   BEQ   .shift_done@1
-.shift_loop@0:
-   LSR
-   DEX
-   BNE   .shift_loop@0
-.shift_done@1:
-   AND   #$70
-   EOR   e0+8
-   TAY
    LDA   __local_f3__5
    AND   #$01
    SEC
@@ -584,7 +566,7 @@ f3:
    AND   #$09
    EOR   #$09
    TAX
-   TYA
+   LDA   e0+8
    STA   ae,X
    LDX   #$9B
    LDA   #$C3
@@ -600,7 +582,7 @@ f3:
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$01
+   INY
    LDA   (FP),Y
    TAX
    INY
@@ -796,16 +778,16 @@ f3:
    LDA   __local_f3__i7
    SEC
    SBC   g2
-   BVC   .jcmp_novf@4
+   BVC   .jcmp_novf@2
    EOR   #$80
-.jcmp_novf@4:
+.jcmp_novf@2:
    BMI   .f3@ssa_block@17
    LDA   __local_f3__i7
    SEC
    SBC   __local_f3__5
-   BVC   .jcmp_novf@5
+   BVC   .jcmp_novf@3
    EOR   #$80
-.jcmp_novf@5:
+.jcmp_novf@3:
    BMI   .loop@15_continue
 .f3@ssa_block@17:
    LDX   #$09
@@ -878,9 +860,7 @@ f3:
 .case@9:
    LDA   g2
    LSR
-   BCS   .lb_skip@0
-   JMP   .switch@7_break
-.lb_skip@0:
+   BCC   .lb_skip@0
    LDY   #$03
    LDA   (FP),Y
    STA   e2
@@ -914,35 +894,12 @@ f3:
    TAX
    LDA   __local_f3__5
    CPX   #$00
-   BEQ   .shift_done@3
-.shift_loop@2:
+   BEQ   .shift_done@1
+.shift_loop@0:
    LSR
    DEX
-   BNE   .shift_loop@2
-.shift_done@3:
-   STA   __local_f3__1
-   CLC
-   LDA   FP
-   ADC   #$05
-   STA   __local_f3__i7
-   LDA   FP+1
-   ADC   #$00
-   STA   __local_f3__i7+1
-   LDY   #$00
-   LDA   (__local_f3__i7),Y
-   AND   #$07
-   AND   #$07
-   ASL
-   STA   HARGS+4
-   LDX   #$03
-.f3@reroll@0:
-   LDA   l0,X
-   STA   HARGS,X
-   DEX
-   BPL   .f3@reroll@0
-   JSR   lsr32
-   LDA   __local_f3__1
-   EOR   HARGS+5
+   BNE   .shift_loop@0
+.shift_done@1:
 .cond_end@10:
    STA   __local_f3__1
    CLC
@@ -969,6 +926,7 @@ f3:
    PLA
    DEY
    STA   (__local_f3__i7),Y
+.lb_skip@0:
    JMP   .switch@7_break
 
 f4:
@@ -1023,9 +981,9 @@ f4:
    LDA   e0+5
    SEC
    SBC   g1
-   BVC   .jcmp_novf@6
+   BVC   .jcmp_novf@4
    EOR   #$80
-.jcmp_novf@6:
+.jcmp_novf@4:
    BMI   .if_end@22
    LDA   g0
    AND   #$03
@@ -1040,9 +998,9 @@ f4:
    EOR   #$FF
    SEC
    ADC   $83
-   BVC   .jcmp_novf@7
+   BVC   .jcmp_novf@5
    EOR   #$80
-.jcmp_novf@7:
+.jcmp_novf@5:
    BMI   .loop@16_break
 .if_end@22:
    LDA   $82

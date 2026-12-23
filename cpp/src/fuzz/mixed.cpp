@@ -108,7 +108,8 @@ struct Arr {
 
 class Generator {
  public:
-  explicit Generator(asdl::Int seed) : r_(seed), fields_(seed + 7919) {
+  explicit Generator(asdl::Int seed)
+      : r_(seed), fields_(seed + 7919), with_fields_(seed >= kFieldSeeds) {
     theme_ = pick({"mix", "byte", "byte", "word", "wide", "struct"});
   }
 
@@ -140,10 +141,12 @@ class Generator {
   std::tuple<Fn, std::string> function(int i, const std::string& force = "");
 
   py_random::Random r_;
-  // The draws of `field` and of the choice to call it. They're apart
-  // from `r_`'s, so that a field added to a shift changes nothing else
-  // in the seed's program.
+  // The draws of `field` and of the choice to call it, which only the
+  // seeds from `kFieldSeeds` on make. They're apart from `r_`'s, so
+  // that a field added to a shift changes nothing else in the seed's
+  // program.
   py_random::Random fields_;
+  bool with_fields_;
   std::string theme_;
   int uid_ = 0;
   std::vector<Fn> fns_;
@@ -332,7 +335,7 @@ std::string Generator::expr(const std::string& t, int d) {
     const std::string masked = "(" + expr("uint8_t", d + 2) + " & 7)";
     const std::string count = pick({fixed, masked});
     const std::string shifted = "(" + t + ")(" + left + " " + op + " " + count + ")";
-    if (op == ">>" && fields_.random() < .4) {
+    if (with_fields_ && op == ">>" && fields_.random() < .4) {
       return "(" + t + ")(" + shifted + " ^ " + field(t, left, masked) + ")";
     }
     return shifted;

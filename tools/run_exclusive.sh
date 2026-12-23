@@ -10,31 +10,46 @@
 # The lock is a directory, since mkdir is atomic. Its `owner` file holds
 # the holder's PID, label, and start time. A lock whose holder is no
 # longer running (a stopped task), or that has had no owner file for a
-# minute (a holder killed between its mkdir and its write), is taken
-# over, so a crash can't wedge the queue. RUN_EXCLUSIVE_LOCK names
-# another lock directory, for a test. The command's exit status is this
-# script's.
+# minute (a holder killed between its mkdir and its write), is removed,
+# so a crash can't wedge the queue. Two waiting scripts can find the
+# same dead holder, and the slower one would then remove the lock that
+# the other had taken in the meantime, so a script removes a lock only
+# while it holds a second one, `$lock.takeover`, and only after it has
+# read the holder again. RUN_EXCLUSIVE_LOCK names another lock
+# directory, and RUN_EXCLUSIVE_POLL the seconds between two tries, for a
+# test. The command's exit status is this script's.
 lock=${RUN_EXCLUSIVE_LOCK:-/c/w/heavy.lock}
 label=$1
 shift
 mkdir -p "$(dirname "$lock")"
 waited=0
-while ! mkdir "$lock" 2>/dev/null; do
+# Returns whether the lock is a dead holder's or has had no owner for a
+# minute.
+abandoned() {
+  local holder
   holder=$(cut -d' ' -f1 "$lock/owner" 2>/dev/null)
-  if [ -n "$holder" ] && ! kill -0 "$holder" 2>/dev/null; then
-    echo "run_exclusive: taking over the lock of dead holder $(cat "$lock/owner")"
-    rm -rf "$lock"
+  if [ -n "$holder" ]; then
+    ! kill -0 "$holder" 2>/dev/null
+  else
+    [ -n "$(find "$lock" -maxdepth 0 -mmin +1 2>/dev/null)" ]
+  fi
+}
+while ! mkdir "$lock" 2>/dev/null; do
+  if abandoned && mkdir "$lock.takeover" 2>/dev/null; then
+    if abandoned; then
+      echo "run_exclusive: removing the abandoned lock of $(cat "$lock/owner" 2>/dev/null || echo "no owner")"
+      rm -rf "$lock"
+    fi
+    rmdir "$lock.takeover"
     continue
   fi
-  if [ -z "$holder" ] && [ -n "$(find "$lock" -maxdepth 0 -mmin +1 2>/dev/null)" ]; then
-    echo "run_exclusive: taking over a lock with no owner"
-    rm -rf "$lock"
-    continue
-  fi
-  sleep 15
-  waited=$((waited + 15))
+  # A script killed during a takeover, which takes well under a second,
+  # leaves its lock behind.
+  find "$lock.takeover" -maxdepth 0 -mmin +5 -exec rmdir {} \; 2>/dev/null
+  sleep "${RUN_EXCLUSIVE_POLL:-15}"
+  waited=$((waited + ${RUN_EXCLUSIVE_POLL:-15}))
 done
-trap 'rm -rf "$lock"' EXIT
+trap '[ "$(cut -d" " -f1 "$lock/owner" 2>/dev/null)" = "$$" ] && rm -rf "$lock"' EXIT
 echo "$$ $label $(date +%H:%M:%S)" > "$lock/owner"
 echo "run_exclusive: $label got the lock after ${waited}s of waiting"
 "$@"

@@ -292,17 +292,17 @@ std::optional<Instructions> renamed_join(const Instructions& instrs, const Label
   return out;
 }
 
-// Changes the register of a join to X or Y where that lets
-// `rewrite_arms` take more arms, which it measures by the instructions
-// left.
-bool rename_one(Instructions& instrs) {
+// Changes the register of a join to X or Y, of those in `regs`, where
+// that lets `rewrite_arms` take more arms, which it measures by the
+// instructions left.
+bool rename_one(Instructions& instrs, const std::vector<ir::Type_reg>& regs) {
   const LabelMap labels(instrs);
   const redundant_compare::LabelRefs refs = redundant_compare::label_refs(instrs);
   for (std::size_t s = 0; s < instrs.size(); ++s) {
     if (!isa<ir::Label>(instrs[s]) || (s > 0 && isa<ir::Label>(instrs[s - 1]))) {
       continue;
     }
-    for (const ir::Type_reg& reg : {ir::Type_reg{ir::X{}}, ir::Type_reg{ir::Y{}}}) {
+    for (const ir::Type_reg& reg : regs) {
       auto renamed = renamed_join(instrs, labels, refs, s, reg);
       if (!renamed) {
         continue;
@@ -328,7 +328,8 @@ asm_ast::Program apply_select_constant(asm_ast::Program prog) {
   return prog;
 }
 
-asm_ast::Program apply_late_select_constant(asm_ast::Program prog, const NameSet& promised) {
+asm_ast::Program apply_late_select_constant(asm_ast::Program prog, const NameSet& promised,
+                                            const NameSet& no_x, const NameSet& no_y) {
   for (auto& tl : prog.top_level) {
     // The liveness walks take a return for the end of every path. A
     // promised function's returns read N and Z, and an `RTS` that
@@ -341,7 +342,14 @@ asm_ast::Program apply_late_select_constant(asm_ast::Program prog, const NameSet
       continue;
     }
     rewrite_arms(fn->instructions, /*late=*/true);
-    while (rename_one(fn->instructions)) {
+    std::vector<ir::Type_reg> regs;
+    if (!no_x.contains(fn->name)) {
+      regs.push_back(ir::X{});
+    }
+    if (!no_y.contains(fn->name)) {
+      regs.push_back(ir::Y{});
+    }
+    while (rename_one(fn->instructions, regs)) {
     }
   }
   return prog;

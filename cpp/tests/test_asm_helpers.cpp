@@ -3,8 +3,10 @@
 // asm CFG (test_asm_aliasing.cpp and test_asm_cfg.cpp test both
 // further), and cases of decimal_arith, asm_dead_store, inc_peephole,
 // dead_a_arith, call_edges, and the simulator's assembler.
+#include <ostream>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "asm_ast.h"
@@ -20,6 +22,7 @@
 #include "passes/inc_peephole.h"
 #include "passes/optimization_asm/cfg.h"
 #include "passes/redundant_load.h"
+#include "passes/slot_prefix.h"
 #include "sim/assembler.h"
 #include "tac_ast.h"
 
@@ -305,6 +308,42 @@ TEST_CASE("collect_address_taken_names reads a label's halves in every operand")
   CHECK(got == NameSet{"__local_f__a", "__local_f__b", "__local_f__d", "__local_f__e"});
 }
 
+// A pointer to one byte of `v` reaches the others, and so does an
+// offset or an index on `w`'s first byte. `u` is a parameter of one
+// byte, which has no byte suffix, and `n`'s bytes stay apart from them.
+TEST_CASE("collect_address_taken_names takes every byte of a parameter") {
+  const List instrs = {
+      ir::LoadAddress{.src = data("__zpabi_f__v_0"), .dst = data("__local_f__p")},
+      mov(data("__zpabi_f__v_1"), kA),
+      mov(data("__zpabi_f__w_0", 1), kA),
+      mov(data("__zpabi_f__w_1"), kA),
+      mov(data("__zpabi_f__u"), kA),
+      mov(data("__zpabi_f__n_0"), kA),
+      mov(data("__zpabi_f__n_1"), kA),
+      ret(),
+  };
+  CHECK(asm_dead_store::collect_address_taken_names(instrs) ==
+        NameSet{"__zpabi_f__v_0", "__zpabi_f__v_1", "__zpabi_f__w_0", "__zpabi_f__w_1"});
+  const List indexed = {
+      mov(ir::IndexedData{.name = "__zpabi_f__n_0", .offset = 0, .index = ir::Y{}}, kA),
+      mov(data("__zpabi_f__n_1"), kA),
+      ret(),
+  };
+  CHECK(asm_dead_store::collect_address_taken_names(indexed) ==
+        NameSet{"__zpabi_f__n_1"});
+}
+
+TEST_CASE("slot_byte names a parameter byte by its own symbol") {
+  CHECK(slot_object("__zpabi_f__v_1") == "__zpabi_f__v");
+  CHECK(slot_object("__zpabi_f__v") == "__zpabi_f__v");
+  CHECK(slot_object("__zpabi_f__3") == "__zpabi_f__3");
+  CHECK(slot_object("__zpabi_f__3_1") == "__zpabi_f__3");
+  CHECK(slot_object("__local_f__v_1") == "__local_f__v_1");
+  CHECK(slot_byte("__zpabi_f__v_1", 2) == std::pair<std::string, long long>{"__zpabi_f__v_3", 0});
+  CHECK(slot_byte("__zpabi_f__v", 2) == std::pair<std::string, long long>{"__zpabi_f__v", 2});
+  CHECK(slot_byte("__local_f__s", 1) == std::pair<std::string, long long>{"__local_f__s", 1});
+}
+
 TEST_CASE("asm_dead_store: DPTR dies at a direct call and at a return") {
   CHECK(asm_dead_store::is_dead_at_exit(data("DPTR", 1), nullptr));
   CHECK_FALSE(asm_dead_store::is_dead_at_exit(data("g"), nullptr));
@@ -455,6 +494,26 @@ TEST_CASE("unreachable_by_pointer") {
   // defined here, and neither does `__local_f@@x__d`, which is
   // `f__x`'s. `__local_f__x__c` is `f`'s local `x__c`.
   CHECK(unreachable_by_pointer(prog) == NameSet{"__local_f__a", "__local_f__x__c", "s"});
+}
+
+TEST_CASE("unreachable_by_pointer leaves out every byte of a parameter one byte reaches") {
+  // `g` takes the address of `v`'s first byte, and `f` reads `w`'s
+  // second byte through its first.
+  ir::Program prog{.top_level = {
+                       ir::Function{.name = "f",
+                                    .is_global = true,
+                                    .instructions = {mov(data("__zpabi_f__v_1"), kA),
+                                                     mov(data("__zpabi_f__w_0", 1), kA),
+                                                     mov(data("__zpabi_f__w_1"), kA),
+                                                     mov(data("__zpabi_f__n_1"), kA),
+                                                     ret()}},
+                       ir::Function{.name = "g",
+                                    .is_global = true,
+                                    .instructions = {mov(ir::ImmLabelLow{.name = "__zpabi_f__v_0"},
+                                                         kA),
+                                                     ret()}},
+                   }};
+  CHECK(unreachable_by_pointer(prog) == NameSet{"__zpabi_f__n_1"});
 }
 
 TEST_CASE("pointer bytes and slot pointers") {

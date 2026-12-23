@@ -493,9 +493,13 @@ NameSet copy_group(const tac::Function& fn, const std::string& var,
         }
       }
       if (const std::string* src = step_source(instr)) {
+        // A step in place writes a new value into the bytes, so no
+        // other name that shares them may be live after it.
         const std::string* dst = var_name(std::get<tac::Binary>(instr).dst);
         if (names.contains(*src) && dst != nullptr && names.contains(*dst) &&
-            !live[k].contains(*src)) {
+            std::none_of(names.begin(), names.end(), [&](const std::string& n) {
+              return n != *dst && live[k].contains(n);
+            })) {
           continue;
         }
       }

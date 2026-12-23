@@ -116,7 +116,7 @@ test_twelve_bytes:
    SUBROUTINE
 
    LDA   __zpabi_test_twelve_bytes__s_0
-   ORA   __zpabi_test_twelve_bytes__s_0+1
+   ORA   __zpabi_test_twelve_bytes__s_1
    BNE   .test_twelve_bytes@jthread@0
    LDA   #>__zpabi_test_twelve_bytes__s_0
    STA   __local_test_twelve_bytes__2
@@ -167,16 +167,16 @@ test_large:
 test_two_ints:
    SUBROUTINE
 
-   LDA   __zpabi_test_two_ints__s_0+1
+   LDA   __zpabi_test_two_ints__s_1
    CMP   #$03
    BNE   .test_two_ints@jthread@0
    LDA   __zpabi_test_two_ints__s_0
    CMP   #$E7
    BNE   .test_two_ints@jthread@0
-   LDA   __zpabi_test_two_ints__s_0+3
+   LDA   __zpabi_test_two_ints__s_3
    CMP   #$03
    BNE   .test_two_ints@jthread@0
-   LDA   __zpabi_test_two_ints__s_0+2
+   LDA   __zpabi_test_two_ints__s_2
    CMP   #$78
    BEQ   .if_end@20
 .test_two_ints@jthread@0:
@@ -189,23 +189,23 @@ test_two_ints:
 test_nested_double:
    SUBROUTINE
 
-   LDA   __zpabi_test_nested_double__s_0+7
+   LDA   __zpabi_test_nested_double__s_7
    CMP   #$40
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_nested_double__s_0+6
+   LDA   __zpabi_test_nested_double__s_6
    CMP   #$D8
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_nested_double__s_0+5
+   LDA   __zpabi_test_nested_double__s_5
    CMP   #$89
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_nested_double__s_0+4
+   LDA   __zpabi_test_nested_double__s_4
    CMP   #$40
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_nested_double__s_0+3
+   LDA   __zpabi_test_nested_double__s_3
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_nested_double__s_0+2
+   LDA   __zpabi_test_nested_double__s_2
    BNE   .jcmp_skip@0
-   LDA   __zpabi_test_nested_double__s_0+1
+   LDA   __zpabi_test_nested_double__s_1
    BNE   .jcmp_skip@0
    LDA   __zpabi_test_nested_double__s_0
    BEQ   .if_end@21
@@ -219,22 +219,22 @@ test_nested_double:
 test_two_eightbytes:
    SUBROUTINE
 
-   LDA   __zpabi_test_two_eightbytes__s_0+7
+   LDA   __zpabi_test_two_eightbytes__s_7
    CMP   #$40
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __zpabi_test_two_eightbytes__s_0+6
+   LDA   __zpabi_test_two_eightbytes__s_6
    CMP   #$8F
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __zpabi_test_two_eightbytes__s_0+5
+   LDA   __zpabi_test_two_eightbytes__s_5
    CMP   #$40
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __zpabi_test_two_eightbytes__s_0+4
+   LDA   __zpabi_test_two_eightbytes__s_4
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __zpabi_test_two_eightbytes__s_0+3
+   LDA   __zpabi_test_two_eightbytes__s_3
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __zpabi_test_two_eightbytes__s_0+2
+   LDA   __zpabi_test_two_eightbytes__s_2
    BNE   .test_two_eightbytes@jthread@0
-   LDA   __zpabi_test_two_eightbytes__s_0+1
+   LDA   __zpabi_test_two_eightbytes__s_1
    BNE   .test_two_eightbytes@jthread@0
    LDA   __zpabi_test_two_eightbytes__s_0
    BNE   .test_two_eightbytes@jthread@0

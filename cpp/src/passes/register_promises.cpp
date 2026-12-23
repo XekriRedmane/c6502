@@ -2,14 +2,20 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <map>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "builtin_functions.h"
 #include "errors.h"
+#include "passes/asm_dead_store.h"
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
+#include "passes/asm_operands.h"
+#include "passes/known_state.h"
 #include "rtlib/helpers.h"
 
 namespace c6502::passes {
@@ -65,13 +71,19 @@ class Analysis {
       }
     }
     // The summaries only grow, from all false, so a cycle of calls that
-    // writes a register nowhere is found to keep it.
+    // writes a register nowhere is found to keep it. A function that
+    // keeps one index register by saving it may hold A in the other one
+    // across the save and the restore (`save`), so it counts as writing
+    // the other one unless it promises that one too.
     for (bool changed = true; changed;) {
       changed = false;
       for (const ir::Function* fn : fns) {
         for (std::size_t k = 0; k < kRegs.size(); ++k) {
           bool& w = summaries_[fn->name][k];
-          if (!w && !ctx_.keeps_register(fn->name, kRegs[k]) && writes(*fn, kRegs[k])) {
+          const std::string_view other = kRegs[1 - k];
+          if (!w && !ctx_.keeps_register(fn->name, kRegs[k]) &&
+              (writes(*fn, kRegs[k]) ||
+               (ctx_.keeps_register(fn->name, other) && writes(*fn, other)))) {
             w = true;
             changed = true;
           }
@@ -428,6 +440,21 @@ bool trusted_promise(const AsmContext& ctx, std::string_view name, std::string_v
   return ctx.keeps_register(name, reg) && (optimized || ctx.fixed_address(name) != nullptr);
 }
 
+NameSet register_writers(const asm_ast::Program& prog, const AsmContext& ctx,
+                         std::string_view reg, bool optimized, const NameSet& noreturn) {
+  NameSet out;
+  const bool any = ctx.promises == nullptr || ctx.promises->empty();
+  const std::optional<Analysis> analysis =
+      any ? std::nullopt : std::optional<Analysis>(std::in_place, prog, ctx, optimized, noreturn);
+  for (const auto& tl : prog.top_level) {
+    if (const auto* fn = as<ir::Function>(tl);
+        fn != nullptr && (any || analysis->callee_writes(fn->name, reg, nullptr))) {
+      out.insert(fn->name);
+    }
+  }
+  return out;
+}
+
 asm_ast::Program apply_register_promises(asm_ast::Program prog, const AsmContext& ctx,
                                          bool optimized, const NameSet& noreturn,
                                          const NameSet& takes_text) {
@@ -445,6 +472,272 @@ asm_ast::Program apply_register_promises(asm_ast::Program prog, const AsmContext
     }
   }
   return prog;
+}
+
+namespace {
+
+// What A, X, Y, and each byte pushed since the function began hold, as
+// far as the check follows them: the value X or Y held at the entry, or
+// something else. A stack that two paths into one point leave at
+// different depths is unknown.
+enum Value : std::uint8_t { kOther, kEntryX, kEntryY };
+
+struct State {
+  std::array<Value, 3> regs{kOther, kEntryX, kEntryY};
+  std::vector<Value> stack;
+  bool stack_known = true;
+
+  bool operator==(const State&) const = default;
+};
+
+std::size_t reg_slot(const ir::Type_reg& r) {
+  return isa<ir::A>(r) ? 0 : isa<ir::X>(r) ? 1 : 2;
+}
+
+// Returns `a` with what `b` disagrees on made `kOther`.
+State meet(State a, const State& b) {
+  for (std::size_t k = 0; k < a.regs.size(); ++k) {
+    if (a.regs[k] != b.regs[k]) {
+      a.regs[k] = kOther;
+    }
+  }
+  if (!a.stack_known || !b.stack_known || a.stack.size() != b.stack.size()) {
+    a.stack.clear();
+    a.stack_known = false;
+  } else {
+    for (std::size_t k = 0; k < a.stack.size(); ++k) {
+      if (a.stack[k] != b.stack[k]) {
+        a.stack[k] = kOther;
+      }
+    }
+  }
+  return a;
+}
+
+void push(State& s, Value v) {
+  if (s.stack_known) {
+    s.stack.push_back(v);
+  }
+}
+
+Value pop(State& s) {
+  if (!s.stack_known || s.stack.empty()) {
+    s.stack_known = false;
+    s.stack.clear();
+    return kOther;
+  }
+  const Value v = s.stack.back();
+  s.stack.pop_back();
+  return v;
+}
+
+class PromiseCheck {
+ public:
+  PromiseCheck(const ir::Program& prog, const AsmContext& ctx, const NameSet& noreturn)
+      : noreturn_(noreturn), analysis_(prog, ctx, /*optimized=*/true, noreturn) {
+    for (const auto& tl : prog.top_level) {
+      if (const auto* fn = as<ir::Function>(tl)) {
+        functions_.emplace(fn->name, fn);
+      }
+    }
+  }
+
+  // Throws an `InternalError` when `fn` may return, or tail-call, with a
+  // register it promises changed.
+  void check(const ir::Function& fn, const NameSet& promised) {
+    walk(fn, State{}, promised, fn.name, 0);
+  }
+
+ private:
+  // Follows `fn`'s code from its start in the state `entry`. A tail call
+  // of a function of the unit that doesn't promise a register goes on
+  // into that function's code, since `shared_tails` can move the end of
+  // a promising function, its restore included, into a function of its
+  // own.
+  //
+  // A branch that the known flags always take isn't followed past
+  // itself, as when `short_jumps` makes a `BCC` of a `JMP` where C is
+  // clear. The code after it can expect a different depth of the stack,
+  // and a meet of the two depths would lose the saved registers.
+  void walk(const ir::Function& fn, const State& entry, const NameSet& promised,
+            const std::string& owner, int depth) {
+    const Instructions& instrs = fn.instructions;
+    if (instrs.empty()) {
+      return;
+    }
+    const LabelMap labels(instrs);
+    const KnownStateAnalysis known(instrs);
+    std::vector<std::optional<State>> in(instrs.size());
+    std::vector<std::size_t> work{0};
+    in[0] = entry;
+    while (!work.empty()) {
+      const std::size_t i = work.back();
+      work.pop_back();
+      State s = *in[i];
+      const ir::Type_instruction& ins = instrs[i];
+      if (!step(fn, i, s, promised, owner, depth, labels)) {
+        continue;
+      }
+      std::vector<std::size_t> next = asm_dead_store::successors(instrs, i, labels);
+      if (const auto* call = as<ir::Call>(ins); call != nullptr && noreturn_.contains(call->name)) {
+        next.clear();
+      }
+      if (isa<ir::Branch>(ins) && known.before(i).reached && !known.after(i).reached) {
+        std::erase(next, i + 1);
+      }
+      for (const std::size_t j : next) {
+        const State merged = in[j] ? meet(*in[j], s) : s;
+        if (!in[j] || !(merged == *in[j])) {
+          in[j] = merged;
+          work.push_back(j);
+        }
+      }
+    }
+  }
+
+  // Applies `fn.instructions[i]` to `s`, checks the promise at an exit,
+  // and returns whether the code goes on to the instruction's
+  // successors in the function.
+  bool step(const ir::Function& fn, std::size_t i, State& s, const NameSet& promised,
+            const std::string& owner, int depth, const LabelMap& labels) {
+    const ir::Type_instruction& ins = fn.instructions[i];
+    if (const auto* m = as<ir::Mov>(ins)) {
+      const auto* src = as<ir::Reg>(m->src);
+      const auto* dst = as<ir::Reg>(m->dst);
+      if (src != nullptr && dst != nullptr) {
+        const Value v = s.regs[reg_slot(src->reg)];
+        clobber(s, effects(ins).writes);
+        s.regs[reg_slot(dst->reg)] = v;
+        // A move between X and Y goes through A.
+        if ((effects(ins).writes & kLocA) != 0) {
+          s.regs[0] = v;
+        }
+        return true;
+      }
+    }
+    if (const auto* p = as<ir::Push>(ins)) {
+      const auto* r = as<ir::Reg>(p->src);
+      const Value v = r != nullptr ? s.regs[reg_slot(r->reg)] : kOther;
+      clobber(s, effects(ins).writes);
+      push(s, v);
+      return true;
+    }
+    if (const auto* p = as<ir::Pop>(ins)) {
+      const Value v = pop(s);
+      clobber(s, effects(ins).writes);
+      if (const auto* r = as<ir::Reg>(p->dst)) {
+        s.regs[reg_slot(r->reg)] = v;
+      }
+      return true;
+    }
+    if (const auto* call = as<ir::Call>(ins)) {
+      const int change = builtin_functions::status_stack_change(call->name);
+      if (change > 0) {
+        push(s, kOther);
+      } else if (change < 0) {
+        pop(s);
+      }
+      const Value x = s.regs[1];
+      const Value y = s.regs[2];
+      clobber(s, effects(ins).writes | kLocA | kLocX | kLocY);
+      if (!analysis_.callee_writes(call->name, "X", &call->preserves)) {
+        s.regs[1] = x;
+      }
+      if (!analysis_.callee_writes(call->name, "Y", &call->preserves)) {
+        s.regs[2] = y;
+      }
+      return true;
+    }
+    if (const auto* jump = as<ir::Jump>(ins); jump != nullptr && !labels.contains(jump->target)) {
+      tail_call(jump->target, s, promised, owner, depth);
+      return false;
+    }
+    if (const auto* table = as<ir::JumpTable>(ins)) {
+      for (const std::string& target : table_labels(*table)) {
+        if (!labels.contains(target)) {
+          tail_call(target, s, promised, owner, depth);
+        }
+      }
+      clobber(s, effects(ins).writes);
+      return true;
+    }
+    clobber(s, effects(ins).writes);
+    if (isa<ir::Ret, ir::Return, ir::JumpIndirect>(ins)) {
+      exit_with(s, promised, owner, fn.name);
+      return false;
+    }
+    return true;
+  }
+
+  static void clobber(State& s, Locs writes) {
+    for (const auto [slot, loc] : {std::pair{0, kLocA}, std::pair{1, kLocX}, std::pair{2, kLocY}}) {
+      if ((writes & loc) != 0) {
+        s.regs[static_cast<std::size_t>(slot)] = kOther;
+      }
+    }
+  }
+
+  void exit_with(const State& s, const NameSet& promised, const std::string& owner,
+                 const std::string& where) const {
+    for (const auto r : kRegs) {
+      const Value want = r == "X" ? kEntryX : kEntryY;
+      if (promised.contains(r) && s.regs[r == "X" ? 1 : 2] != want) {
+        throw InternalError("function '" + owner + "' promises " + std::string(r) +
+                            " and may leave '" + where + "' with it changed");
+      }
+    }
+  }
+
+  void tail_call(const std::string& target, const State& s, const NameSet& promised,
+                 const std::string& owner, int depth) {
+    if (noreturn_.contains(target)) {
+      return;
+    }
+    // The callee gives back the registers it keeps, so those have to
+    // hold the entry's values at the jump, and the others are followed
+    // into the callee.
+    NameSet kept;
+    NameSet rest;
+    for (const auto r : kRegs) {
+      if (promised.contains(r)) {
+        (analysis_.callee_writes(target, r, nullptr) ? rest : kept).insert(std::string(r));
+      }
+    }
+    exit_with(s, kept, owner, target);
+    if (rest.empty()) {
+      return;
+    }
+    const auto it = functions_.find(target);
+    if (it == functions_.end() || depth >= kMaxDepth) {
+      throw InternalError("function '" + owner + "' promises " + *rest.begin() +
+                          " and tail-calls '" + target + "', which may change it");
+    }
+    walk(*it->second, s, rest, owner, depth + 1);
+  }
+
+  static constexpr int kMaxDepth = 8;
+  const NameSet& noreturn_;
+  Analysis analysis_;
+  std::map<std::string, const ir::Function*, std::less<>> functions_;
+};
+
+}  // namespace
+
+void check_register_promises(const asm_ast::Program& prog, const AsmContext& ctx,
+                             const NameSet& noreturn) {
+  if (ctx.promises == nullptr || ctx.promises->empty()) {
+    return;
+  }
+  PromiseCheck check(prog, ctx, noreturn);
+  for (const auto& tl : prog.top_level) {
+    const auto* fn = as<ir::Function>(tl);
+    if (fn == nullptr) {
+      continue;
+    }
+    if (const auto it = ctx.promises->find(fn->name); it != ctx.promises->end()) {
+      check.check(*fn, it->second);
+    }
+  }
 }
 
 }  // namespace c6502::passes

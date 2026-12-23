@@ -8,6 +8,7 @@
 #include "fuzz/calls.h"
 #include "fuzz/exprs.h"
 #include "fuzz/loops.h"
+#include "fuzz/mixed.h"
 #include "fuzz/reduce.h"
 #include "fuzz/runner.h"
 #include "fuzz/yarpgen.h"
@@ -51,6 +52,14 @@ TEST_CASE("fuzz: seeds 0 to 2 of loops agree on every path") {
   for (int seed = 0; seed < 3; ++seed) {
     INFO("seed " << seed);
     check_agree(fuzz::loops::make_program(seed));
+  }
+}
+
+TEST_CASE("fuzz: seeds 0, 1, and 4 of mixed agree on every path") {
+  // Seeds 2 and 3 need more than the unoptimized build's 253 bytes of frame.
+  for (int seed : {0, 1, 4}) {
+    INFO("seed " << seed);
+    check_agree(fuzz::mixed::make_program(seed));
   }
 }
 
@@ -170,6 +179,24 @@ TEST_CASE("fuzz: an unoptimized frame over 253 bytes is a backend limit") {
   CHECK(fuzz::is_backend_limit(r));
   CHECK_FALSE(fuzz::is_backend_limit(fuzz::Result(std::string("ERR TypeCheckError: x"))));
   CHECK_FALSE(fuzz::is_backend_limit(fuzz::Result(std::int64_t{3})));
+}
+
+TEST_CASE("fuzz: the address of a parameter past frame offset 255 is a backend limit") {
+  // The 225 bytes of `big` and the unoptimized build's temporaries put
+  // `e` at frame offset 256, where the `ADC #offset` that takes its
+  // address can't reach.
+  const fuzz::Result r = runner().run_asm(
+      "unsigned char f(unsigned char a, unsigned char b, unsigned char c, unsigned char d,\n"
+      "                unsigned char e) {\n"
+      "  volatile unsigned char big[225];\n"
+      "  unsigned char *p = &e;\n"
+      "  big[a] = *p;\n"
+      "  return big[b];\n"
+      "}\n"
+      "int main(void) { return f(1, 1, 3, 4, 5); }\n",
+      false);
+  INFO(fuzz::format_result(fuzz::Results{{r, r, r}}));
+  CHECK(fuzz::is_backend_limit(r));
 }
 
 TEST_CASE("fuzz: disagreements take the TAC result as the reference without an expected value") {

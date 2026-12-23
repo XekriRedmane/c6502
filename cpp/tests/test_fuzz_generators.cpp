@@ -1,5 +1,5 @@
-// The fuzzers' generators (src/fuzz/exprs.h, calls.h, stmts.h, and loops.h)
-// against the programs in golden/fuzz/.
+// The fuzzers' generators (src/fuzz/exprs.h, calls.h, stmts.h, loops.h, and
+// mixed.h) against the programs in golden/fuzz/.
 #include <optional>
 #include <string>
 
@@ -8,6 +8,7 @@
 #include "fuzz/calls.h"
 #include "fuzz/exprs.h"
 #include "fuzz/loops.h"
+#include "fuzz/mixed.h"
 #include "fuzz/stmts.h"
 
 namespace fuzz = c6502::fuzz;
@@ -45,4 +46,13 @@ TEST_CASE("fuzz: the loops generator writes golden/fuzz/'s programs") {
     CHECK(p.expected == std::nullopt);
   }
   CHECK(fuzz::loops::make_program(7) == fuzz::loops::make_program(7));
+}
+
+TEST_CASE("fuzz: the mixed generator writes golden/fuzz/'s programs") {
+  for (int seed = 0; seed < 20; ++seed) {
+    INFO("seed " << seed);
+    const fuzz::GeneratedProgram p = fuzz::mixed::make_program(seed);
+    CHECK(p.source == read_repo_file("golden/fuzz/mixed" + std::to_string(seed) + ".c"));
+    CHECK(p.expected == std::nullopt);
+  }
 }

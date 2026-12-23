@@ -35,11 +35,12 @@ __zpabi_f10__pp13_1	EQU	$8B
 __zpabi_f27__p30_5	EQU	$8B
 __local_f10__l15	EQU	$8C
 __zpabi_f27__p30_6	EQU	$8C
+__local_f10__0	EQU	$8D
 __zpabi_f27__p30_7	EQU	$8D
-__local_f10__l16	EQU	$8E
 __zpabi_f27__pp31_0	EQU	$8E
-__local_f10__1	EQU	$8F
+__local_f10__l16	EQU	$8F
 __zpabi_f27__pp31_1	EQU	$8F
+__local_f10__2	EQU	$90
 __zpabi_mix__v_0	EQU	$90
 __zpabi_mix__v_1	EQU	$91
 __zpabi_mix__v_2	EQU	$92
@@ -61,7 +62,7 @@ __local_f18__l23	EQU	$9A
 __local_mix__2	EQU	$9E
 
 ; @zp-link-meta-begin
-; def f10 params=__zpabi_f10__p11,__zpabi_f10__p12_0,__zpabi_f10__p12_1,__zpabi_f10__p12_2,__zpabi_f10__p12_3,__zpabi_f10__p12_4,__zpabi_f10__p12_5,__zpabi_f10__p12_6,__zpabi_f10__p12_7,__zpabi_f10__pp13_0,__zpabi_f10__pp13_1 locals=__local_f10__l15,__local_f10__0,__local_f10__l16,__local_f10__1 indirect=false in_cycle=false param_regs=A,,,,,,,,,,
+; def f10 params=__zpabi_f10__p11,__zpabi_f10__p12_0,__zpabi_f10__p12_1,__zpabi_f10__p12_2,__zpabi_f10__p12_3,__zpabi_f10__p12_4,__zpabi_f10__p12_5,__zpabi_f10__p12_6,__zpabi_f10__p12_7,__zpabi_f10__pp13_0,__zpabi_f10__pp13_1 locals=__local_f10__l15,__local_f10__0,__local_f10__1,__local_f10__l16,__local_f10__2 indirect=false in_cycle=false param_regs=A,,,,,,,,,,
 ; def f18 params=__zpabi_f18__p19_0,__zpabi_f18__p19_1,__zpabi_f18__p20,__zpabi_f18__pp21_0,__zpabi_f18__pp21_1 locals=__local_f18__0,__local_f18__1,__local_f18__w26,__local_f18__i25,__local_f18__l22,__local_f18__2,__local_f18__l23,__local_f18__4 indirect=false in_cycle=false param_regs=A,X,Y,, nz=true
 ; def f27 params=__zpabi_f27__p28_0,__zpabi_f27__p28_1,__zpabi_f27__p28_2,__zpabi_f27__p28_3,__zpabi_f27__p29_0,__zpabi_f27__p29_1,__zpabi_f27__p30_0,__zpabi_f27__p30_1,__zpabi_f27__p30_2,__zpabi_f27__p30_3,__zpabi_f27__p30_4,__zpabi_f27__p30_5,__zpabi_f27__p30_6,__zpabi_f27__p30_7,__zpabi_f27__pp31_0,__zpabi_f27__pp31_1 locals=__local_f27__0,__local_f27__1,__local_f27__2,__local_f27__3,__local_f27__4,__local_f27__5,__local_f27__6 indirect=false in_cycle=false
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
@@ -241,17 +242,23 @@ f10:
    LDA   #$09
    STA   __local_f10__l16
    LDA   #$00
-   STA   __local_f10__1
+   STA   __local_f10__2
    LDY   #$00
    LDA   (gp8),Y
    SEC
    SBC   #$01
    STA   (gp8),Y
    LDA   __local_f10__l16
-   LDA   __local_f10__1
-   LDY   #$0C
-   STY   __local_f10__l16
-   STA   __local_f10__1
+   LDX   __local_f10__2
+   STX   __local_f10__0
+   CLC
+   ADC   #$03
+   BCC   .carry_inc@0
+   INC   __local_f10__0
+.carry_inc@0:
+   STA   __local_f10__l16
+   LDA   __local_f10__0
+   STA   __local_f10__2
    LDA   gs7+1
    BMI   .sx_neg@4
    LDA   #$00

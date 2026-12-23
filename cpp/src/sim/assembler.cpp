@@ -544,12 +544,12 @@ int Sizer::instr_size(const ir::Type_instruction& instr) const {
         return 1;
       }
       // JSR abs, and the value bytes and the string after it.
-      const auto& a = std::get<ir::Call>(instr).inline_args;
-      if (!a) {
+      const auto& args = std::get<ir::Call>(instr).inline_args;
+      if (!args) {
         return 3;
       }
-      return 3 + static_cast<int>(a->values.size()) +
-             (a->text ? static_cast<int>(pyrepr::code_points(*a->text).size()) : 0);
+      return 3 + static_cast<int>(args->values.size()) +
+             (args->text ? static_cast<int>(pyrepr::code_points(*args->text).size()) : 0);
     }
     case ir::Kind_instruction::Jump:
       return 3;  // JMP abs
@@ -1250,7 +1250,7 @@ void Emitter::load_address(const ir::Type_operand& src, const ir::Type_operand& 
   }
   if (const auto* f = as<ir::Frame>(src)) {
     if (f->offset < 0 || f->offset > 0xFF) {
-      fail("LoadAddress Frame offset " + str(f->offset) + " oor");
+      fail("LoadAddress frame offset " + str(f->offset) + " out of range 0..255");
     }
     out.push_back(implied("CLC"));
     zp("LDA", rt_.fp, out);

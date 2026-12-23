@@ -214,6 +214,32 @@ TEST_CASE("induction sim: a byte index that subtracts the counter") {
   CHECK(a == b);
 }
 
+// A `loops` program, reduced. `p1.b` is read in the loop by an
+// `IndirectIndexedLoad`, whose result `defs_in` didn't count as a
+// definition, so the byte induction took it for a value from outside
+// the loop and read it in the preheader before the load. -O returned 1.
+TEST_CASE("induction sim: a byte that subtracts a value loaded in the loop") {
+  const auto [a, b] = both_paths(R"c(
+        #include <stdint.h>
+        struct P2 { uint8_t a, b; };
+        struct P3 { uint8_t a; uint16_t w; };
+        struct P3 e1;
+        void f2(struct P2 p1) {
+            uint8_t i = 0;
+            do {
+                e1 = (struct P3){(i - p1.b), 256u};
+                i--;
+            } while (i);
+        }
+        int main(void) {
+            f2((struct P2){1, 2});
+            return e1.a;
+        }
+        )c");
+  CHECK(a == b);
+  CHECK(b == 255);
+}
+
 // `stmts` seed 80097, reduced. `g3 <<= 0` folds to a copy of `g3` into
 // itself, and induction followed that copy from `g3` back to `g3`
 // without end.

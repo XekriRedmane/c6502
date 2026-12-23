@@ -524,6 +524,18 @@ std::int64_t Memory::allocate(std::int64_t size) {
   return addr;
 }
 
+void Memory::release_to(std::int64_t mark) {
+  const std::int64_t from = std::max(mark, kept_);
+  for (std::int64_t a = from; a < next_addr_; ++a) {
+    if (a >= 0 && a < kLowLimit) {
+      if (static_cast<std::size_t>(a) < low_.size()) low_[static_cast<std::size_t>(a)] = 0;
+    } else {
+      high_.erase(a);
+    }
+  }
+  next_addr_ = std::min(next_addr_, from);
+}
+
 std::uint8_t Memory::byte(std::int64_t addr) const {
   if (addr >= 0 && addr < kLowLimit) {
     return static_cast<std::size_t>(addr) < low_.size() ? low_[static_cast<std::size_t>(addr)] : 0;
@@ -605,6 +617,11 @@ struct Simulator::Frame {
   const std::string* prev_label = nullptr;
   // While a callee runs, the destination of the call's result.
   const std::optional<ir::Type_val>* call_dst = nullptr;
+  // The memory's `next_addr()` before the frame's first allocation. The
+  // frame's memory is released at its return, since a pointer holds only
+  // 16 bits and would wrap onto the statics once the calls of a run had
+  // taken the addresses past 0xFFFF.
+  std::int64_t memory_mark = 0;
 };
 
 // What the interpreter reads from a symbol's row, computed once per
@@ -815,6 +832,7 @@ std::optional<Int> Simulator::call(const std::string& name, const std::vector<In
       frame.pc += 1;
       std::optional<Return> ret = step(frame, ins);
       if (restart_) {
+        if (frames_.size() > base) memory_.release_to(frames_[base]->memory_mark);
         frames_.resize(base);
         push_frame(*restart_, {});
         restart_.reset();
@@ -822,6 +840,7 @@ std::optional<Int> Simulator::call(const std::string& name, const std::vector<In
       }
       if (!ret) continue;
       std::optional<Int> rv = finish_call(fn.name, *ret);
+      memory_.release_to(frame.memory_mark);
       frames_.pop_back();
       if (frames_.size() == base) return rv;
       Frame& caller = *frames_.back();
@@ -851,6 +870,7 @@ void Simulator::push_frame(const std::string& name, const std::vector<Int>& args
   }
   Frame frame;
   frame.info = &info;
+  frame.memory_mark = memory_.next_addr();
   // An address-taken parameter gets memory now, with its argument's
   // bytes, and an address-taken local gets it at its first `GetAddress`.
   // A struct or union parameter always lives in memory: its argument is
@@ -944,6 +964,7 @@ std::optional<std::int64_t> Simulator::static_address(const std::string& name) {
     return std::nullopt;
   }
   const std::int64_t addr = memory_.allocate(size_of(info.sym->type));
+  memory_.keep();
   static_addr_[name] = addr;
   return addr;
 }
@@ -1345,8 +1366,13 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
       }
       if (!base) fail("IndexedLoad on unknown static " + pyrepr::string(l.name));
       const Read idx = read(frame, l.index);
-      const int w = dst_width(l.dst);
       const std::int64_t at = *base + address(l.offset) + static_cast<std::int64_t>(idx.value & 0xFF);
+      if (is_aggregate_var(l.dst)) {
+        // A whole struct read from an array, such as `return as[i];`.
+        memcpy(address_of(frame, l.dst), at, size_of(symbol(std::get<ir::Var>(l.dst).name).type));
+        return std::nullopt;
+      }
+      const int w = dst_width(l.dst);
       if (l.plane != 0) {
         // A table split into planes of bytes.
         const std::int64_t plane = address(l.plane);

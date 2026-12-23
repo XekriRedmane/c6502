@@ -378,8 +378,8 @@ test_copyfromoffset:
    LDA   #$00
    STA   __zpabi_test_copyfromoffset__arg_3
 .if_end@10:
-   LDX   __zpabi_test_copyfromoffset__arg_0+3
-   LDA   __zpabi_test_copyfromoffset__arg_0+2
+   LDX   __zpabi_test_copyfromoffset__arg_3
+   LDA   __zpabi_test_copyfromoffset__arg_2
    RTS
 
 test_copytooffset:

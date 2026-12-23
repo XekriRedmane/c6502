@@ -16,6 +16,7 @@ __local_aliased_dst__ptr	EQU	$88
 __local_aliased_src__ptr	EQU	$88
 __local_aliased_dst__0	EQU	$89
 __local_aliased_src__0	EQU	$89
+__local_aliased_src__y_1	EQU	$8A
 __local_aliased_dst__flag_0	EQU	$8B
 __local_aliased_src__y_0	EQU	$8B
 __local_aliased_dst__y	EQU	$8C
@@ -41,6 +42,8 @@ aliased_src:
    STA   __local_aliased_src__flag_0
    LDA   __zpabi_aliased_src__x_0
    STA   __local_aliased_src__y_0
+   LDA   __zpabi_aliased_src__x_1
+   STA   __local_aliased_src__y_1
    LDA   __zpabi_aliased_src__ptr_0
    STA   __local_aliased_src__ptr
    LDA   __zpabi_aliased_src__ptr_1
@@ -59,7 +62,7 @@ aliased_src:
    LDA   #$00
    INY
    STA   (__local_aliased_src__ptr),Y
-   LDX   __zpabi_aliased_src__x_1
+   LDX   __local_aliased_src__y_1
    LDA   __local_aliased_src__y_0
    RTS
 

@@ -500,13 +500,13 @@ f1:
    CMP   #$7F
    BNE   .cmp_true@6
    LDA   $83
-   LDX   #$00
+   LDY   #$00
    CMP   #$FF
    BEQ   .cmp_end@7
 .cmp_true@6:
-   LDX   #$01
+   LDY   #$01
 .cmp_end@7:
-   STX   $C1
+   STY   $C1
    LDA   g1
    EOR   #$FF
    STA   $85

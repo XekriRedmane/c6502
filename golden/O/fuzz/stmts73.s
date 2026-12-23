@@ -26,9 +26,11 @@ __local_main__0	EQU	$8D
 __local_main__1	EQU	$8E
 __local_main__2	EQU	$8F
 __local_main__5	EQU	$92
-__local_main__l20	EQU	$93
-__local_main__6	EQU	$94
-__local_main__l22	EQU	$95
+__local_main__6	EQU	$93
+__local_main__7	EQU	$94
+__local_main__l20	EQU	$95
+__local_main__8	EQU	$96
+__local_main__l22	EQU	$97
 __local_f11__l16	EQU	$98
 __local_f11__0	EQU	$99
 __local_f11__1	EQU	$9A
@@ -44,7 +46,7 @@ __local_mix__2	EQU	$A2
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0,__local_fin1__1,__local_fin1__2,__local_fin1__3 indirect=false in_cycle=false
 ; def fin2 params= locals=__local_fin2__0,__local_fin2__1,__local_fin2__2,__local_fin2__3 indirect=false in_cycle=false
-; def main params= locals=__local_main__w24,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__l20,__local_main__6,__local_main__l22,__local_main__8,__local_main__9 indirect=false in_cycle=false
+; def main params= locals=__local_main__w24,__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__l20,__local_main__8,__local_main__l22 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1,__zpabi_mix__v_2,__zpabi_mix__v_3 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3 indirect=false in_cycle=false
 ; call f11 -> mix
 ; call fin0 -> mix
@@ -486,7 +488,7 @@ main:
    LDA   #$AE
    STA   __local_main__l20
    LDA   #$73
-   STA   __local_main__6
+   STA   __local_main__8
    LDA   #$0C
    STA   __local_main__l22
    AND   z5
@@ -603,7 +605,7 @@ main:
 .sx_done@24:
    STA   __zpabi_f11__p12_1
    LDY   __local_main__l20
-   LDA   __local_main__6
+   LDA   __local_main__8
    LDA   __local_main__l22
    EOR   gs8+1
    STA   __zpabi_f11__p14
@@ -634,7 +636,7 @@ main:
 .main@asm_ssa_split@0:
 .default@10:
    LDA   g3
-   STA   __local_main__l20
+   STA   __local_main__6
    LDA   g3+1
    STA   __local_main__5
    BMI   .sx_neg@27
@@ -674,7 +676,7 @@ main:
    ROL   __local_main__1
    ROL
    STA   __local_main__2
-   LDA   __local_main__l20
+   LDA   __local_main__6
    ORA   __local_main__w24
    STA   z5
    LDA   __local_main__5
@@ -694,20 +696,20 @@ main:
    STA   __local_main__w24
    CLC
    ADC   #$01
-   STA   __local_main__6
+   STA   __local_main__7
    LDA   __local_main__w24
    BNE   .loop@12_break
    LDA   g3
    LDY   g3+1
-   STY   __local_main__l20
+   STY   __local_main__6
    SEC
    SBC   #$01
    STA   __local_main__5
    BCS   .carry_inc@1
-   DEC   __local_main__l20
+   DEC   __local_main__6
 .carry_inc@1:
    STA   g3
-   LDA   __local_main__l20
+   LDA   __local_main__6
    STA   g3+1
    BMI   .sx_neg@29
    LDA   #$00
@@ -732,7 +734,7 @@ main:
    LDA   __local_main__5
    AND   __local_main__2
    STA   __local_main__2
-   LDA   __local_main__l20
+   LDA   __local_main__6
    AND   __local_main__1
    STA   __local_main__1
    LDA   __zpabi_f11__p12_1
@@ -770,7 +772,7 @@ main:
    LDA   z6+1
 .cond_end@3:
    STA   g2+1
-   LDA   __local_main__6
+   LDA   __local_main__7
    JMP   .loop@12_continue
 
 acc:

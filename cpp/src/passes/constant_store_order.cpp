@@ -10,6 +10,8 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_operands.h"
+
 namespace c6502::passes {
 
 namespace {
@@ -109,11 +111,19 @@ std::pair<std::vector<Group>, std::size_t> run(const std::vector<ir::Type_instru
   return {std::move(groups), j};
 }
 
+// Returns the name and offset of the byte `d` names, with a parameter
+// byte named by its own symbol, so that two names of one byte compare
+// equal.
+std::pair<std::string, asdl::Int> byte_key(const ir::Data& d) {
+  ir::Data b = slot_byte_data(d.name, d.offset);
+  return {std::move(b.name), b.offset};
+}
+
 // C99 §6.5.6p8 keeps a subscript inside its object.
 bool store_may_write(const ir::Type_operand& src, const std::string& name,
                      const asdl::Int& offset) {
   if (const auto* d = as<ir::Data>(src)) {
-    return d->name == name && d->offset == offset;
+    return byte_key(*d) == std::pair{name, offset};
   }
   if (const auto* x = as<ir::IndexedData>(src)) {
     return x->name == name || x->name == "SSP" || x->name == "FP" ||
@@ -132,7 +142,7 @@ std::optional<std::vector<Group>> merged(std::vector<Group> groups) {
     const auto* d = as<ir::Data>(src);
     std::optional<std::size_t> from_store;
     if (d != nullptr) {
-      const auto it = stored.find({d->name, d->offset});
+      const auto it = stored.find(byte_key(*d));
       if (it != stored.end()) {
         from_store = it->second;
       }
@@ -151,8 +161,7 @@ std::optional<std::vector<Group>> merged(std::vector<Group> groups) {
       copies.push_back(false);
     }
     for (const auto& s : g.stores) {
-      const ir::Data& dst = store_dst(s);
-      stored[{dst.name, dst.offset}] = keys.back();
+      stored[byte_key(store_dst(s))] = keys.back();
     }
   }
   if (std::set<std::size_t>(keys.begin(), keys.end()).size() == keys.size()) {
@@ -161,8 +170,7 @@ std::optional<std::vector<Group>> merged(std::vector<Group> groups) {
   std::vector<std::pair<std::string, asdl::Int>> targets;
   for (const auto& g : groups) {
     for (const auto& s : g.stores) {
-      const ir::Data& dst = store_dst(s);
-      targets.emplace_back(dst.name, dst.offset);
+      targets.push_back(byte_key(store_dst(s)));
     }
   }
   if (std::set<std::pair<std::string, asdl::Int>>(targets.begin(), targets.end()).size() !=

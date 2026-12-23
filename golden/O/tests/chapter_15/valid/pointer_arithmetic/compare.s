@@ -224,8 +224,6 @@ main:
    LDA   #$06
    RTS
 .if_end@5:
-   LDA   #>__local_main__nested_arr
-   STA   __zpabi_lt__b_0+1
    LDA   #<(__local_main__nested_arr+68)
    STA   __zpabi_lt__b_0
    LDA   #>(__local_main__nested_arr+68)

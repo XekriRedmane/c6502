@@ -353,19 +353,19 @@ leaf_call:
    LDA   __zpabi_leaf_call__t_i_0
    CMP   #$5F
    BNE   .leaf_call@jthread@3
-   LDA   __zpabi_leaf_call__t_i_0+2
+   LDA   __zpabi_leaf_call__t_i_2
    BNE   .leaf_call@jthread@3
-   LDA   __zpabi_leaf_call__t_i_0+1
+   LDA   __zpabi_leaf_call__t_i_1
    CMP   #$05
    BNE   .leaf_call@jthread@3
-   LDA   __zpabi_leaf_call__t_i_0+4
+   LDA   __zpabi_leaf_call__t_i_4
    BNE   .leaf_call@jthread@3
-   LDA   __zpabi_leaf_call__t_i_0+3
+   LDA   __zpabi_leaf_call__t_i_3
    CMP   #$06
    BNE   .leaf_call@jthread@3
-   LDA   __zpabi_leaf_call__t_i_0+6
+   LDA   __zpabi_leaf_call__t_i_6
    BNE   .leaf_call@jthread@3
-   LDA   __zpabi_leaf_call__t_i_0+5
+   LDA   __zpabi_leaf_call__t_i_5
    CMP   #$07
    BNE   .leaf_call@jthread@3
    LDA   __zpabi_leaf_call__c_1
@@ -434,21 +434,21 @@ pass_and_return_regs:
    BNE   .clear@10
    LDA   __zpabi_pass_and_return_regs__strct_0
    STA   __zpabi_leaf_call__c_0
-   LDA   __zpabi_pass_and_return_regs__strct_0+1
+   LDA   __zpabi_pass_and_return_regs__strct_1
    STA   __zpabi_leaf_call__d_0
-   LDA   __zpabi_pass_and_return_regs__strct_0+2
+   LDA   __zpabi_pass_and_return_regs__strct_2
    STA   __zpabi_leaf_call__d_1
-   LDA   __zpabi_pass_and_return_regs__strct_0+3
+   LDA   __zpabi_pass_and_return_regs__strct_3
    STA   __zpabi_leaf_call__d_2
-   LDA   __zpabi_pass_and_return_regs__strct_0+4
+   LDA   __zpabi_pass_and_return_regs__strct_4
    STA   __zpabi_leaf_call__d_3
-   LDA   __zpabi_pass_and_return_regs__strct_0+5
+   LDA   __zpabi_pass_and_return_regs__strct_5
    STA   __zpabi_leaf_call__d_4
-   LDA   __zpabi_pass_and_return_regs__strct_0+6
+   LDA   __zpabi_pass_and_return_regs__strct_6
    STA   __zpabi_leaf_call__d_5
-   LDA   __zpabi_pass_and_return_regs__strct_0+7
+   LDA   __zpabi_pass_and_return_regs__strct_7
    STA   __zpabi_leaf_call__d_6
-   LDA   __zpabi_pass_and_return_regs__strct_0+8
+   LDA   __zpabi_pass_and_return_regs__strct_8
    STA   __zpabi_leaf_call__d_7
    LDA   __zpabi_pass_and_return_regs__t_i_0
    STA   __zpabi_leaf_call__t_i_0
@@ -615,12 +615,12 @@ pass_and_return_regs:
    LDA   #$02
    JMP   .xjump@0
 .if_end@20:
-   LDA   __zpabi_pass_and_return_regs__o_i_e_0+3
+   LDA   __zpabi_pass_and_return_regs__o_i_e_3
    BNE   .jcmp_skip@0
-   LDA   __zpabi_pass_and_return_regs__o_i_e_0+2
+   LDA   __zpabi_pass_and_return_regs__o_i_e_2
    CMP   #$08
    BNE   .jcmp_skip@0
-   LDA   __zpabi_pass_and_return_regs__o_i_e_0+1
+   LDA   __zpabi_pass_and_return_regs__o_i_e_1
    CMP   #$AA
    BNE   .jcmp_skip@0
    LDA   __zpabi_pass_and_return_regs__o_i_e_0

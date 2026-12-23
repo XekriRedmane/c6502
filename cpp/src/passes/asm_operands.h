@@ -1,11 +1,14 @@
 #pragma once
 
 #include <string>
+#include <string_view>
 #include <type_traits>
+#include <utility>
 #include <variant>
 #include <vector>
 
 #include "asm_ast.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -117,6 +120,14 @@ inline std::vector<std::string> table_labels(const asm_ast::JumpTable& table) {
     out.push_back(*table.return_to);
   }
   return out;
+}
+
+// Returns the `Data` operand that names the byte `offset` bytes past
+// `name` by the symbol of its own, when it is a parameter byte
+// (`slot_byte` in slot_prefix.h).
+inline asm_ast::Data slot_byte_data(std::string_view name, asdl::Int offset) {
+  auto [symbol, rest] = slot_byte(name, static_cast<long long>(offset));
+  return asm_ast::Data{.name = std::move(symbol), .offset = rest};
 }
 
 }  // namespace c6502::passes

@@ -196,7 +196,8 @@ MemEffects memory_effects(const asm_ast::Type_instruction& instr);
 std::vector<MemLoc> address_bytes(const asm_ast::Type_operand& op);
 
 // Returns the location of the byte the memory operand `op` names, with
-// a `ZP` operand's offset folded into its address.
+// a `ZP` operand's offset folded into its address, and a parameter
+// byte reached by an offset named by its own symbol (`slot_byte_data`).
 MemLoc operand_loc(const asm_ast::Type_operand& op);
 
 }  // namespace c6502::passes

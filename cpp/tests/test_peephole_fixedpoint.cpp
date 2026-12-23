@@ -78,6 +78,30 @@ TEST_CASE("peephole_fixedpoint stops at the cap") {
   CHECK(calls == passes::kPeepholeFixedpointCap);
 }
 
+TEST_CASE("peephole_fixedpoint runs past the cap while each sweep shortens the program") {
+  // A pass that drops one instruction a sweep, as a dead chain of shifts
+  // over a wide value goes, takes more sweeps than the cap to converge.
+  const int n = passes::kPeepholeFixedpointCap + 8;
+  std::string text;
+  for (int i = 0; i < n; ++i) {
+    text += "ClearCarry ";
+  }
+  int calls = 0;
+  std::vector<passes::SweepPass> sweep = {
+      {"drop_one", [&calls](ir::Program p) {
+         ++calls;
+         auto& instrs = std::get<ir::Function>(p.top_level[0]).instructions;
+         if (instrs.size() > 1) {
+           instrs.erase(instrs.begin());
+         }
+         return p;
+       }}};
+  const ir::Program out =
+      passes::run_to_fixed_point(program(text + "Return(false false false false)"), sweep);
+  CHECK(instructions(out) == expect("Return(false false false false)"));
+  CHECK(calls == n + 1);
+}
+
 TEST_CASE("the sweep holds c6502's passes in its order") {
   const passes::SymbolAddrs none;
   std::vector<std::string> names;

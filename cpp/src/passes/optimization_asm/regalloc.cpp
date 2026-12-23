@@ -738,8 +738,8 @@ Coloring color_graph(const ir::Function& fn, const InterferenceGraph& graph,
             alu_src = &a->src;
           } else if (const auto* s = asdl::as<ir::Sub>(instrs[k])) {
             alu_src = &s->src;
-          } else if (const auto* a = asdl::as<ir::And>(instrs[k])) {
-            alu_src = &a->src;
+          } else if (const auto* n = asdl::as<ir::And>(instrs[k])) {
+            alu_src = &n->src;
           } else if (const auto* o = asdl::as<ir::Or>(instrs[k])) {
             alu_src = &o->src;
           }

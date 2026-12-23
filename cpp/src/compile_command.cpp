@@ -632,6 +632,11 @@ class Compile {
       }
     } catch (const CompileError& e) {
       error = raised_of(e);
+    } catch (...) {
+      // The passes dumped before an `InternalError` show where it came
+      // from.
+      write(Stream::kErr, dump.str());
+      throw;
     }
     write(Stream::kErr, dump.str());
     write(Stream::kErr, err);
@@ -669,6 +674,9 @@ class Compile {
       text = generate(in.data, front, codegen, err, found).emitted.text;
     } catch (const CompileError& e) {
       error = raised_of(e);
+    } catch (...) {
+      write(Stream::kErr, dump.str());
+      throw;
     }
     write(Stream::kErr, dump.str());
     write(Stream::kErr, err);

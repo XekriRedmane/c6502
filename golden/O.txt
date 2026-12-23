@@ -9041,3 +9041,103 @@ run ["c6502", "golden/fuzz/loops19.c", "-S", "-o", "out.s", "-O"]
 status 0
 file out.s text O/fuzz/loops19.s
 end
+job golden/fuzz/mixed0.c
+run ["c6502", "golden/fuzz/mixed0.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed0.s
+end
+job golden/fuzz/mixed1.c
+run ["c6502", "golden/fuzz/mixed1.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed1.s
+end
+job golden/fuzz/mixed2.c
+run ["c6502", "golden/fuzz/mixed2.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed2.s
+end
+job golden/fuzz/mixed3.c
+run ["c6502", "golden/fuzz/mixed3.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed3.s
+end
+job golden/fuzz/mixed4.c
+run ["c6502", "golden/fuzz/mixed4.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed4.s
+end
+job golden/fuzz/mixed5.c
+run ["c6502", "golden/fuzz/mixed5.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed5.s
+end
+job golden/fuzz/mixed6.c
+run ["c6502", "golden/fuzz/mixed6.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed6.s
+end
+job golden/fuzz/mixed7.c
+run ["c6502", "golden/fuzz/mixed7.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed7.s
+end
+job golden/fuzz/mixed8.c
+run ["c6502", "golden/fuzz/mixed8.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed8.s
+end
+job golden/fuzz/mixed9.c
+run ["c6502", "golden/fuzz/mixed9.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed9.s
+end
+job golden/fuzz/mixed10.c
+run ["c6502", "golden/fuzz/mixed10.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed10.s
+end
+job golden/fuzz/mixed11.c
+run ["c6502", "golden/fuzz/mixed11.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed11.s
+end
+job golden/fuzz/mixed12.c
+run ["c6502", "golden/fuzz/mixed12.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed12.s
+end
+job golden/fuzz/mixed13.c
+run ["c6502", "golden/fuzz/mixed13.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed13.s
+end
+job golden/fuzz/mixed14.c
+run ["c6502", "golden/fuzz/mixed14.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed14.s
+end
+job golden/fuzz/mixed15.c
+run ["c6502", "golden/fuzz/mixed15.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed15.s
+end
+job golden/fuzz/mixed16.c
+run ["c6502", "golden/fuzz/mixed16.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed16.s
+end
+job golden/fuzz/mixed17.c
+run ["c6502", "golden/fuzz/mixed17.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed17.s
+end
+job golden/fuzz/mixed18.c
+run ["c6502", "golden/fuzz/mixed18.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed18.s
+end
+job golden/fuzz/mixed19.c
+run ["c6502", "golden/fuzz/mixed19.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/mixed19.s
+end

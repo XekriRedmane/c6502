@@ -1,5 +1,6 @@
 // The ordering of the moves of a parallel copy around the moves that
 // load Y with a frame slot's offset (keep_y_through_copies).
+#include <cstdint>
 #include <set>
 #include <string>
 #include <vector>
@@ -105,7 +106,7 @@ int main(void) {
   return acc & 0x7FFF;
 }
 )c";
-  const int want = build_sim(src, false).run().return_int();
+  const std::int64_t want = build_sim(src, false).run().return_int();
   CHECK(build_sim(src, true).run().return_int() == want);
 }
 

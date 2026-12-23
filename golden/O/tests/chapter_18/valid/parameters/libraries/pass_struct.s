@@ -16,14 +16,14 @@ __zpabi_validate_struct_param__p_3	EQU	$83
 validate_struct_param:
    SUBROUTINE
 
-   LDA   __zpabi_validate_struct_param__p_0+1
+   LDA   __zpabi_validate_struct_param__p_1
    BNE   .validate_struct_param@jthread@0
    LDA   __zpabi_validate_struct_param__p_0
    CMP   #$01
    BNE   .validate_struct_param@jthread@0
-   LDA   __zpabi_validate_struct_param__p_0+3
+   LDA   __zpabi_validate_struct_param__p_3
    BNE   .validate_struct_param@jthread@0
-   LDA   __zpabi_validate_struct_param__p_0+2
+   LDA   __zpabi_validate_struct_param__p_2
    CMP   #$02
    BEQ   .if_end@2
 .validate_struct_param@jthread@0:

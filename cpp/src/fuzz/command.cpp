@@ -28,6 +28,7 @@
 #include "fuzz/calls.h"
 #include "fuzz/exprs.h"
 #include "fuzz/loops.h"
+#include "fuzz/mixed.h"
 #include "fuzz/reduce.h"
 #include "fuzz/runner.h"
 #include "fuzz/stmts.h"
@@ -50,15 +51,16 @@ constexpr const char* kUsage =
     "       c6502cpp fuzz run PATH...\n"
     "       c6502cpp fuzz reduce [--tac-opt] PATH\n"
     "       c6502cpp fuzz tac-passes PATH...\n"
-    "GENERATOR is exprs, calls, stmts, loops, or yarpgen.\n";
+    "GENERATOR is exprs, calls, stmts, loops, mixed, or yarpgen.\n";
 
-enum class Generator { kExprs, kCalls, kStmts, kLoops, kYarpgen };
+enum class Generator { kExprs, kCalls, kStmts, kLoops, kMixed, kYarpgen };
 
 std::optional<Generator> generator_named(const std::string& name) {
   if (name == "exprs") return Generator::kExprs;
   if (name == "calls") return Generator::kCalls;
   if (name == "stmts") return Generator::kStmts;
   if (name == "loops") return Generator::kLoops;
+  if (name == "mixed") return Generator::kMixed;
   if (name == "yarpgen") return Generator::kYarpgen;
   return std::nullopt;
 }
@@ -91,6 +93,7 @@ GeneratedProgram make_program(Generator g, Int seed, const Setup& setup) {
     case Generator::kCalls: return calls::make_program(seed);
     case Generator::kStmts: return stmts::make_program(seed);
     case Generator::kLoops: return loops::make_program(seed);
+    case Generator::kMixed: return mixed::make_program(seed);
     case Generator::kYarpgen: return yarpgen::make_program(seed, yarpgen::binary(setup.root));
   }
   throw std::logic_error("no such generator");

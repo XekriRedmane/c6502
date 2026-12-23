@@ -882,41 +882,41 @@ pass_gp_union_in_memory:
 .pass_gp_union_in_memory@jthread@4:
    JMP   pass_unions_and_structs@tail0
 .if_end@28:
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+7
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_7
    CMP   #$C0
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+6
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_6
    CMP   #$24
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+5
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_5
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+4
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_4
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+3
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_3
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+2
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_2
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+1
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_1
    BNE   .pass_gp_union_in_memory@jthread@5
    LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+15
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_15
    CMP   #$C0
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+14
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_14
    CMP   #$26
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+13
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_13
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+12
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_12
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+11
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_11
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+10
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_10
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+9
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_9
    BNE   .pass_gp_union_in_memory@jthread@5
-   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_0+8
+   LDA   __zpabi_pass_gp_union_in_memory__two_xmm_8
    BEQ   .if_end@31
 .pass_gp_union_in_memory@jthread@5:
    JMP   pass_unions_and_structs@tail0@tail1
@@ -2142,32 +2142,32 @@ pass_mixed_reg_in_memory:
    JMP   pass_unions_and_structs@tail0
 .if_end@95:
    LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0
-   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+1
-   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+2
-   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+3
-   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+4
-   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+5
-   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+6
-   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+7
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_1
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_2
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_3
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_4
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_5
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_6
+   ORA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_7
    BNE   .pass_mixed_reg_in_memory@jthread@9
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+15
+   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_15
    CMP   #$40
    BNE   .pass_mixed_reg_in_memory@jthread@9
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+14
+   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_14
    CMP   #$62
    BNE   .pass_mixed_reg_in_memory@jthread@9
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+13
+   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_13
    CMP   #$D0
    BNE   .pass_mixed_reg_in_memory@jthread@9
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+12
+   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_12
    BNE   .pass_mixed_reg_in_memory@jthread@9
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+11
+   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_11
    BNE   .pass_mixed_reg_in_memory@jthread@9
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+10
+   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_10
    BNE   .pass_mixed_reg_in_memory@jthread@9
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+9
+   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_9
    BNE   .pass_mixed_reg_in_memory@jthread@9
-   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_0+8
+   LDA   __zpabi_pass_mixed_reg_in_memory__mixed_regs_8
    BEQ   .if_end@98
 .pass_mixed_reg_in_memory@jthread@9:
    JMP   pass_unions_and_structs@tail0@tail1
@@ -2211,48 +2211,48 @@ pass_uneven_union_in_memory:
    JMP   pass_unions_and_structs@tail0
 .if_end@107:
    LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0
-   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+1
-   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+2
-   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+3
-   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+4
-   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+5
-   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+6
-   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+7
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_1
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_2
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_3
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_4
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_5
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_6
+   ORA   __zpabi_pass_uneven_union_in_memory__mixed_regs_7
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+15
+   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_15
    CMP   #$40
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+14
+   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_14
    CMP   #$62
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+13
+   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_13
    CMP   #$D0
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+12
+   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_12
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+11
+   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_11
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+10
+   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_10
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+9
+   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_9
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_0+8
+   LDA   __zpabi_pass_uneven_union_in_memory__mixed_regs_8
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_0+7
+   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_7
    CMP   #$40
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_0+6
+   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_6
    CMP   #$2A
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_0+5
+   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_5
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_0+4
+   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_4
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_0+3
+   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_3
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_0+2
+   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_2
    BNE   .tail@1
-   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_0+1
+   LDA   __zpabi_pass_uneven_union_in_memory__one_gp_1
    BNE   .tail@1
    LDA   __zpabi_pass_uneven_union_in_memory__one_gp_0
    BNE   .tail@1
@@ -2276,94 +2276,94 @@ pass_uneven_union_in_memory:
 pass_in_mem_first:
    SUBROUTINE
 
-   LDA   __zpabi_pass_in_mem_first__mem_0+7
+   LDA   __zpabi_pass_in_mem_first__mem_7
    CMP   #$40
    BEQ   .lb_skip@24
    JMP   .pass_in_mem_first@jthread@1
 .lb_skip@24:
-   LDA   __zpabi_pass_in_mem_first__mem_0+6
+   LDA   __zpabi_pass_in_mem_first__mem_6
    CMP   #$50
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+5
+   LDA   __zpabi_pass_in_mem_first__mem_5
    CMP   #$80
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+4
+   LDA   __zpabi_pass_in_mem_first__mem_4
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+3
+   LDA   __zpabi_pass_in_mem_first__mem_3
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+2
+   LDA   __zpabi_pass_in_mem_first__mem_2
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+1
+   LDA   __zpabi_pass_in_mem_first__mem_1
    BNE   .pass_in_mem_first@jthread@1
    LDA   __zpabi_pass_in_mem_first__mem_0
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+15
+   LDA   __zpabi_pass_in_mem_first__mem_15
    CMP   #$40
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+14
+   LDA   __zpabi_pass_in_mem_first__mem_14
    CMP   #$53
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+13
+   LDA   __zpabi_pass_in_mem_first__mem_13
    CMP   #$40
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+12
+   LDA   __zpabi_pass_in_mem_first__mem_12
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+11
+   LDA   __zpabi_pass_in_mem_first__mem_11
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+10
+   LDA   __zpabi_pass_in_mem_first__mem_10
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+9
+   LDA   __zpabi_pass_in_mem_first__mem_9
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+8
+   LDA   __zpabi_pass_in_mem_first__mem_8
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+23
+   LDA   __zpabi_pass_in_mem_first__mem_23
    CMP   #$40
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+22
+   LDA   __zpabi_pass_in_mem_first__mem_22
    CMP   #$56
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+21
+   LDA   __zpabi_pass_in_mem_first__mem_21
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+20
+   LDA   __zpabi_pass_in_mem_first__mem_20
    BNE   .pass_in_mem_first@jthread@1
-   LDA   __zpabi_pass_in_mem_first__mem_0+19
+   LDA   __zpabi_pass_in_mem_first__mem_19
    BNE   .tail@2
-   LDA   __zpabi_pass_in_mem_first__mem_0+18
+   LDA   __zpabi_pass_in_mem_first__mem_18
    BNE   .tail@2
-   LDA   __zpabi_pass_in_mem_first__mem_0+17
+   LDA   __zpabi_pass_in_mem_first__mem_17
    BNE   .tail@2
-   LDA   __zpabi_pass_in_mem_first__mem_0+16
+   LDA   __zpabi_pass_in_mem_first__mem_16
    BEQ   .if_end@117
 .pass_in_mem_first@jthread@1:
    JMP   pass_unions_and_structs@tail0
 .if_end@117:
    LDA   __zpabi_pass_in_mem_first__mixed_regs_0
-   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+1
-   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+2
-   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+3
-   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+4
-   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+5
-   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+6
-   ORA   __zpabi_pass_in_mem_first__mixed_regs_0+7
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_1
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_2
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_3
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_4
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_5
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_6
+   ORA   __zpabi_pass_in_mem_first__mixed_regs_7
    BNE   .tail@2
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+15
+   LDA   __zpabi_pass_in_mem_first__mixed_regs_15
    CMP   #$40
    BNE   .tail@2
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+14
+   LDA   __zpabi_pass_in_mem_first__mixed_regs_14
    CMP   #$62
    BNE   .tail@2
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+13
+   LDA   __zpabi_pass_in_mem_first__mixed_regs_13
    CMP   #$D0
    BNE   .tail@2
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+12
+   LDA   __zpabi_pass_in_mem_first__mixed_regs_12
    BNE   .tail@2
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+11
+   LDA   __zpabi_pass_in_mem_first__mixed_regs_11
    BNE   .tail@2
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+10
+   LDA   __zpabi_pass_in_mem_first__mixed_regs_10
    BNE   .tail@2
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+9
+   LDA   __zpabi_pass_in_mem_first__mixed_regs_9
    BNE   .tail@2
-   LDA   __zpabi_pass_in_mem_first__mixed_regs_0+8
+   LDA   __zpabi_pass_in_mem_first__mixed_regs_8
    BNE   .tail@2
    LDA   #<str@2
    STA   __zpabi_strcmp__s2_0

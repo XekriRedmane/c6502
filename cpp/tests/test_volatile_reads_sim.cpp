@@ -1,0 +1,83 @@
+// Expressions that read one volatile byte twice, run in the simulator
+// with the byte behind an IO hook that counts the reads and returns 1,
+// 2, 3, ... in turn. C99 6.7.3p6 makes each read an access the program
+// performs, so each expression reads the byte twice and combines the
+// two values the reads returned.
+#include <cstdint>
+#include <string>
+
+#include "compile_case.h"
+#include "doctest.h"
+#include "sim_case.h"
+#include "sim_helpers.h"
+
+namespace c6502::suite {
+namespace {
+
+struct Shape {
+  const char* op;
+  int result;  // of 1 op 2
+};
+
+constexpr Shape kShapes[] = {{"+", 3}, {"&", 0}, {"|", 3}, {"^", 3}, {"==", 0}, {"!=", 1}};
+
+// Runs `src`, with every read of the byte at `name` counted and
+// answered by the IO hook, and checks the result and the count.
+void check_reads(const std::string& src, Pipeline pipeline, const char* name, int result) {
+  sim::Simulation s = build_sim(src, pipeline);
+  const auto addr = static_cast<std::uint16_t>(s.symbol(name));
+  int reads = 0;
+  s.cpu.set_io(addr, addr, [&](std::uint16_t) { return static_cast<std::uint8_t>(++reads); }, {});
+  CHECK(s.run().return_int() == result);
+  CHECK(reads == 2);
+}
+
+}  // namespace
+
+TEST_CASE("volatile reads: a device register read twice in one expression") {
+  for (const Shape& shape : kShapes) {
+    for (const Pipeline pipeline : kBothPipelines) {
+      const std::string src = std::string(R"c(
+          extern volatile unsigned char port [[c6502::address(0xC800)]];
+          int main(void) { return port )c") +
+                              shape.op + " port; }\n";
+      INFO(pipeline << " " << shape.op);
+      check_reads(src, pipeline, "port", shape.result);
+    }
+  }
+}
+
+// Under -O a volatile local has a zero-page byte of its own. The
+// coloring used to give that byte to the temporaries after the local's
+// last read, and known_state then took the second read to give the
+// value stored before the first, so `x != x` came out 0.
+TEST_CASE("volatile reads: a volatile local read twice in one expression") {
+  for (const Shape& shape : kShapes) {
+    const std::string src = std::string(R"c(
+        unsigned char g = 7;
+        int main(void) {
+            volatile unsigned char x = g;
+            return x )c") + shape.op +
+                            " x;\n}\n";
+    INFO(shape.op);
+    check_reads(src, Pipeline::kOptimized, "__local_main__x", shape.result);
+  }
+}
+
+// cmp_through_tmp_fold folded the second read into the compare, which
+// carries no volatile bit, and the known store of 5 then made the
+// compare's result a constant, so one read was left and `x != x` gave
+// 0.
+TEST_CASE("volatile reads: a volatile local that holds a constant") {
+  for (const Shape& shape : kShapes) {
+    const std::string src = std::string(R"c(
+        int main(void) {
+            volatile unsigned char x = 5;
+            return x )c") + shape.op +
+                            " x;\n}\n";
+    INFO(shape.op);
+    check_reads(src, Pipeline::kOptimized, "__local_main__x", shape.result);
+  }
+}
+
+}  // namespace c6502::suite

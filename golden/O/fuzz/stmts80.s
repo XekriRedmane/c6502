@@ -266,6 +266,7 @@ f12:
    STA   __local_f12__7
    CPX   #$03
    BCS   .loop@1_break
+   LDA   __local_f12__l15
    SEC
    LDA   #$00
    SBC   g2

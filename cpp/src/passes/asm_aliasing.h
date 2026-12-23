@@ -79,7 +79,10 @@ bool moves_address(const asm_ast::Type_instruction& instr, const asm_ast::Type_o
 // them, no `#<name` or `#>name`, and no static initialized with their
 // address). A `static` object qualifies, and so does a zero-page slot
 // `__local_F__*` or `__zpabi_F__*` of a function `F` defined in the
-// unit, unless another function's name could own it too.
+// unit, unless another function's name could own it too. No byte of a
+// parameter qualifies when any of its bytes is taken, or when an
+// operand reaches its bytes through another byte's symbol
+// (`whole_objects`).
 NameSet unreachable_by_pointer(const asm_ast::Program& prog);
 
 // Keeps the pointer proof of the last program it was given.
@@ -94,13 +97,28 @@ class PointerProofs {
 };
 
 // The names a function's instructions call, take the address of, and
-// name in `Data` operands, which `unreachable_by_pointer` reads.
+// name in `Data` operands, which `unreachable_by_pointer` reads, and
+// the objects of the parameter slots they name through another byte's
+// symbol (`note_slots_reached_by_offset`).
 struct FunctionNames {
   NameSet called;
   NameSet taken;
   NameSet seen;
+  NameSet reached;
 };
 FunctionNames function_names(Instrs instrs);
+
+// Adds to `objects` the object (`slot_object`) of each parameter slot
+// that `ins` names with an offset or an index. Such an operand names
+// one byte's symbol and reaches bytes that have symbols of their own, so
+// a pass that follows those bytes by name can't see the access.
+void note_slots_reached_by_offset(const asm_ast::Type_instruction& ins, NameSet& objects);
+
+// Returns `taken` with each name of `names` added whose object
+// (`slot_object`) is the object of a name in `taken` or one of
+// `objects`. A pointer to one byte of a parameter reaches its other
+// bytes, so when one byte's address is taken, every byte's is.
+NameSet whole_objects(NameSet taken, const NameSet& objects, const NameSet& names);
 
 // Returns every operand of `ins`, in field order, including those in a
 // list (a `DecimalArith`'s) and the sources of a `Phi`'s arguments.

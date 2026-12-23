@@ -26,32 +26,32 @@ __zpabi_mix__v_1	EQU	$91
 __zpabi_mix__v_2	EQU	$92
 __zpabi_mix__v_3	EQU	$93
 __local_f24__0	EQU	$94
-__local_f24__l27	EQU	$96
-__local_f24__2	EQU	$97
 __local_f24__w30	EQU	$98
-__local_f24__l28	EQU	$99
-__local_f24__l29	EQU	$9B
-__local_f15__l20	EQU	$A3
-__local_f15__0	EQU	$A4
-__local_f15__1	EQU	$A5
-__local_f15__2	EQU	$A6
-__local_f15__3	EQU	$A7
-__local_f15__4	EQU	$A8
-__local_f15__5	EQU	$A9
-__local_f15__6	EQU	$AA
-__local_f15__l22	EQU	$AB
-__local_f6__0	EQU	$AF
-__local_f6__1	EQU	$B0
-__local_f6__i14	EQU	$B1
-__local_f6__l11	EQU	$BC
-__local_f6__3	EQU	$BD
-__local_f6__l9	EQU	$BE
-__local_f6__4	EQU	$BF
-__local_mix__2	EQU	$C3
+__local_f24__l27	EQU	$99
+__local_f24__4	EQU	$9A
+__local_f24__l28	EQU	$9B
+__local_f24__l29	EQU	$9D
+__local_f15__l20	EQU	$A5
+__local_f15__0	EQU	$A6
+__local_f15__1	EQU	$A7
+__local_f15__2	EQU	$A8
+__local_f15__3	EQU	$A9
+__local_f15__4	EQU	$AA
+__local_f15__5	EQU	$AB
+__local_f15__6	EQU	$AC
+__local_f15__l22	EQU	$AD
+__local_f6__0	EQU	$B1
+__local_f6__1	EQU	$B2
+__local_f6__i14	EQU	$B3
+__local_f6__l11	EQU	$BE
+__local_f6__3	EQU	$BF
+__local_f6__l9	EQU	$C0
+__local_f6__4	EQU	$C1
+__local_mix__2	EQU	$C5
 
 ; @zp-link-meta-begin
 ; def f15 params=__zpabi_f15__p16,__zpabi_f15__p17,__zpabi_f15__p18_0,__zpabi_f15__p18_1,__zpabi_f15__pp19_0,__zpabi_f15__pp19_1 locals=__local_f15__l20,__local_f15__0,__local_f15__1,__local_f15__2,__local_f15__3,__local_f15__4,__local_f15__5,__local_f15__6,__local_f15__l22,__local_f15__8,__local_f15__9,__local_f15__10 indirect=false in_cycle=false param_regs=A,X,,,,
-; def f24 params=__zpabi_f24__p25,__zpabi_f24__p26_0,__zpabi_f24__p26_1 locals=__local_f24__0,__local_f24__1,__local_f24__l27,__local_f24__2,__local_f24__w30,__local_f24__l28,__local_f24__4,__local_f24__l29,__local_f24__6,__local_f24__7,__local_f24__8,__local_f24__9,__local_f24__10,__local_f24__11,__local_f24__12 indirect=false in_cycle=false param_regs=A,,
+; def f24 params=__zpabi_f24__p25,__zpabi_f24__p26_0,__zpabi_f24__p26_1 locals=__local_f24__0,__local_f24__1,__local_f24__2,__local_f24__3,__local_f24__w30,__local_f24__l27,__local_f24__4,__local_f24__l28,__local_f24__6,__local_f24__l29,__local_f24__8,__local_f24__9,__local_f24__10,__local_f24__11,__local_f24__12,__local_f24__13,__local_f24__14 indirect=false in_cycle=false param_regs=A,,
 ; def f6 params=__zpabi_f6__p7_0,__zpabi_f6__p7_1,__zpabi_f6__p7_2,__zpabi_f6__p7_3,__zpabi_f6__p7_4,__zpabi_f6__p7_5,__zpabi_f6__p7_6,__zpabi_f6__p7_7,__zpabi_f6__pp8_0,__zpabi_f6__pp8_1 locals=__local_f6__0,__local_f6__1,__local_f6__i14,__local_f6__2,__local_f6__p7_7,__local_f6__p7_6,__local_f6__p7_5,__local_f6__p7_4,__local_f6__p7_3,__local_f6__p7_2,__local_f6__p7_1,__local_f6__p7_0,__local_f6__w13,__local_f6__l11,__local_f6__3,__local_f6__l9,__local_f6__4,__local_f6__5 indirect=false in_cycle=false changes=__zpabi_f6__p7_0,__zpabi_f6__p7_1,__zpabi_f6__p7_2,__zpabi_f6__p7_3,__zpabi_f6__p7_4,__zpabi_f6__p7_5,__zpabi_f6__p7_6,__zpabi_f6__p7_7
 ; def fin0 params= locals=__local_fin0__0 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
@@ -482,7 +482,7 @@ f24:
 
    LDA   #$00
    STA   __local_f24__l27
-   STA   __local_f24__2
+   STA   __local_f24__4
    LDA   #$FF
    STA   __local_f24__l28
    LDA   #$7F
@@ -510,7 +510,7 @@ f24:
    JSR   f6
    STA   __local_f24__l27
    TXA
-   STA   __local_f24__2
+   STA   __local_f24__4
    LDA   g2
    BEQ   .lnot_true@16
    LDA   #$00
@@ -521,7 +521,7 @@ f24:
    TAX
    LDA   __local_f24__l27
    STA   __local_f24__0
-   LDA   __local_f24__2
+   LDA   __local_f24__4
    LDA   ga3
    AND   __local_f24__0
    STA   __zpabi_f15__p18_0

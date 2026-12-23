@@ -22,7 +22,12 @@ asm_ast::Program apply_select_constant(asm_ast::Program prog);
 // constant, the loads and the store change to X or Y when that lets
 // more arms go. The functions of `promised`, which set N and Z at their
 // returns (nz_return.h), and the functions with a jump table are left
-// alone.
-asm_ast::Program apply_late_select_constant(asm_ast::Program prog, const NameSet& promised);
+// alone. A join of a function of `no_x` or `no_y` doesn't change to X or
+// Y. Those are the functions that `register_writers` (register_promises.h)
+// doesn't count as writing the register, since the saves of their own
+// promises and those of their callers have already been placed on that
+// count.
+asm_ast::Program apply_late_select_constant(asm_ast::Program prog, const NameSet& promised,
+                                            const NameSet& no_x = {}, const NameSet& no_y = {});
 
 }  // namespace c6502::passes

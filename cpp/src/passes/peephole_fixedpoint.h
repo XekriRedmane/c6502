@@ -11,8 +11,8 @@
 
 namespace c6502::passes {
 
-// The most sweeps the fixed point runs before it reports that it didn't
-// converge.
+// The number of sweeps that change the program and leave it no shorter
+// at which the fixed point reports that it didn't converge.
 inline constexpr int kPeepholeFixedpointCap = 16;
 
 // One pass of the sweep, under its name in the sweep, with its
@@ -36,8 +36,8 @@ std::vector<SweepPass> peephole_sweep(const AsmContext& ctx,
 // sweep leaves the program equal to what it started with, and returns
 // that program. With the IR checks on, the program is checked after
 // each sweep (`ir_check::check_asm`, "after a peephole sweep"). Throws
-// `InternalError` when `kPeepholeFixedpointCap` sweeps all change it,
-// and for a failed check.
+// `InternalError` when `kPeepholeFixedpointCap` sweeps change it without
+// leaving it fewer instructions, and for a failed check.
 asm_ast::Program run_to_fixed_point(asm_ast::Program prog,
                                     const std::vector<SweepPass>& sweep);
 

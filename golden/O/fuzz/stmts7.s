@@ -17,18 +17,18 @@ __zpabi_f6__pp9_0	EQU	$84
 __zpabi_mix__v_2	EQU	$84
 __zpabi_f6__pp9_1	EQU	$85
 __zpabi_mix__v_3	EQU	$85
-__local_f15__l18	EQU	$86
 __local_f6__0	EQU	$86
-__local_f15__p16_1	EQU	$87
+__local_f15__l18	EQU	$87
 __local_f6__1	EQU	$87
-__local_f15__p16_0	EQU	$88
+__local_f15__p16_1	EQU	$88
 __local_f6__l12	EQU	$88
+__local_f15__p16_0	EQU	$89
 __local_f6__l11	EQU	$89
 __local_f6__2	EQU	$8A
 __local_mix__2	EQU	$8C
 
 ; @zp-link-meta-begin
-; def f15 params=__zpabi_f15__p16_0,__zpabi_f15__p16_1,__zpabi_f15__pp17_0,__zpabi_f15__pp17_1 locals=__local_f15__l18,__local_f15__p16_1,__local_f15__p16_0 indirect=false in_cycle=false param_regs=A,X,, nz=true
+; def f15 params=__zpabi_f15__p16_0,__zpabi_f15__p16_1,__zpabi_f15__pp17_0,__zpabi_f15__pp17_1 locals=__local_f15__0,__local_f15__l18,__local_f15__p16_1,__local_f15__p16_0 indirect=false in_cycle=false param_regs=A,X,, nz=true
 ; def f6 params=__zpabi_f6__p7,__zpabi_f6__p8_0,__zpabi_f6__p8_1,__zpabi_f6__p8_2,__zpabi_f6__p8_3,__zpabi_f6__pp9_0,__zpabi_f6__pp9_1 locals=__local_f6__0,__local_f6__1,__local_f6__l12,__local_f6__l11,__local_f6__2 indirect=false in_cycle=false param_regs=A,,,,,, nz=true
 ; def fin0 params= locals=__local_fin0__0,__local_fin0__1,__local_fin0__2,__local_fin0__3 indirect=false in_cycle=false
 ; def fin1 params= locals=__local_fin1__0 indirect=false in_cycle=false
@@ -271,7 +271,8 @@ f15:
    LDA   #$00
    STA   g2+1
    LDA   __local_f15__l18
-   LDA   #$02
+   SEC
+   SBC   #$01
    STA   __local_f15__l18
    SEC
    LDA   #$00

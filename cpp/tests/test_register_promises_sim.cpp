@@ -2,13 +2,20 @@
 // (docs/attributes.md), called from a stand-in routine that loads X and
 // Y, calls each function, and stores what X and Y hold after it. Each
 // function keeps its promise by proof or by a save, in each pipeline,
-// and a caller in another unit keeps a value in X across its calls.
+// and a caller in another unit keeps a value in X across its calls. The
+// last case runs check_register_promises on hand-written asm.
 #include <cstdint>
+#include <memory>
 #include <string>
+#include <utility>
 #include <vector>
 
+#include "asm_ast.h"
 #include "compile_case.h"
 #include "doctest.h"
+#include "errors.h"
+#include "passes/asm_context.h"
+#include "passes/register_promises.h"
 #include "sim_case.h"
 #include "sim_helpers.h"
 
@@ -182,6 +189,101 @@ int main(void) { probe(); return g; }
   }
 }
 
+TEST_CASE("register_promises: a callee that saves one register in the other") {
+  // `kx` gives X back by `TAY; TXA; PHA; TYA`, since its argument is in
+  // A, so it writes Y. Each `*_y` function calls it, by a tail call, by
+  // a JSR, or through `mid`, and promises Y, so it has to save Y itself.
+  // They used to take `kx` for a function that writes Y nowhere.
+  const std::string src = R"c(unsigned char t[16];
+[[c6502::preserves_x]] void kx(unsigned char p0) { t[p0]++; }
+void mid(unsigned char a) { kx(a); }
+[[c6502::preserves_y]] void tail_y(void) { kx(5); }
+[[c6502::preserves_y]] void jsr_y(void) { kx(5); t[1] = 3; }
+[[c6502::preserves_y]] void chain_y(void) { mid(6); }
+int main(void) { probe(); return t[5] + t[6] + t[1]; }
+)c";
+  // `ky` saves Y in X the same way, and the `*_x` functions promise X.
+  const std::string mirror = R"c(unsigned char t[16];
+unsigned char *gp = t;
+[[c6502::preserves_y]] void ky(unsigned char v) { gp[3] += v; }
+void mid(unsigned char a) { ky(a); }
+[[c6502::preserves_x]] void tail_x(void) { ky(5); }
+[[c6502::preserves_x]] void jsr_x(void) { ky(5); t[1] = 3; }
+[[c6502::preserves_x]] void chain_x(void) { mid(6); }
+int main(void) { probe(); return t[3] + t[1]; }
+)c";
+  CHECK(has(body(src, true, "kx"), "TAY"));
+  CHECK(has(body(mirror, true, "ky"), "TAX"));
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const auto r = run_probe(src, optimize, {"tail_y", "jsr_y", "chain_y"});
+    const auto m = run_probe(mirror, optimize, {"tail_x", "jsr_x", "chain_x"});
+    for (int i = 0; i != 3; ++i) {
+      CHECK(r.memory[kOut + 2 * i + 1] == kY);
+      CHECK(m.memory[kOut + 2 * i] == kX);
+    }
+    CHECK(r.return_int() == 6);
+    CHECK(m.return_int() == 19);
+  }
+}
+
+TEST_CASE("register_promises: a select of constants after the save keeps out of X") {
+  // Under -O, late_select_constant runs after the save code is placed.
+  // It used to build `g2 != p3` as `LDX #0` ... `LDX #1`, and `main`'s
+  // loop, which counts in X across the call, never ended.
+  const std::string src = R"c(unsigned char g2 = 52;
+unsigned char t[8];
+[[c6502::preserves_x]] bool f5(signed char p1, unsigned char p3) {
+    return p1 == (g2 != p3);
+}
+int main(void) {
+    probe();
+    for (unsigned char i = 0; i < 8; i++) t[i] = f5(i & 1, i);
+    unsigned s = 0;
+    for (unsigned char i = 0; i < 8; i++) s = s * 3 + t[i] + i;
+    return s;
+}
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const auto r = run_probe(src, optimize, {"f5"});
+    CHECK(r.memory[kOut] == kX);
+    CHECK(r.return_int() == 2456);
+  }
+}
+
+TEST_CASE("register_promises: a select of constants keeps out of X in a callee of a keeper") {
+  // `f6` calls `f5`, which wrote no X when register_promises found that
+  // `f6` needs no save of X. late_select_constant then built
+  // `g2 != p3` in `f5` as `LDX #0` ... `LDX #1`, and `main`'s loop,
+  // which counts in X across the call of `f6`, never ended
+  // (`fuzz.mixed` seed 257689).
+  const std::string src = R"c(unsigned char g2 = 52;
+unsigned char t[8];
+bool f5(signed char p1, unsigned char p3) {
+    return p1 == (g2 != p3);
+}
+[[c6502::preserves_x]] bool f6(signed char p1, unsigned char p3) {
+    bool r = f5(p1, p3);
+    g2 ^= 1;
+    return r;
+}
+int main(void) {
+    probe();
+    for (unsigned char i = 0; i < 8; i++) t[i] = f6(i & 1, i);
+    unsigned s = 0;
+    for (unsigned char i = 0; i < 8; i++) s = s * 3 + t[i] + i;
+    return s;
+}
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const auto r = run_probe(src, optimize, {"f6"});
+    CHECK(r.memory[kOut] == kX);
+    CHECK(r.return_int() == 2456);
+  }
+}
+
 // A caller in another unit keeps its loop counter in X across calls of
 // `put`, which the defining unit makes give X back.
 const std::string kLib = R"c(unsigned char seen[8];
@@ -249,6 +351,77 @@ unsigned char n;
     CHECK_MESSAGE(contains(e.message, "hide the return address"), e.message);
     CHECK_NOTHROW(codegen(text, false));
   }
+}
+
+namespace ir = asm_ast;
+using passes::AsmContext;
+using passes::NameSet;
+using passes::RegisterPromises;
+
+const ir::Type_operand kRegA = ir::Reg{.reg = ir::A{}};
+const ir::Type_operand kRegX = ir::Reg{.reg = ir::X{}};
+const ir::Type_operand kRegY = ir::Reg{.reg = ir::Y{}};
+
+ir::Type_instruction mov(ir::Type_operand src, ir::Type_operand dst) {
+  return ir::Mov{.src = std::move(src), .dst = std::move(dst)};
+}
+ir::Type_operand imm(int v) { return ir::Imm{.value = v}; }
+ir::Type_instruction ret() { return ir::Return{}; }
+
+// `f` promises Y and ends with what it leaves in Y. `g` pushes Y and
+// pulls it back. `h` tail-calls `k`, which writes Y, and `s` jumps into
+// `tail`, which pulls the X that `s` pushed.
+TEST_CASE("check_register_promises follows the registers to each exit") {
+  using List = std::vector<ir::Type_instruction>;
+  const auto fn = [](const char* name, List instrs) {
+    return ir::Function{.name = name, .is_global = true, .instructions = std::move(instrs)};
+  };
+  const auto program = [&](const char* promised, const char* reg, List instrs) {
+    AsmContext ctx;
+    ctx.promises = std::make_shared<const RegisterPromises>(
+        RegisterPromises{{promised, NameSet{reg}}});
+    ir::Program prog{.top_level = {fn(promised, std::move(instrs)),
+                                   fn("k", {mov(kRegA, kRegY), ret()}),
+                                   fn("tail", {ir::Pop{.dst = kRegA}, mov(kRegA, kRegX), ret()})}};
+    return std::pair{prog, ctx};
+  };
+  const auto check = [](const std::pair<ir::Program, AsmContext>& p) {
+    passes::check_register_promises(p.first, p.second, {});
+  };
+  CHECK_THROWS_AS(check(program("f", "Y", {mov(kRegA, kRegY), ret()})), InternalError);
+  CHECK_NOTHROW(check(program("g", "Y",
+                              {mov(kRegY, kRegA), ir::Push{.src = kRegA}, mov(imm(1), kRegY),
+                               ir::Pop{.dst = kRegA}, mov(kRegA, kRegY), ret()})));
+  CHECK_THROWS_AS(check(program("h", "Y", {ir::Jump{.target = "k"}})), InternalError);
+  CHECK_NOTHROW(check(program("s", "X",
+                              {mov(kRegX, kRegA), ir::Push{.src = kRegA}, mov(imm(1), kRegX),
+                               ir::Jump{.target = "tail"}})));
+  CHECK_THROWS_AS(check(program("s", "X", {mov(imm(1), kRegX), ir::Jump{.target = "tail"}})),
+                  InternalError);
+}
+
+// The `BCC` after `CLC` is what `short_jumps` makes of a `JMP`. Its way
+// past the branch, which a run never takes, has one more byte on the
+// stack than the way into `.join`, so the entry's X, two bytes down,
+// would be lost where the two meet (`fuzz.loops` seed 242785).
+TEST_CASE("check_register_promises doesn't follow a branch past itself when its flag is known") {
+  const std::vector<ir::Type_instruction> instrs{mov(kRegX, kRegA),
+                    ir::Push{.src = kRegA},
+                    mov(imm(1), kRegX),
+                    ir::ClearCarry{},
+                    ir::Push{.src = kRegA},
+                    ir::Branch{.cond = ir::CC{}, .target = ".join"},
+                    ir::Push{.src = kRegA},
+                    ir::Label{.name = ".join"},
+                    ir::Pop{.dst = kRegA},
+                    ir::Pop{.dst = kRegA},
+                    mov(kRegA, kRegX),
+                    ret()};
+  AsmContext ctx;
+  ctx.promises = std::make_shared<const RegisterPromises>(RegisterPromises{{"b", NameSet{"X"}}});
+  const ir::Program prog{
+      .top_level = {ir::Function{.name = "b", .is_global = true, .instructions = instrs}}};
+  CHECK_NOTHROW(passes::check_register_promises(prog, ctx, {}));
 }
 
 }  // namespace

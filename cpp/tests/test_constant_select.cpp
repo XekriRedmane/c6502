@@ -280,9 +280,12 @@ namespace ir = ::c6502::asm_ast;
 // Runs `apply_late_select_constant` on `input`, a program in the dump
 // format, and compares its result with `expected`.
 void check_late(const std::string& input, const std::string& expected,
-                const c6502::passes::NameSet& promised = {}) {
+                const c6502::passes::NameSet& promised = {},
+                const c6502::passes::NameSet& no_x = {},
+                const c6502::passes::NameSet& no_y = {}) {
   const auto prog = c6502::asdl::load<ir::Program>(input);
-  CHECK(c6502::asdl::dump(c6502::passes::apply_late_select_constant(prog, promised)) ==
+  CHECK(c6502::asdl::dump(c6502::passes::apply_late_select_constant(prog, promised, no_x,
+                                                                    no_y)) ==
         c6502::asdl::dump(c6502::asdl::load<ir::Program>(expected)));
 }
 
@@ -340,6 +343,13 @@ TEST_CASE("late_select_constant: a join of A that the compares read takes X") {
   // X is read after the store, so the join takes Y.
   const std::string reads_x = "    Mov(Reg(X) Data(\"u\" 0) false)\n";
   check_late(chain("A", reads_x), chain_loaded("Y", reads_x));
+}
+
+TEST_CASE("late_select_constant: a join doesn't take a register its function may not write") {
+  // The saves are already in place on the count of which functions
+  // write X and Y, so a new write of either would reach a caller.
+  check_late(chain("A"), chain_loaded("Y"), {}, {"f"});
+  check_late(chain("A"), chain("A"), {}, {"f"}, {"f"});
 }
 
 TEST_CASE("late_select_constant: an arm stays where its rewrite isn't allowed") {

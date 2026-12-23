@@ -225,6 +225,35 @@ TEST_CASE("tac_sim: a struct member that is a struct is loaded whole") {
             "int main(void) { struct cell f = find(5); return f.x * 10 + f.y; }") == Int(52));
 }
 
+TEST_CASE("tac_sim: an element of an array of structs is loaded whole") {
+  // `as[g & 3]` is an `IndexedLoad` into a struct temporary.
+  CHECK(run("struct p3 { unsigned char a; unsigned w; };\n"
+            "struct p3 as[4];\n"
+            "unsigned char g = 6;\n"
+            "struct p3 f(void) { return as[g & 3]; }\n"
+            "int main(void) {\n"
+            "    as[2].a = 5;\n"
+            "    as[2].w = 300;\n"
+            "    struct p3 r = f();\n"
+            "    return r.a + r.w;\n"
+            "}") == Int(305));
+}
+
+TEST_CASE("tac_sim: the locals of calls past 64 KiB in all keep off the statics") {
+  // The calls take 128,000 bytes of `buf` in all. Before each frame's
+  // memory was released at its return, the 16-bit pointer into a later
+  // `buf` wrapped onto `g` and cleared it (`fuzz.mixed` seed 238485).
+  CHECK(run("unsigned char g = 7;\n"
+            "void f(void) {\n"
+            "    unsigned char buf[64];\n"
+            "    for (unsigned char i = 0; i < 64; i++) buf[i] = 0;\n"
+            "}\n"
+            "int main(void) {\n"
+            "    for (unsigned i = 0; i < 2000; i++) f();\n"
+            "    return g;\n"
+            "}") == Int(7));
+}
+
 TEST_CASE("tac_sim: a recursion deeper than Python's limit runs") {
   CHECK(run("int f(int n) { if (n == 0) return 0; return 1 + f(n - 1); }\n"
             "int main(void) { return f(5000); }") == Int(5000));

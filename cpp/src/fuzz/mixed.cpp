@@ -109,7 +109,11 @@ struct Arr {
 class Generator {
  public:
   explicit Generator(asdl::Int seed)
-      : r_(seed), fields_(seed + 7919), with_fields_(seed >= kFieldSeeds) {
+      : r_(seed),
+        fields_(seed + 7919),
+        with_fields_(seed >= kFieldSeeds),
+        packs_(seed + 104729),
+        with_packs_(seed >= kPackSeeds) {
     theme_ = pick({"mix", "byte", "byte", "word", "wide", "struct"});
   }
 
@@ -127,6 +131,8 @@ class Generator {
   std::string index(int n);
   std::string expr(const std::string& t, int d = 0);
   std::string field(const std::string& t, const std::string& left, const std::string& masked);
+  std::string pack_term(const std::string& b);
+  std::string pack(const std::string& t, const std::string& left);
   std::string condition(int d = 0);
   std::vector<Fn> callees() const { return nocall_ ? std::vector<Fn>{} : fns_; }
   std::string value(const std::string& t, int d = 1, bool returned = false);
@@ -147,6 +153,11 @@ class Generator {
   // program.
   py_random::Random fields_;
   bool with_fields_;
+  // The draws of `pack` and of the choice to call it, which only the
+  // seeds from `kPackSeeds` on make, apart from the others for the same
+  // reason.
+  py_random::Random packs_;
+  bool with_packs_;
   std::string theme_;
   int uid_ = 0;
   std::vector<Fn> fns_;
@@ -296,6 +307,83 @@ std::string Generator::field(const std::string& t, const std::string& left,
   return "(" + t + ")((" + src + " >> " + count + ") & " + decimal(m) + "u)";
 }
 
+// Returns one bit field of the byte `b` as an `unsigned`: a masked and
+// shifted field, a product of a shifted byte, or a byte shifted one way
+// and then the other.
+std::string Generator::pack_term(const std::string& b) {
+  static const asdl::Int kMasks[] = {1, 3, 7, 0x0F, 0x1F, 0x18, 0xC0, 0xE0};
+  static const asdl::Int kMuls[] = {3, 5, 24, 0x28, 0x80, 0x400};
+  const asdl::Int m = kMasks[packs_.choice_index(std::size(kMasks))];
+  const std::string k = decimal(packs_.randrange(1, 8));
+  const std::string s = decimal(packs_.randrange(0, 9));
+  const std::string a = decimal(packs_.randrange(1, 8));
+  switch (static_cast<int>(packs_.randrange(5))) {
+    case 0:
+      return "((unsigned)(" + b + " & " + decimal(m) + "u) << " + s + ")";
+    case 1:
+      return "((unsigned)(" + b + " >> " + k + " & " + decimal(m) + "u) << " + s + ")";
+    case 2:
+      return "((unsigned)(" + b + " >> " + k + ") * " +
+             decimal(kMuls[packs_.choice_index(std::size(kMuls))]) + "u)";
+    case 3:
+      return "(unsigned)(uint8_t)((uint8_t)(" + b + " >> " + k + ") << " + a + ")";
+    default:
+      return "(unsigned)(uint8_t)((uint8_t)(" + b + " << " + k + ") >> " + a + ")";
+  }
+}
+
+// Returns a sum or OR of two to four bit fields of a byte, converted to
+// `t`, of which some share no bit and some carry, as the address of a
+// hi-res screen line does. In some it is the offset of a byte read from
+// one of three tables at fixed addresses (`pk`, `po`, and `pp`), which
+// main fills first. The byte is a variable or `left` converted to a
+// byte.
+std::string Generator::pack(const std::string& t, const std::string& left) {
+  Strings named;
+  for (const auto& v : vars_) {
+    if (v.type == "uint8_t") {
+      named.push_back(v.name);
+    }
+  }
+  std::string b = "(uint8_t)(" + left + ")";
+  if (!named.empty() && packs_.random() < .7) {
+    b = named[packs_.choice_index(named.size())];
+  }
+  if (packs_.random() < .3) {
+    // Each field is at most 7 << 7, and the offsets' bounds add up to at
+    // most 0x3FF, inside the tables.
+    static const Strings kTables = {"pk", "po", "pp"};
+    std::string e = kTables[packs_.choice_index(kTables.size())];
+    asdl::Int bound = 0;
+    const int n = static_cast<int>(packs_.randint(2, 4));
+    for (int k = 0; k < n; ++k) {
+      const asdl::Int m = packs_.choice_index(2) == 0 ? 3 : 7;
+      const asdl::Int s = packs_.randrange(0, 8);
+      const asdl::Int sh = packs_.randrange(0, 6);
+      if (bound + (m << s) > 0x3FF) {
+        continue;
+      }
+      bound += m << s;
+      e += " + ((unsigned)(" + b + " >> " + decimal(sh) + " & " + decimal(m) + "u) << " +
+           decimal(s) + ")";
+    }
+    if (bound + 8 <= 0x3FF && packs_.random() < .4) {
+      e += " + 4u";
+    }
+    return "(" + t + ")*(" + e + ")";
+  }
+  std::string e = pack_term(b);
+  const int n = static_cast<int>(packs_.randint(2, 4));
+  for (int k = 1; k < n; ++k) {
+    e = "(" + e + (packs_.random() < .6 ? " + " : " | ") + pack_term(b) + ")";
+  }
+  if (packs_.random() < .3) {
+    static const asdl::Int kOffsets[] = {4, 0x80, 0x400, 0x2000};
+    e = "(" + e + " + " + decimal(kOffsets[packs_.choice_index(std::size(kOffsets))]) + "u)";
+  }
+  return "(" + t + ")(" + e + ")";
+}
+
 std::string Generator::expr(const std::string& t, int d) {
   const double x = r_.random();
   if (const std::optional<std::string> u = unsigned_of(t)) {
@@ -337,6 +425,9 @@ std::string Generator::expr(const std::string& t, int d) {
     const std::string shifted = "(" + t + ")(" + left + " " + op + " " + count + ")";
     if (with_fields_ && op == ">>" && fields_.random() < .4) {
       return "(" + t + ")(" + shifted + " ^ " + field(t, left, masked) + ")";
+    }
+    if (with_packs_ && packs_.random() < .4) {
+      return "(" + t + ")(" + shifted + " ^ " + pack(t, left) + ")";
     }
     return shifted;
   }
@@ -866,6 +957,14 @@ std::string Generator::program() {
       "#include <stdint.h>\n#include <stdbool.h>\n#include <stddef.h>\n"
       "typedef unsigned _BitInt(12) B12;\ntypedef unsigned _BitInt(24) B24;\n"
       "typedef unsigned _BitInt(40) B40;\ntypedef _BitInt(20) I20;\n";
+  if (with_packs_) {
+    // Above the soft stack, which starts at $7FFF. pk's address shares
+    // no bit with an offset, po's shares several, and pp's low byte is 0.
+    head +=
+        "extern uint8_t pk [[c6502::address(0x9000)]][0x400];\n"
+        "extern uint8_t po [[c6502::address(0x9505)]][0x400];\n"
+        "extern uint8_t pp [[c6502::address(0x9A00)]][0x400];\n";
+  }
   for (const auto& [s, fs] : structs()) {
     head += "struct " + s + " {";
     for (const auto& [f, t] : fs) {
@@ -965,6 +1064,13 @@ std::string Generator::program() {
   }
   dg += "}\n";
   std::string main = "int main(void) {\n";
+  if (with_packs_) {
+    // The simulator's memory and the TAC interpreter's start with
+    // different bytes at a fixed address.
+    main +=
+        "for (uint16_t k = 0; k < 0x400; k++) { pk[k] = (uint8_t)(k * 7u + (k >> 8)); "
+        "po[k] = (uint8_t)(k * 13u + 5u + (k >> 8)); pp[k] = (uint8_t)(k * 29u + (k >> 7)); }\n";
+  }
   scope();
   int k = 0;
   for (int rep = 0; rep < 2; ++rep) {

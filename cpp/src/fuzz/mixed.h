@@ -25,7 +25,11 @@
 // value XORed into it, taken at a shift by a variable multiple of 1, 2,
 // 4, or 8 under a mask or a byte truncate, with draws from a stream of
 // their own, so that every lower seed writes the program it wrote
-// before the shape was added. Each global that
+// before the shape was added. In the seeds from `kPackSeeds` on, a
+// shift may also have XORed into it a sum or OR of bit fields of a
+// byte, which are masked, shifted, multiplied, or a byte shifted one
+// way and then the other, or a byte read from a table at a fixed
+// address at such a sum, from a stream of their own too. Each global that
 // isn't an array is in zero page with a chance of one in three, and a
 // volatile global is added in half of the seeds. `main` calls each
 // function twice and folds each result and every global into a checksum
@@ -58,6 +62,10 @@ namespace c6502::fuzz::mixed {
 // a wider value at a variable shift. `c6502cpp fuzz mixed --start
 // 1000000000` reaches them.
 constexpr asdl::Int kFieldSeeds = 1'000'000'000;
+
+// The first seed whose programs of mixed values may sum bit fields of a
+// byte. `c6502cpp fuzz mixed --start 2000000000` reaches them.
+constexpr asdl::Int kPackSeeds = 2'000'000'000;
 
 // Returns the program for `seed`, with no expected return.
 GeneratedProgram make_program(asdl::Int seed);

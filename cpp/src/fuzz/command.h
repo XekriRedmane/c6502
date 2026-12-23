@@ -15,8 +15,11 @@
 // path gets wrong to DIR (fuzz_out/<generator> by default) as
 // <generator><seed>.c. A program that only an asm path rejects with a
 // backend limit, while the TAC result is right, counts as rejected and
-// isn't saved. A seed that takes longer than `--time-limit` (300 seconds
-// by default) is stopped and counts as wrong. `-j N` runs the seeds in N
+// isn't saved. A program over the limit (`over_limit` in fuzz/runner.h)
+// is written to DIR/over_limit, and the summary counts these programs by
+// which paths ran past which limit. A seed that takes longer than
+// `--time-limit` (300 seconds by default) is stopped, and counts as
+// wrong unless it was stopped in the unoptimized run. `-j N` runs the seeds in N
 // processes, one seed to a process, with the output in seed order.
 // `--verbose` also writes a line for each program that passed.
 //

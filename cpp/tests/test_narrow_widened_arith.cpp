@@ -141,29 +141,30 @@ uint8_t byte16(uint16_t x, uint8_t i) { return (uint8_t)(x >> (8 * i)); }
 }
 
 // The read of one byte is left out where it takes more bytes than the
-// call of lsr32. Each function here grew with it, by the bytes given,
-// except `gbyte` and `pbyte`, which show forms it still takes.
+// call of lsr32 or lsr64. The two byte counts given for a function are
+// its code size with the call and with the read, each compiled by
+// itself. `gbyte` and `pbyte` are forms that the read still replaces.
 TEST_CASE("narrow_widened_arith: a few bits at a variable shift stay a call where that's smaller") {
   const std::string src = R"(#include <stdint.h>
 void put(uint8_t v);
 uint32_t g; uint32_t arr[8];
 struct S { uint8_t a; uint32_t m; } *sp;
-/* lsr32's result is read again, 62 to 86 bytes. */
+/* lsr32's result is read again, 67 and 86 bytes. */
 uint32_t keep(uint32_t x, uint8_t i) { uint32_t t = x >> (4 * i); put(t & 15); return t; }
-/* A byte widened, which its own shift reads, 11 to 28. */
+/* A byte widened, which its own shift reads, 11 and 36. */
 uint8_t wide8(uint8_t x, uint8_t i) { return ((uint32_t)x >> i) & 1; }
-/* A static, which reroll_copies copies to HARGS in a loop, 15 to 28. */
+/* A static, which reroll_copies copies to HARGS in a loop, 20 and 28. */
 uint8_t gbit(uint8_t i) { return (g >> i) & 1; }
 /* An array element and a member, which would take a home in zero page,
-   34 to 40 and 32 to 38. */
+   41 and 50 for anib, and 39 and 48 for snib. */
 uint8_t anib(uint8_t k, uint8_t i) { return (arr[k] >> (4 * i)) & 15; }
 uint8_t snib(uint8_t i) { return (sp->m >> (4 * i)) & 15; }
-/* x changes in the loop, so its versions need copies, 68 to 77. */
+/* x changes in the loop, so its versions need copies, 68 and 77. */
 void mixloop(uint32_t x, uint8_t n) {
     for (uint8_t i = n; i-- != 0;) { put((x >> (4 * i)) & 15); x ^= 0x11111111; }
 }
 /* x is truncated into x0 as well, whose copy can't then share the slot
-   of x, 131 to 208. */
+   of x, 162 and 208. */
 uint8_t tab[16];
 typedef _BitInt(63) sB63;
 uint8_t cpy(sB63 p1, uint8_t i) {
@@ -175,7 +176,7 @@ uint8_t cpy(sB63 p1, uint8_t i) {
     return a;
 }
 /* The second shift stays a call, which shared the copy of x to HARGS
-   with the first one's call, 40 to 81. */
+   with the first one's call, 66 and 81. */
 uint8_t two(uint32_t p0, uint8_t i) {
     uint8_t a = 0;
     if (i & 4) { if (i <= 7) a = (uint8_t)(((uint32_t)p0 >> (i << 2)) & 255); }

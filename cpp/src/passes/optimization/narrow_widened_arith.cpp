@@ -265,7 +265,7 @@ struct Run {
   UseCounts counts;
   std::size_t at = 0;
   // Whether the function calls itself, so that `select_abi` puts its
-  // locals in a soft-stack frame.
+  // parameters in a soft-stack frame.
   bool calls_itself = false;
   // The names that a Copy, Truncate, or extend reads.
   NameSet copied;
@@ -639,26 +639,26 @@ std::optional<ScaledByte> scaled_byte(const ir::Type_val& count, const DefUseEnv
 // Returns whether reading byte s / 8 of x and shifting it by s % 8, for
 // a count `s = v << c`, takes fewer bytes than the call of the helper
 // that shifts x, by an estimate of the code each one makes for a
-// `width`-byte x. The estimate leaves out what the two share, such as
-// the mask and `v << c` itself.
+// `width`-byte x. The estimate leaves out the mask, which the two
+// share.
 //
 //   the call:  copy x to HARGS, store the count (2 bytes when c = 0,
-//              else 4 + c), JSR (3), and read the result (2)
+//              else 4 + c with the ASLs that compute s), JSR (3), and
+//              read the result (2)
 //   the read:  for c < 3, r = s & 7 and q = s / 8 into X and Y and a
 //              byte shift loop (19 bytes), for c = 3, LDY v (2), and
 //              for c > 3, LDA v, ASLs, and TAY (c), and then the load
 //
 // The copy to HARGS is 4 bytes a byte from zero page and 5 from an
 // absolute address, which `reroll_copies` makes a 10-byte loop for a
-// static. The load is 3 bytes for an absolute address and 2 in zero
-// page. A function that calls itself keeps its locals in a soft-stack
-// frame, where the copy is 5 bytes a byte (`LDA (FP),Y`, `STA`, `INY`)
-// and the load first puts the address of x in DPTR (15 bytes in all).
-// The bytes of an automatic x that the read keeps in memory there are
-// also saved and restored around the call when x is read after it,
-// which the read is charged 3 bytes a byte for. Whether x is read after
-// the call isn't known here, so the charge was determined empirically,
-// on a thousand generated programs that shift wide values.
+// static. The load is counted as 3 bytes for an absolute address and 2
+// in zero page, although a zero-page load indexed by Y takes 3, since
+// `LDA` has no zp,Y form. A function that calls itself keeps x in a
+// soft-stack frame when x is a parameter or has its address taken. The
+// copy there is 5 bytes a byte (`LDA (FP),Y`, `STA`, `INY`), and the
+// load first puts the address of x in DPTR (15 bytes in all). The read
+// is also charged 3 bytes a byte there, which was determined
+// empirically, on a thousand generated programs that shift wide values.
 //
 // The read needs x in memory, where a parameter's first value, a
 // static, and a local that isn't in SSA form already are. An x that an

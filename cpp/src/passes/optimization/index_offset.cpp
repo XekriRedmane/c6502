@@ -16,9 +16,11 @@
 // `extern uint8_t a[];` gives no length.
 //
 // The size is also why the second form holds for the read of a byte
-// of an integer at a variable shift (`narrow_widened_arith`). A byte
-// index at or past the integer's size stands for a shift by at least
-// its width, which C leaves undefined (C99 §6.5.7.3).
+// of a static integer at a variable shift (`narrow_widened_arith`). A
+// byte index at or past the integer's size stands for a shift by at
+// least its width, which C leaves undefined (C99 §6.5.7.3). An
+// automatic integer takes only the first form, and only when `offset +
+// d` is inside the integer.
 #include "passes/optimization/index_offset.h"
 
 #include <functional>
@@ -81,7 +83,7 @@ std::optional<std::pair<ir::Var, Int>> byte_step(const ir::Type_instruction* def
   return std::make_pair(*s, d);
 }
 
-// Returns the size in bytes of the static `name` when its type is a
+// Returns the size in bytes of the object `name` when its type is a
 // scalar or an array of scalars of known length, or none. An array of
 // unknown length has the size 0 in the symbol table.
 std::optional<Int> scalar_object_size(const std::string& name, const PassContext& ctx) {
@@ -137,8 +139,8 @@ std::optional<Fold> fold(const std::string& name, const ir::Type_val& index, Int
   const auto size = scalar_object_size(name, ctx);
   const Symbol* sym = ctx.symbols->find(name);
   if (sym != nullptr && std::holds_alternative<LocalAttr>(sym->attrs)) {
-    // An automatic object's offset stays inside it (tac.asdl), which
-    // only the first form keeps to.
+    // An automatic object's offset has to stay inside it (tac.asdl),
+    // and the second form's offset can be negative.
     if (r && r->lo >= 0 && r->hi + d <= 255 && size && offset + d < *size) {
       return Fold{.index = s, .offset = offset + d};
     }

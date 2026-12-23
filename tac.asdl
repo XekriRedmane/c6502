@@ -63,10 +63,11 @@ module TAC {
         -- `name + offset`, and the asm passes take an indexed read of
         -- an object to start at its offset. An index that takes the
         -- read past the integer's end stands for a shift by its width
-        -- or more, which C leaves undefined. `ir_check` checks this
-        -- with C6502_CHECK_IR=1, and no pass makes an
+        -- or more, which C leaves undefined. No pass makes an
         -- `IndexedSymbolStore` to an automatic object at a variable
-        -- index.
+        -- index. With C6502_CHECK_IR=1, `ir_check` rejects such a
+        -- store, and a load whose type, width, plane, or `offset`
+        -- breaks these rules.
         --
         -- The `is_volatile` bit on this and the other indexed /
         -- indirect-indexed variants carries the same meaning as on

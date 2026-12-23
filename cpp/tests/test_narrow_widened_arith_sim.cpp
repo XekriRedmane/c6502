@@ -141,7 +141,8 @@ TEST_CASE("narrow_widened_arith sim: a wide shift masked to a byte") {
 
 // A few bits of a wide value at a variable shift, `(x >> k * i) & M`,
 // read as one byte of x at an index where the bits lie in one byte at
-// every shift. The functions have external linkage, so that no call's
+// every shift and the read is estimated to take fewer bytes than the
+// shift. The functions have external linkage, so that no call's
 // constant reaches the shift, and the inputs add a volatile 0, so that
 // no constant reaches them either. `three` and `span` take bits that
 // cross a byte at some shifts, `store_between` writes the global between

@@ -13,6 +13,9 @@
 //   * Outside SSA form, every compiler temporary (`%...`) that's read
 //     is defined somewhere in the function, unless it's an object
 //     accessed in memory (its address taken, or indexed by name).
+//   * An automatic object at a variable index is only read, one byte
+//     of an integer of 2 to 8 bytes at an offset inside the integer, as
+//     tac.asdl gives for `IndexedLoad`.
 //
 // Asm (`check_asm`):
 //

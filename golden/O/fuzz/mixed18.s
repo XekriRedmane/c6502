@@ -200,15 +200,14 @@ f0:
    LDA   #>ae
    ADC   #$00
    STA   __local_f0__2
-   LDX   #$09
+   LDX   #$08
 .copy@7:
-   DEX
    TXA
    TAY
    LDA   (__local_f0__1),Y
    STA   e0,X
-   TXA
-   BNE   .copy@7
+   DEX
+   BPL   .copy@7
 .if_end@2:
    LDA   #$00
    STA   __local_f0__i2
@@ -375,13 +374,12 @@ f1:
 
    LDA   #<(ae+9)
    STA   __local_f1__i5_1
-   LDX   #$09
+   LDX   #$08
 .copy@13:
-   DEX
    LDA   ae+9,X
    STA   e0,X
-   TXA
-   BNE   .copy@13
+   DEX
+   BPL   .copy@13
    CLC
    LDA   FP
    ADC   #$03
@@ -1633,14 +1631,13 @@ f6:
    EOR   #$80
 .jcmp_novf@8:
    BMI   .if_end@31
-   LDX   #$09
+   LDX   #$08
 .copy@32:
-   DEX
    LDA   e0,X
    STA   $80
    STA   e0,X
-   TXA
-   BNE   .copy@32
+   DEX
+   BPL   .copy@32
    LDA   e2
    LDY   #$07
    CMP   (FP),Y
@@ -1648,7 +1645,7 @@ f6:
    LDA   b0
    STA   $82
    STA   e0+1
-   TXA
+   LDA   #$00
    STA   e0+2
    STA   e0+3
    STA   e0+4

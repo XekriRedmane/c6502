@@ -151,22 +151,21 @@ f1:
    LDA   #>mm
    STA   __local_f1__p1_1
 .loop@0_start:
-   LDX   #$10
+   LDX   #$0F
 .copy@0:
-   DEX
    TXA
    TAY
    LDA   nod,X
    STA   (gp),Y
-   TXA
-   BNE   .copy@0
+   DEX
+   BPL   .copy@0
    LDY   #$00
    LDA   (zp),Y
    CLC
    ADC   __local_f1__a2
    EOR   __local_f1__a2
    LSR
-   TXA
+   LDA   #$00
    ROR
    AND   __local_f1__a2
    STA   __local_f1__a2

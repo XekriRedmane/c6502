@@ -63,13 +63,12 @@ test_dot:
    STA   @7.my_union+1
    LDA   #$2D
    STA   @7.my_union
-   LDX   #$08
+   LDX   #$07
 .copy@5:
-   DEX
    LDA   @7.my_union,X
    STA   @8.another_struct,X
-   TXA
-   BNE   .copy@5
+   DEX
+   BPL   .copy@5
    LDA   @8.another_struct+7
    BNE   .test_dot@jthread@1
    LDA   @8.another_struct+6
@@ -87,9 +86,11 @@ test_dot:
    CMP   #$2D
    BEQ   .if_end@8
 .test_dot@jthread@1:
+   LDX   #$00
    TXA
    RTS
 .if_end@8:
+   LDX   #$00
    LDA   #$01
    RTS
 

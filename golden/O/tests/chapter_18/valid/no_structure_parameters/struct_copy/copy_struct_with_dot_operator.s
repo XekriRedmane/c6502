@@ -161,13 +161,12 @@ test_copy_from_assignment:
    STA   @16.big_struct2+5
    LDA   #$F5
    STA   @16.big_struct2+6
-   LDX   #$05
+   LDX   #$04
 .copy@76:
-   DEX
    LDA   @16.big_struct2,X
    STA   @17.small_struct,X
-   TXA
-   BNE   .copy@76
+   DEX
+   BPL   .copy@76
    LDA   @17.small_struct
    CMP   #$7F
    BNE   .test_copy_from_assignment@jthread@3
@@ -184,11 +183,9 @@ test_copy_from_assignment:
    CMP   #$3F
    BEQ   .if_end@98
 .test_copy_from_assignment@jthread@3:
-   TXA
-   RTS
+   JMP   test_copy_from_member@tail1
 .if_end@98:
-   LDA   #$01
-   RTS
+   JMP   test_copy_from_member@tail0
 
 main:
    SUBROUTINE

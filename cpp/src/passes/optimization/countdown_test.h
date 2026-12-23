@@ -20,3 +20,16 @@ std::optional<framework::Instrs> countdown_test_at(const framework::Instrs& inst
                                                    const framework::PassContext& ctx);
 
 }  // namespace c6502::passes::countdown_test
+
+namespace c6502::passes {
+
+// Returns `fn` with each loop that steps its byte counter down at the
+// top and ends when the counter reaches 0 (`do { x--; ... } while (x !=
+// 0);`) stepping it at the bottom instead, where its end is a test of bit
+// 7, when `value_range` puts the counter from 1 to 128 at the top and
+// nothing after the loop reads it. The counter's Phi then starts one
+// lower. It does nothing without a symbol table or SSA names.
+tac_ast::Function move_countdown_steps_down(tac_ast::Function fn,
+                                           const framework::PassContext& ctx);
+
+}  // namespace c6502::passes

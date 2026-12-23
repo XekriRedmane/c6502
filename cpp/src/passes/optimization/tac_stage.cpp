@@ -10,6 +10,7 @@
 #include "passes/optimization/copy_folding.h"
 #include "passes/optimization/copy_propagation.h"
 #include "passes/optimization/count_down.h"
+#include "passes/optimization/countdown_test.h"
 #include "passes/optimization/cse.h"
 #include "passes/optimization/dead_loop_elimination.h"
 #include "passes/optimization/dead_store_elimination.h"
@@ -295,6 +296,7 @@ std::vector<StageSignature> signatures() {
       tac_pass("tac_hoist_subtract_to_compare", &run_tac_pass<&hoist_subtract_to_compare>),
       tac_pass("tac_hoist_divmod_pairs", &run_tac_pass<&hoist_divmod_pairs>),
       tac_pass("tac_count_loops_down", &run_tac_pass<&count_loops_down>),
+      tac_pass("tac_move_countdown_steps_down", &run_tac_pass<&move_countdown_steps_down>),
       tac_pass("tac_or_disjoint_adds", &run_tac_pass<&or_disjoint_adds>),
       tac_pass("tac_drop_unreachable_paths", &run_tac_pass<&drop_unreachable_paths>),
       tac_pass("tac_fold_copies_post_destruction", &run_tac_pass<&fold_copies_post_destruction>),

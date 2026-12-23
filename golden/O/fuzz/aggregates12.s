@@ -358,15 +358,14 @@ f1:
    JSR   mul8
    LDA   HARGS+2
    STA   vb+1
-   LDX   #$04
+   LDX   #$03
 .copy@6:
-   DEX
    TXA
    TAY
    LDA   gu,X
    STA   (__local_f1__2),Y
-   TXA
-   BNE   .copy@6
+   DEX
+   BPL   .copy@6
    RTS
 
 sum_rest:

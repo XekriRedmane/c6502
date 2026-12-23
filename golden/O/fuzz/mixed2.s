@@ -272,11 +272,11 @@ f2:
    JSR   f0@run0
    LDA   ae,X
    STA   s0
-   LDX   #$09
+   LDX   #$08
 .copy@30:
    DEX
-   BNE   .copy@30
-   BEQ   .if_end@24
+   BPL   .copy@30
+   BMI   .if_end@24
 .if_else@25:
    LDA   vg
    CLC

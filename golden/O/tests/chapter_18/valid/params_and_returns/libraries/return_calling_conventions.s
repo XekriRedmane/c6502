@@ -427,11 +427,11 @@ pass_and_return_regs:
    STA   __local_pass_and_return_regs__stackbytes+6
    LDA   #$00
    STA   __local_pass_and_return_regs__stackbytes+7
-   LDY   #$11
+   LDY   #$10
 .clear@10:
-   DEY
    STA   __local_pass_and_return_regs__retval,Y
-   BNE   .clear@10
+   DEY
+   BPL   .clear@10
    LDA   __zpabi_pass_and_return_regs__strct_0
    STA   __zpabi_leaf_call__c_0
    LDA   __zpabi_pass_and_return_regs__strct_1

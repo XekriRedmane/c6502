@@ -170,11 +170,10 @@ update_members_through_pointer:
    BCC   .carry_inc@1
    INC   __local_update_members_through_pointer__1
 .carry_inc@1:
-   LDY   #$0A
+   LDY   #$09
 .copy@4:
-   DEY
    LDA   (__zpabi_update_members_through_pointer__inner_ptr_0),Y
    STA   (__local_update_members_through_pointer__ptr),Y
-   TYA
-   BNE   .copy@4
+   DEY
+   BPL   .copy@4
    RTS

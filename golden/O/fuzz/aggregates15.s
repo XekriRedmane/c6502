@@ -123,15 +123,14 @@ f0:
    LDA   #>mm
    ADC   #$00
    STA   __local_f0__2
-   LDX   #$06
+   LDX   #$05
 .copy@0:
-   DEX
    TXA
    TAY
    LDA   (__local_f0__1),Y
    STA   mm+6,X
-   TXA
-   BNE   .copy@0
+   DEX
+   BPL   .copy@0
    JSR   f0@run1
    AND   #$03
    TAX
@@ -227,15 +226,14 @@ f1:
    LDY   #$00
    ADC   (zp),Y
    STA   (zp),Y
-   LDX   #$04
+   LDX   #$03
 .copy@3:
-   DEX
    TXA
    TAY
    LDA   gu,X
    STA   (__local_f1__3),Y
-   TXA
-   BNE   .copy@3
+   DEX
+   BPL   .copy@3
    RTS
 
 f2:
@@ -451,15 +449,14 @@ f2:
    LDA   __local_f2__2
    SBC   #>(ps+6)
    BCC   .f2@rot@3
-   LDX   #$10
+   LDX   #$0F
 .copy@11:
-   DEX
    TXA
    TAY
    LDA   nod,X
    STA   (gp),Y
-   TXA
-   BNE   .copy@11
+   DEX
+   BPL   .copy@11
    LDA   #$02
    STA   __local_f2__i19
 .loop@14_start:

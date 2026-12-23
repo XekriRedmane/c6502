@@ -960,10 +960,10 @@ f6:
    STA   w0
    LDA   aw+1,X
    STA   w0+1
-   LDX   #$09
+   LDX   #$08
 .copy@15:
    DEX
-   BNE   .copy@15
+   BPL   .copy@15
    JSR   f6@run3
    CLC
    SBC   e0+6

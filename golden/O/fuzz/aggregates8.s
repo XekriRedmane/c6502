@@ -236,9 +236,8 @@ f0:
    LDA   #>mm
    ADC   #$00
    STA   $82
-   LDX   #$06
+   LDX   #$05
 .copy@1:
-   DEX
    TXA
    TAY
    LDA   ($81),Y
@@ -253,8 +252,8 @@ f0:
    TAY
    LDA   $80
    STA   (DPTR),Y
-   TXA
-   BNE   .copy@1
+   DEX
+   BPL   .copy@1
 
    ; epilogue
    CLC
@@ -322,13 +321,12 @@ f1:
    LDA   #>tt
    ADC   #$00
    STA   $82
-   LDY   #$04
+   LDY   #$03
 .copy@2:
-   DEY
    LDA   ($83),Y
    STA   ($81),Y
-   TYA
-   BNE   .copy@2
+   DEY
+   BPL   .copy@2
    LDA   #<(mm+12)
    STA   $89
    LDA   #>(mm+12)

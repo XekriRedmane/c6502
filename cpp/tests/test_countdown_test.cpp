@@ -43,12 +43,18 @@ std::string function_text(const std::string& text, const std::string& name) {
 
 TEST_CASE("countdown_test: a counter from at most 128 ends its loop with a branch on its sign") {
   const std::string text = codegen(kLoops, true);
-  for (const char* fn : {"while_n", "for_ff", "for_postdec", "do_call"}) {
+  for (const char* fn : {"while_n", "for_ff", "for_postdec", "do_call", "dec_top"}) {
     const std::string f = function_text(text, fn);
     INFO(f);
     CHECK(f.find("BPL") != std::string::npos);
     CHECK(f.find("#$FF") == std::string::npos);
   }
+  // `do { x--; ... } while (x != 0)` steps Y once before the loop and
+  // once at its end, and tests nothing else.
+  const std::string top = function_text(text, "dec_top");
+  INFO(top);
+  CHECK(top.find("LDY   #$27") != std::string::npos);
+  CHECK(top.find("TYA") == std::string::npos);
 }
 
 TEST_CASE("countdown_test: a counter with no known range, and a keep loop, keep their tests") {

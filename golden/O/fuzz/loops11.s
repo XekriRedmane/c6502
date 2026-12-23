@@ -129,7 +129,7 @@ f0:
    TYA
    AND   #$1F
    TAX
-   LDY   #$01
+   LDY   #$00
    LDA   buf,X
    TAX
    DEY

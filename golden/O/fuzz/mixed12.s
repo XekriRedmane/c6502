@@ -191,10 +191,10 @@ f1:
    ADC   (__local_f1__p0),Y
    STA   (__local_f1__p0),Y
 .if_end@3:
-   LDX   #$09
+   LDX   #$08
 .copy@4:
    DEX
-   BNE   .copy@4
+   BPL   .copy@4
    LDA   #$03
    STA   __local_f1__i2_0
    LDA   #$00

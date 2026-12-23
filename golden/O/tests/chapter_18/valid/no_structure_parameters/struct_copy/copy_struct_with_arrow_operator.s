@@ -92,12 +92,12 @@ __local_test_copy_from_nested_member_pointer__3	EQU	$97
 test_copy_from_member_pointer:
    SUBROUTINE
 
-   LDY   #$0A
+   LDY   #$09
    LDA   #$00
 .clear@0:
-   DEY
    STA   __local_test_copy_from_member_pointer__small,Y
-   BNE   .clear@0
+   DEY
+   BPL   .clear@0
    LDA   #$0C
    STA   __zpabi_malloc__size_0
    LDA   #$00
@@ -428,10 +428,9 @@ test_mixed_nested_access:
    STA   __local_test_mixed_nested_access__s1
    LDA   #$00
    STA   __local_test_mixed_nested_access__s1+1
-   LDA   #$0E
+   LDA   #$0D
    STA   __local_test_mixed_nested_access__4
 .clear@22:
-   DEC   __local_test_mixed_nested_access__4
    LDA   __local_test_mixed_nested_access__4
    CLC
    ADC   #<__local_test_mixed_nested_access__s1
@@ -442,8 +441,8 @@ test_mixed_nested_access:
    LDA   #$00
    LDY   #$02
    STA   (__local_test_mixed_nested_access__0),Y
-   LDA   __local_test_mixed_nested_access__4
-   BNE   .clear@22
+   DEC   __local_test_mixed_nested_access__4
+   BPL   .clear@22
    JSR   test_copy_from_nested_member_pointer@run1
    STA   __local_test_mixed_nested_access__5
    STX   __local_test_mixed_nested_access__6
@@ -580,13 +579,12 @@ test_mixed_nested_access:
    BCC   .carry_inc@5
    INC   __local_test_mixed_nested_access__2
 .carry_inc@5:
-   DEY
+   LDY   #$09
 .copy@23:
-   DEY
    LDA   (__local_test_mixed_nested_access__3),Y
    STA   (__local_test_mixed_nested_access__1),Y
-   TYA
-   BNE   .copy@23
+   DEY
+   BPL   .copy@23
    LDA   __local_test_mixed_nested_access__s1+2
    STA   __local_test_mixed_nested_access__8
    LDA   __local_test_mixed_nested_access__s1+3

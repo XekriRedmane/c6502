@@ -169,15 +169,14 @@ f0:
    LDA   #>tt
    ADC   #$00
    STA   __local_f0__2
-   LDX   #$04
+   LDX   #$03
 .copy@0:
-   DEX
    TXA
    TAY
    LDA   (__local_f0__1),Y
    STA   tt+8,X
-   TXA
-   BNE   .copy@0
+   DEX
+   BPL   .copy@0
 
    ; epilogue
    CLC
@@ -281,15 +280,14 @@ f1:
    LDA   #>mm
    ADC   #$00
    STA   __local_f1__2
-   LDX   #$06
+   LDX   #$05
 .copy@1:
-   DEX
    TXA
    TAY
    LDA   (__local_f1__1),Y
    STA   mm,X
-   TXA
-   BNE   .copy@1
+   DEX
+   BPL   .copy@1
    DEC   __local_f1__i4
    BNE   .loop@1_start
    LDA   __local_f1__c2

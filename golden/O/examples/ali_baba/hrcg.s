@@ -746,9 +746,9 @@ hrcg_cout:
    LDA   #$01
    STA   hrcg+1
    RTS
-.i8_case@13:
-   LDA   #$7F
-   STA   hrcg
+.i8_case@15:
+   LDA   #$01
+   STA   hrcg+2
    RTS
 .i8_case@16:
    STY   hrcg
@@ -833,13 +833,12 @@ hrcg_cout:
    BNE   .i8_i1_if_end@14
    LDA   #$01
    STA   hrcg_saved_valid
-   LDX   #$05
+   LDX   #$04
 .i8_i1_copy@15:
-   DEX
    LDA   hrcg,X
    STA   hrcg_saved,X
-   TXA
-   BNE   .i8_i1_copy@15
+   DEX
+   BPL   .i8_i1_copy@15
 .i8_i1_if_end@14:
    LDA   TEXT_COL
    STA   hrcg_saved_ch
@@ -856,14 +855,13 @@ hrcg_cout:
 .i8_case@11:
    LDA   hrcg_saved_valid
    BEQ   .if_end@27
+.hrcg_cout@asm_ssa_split@1:
 .i8_i0_if_end@17:
-   LDX   #$05
-.i8_i0_copy@18:
-   DEX
    LDA   hrcg_saved,X
    STA   hrcg,X
-   TXA
-   BNE   .i8_i0_copy@18
+   DEX
+   BPL   .hrcg_cout@asm_ssa_split@1
+   LDA   #$00
    STA   hrcg_saved_valid
    STA   hrcg_saved_ch
    LDA   WNDTOP
@@ -874,12 +872,12 @@ hrcg_cout:
    LDA   TEXT_ROW
    JSR   hrcg_clear_from
    JMP   CLREOP
+.i8_case@13:
+   LDA   #$7F
+   STA   hrcg
+   RTS
 .i8_case@14:
    STY   hrcg+2
-   RTS
-.i8_case@15:
-   LDA   #$01
-   STA   hrcg+2
    RTS
 
 hrcg:

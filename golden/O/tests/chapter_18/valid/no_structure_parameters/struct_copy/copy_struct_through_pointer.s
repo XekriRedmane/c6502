@@ -187,12 +187,12 @@ test_copy_to_pointer@run0:
 test_copy_from_pointer:
    SUBROUTINE
 
-   LDY   #$09
+   LDY   #$08
    LDA   #$00
 .clear@5:
-   DEY
    STA   __local_test_copy_from_pointer__x,Y
-   BNE   .clear@5
+   DEY
+   BPL   .clear@5
    LDA   @5.my_struct
    STA   __local_test_copy_from_pointer__x
    LDA   @5.my_struct+1
@@ -262,13 +262,12 @@ test_copy_to_and_from_pointer:
    JSR   test_copy_to_pointer@run0
    STA   __local_test_copy_to_and_from_pointer__4
    STX   __local_test_copy_to_and_from_pointer__5
-   LDY   #$09
+   LDY   #$08
 .copy@11:
-   DEY
    LDA   __local_test_copy_to_and_from_pointer__my_struct,Y
    STA   (__local_test_copy_to_and_from_pointer__4),Y
-   TYA
-   BNE   .copy@11
+   DEY
+   BPL   .copy@11
    LDA   #<str@2
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@2
@@ -427,12 +426,12 @@ test_copy_from_array_elem:
    STA   __local_test_copy_from_array_elem__arr+17
    STA   __local_test_copy_from_array_elem__arr+25
    STA   __local_test_copy_from_array_elem__arr+26
-   LDY   #$09
+   LDY   #$08
    LDA   #$00
 .clear@29:
-   DEY
    STA   __local_test_copy_from_array_elem__x,Y
-   BNE   .clear@29
+   DEY
+   BPL   .clear@29
    LDA   #>__local_test_copy_from_array_elem__arr
    STA   __local_test_copy_from_array_elem__1
    LDA   #<__local_test_copy_from_array_elem__arr
@@ -552,9 +551,8 @@ test_copy_to_and_from_array_elem:
    STA   __local_test_copy_to_and_from_array_elem__arr+23
    LDA   #$E0
    STA   __local_test_copy_to_and_from_array_elem__arr+24
-   LDX   #$09
+   LDX   #$08
 .copy@35:
-   DEX
    TXA
    CLC
    ADC   #<__local_test_copy_to_and_from_array_elem__arr
@@ -565,8 +563,8 @@ test_copy_to_and_from_array_elem:
    LDY   #$12
    LDA   (__local_test_copy_to_and_from_array_elem__0),Y
    STA   __local_test_copy_to_and_from_array_elem__arr,X
-   TXA
-   BNE   .copy@35
+   DEX
+   BPL   .copy@35
    LDA   #<str@5
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@5

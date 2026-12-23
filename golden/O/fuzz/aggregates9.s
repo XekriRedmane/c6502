@@ -264,13 +264,12 @@ f0:
    LDA   #>tt
    ADC   #$00
    STA   $82
-   LDY   #$04
+   LDY   #$03
 .copy@4:
-   DEY
    LDA   ($83),Y
    STA   ($81),Y
-   TYA
-   BNE   .copy@4
+   DEY
+   BPL   .copy@4
 .switch@0_break:
    LDA   z0
    LSR
@@ -283,9 +282,8 @@ f0:
    LDA   #>tt
    ADC   #$00
    STA   $82
-   LDX   #$04
+   LDX   #$03
 .copy@5:
-   DEX
    TXA
    TAY
    LDA   ($81),Y
@@ -300,8 +298,8 @@ f0:
    TAY
    LDA   $80
    STA   (DPTR),Y
-   TXA
-   BNE   .copy@5
+   DEX
+   BPL   .copy@5
 
    ; epilogue
    LDY   #$01

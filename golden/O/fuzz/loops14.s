@@ -39,7 +39,7 @@ __local_mix__v	EQU	$87
 ; item acc section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; branches h0 count=1 weights=0:2
-; branches f0 count=12 weights=0:1,1:1,2:1,3:1,6:2,8:2,9:2,10:2,11:2
+; branches f0 count=12 weights=0:1,1:1,2:1,3:1,5:1,6:1,8:2,9:2,10:2,11:2
 ; branches main count=6 weights=0:16,1:2,4:2,5:2
 ; zp m0 size=1 at=auto def=true init=$03 weight=34 local=true
 ; zp g1 size=1 at=auto def=true init=$07 weight=28
@@ -122,9 +122,8 @@ f0:
    LDA   __local_f0__a
    AND   #$07
    STA   __local_f0__t0
-   LDY   #$02
+   LDY   #$01
 .loop@1_start:
-   DEY
    LDA   m0
    BMI   .if_end@0
    LDA   __local_f0__a
@@ -164,18 +163,20 @@ f0:
    LDA   g1
    CMP   #$20
    BEQ   .loop@1_break
-   BNE   .loop@1_break
+   BNE   .if_end@3
 .if_end@9:
    LDA   #$07
    STA   g0
-   BNE   .loop@1_start
+   BNE   .if_end@7
 .if_else@8:
    LDA   m1
    CMP   #$07
    BEQ   .f0@out
+.if_end@7:
+.if_end@3:
 .loop@1_continue:
-   TYA
-   BNE   .loop@1_start
+   DEY
+   BPL   .loop@1_start
 .loop@1_break:
    LDA   #$20
    SEC

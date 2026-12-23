@@ -117,10 +117,10 @@ f0:
    LDA   SSP+1
    STA   FP+1
 
-   LDY   #$10
+   LDY   #$0F
 .copy@0:
    DEY
-   BNE   .copy@0
+   BPL   .copy@0
 
    ; epilogue
    CLC

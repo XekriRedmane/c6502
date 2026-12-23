@@ -1,5 +1,6 @@
 #include "passes/optimization/countdown_test.h"
 
+#include <map>
 #include <string>
 #include <utility>
 
@@ -8,6 +9,7 @@
 #include "passes/keep_loops.h"
 #include "passes/optimization/cfg.h"
 #include "passes/optimization/value_range.h"
+#include "passes/optimization/var_visit.h"
 
 namespace c6502::passes::countdown_test {
 
@@ -209,3 +211,252 @@ std::optional<Instrs> countdown_test_at(const Instrs& instrs, std::size_t i, Rul
 }
 
 }  // namespace c6502::passes::countdown_test
+
+namespace c6502::passes {
+
+namespace {
+
+namespace ir = ::c6502::tac_ast;
+using framework::Instrs;
+using framework::PassContext;
+
+// Returns the index of the Label that starts the block holding
+// `instrs[i]`, or none when the block has none.
+std::optional<std::size_t> block_label(const Instrs& instrs, std::size_t i) {
+  for (std::size_t k = i; k-- > 0;) {
+    if (std::holds_alternative<ir::Label>(instrs[k])) {
+      return k;
+    }
+    if (tac_cfg::is_terminator(instrs[k])) {
+      return std::nullopt;
+    }
+  }
+  return std::nullopt;
+}
+
+bool is_one(const ir::Type_val& v) {
+  const auto* c = std::get_if<ir::Constant>(&v);
+  return c != nullptr && bit_precise::raw_value(c->const_) == 1;
+}
+
+// A loop that steps its counter down at its top. `phi` is the index of
+// the header's Phi `h`, `step` that of the `q = h - 1` after it, and
+// `test` that of the `q != 0` that jumps back to the header, which is
+// `target`. `entry_arg` is the Phi's argument from outside the loop, and
+// `entry_label` the block it comes from.
+struct TopStep {
+  std::size_t phi = 0;
+  std::size_t step = 0;
+  std::size_t test = 0;
+  std::size_t entry_arg = 0;
+  std::string entry_label;
+  std::string q;
+  std::string target;
+};
+
+std::optional<TopStep> match_top_step(const Instrs& instrs, std::size_t test,
+                                      const std::map<std::string, std::size_t, std::less<>>& def_idx,
+                                      const OrderedMap<std::string, std::size_t>& uses,
+                                      const PassContext& ctx) {
+  // The test is `q != 0`, or `JumpIfTrue` of the byte `q`.
+  const ir::Var* q = nullptr;
+  const std::string* target = nullptr;
+  if (const auto* j = std::get_if<ir::JumpIfCmp>(&instrs[test])) {
+    const auto* zero = std::get_if<ir::Constant>(&j->src2);
+    if (std::holds_alternative<ir::NotEqual>(j->op) && zero != nullptr &&
+        bit_precise::raw_value(zero->const_) == 0) {
+      q = std::get_if<ir::Var>(&j->src1);
+      target = &j->target;
+    }
+  } else if (const auto* jt = std::get_if<ir::JumpIfTrue>(&instrs[test])) {
+    q = std::get_if<ir::Var>(&jt->condition);
+    target = &jt->target;
+  }
+  if (q == nullptr || !ctx.is_ssa(q->name) || keep_loops::anchor_loop(*target)) {
+    return std::nullopt;
+  }
+  const Symbol* sym = ctx.symbols->find(q->name);
+  if (sym == nullptr || value_range::int_width(sym->type) != 1) {
+    return std::nullopt;
+  }
+  const auto step_it = def_idx.find(q->name);
+  if (step_it == def_idx.end()) {
+    return std::nullopt;
+  }
+  const auto* sub = std::get_if<ir::Binary>(&instrs[step_it->second]);
+  const auto* h = sub != nullptr ? std::get_if<ir::Var>(&sub->src1) : nullptr;
+  if (h == nullptr || !std::holds_alternative<ir::Subtract>(sub->op) || !is_one(sub->src2)) {
+    return std::nullopt;
+  }
+  const auto phi_it = def_idx.find(h->name);
+  const std::size_t* h_uses = uses.find(h->name);
+  if (phi_it == def_idx.end() || h_uses == nullptr || *h_uses != 1) {
+    return std::nullopt;
+  }
+  const auto* phi = std::get_if<ir::Phi>(&instrs[phi_it->second]);
+  const auto head = block_label(instrs, phi_it->second);
+  const auto back = block_label(instrs, test);
+  if (phi == nullptr || phi->args.size() != 2 || !head || !back ||
+      std::get<ir::Label>(instrs[*head]).name != *target ||
+      block_label(instrs, step_it->second) != head) {
+    return std::nullopt;
+  }
+  const std::string& back_label = std::get<ir::Label>(instrs[*back]).name;
+  TopStep m{
+      .phi = phi_it->second, .step = step_it->second, .test = test, .q = q->name, .target = *target};
+  bool stepped = false;
+  for (std::size_t a = 0; a < 2; ++a) {
+    const auto& arg = std::get<ir::PhiArg>(phi->args[a]);
+    const auto* src = std::get_if<ir::Var>(&arg.source);
+    if (arg.pred_label == back_label && src != nullptr && src->name == q->name) {
+      stepped = true;
+    } else {
+      m.entry_arg = a;
+      m.entry_label = arg.pred_label;
+    }
+  }
+  if (!stepped || m.entry_label.empty() || m.entry_label == back_label) {
+    return std::nullopt;
+  }
+  // After the loop the counter is 0, which the test `q != 0` on the way
+  // out shows the passes after this one. Once the test is of `q - 1`,
+  // that fact is gone, and `q` and `q - 1` are both live at the end of
+  // the loop, so a counter read after its loop keeps its test.
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    if (k >= m.phi && k <= test) {
+      continue;
+    }
+    for (const std::string_view u : uses_in(instrs[k])) {
+      if (u == m.q) {
+        return std::nullopt;
+      }
+    }
+  }
+  return m;
+}
+
+// Returns the index of the terminator of the block that the label `name`
+// starts, or, for a block with no terminator, the index after the
+// block's last instruction.
+std::optional<std::size_t> block_end(const Instrs& instrs, std::string_view name) {
+  std::size_t k = 0;
+  while (k < instrs.size()) {
+    const auto* l = std::get_if<ir::Label>(&instrs[k]);
+    ++k;
+    if (l != nullptr && l->name == name) {
+      break;
+    }
+  }
+  if (k == 0 || k > instrs.size()) {
+    return std::nullopt;
+  }
+  for (; k < instrs.size(); ++k) {
+    if (std::holds_alternative<ir::Label>(instrs[k]) || tac_cfg::is_terminator(instrs[k])) {
+      return k;
+    }
+  }
+  return k;
+}
+
+std::string fresh(const PassContext& ctx, const std::string& base, const c99_ast::Type_data_type& t) {
+  int k = 0;
+  while (ctx.symbols->contains(base + ".dn" + std::to_string(k))) {
+    ++k;
+  }
+  const std::string name = base + ".dn" + std::to_string(k);
+  ctx.symbols->insert_or_assign(name, Symbol{.type = t, .attrs = LocalAttr{}});
+  ctx.ssa_dsts->insert(name);
+  return name;
+}
+
+}  // namespace
+
+/* The loop before, with `h` from 1 to 128 at the top, and after.
+
+       E:  ...                         E:  w = W - 1
+       H:  h = Phi(E: W, B: q)         H:  q = Phi(E: w, B: d)
+           q = h - 1                       ...
+           ...                         B:  d = q - 1
+       B:  if q != 0 goto H                if (d & 0x80) == 0 goto H
+
+The body sees the same q in each pass, from h - 1 down to 0, and q
+keeps its value after the loop. Only the step's place changes, so that
+the 6502 ends the loop with `DEY` and `BPL` where it tested the counter
+again after the body. */
+ir::Function move_countdown_steps_down(ir::Function fn, const PassContext& ctx) {
+  if (ctx.symbols == nullptr || ctx.ssa_dsts == nullptr) {
+    return fn;
+  }
+  Instrs instrs = fn.instructions;
+  bool changed = false;
+  auto def_idx = framework::build_def_idx(instrs);
+  auto uses = count_uses(instrs);
+  for (std::size_t i = 0; i < instrs.size(); ++i) {
+    const auto m = match_top_step(instrs, i, def_idx, uses, ctx);
+    if (!m) {
+      continue;
+    }
+    const value_range::DefOf def_of = [&](const ir::Var& v) -> const ir::Type_instruction* {
+      const auto it = def_idx.find(v.name);
+      return it == def_idx.end() ? nullptr : &instrs[it->second];
+    };
+    const value_range::Guards guards(
+        instrs.size(), [&](std::size_t k) { return &instrs[k]; }, ctx.symbols, ctx.ssa_dsts);
+    const value_range::Site site{.guards = &guards, .at = m->step};
+    const auto r =
+        value_range::countdown_range(ir::Var{.name = m->q}, def_of, ctx.symbols, ctx.ssa_dsts, &site);
+    const auto end = block_end(instrs, m->entry_label);
+    if (!r || r->lo < 0 || r->hi > 127 || !end) {
+      continue;
+    }
+    const c99_ast::Type_data_type type = ctx.symbols->find(m->q)->type;
+    auto phi = std::get<ir::Phi>(instrs[m->phi]);
+    auto& entry = std::get<ir::PhiArg>(phi.args[m->entry_arg]);
+    const std::string d = fresh(ctx, m->q, type);
+    std::get<ir::PhiArg>(phi.args[1 - m->entry_arg]).source = ir::Var{.name = d};
+    phi.dst = ir::Var{.name = m->q};
+    // The start is from 1 to 128, so one less needs no wrap.
+    const ir::Type_val one = std::get<ir::Binary>(instrs[m->step]).src2;
+    std::optional<ir::Type_instruction> before_entry;
+    const auto* c = std::get_if<ir::Constant>(&entry.source);
+    if (const auto* u = c != nullptr ? std::get_if<ir::ConstUChar>(&c->const_) : nullptr) {
+      entry.source = ir::Constant{.const_ = ir::ConstUChar{.value = u->value - 1}};
+    } else if (const auto* s = c != nullptr ? std::get_if<ir::ConstChar>(&c->const_) : nullptr) {
+      entry.source = ir::Constant{.const_ = ir::ConstChar{.value = s->value - 1}};
+    } else {
+      const std::string w = fresh(ctx, m->q, type);
+      before_entry =
+          ir::Binary{.op = ir::Subtract{}, .src1 = entry.source, .src2 = one, .dst = ir::Var{.name = w}};
+      entry.source = ir::Var{.name = w};
+    }
+    Instrs out;
+    out.reserve(instrs.size() + 2);
+    for (std::size_t k = 0; k < instrs.size(); ++k) {
+      if (before_entry && k == *end) {
+        out.push_back(*before_entry);
+      }
+      if (k == m->phi) {
+        out.push_back(phi);
+      } else if (k == m->step) {
+        continue;
+      } else if (k == m->test) {
+        out.push_back(ir::Binary{
+            .op = ir::Subtract{}, .src1 = ir::Var{.name = m->q}, .src2 = one, .dst = ir::Var{.name = d}});
+        out.push_back(ir::JumpIfMasked{
+            .val = ir::Var{.name = d}, .mask = 0x80, .jump_when_nonzero = false, .target = m->target});
+      } else {
+        out.push_back(instrs[k]);
+      }
+    }
+    if (before_entry && *end == instrs.size()) {
+      out.push_back(*before_entry);
+    }
+    instrs = std::move(out);
+    def_idx = framework::build_def_idx(instrs);
+    uses = count_uses(instrs);
+    changed = true;
+  }
+  return changed ? framework::with_instructions(fn, std::move(instrs)) : fn;
+}
+
+}  // namespace c6502::passes

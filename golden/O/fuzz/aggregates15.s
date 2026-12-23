@@ -22,50 +22,58 @@ __zpabi_f2__a1_2	EQU	$82
 __zpabi_f0__a3_1	EQU	$83
 __zpabi_f1__a1_1	EQU	$83
 __zpabi_f2__a1_3	EQU	$83
-__local_main__t_3	EQU	$84
-__local_main__t_2	EQU	$85
-__local_main__t_0	EQU	$86
-__local_main__0	EQU	$87
-__local_main__k	EQU	$88
+__local_main__0	EQU	$84
+__local_main__1	EQU	$85
+__local_main__2	EQU	$86
+__local_main__3	EQU	$87
 __local_main__i	EQU	$8A
-__local_main__addr_%477	EQU	$8B
-__local_main__addr_%518	EQU	$8F
-__local_f2__0	EQU	$95
-__local_f0__1	EQU	$96
-__local_f2__q23	EQU	$96
-__local_f0__2	EQU	$97
-__local_f2__i16	EQU	$97
-__local_f0__3	EQU	$98
-__local_f1__3	EQU	$98
-__local_f2__q8	EQU	$98
-__local_f1__4	EQU	$99
-__local_f2__1	EQU	$99
-__local_mix__4	EQU	$99
-__local_f2__pp17	EQU	$9A
-__local_mix__5	EQU	$9A
-__local_f2__2	EQU	$9B
-__local_mix__v_1	EQU	$9B
-__local_mix__v_0	EQU	$9C
-__local_f2__i19	EQU	$A1
-__local_f2__a0	EQU	$A2
+__local_main__addr_%709	EQU	$8B
+__local_main__addr_%750	EQU	$8F
+__local_f2__0	EQU	$93
+__local_sum_rest__t_3	EQU	$93
+__local_f0__1	EQU	$94
+__local_f2__q23	EQU	$94
+__local_sum_rest__t_2	EQU	$94
+__local_f0__2	EQU	$95
+__local_f2__i16	EQU	$95
+__local_sum_rest__t_0	EQU	$95
+__local_f0__3	EQU	$96
+__local_f1__3	EQU	$96
+__local_f2__q8	EQU	$96
+__local_sum_rest__0	EQU	$96
+__local_f1__4	EQU	$97
+__local_f2__1	EQU	$97
+__local_sum_rest__k	EQU	$97
+__local_f2__pp17	EQU	$98
+__local_f2__2	EQU	$99
+__local_mix__4	EQU	$9E
+__local_f2__i19	EQU	$9F
+__local_mix__5	EQU	$9F
+__local_f2__a0	EQU	$A0
+__local_mix__v_1	EQU	$A0
+__local_mix__v_0	EQU	$A1
 
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__a0_0,__zpabi_f0__a0_1,__zpabi_f0__a1,__zpabi_f0__a2_0,__zpabi_f0__a2_1,__zpabi_f0__a3_0,__zpabi_f0__a3_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3 indirect=false in_cycle=false param_regs=A,X,Y,,,,
 ; def f1 params=__zpabi_f1__0_0,__zpabi_f1__0_1,__zpabi_f1__a0_0,__zpabi_f1__a0_1,__zpabi_f1__a1_0,__zpabi_f1__a1_1 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4 indirect=false in_cycle=false param_regs=A,X,,,,
 ; def f2 params=__zpabi_f2__a0_0,__zpabi_f2__a0_1,__zpabi_f2__a1_0,__zpabi_f2__a1_1,__zpabi_f2__a1_2,__zpabi_f2__a1_3 locals=__local_f2__0,__local_f2__q23,__local_f2__i16,__local_f2__q8,__local_f2__1,__local_f2__pp17,__local_f2__2,__local_f2__3,__local_f2__i5,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__i19,__local_f2__a0,__local_f2__8,__local_f2__c3,__local_f2__10 indirect=false in_cycle=false param_regs=A,X,,,, changes=__zpabi_f2__a0_0,__zpabi_f2__a0_1
-; def main params= locals=__local_main__t_3,__local_main__t_2,__local_main__t_0,__local_main__0,__local_main__k,__local_main__1,__local_main__i,__local_main__addr_%477,__local_main__3,__local_main__4,__local_main__5,__local_main__addr_%518,__local_main__7,__local_main__8,__local_main__9,__local_main__10,__local_main__11 indirect=false in_cycle=false
+; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__i,__local_main__addr_%709,__local_main__7,__local_main__8,__local_main__9,__local_main__addr_%750,__local_main__11,__local_main__12,__local_main__13 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3,__local_mix__4,__local_mix__5,__local_mix__v_1,__local_mix__v_0 indirect=false in_cycle=false param_regs=A,X
+; def sum_rest params= locals=__local_sum_rest__t_3,__local_sum_rest__t_2,__local_sum_rest__t_0,__local_sum_rest__0,__local_sum_rest__k,__local_sum_rest__1,__local_sum_rest__2 indirect=false in_cycle=false
 ; call main -> f0
 ; call main -> f1
 ; call main -> f2
 ; call main -> mix
+; call main -> sum_rest
+; call sum_rest -> mix
 ; item f0 section=.text local=false zero=false
 ; item f0@run1 section=.text local=true zero=false
 ; item f1 section=.text local=false zero=false
 ; item f2 section=.text local=false zero=false
+; item sum_rest section=.text local=true zero=false into=mix
 ; item mix section=.text local=true zero=false
+; item sum_rest@run0 section=.text local=true zero=false
 ; item main section=.text local=false zero=false
-; item main@run0 section=.text local=true zero=false
 ; item gu section=.data local=false zero=false
 ; item gf section=.data local=false zero=false
 ; item gd section=.data local=false zero=false
@@ -86,8 +94,9 @@ __local_f2__a0	EQU	$A2
 ; branches f0 count=6 weights=0:2
 ; branches f1 count=1 weights=0:2
 ; branches f2 count=33 weights=4:1,5:2,8:2,9:1,10:2,11:2,12:1,13:1,14:1,15:1,16:8,17:8,18:8,19:16,20:2,21:8,22:8,23:16,24:1,26:8,27:8,28:16,29:2,30:2
+; branches sum_rest count=7 weights=0:1,1:1,2:2,3:2
 ; branches mix count=1 weights=0:2
-; branches main count=9 weights=0:1,1:1,2:1,3:1,4:2,5:2
+; branches main count=2 weights=0:1,1:1
 ; zp z0 size=1 at=auto def=true init=$09
 ; zp z1 size=2 at=auto def=true init=$34,$12
 ; zp zp size=2 at=auto def=true init=<by,>by
@@ -687,6 +696,188 @@ f2:
    STA   g1+1
    JMP   .switch@0_break
 
+sum_rest:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   __local_sum_rest__k
+.loop@17_start:
+   LDA   __local_sum_rest__k
+   CMP   #$04
+   BCC   .lb_skip@3
+   JMP   .loop@17_break
+.lb_skip@3:
+   ASL
+   ASL
+   ASL
+   ASL
+   STA   __local_sum_rest__0
+   TAX
+   LDA   nod,X
+   LDX   #$00
+   JSR   mix
+   LDY   __local_sum_rest__0
+   LDA   nod+1,Y
+   LDX   nod+2,Y
+   JSR   mix
+   LDA   #>(nod+3)
+   STA   __local_sum_rest__t_2
+   LDA   #<(nod+3)
+   CLC
+   ADC   __local_sum_rest__0
+   STA   __local_sum_rest__t_3
+   BCC   .carry_inc@4
+   INC   __local_sum_rest__t_2
+.carry_inc@4:
+   LDY   __local_sum_rest__k
+   LDA   (__local_sum_rest__t_3),Y
+   LDX   #$00
+   JSR   mix
+   LDX   __local_sum_rest__0
+   LDA   nod+3,X
+   LDX   #$00
+   JSR   mix
+   LDX   __local_sum_rest__0
+   LDA   nod+7,X
+   LDX   #$00
+   JSR   mix
+   LDY   __local_sum_rest__0
+   LDA   nod+8,Y
+   LDX   nod+9,Y
+   JSR   mix
+   LDY   __local_sum_rest__0
+   LDA   nod+10,Y
+   LDX   nod+11,Y
+   JSR   mix
+   LDY   __local_sum_rest__0
+   LDA   nod+12,Y
+   LDX   nod+13,Y
+   JSR   mix
+   LDX   __local_sum_rest__0
+   LDA   nod+14,X
+   SEC
+   SBC   #<nod
+   STA   HARGS
+   LDA   nod+15,X
+   JSR   sum_rest@run0
+   JSR   mix
+   LDA   __local_sum_rest__k
+   ASL
+   ASL
+   STA   __local_sum_rest__t_2
+   TAX
+   LDA   tt,X
+   LDX   #$00
+   JSR   mix
+   LDX   __local_sum_rest__t_2
+   LDA   tt+1,X
+   LDX   #$00
+   JSR   mix
+   LDX   __local_sum_rest__t_2
+   LDA   tt+3,X
+   LDX   #$00
+   JSR   mix
+   LDA   __local_sum_rest__k
+   ASL
+   TAY
+   LDA   wt,Y
+   LDX   wt+1,Y
+   JSR   mix
+   LDA   __local_sum_rest__k
+   CLC
+   ADC   __local_sum_rest__t_2
+   TAX
+   LDA   m2,X
+   LDX   #$00
+   JSR   mix
+   LDX   __local_sum_rest__t_2
+   LDA   m2+1,X
+   LDX   #$00
+   JSR   mix
+   LDA   __local_sum_rest__k
+   AND   #$01
+   STA   __local_sum_rest__0
+   ASL
+   STA   __local_sum_rest__t_2
+   ASL
+   CLC
+   ADC   __local_sum_rest__t_2
+   STA   __local_sum_rest__t_3
+   CLC
+   ADC   #<mm
+   STA   __local_sum_rest__t_2
+   LDA   #>mm
+   ADC   #$00
+   STA   __local_sum_rest__t_0
+   LDY   __local_sum_rest__t_3
+   LDA   mm+4,Y
+   LDX   mm+5,Y
+   JSR   mix
+   LDY   __local_sum_rest__k
+   LDA   (__local_sum_rest__t_2),Y
+   LDX   #$00
+   JSR   mix
+   LDX   __local_sum_rest__0
+   LDA   vb,X
+   STA   __local_sum_rest__t_3
+   LDX   #$00
+   JSR   mix
+   INC   __local_sum_rest__k
+   JMP   .loop@17_start
+.loop@17_break:
+   LDA   #$00
+   STA   __local_sum_rest__t_2
+.sum_rest@rot@8:
+   LDX   __local_sum_rest__t_2
+   LDA   by,X
+   LDX   #$00
+   JSR   mix
+   INC   __local_sum_rest__t_2
+   LDA   __local_sum_rest__t_2
+   CMP   #$28
+   BCC   .sum_rest@rot@8
+   LDA   #$00
+   STA   __local_sum_rest__t_2
+.sum_rest@rot@9:
+   LDX   __local_sum_rest__t_2
+   LDA   buf,X
+   LDX   #$00
+   JSR   mix
+   LDX   __local_sum_rest__t_2
+   LDA   sb,X
+   LDX   #$00
+   JSR   mix
+   INC   __local_sum_rest__t_2
+   LDA   __local_sum_rest__t_2
+   CMP   #$10
+   BCC   .sum_rest@rot@9
+   LDA   zp+1
+   CMP   #>by
+   BNE   .thread@0
+   LDA   zp
+   CMP   #<by
+   BEQ   .cmp_true@6
+.thread@0:
+   LDA   #$00
+   BEQ   .cmp_end@7
+.cmp_true@6:
+   LDA   #$01
+.cmp_end@7:
+   LDX   #$00
+   JSR   mix
+   LDA   gp
+   SEC
+   SBC   #<nod
+   STA   HARGS
+   LDA   gp+1
+   JSR   sum_rest@run0
+   JSR   mix
+   LDX   gf+1
+   LDA   gf
+   JSR   mix
+   LDX   gf+3
+   LDA   gf+2
+
 mix:
    SUBROUTINE
 
@@ -720,223 +911,30 @@ mix:
    STA   h+1
    RTS
 
+sum_rest@run0:
+   SUBROUTINE
+
+   SBC   #>nod
+   STA   HARGS+1
+   LDA   #$10
+   STA   HARGS+2
+   LDA   #$00
+   STA   HARGS+3
+   JSR   sdivmod16
+   LDA   HARGS+4
+   LDX   HARGS+5
+   RTS
+
 main:
    SUBROUTINE
 
    LDA   #$00
    STA   __local_main__i
-.loop@17_start:
+.loop@20_start:
    LDA   __local_main__i
    CMP   #$03
-   BCC   .lb_skip@4
-   JMP   .loop@17_break
-.lb_skip@4:
-   LDA   g0
-   ASL
-   CLC
-   ADC   g0
-   PHA
-   LDA   __local_main__i
-   AND   #$01
-   ASL
-   STA   __local_main__t_2
-   ASL
-   CLC
-   ADC   __local_main__t_2
-   TAX
-   LDA   z1
-   AND   mm+4,X
-   PHA
-   LDA   z1+1
-   AND   mm+5,X
-   STA   __local_main__0
-   LDA   tt+5
-   STA   __local_main__t_0
-   LDA   z1
-   STA   HARGS
-   LDA   z1+1
-   STA   HARGS+1
-   LDA   #$01
-   STA   HARGS+2
-   STA   HARGS+3
-   JSR   udivmod16
-   LDA   HARGS+6
-   STA   __zpabi_f0__a2_0
-   LDA   HARGS+7
-   STA   __zpabi_f0__a2_1
-   LDA   z1
-   ASL
-   STA   __local_main__t_3
-   LDA   z1+1
-   ROL
-   ASL   __local_main__t_3
-   ROL
-   ASL   __local_main__t_3
-   ROL
-   ASL   __local_main__t_3
-   ROL
-   STA   __zpabi_f0__a3_1
-   LDA   __local_main__t_3
-   STA   __zpabi_f0__a3_0
-   PLA
-   LDX   __local_main__0
-   LDY   __local_main__t_0
-   JSR   f0
-   PLA
-   CLC
-   ADC   HARGS+8
-   STA   g0
-   LDX   #$00
-   JSR   mix
-   LDX   g1+1
-   LDA   g1
-   JSR   mix
-   LDA   gp
-   STA   __zpabi_f1__a0_0
-   LDA   gp+1
-   STA   __zpabi_f1__a0_1
-   LDA   #<z1
-   STA   __zpabi_f1__a1_0
-   LDA   #>z1
-   STA   __zpabi_f1__a1_1
-   LDX   #>__local_main__addr_%477
-   LDA   #<__local_main__addr_%477
-   JSR   f1
-   LDA   g1
-   CLC
-   ADC   __local_main__addr_%477
-   STA   g1
-   LDA   g1+1
-   ADC   __local_main__addr_%477+1
-   STA   g1+1
-   LDA   g0
-   LDX   #$00
-   JSR   mix
-   LDX   g1+1
-   LDA   g1
-   JSR   mix
-   LDA   g0
-   AND   #$03
-   ASL
-   TAY
-   LDX   wt+1,Y
-   LDA   gf
-   STA   __zpabi_f2__a1_0
-   LDA   gf+1
-   STA   __zpabi_f2__a1_1
-   LDA   gf+2
-   STA   __zpabi_f2__a1_2
-   LDA   gf+3
-   STA   __zpabi_f2__a1_3
-   LDA   wt,Y
-   JSR   f2
-   STA   __local_main__t_2
-   STX   __local_main__t_0
-   LDY   #$00
-   LDA   (__local_main__t_2),Y
-   CLC
-   ADC   #$03
-   STA   (__local_main__t_2),Y
-   LDA   g0
-   LDX   #$00
-   JSR   mix
-   LDX   g1+1
-   LDA   g1
-   JSR   mix
-   LDY   #$0E
-   LDA   (gp),Y
-   STA   __local_main__t_2
-   INY
-   LDA   (gp),Y
-   STA   __local_main__t_0
-   LDY   #$01
-   LDA   (__local_main__t_2),Y
-   STA   __local_main__t_3
-   INY
-   LDA   (__local_main__t_2),Y
-   STA   __local_main__t_2
-   LDA   z1
-   SEC
-   SBC   __local_main__t_3
-   PHA
-   LDA   z1+1
-   SBC   __local_main__t_2
-   TAX
-   LDY   tt+5
-   LDA   g1
-   EOR   #$FF
-   STA   __zpabi_f0__a2_0
-   LDA   g1+1
-   EOR   #$FF
-   STA   __zpabi_f0__a2_1
-   LDA   g1
-   STA   __zpabi_f0__a3_0
-   LDA   g1+1
-   STA   __zpabi_f0__a3_1
-   PLA
-   JSR   f0
-   LDA   g1
-   EOR   HARGS+8
-   STA   g1
-   LDA   g0
-   LDX   #$00
-   JSR   mix
-   LDX   g1+1
-   LDA   g1
-   JSR   mix
-   LDA   #<(nod+48)
-   STA   __zpabi_f1__a0_0
-   LDA   #>(nod+48)
-   STA   __zpabi_f1__a0_1
-   LDA   #<(wt+4)
-   STA   __zpabi_f1__a1_0
-   LDA   #>(wt+4)
-   STA   __zpabi_f1__a1_1
-   LDX   #>__local_main__addr_%518
-   LDA   #<__local_main__addr_%518
-   JSR   f1
-   LDA   g1
-   CLC
-   ADC   __local_main__addr_%518+1
-   STA   g1
-   BCC   .carry_inc@4
-   INC   g1+1
-.carry_inc@4:
-   LDA   g0
-   LDX   #$00
-   JSR   mix
-   LDX   g1+1
-   LDA   g1
-   JSR   mix
-   LDY   #$09
-   LDA   (gp),Y
-   TAX
-   LDA   #$00
-   STA   __zpabi_f2__a1_0
-   STA   __zpabi_f2__a1_1
-   LDA   #$80
-   STA   __zpabi_f2__a1_2
-   LDA   #$BE
-   STA   __zpabi_f2__a1_3
-   DEY
-   LDA   (gp),Y
-   JSR   f2
-   STA   __local_main__t_2
-   STX   __local_main__t_0
-   LDY   #$00
-   LDA   (__local_main__t_2),Y
-   CLC
-   ADC   #$03
-   STA   (__local_main__t_2),Y
-   LDA   g0
-   LDX   #$00
-   JSR   mix
-   LDX   g1+1
-   LDA   g1
-   JSR   mix
-   INC   __local_main__i
-   JMP   .loop@17_start
-.loop@17_break:
+   BCC   .main@reach@0
+.loop@20_break:
    LDA   z0
    LDX   #$00
    JSR   mix
@@ -970,204 +968,218 @@ main:
    LDA   vl+2
    LDX   vl+3
    JSR   mix
-   LDA   #$00
-   STA   __local_main__k
-.loop@18_start:
-   LDA   __local_main__k
-   CMP   #$04
-   BCC   .lb_skip@3
-   JMP   .loop@18_break
-.lb_skip@3:
-   ASL
-   ASL
-   ASL
-   ASL
-   STA   __local_main__0
-   TAX
-   LDA   nod,X
-   LDX   #$00
-   JSR   mix
-   LDY   __local_main__0
-   LDA   nod+1,Y
-   LDX   nod+2,Y
-   JSR   mix
-   LDA   #>(nod+3)
-   STA   __local_main__t_2
-   LDA   #<(nod+3)
-   CLC
-   ADC   __local_main__0
-   STA   __local_main__t_3
-   BCC   .carry_inc@5
-   INC   __local_main__t_2
-.carry_inc@5:
-   LDY   __local_main__k
-   LDA   (__local_main__t_3),Y
-   LDX   #$00
-   JSR   mix
-   LDX   __local_main__0
-   LDA   nod+3,X
-   LDX   #$00
-   JSR   mix
-   LDX   __local_main__0
-   LDA   nod+7,X
-   LDX   #$00
-   JSR   mix
-   LDY   __local_main__0
-   LDA   nod+8,Y
-   LDX   nod+9,Y
-   JSR   mix
-   LDY   __local_main__0
-   LDA   nod+10,Y
-   LDX   nod+11,Y
-   JSR   mix
-   LDY   __local_main__0
-   LDA   nod+12,Y
-   LDX   nod+13,Y
-   JSR   mix
-   LDX   __local_main__0
-   LDA   nod+14,X
-   SEC
-   SBC   #<nod
-   STA   HARGS
-   LDA   nod+15,X
-   JSR   main@run0
-   JSR   mix
-   LDA   __local_main__k
-   ASL
-   ASL
-   STA   __local_main__t_2
-   TAX
-   LDA   tt,X
-   LDX   #$00
-   JSR   mix
-   LDX   __local_main__t_2
-   LDA   tt+1,X
-   LDX   #$00
-   JSR   mix
-   LDX   __local_main__t_2
-   LDA   tt+3,X
-   LDX   #$00
-   JSR   mix
-   LDA   __local_main__k
-   ASL
-   TAY
-   LDA   wt,Y
-   LDX   wt+1,Y
-   JSR   mix
-   LDA   __local_main__k
-   CLC
-   ADC   __local_main__t_2
-   TAX
-   LDA   m2,X
-   LDX   #$00
-   JSR   mix
-   LDX   __local_main__t_2
-   LDA   m2+1,X
-   LDX   #$00
-   JSR   mix
-   LDA   __local_main__k
-   AND   #$01
-   STA   __local_main__0
-   ASL
-   STA   __local_main__t_2
-   ASL
-   CLC
-   ADC   __local_main__t_2
-   STA   __local_main__t_3
-   CLC
-   ADC   #<mm
-   STA   __local_main__t_2
-   LDA   #>mm
-   ADC   #$00
-   STA   __local_main__t_0
-   LDY   __local_main__t_3
-   LDA   mm+4,Y
-   LDX   mm+5,Y
-   JSR   mix
-   LDY   __local_main__k
-   LDA   (__local_main__t_2),Y
-   LDX   #$00
-   JSR   mix
-   LDX   __local_main__0
-   LDA   vb,X
-   STA   __local_main__t_3
-   LDX   #$00
-   JSR   mix
-   INC   __local_main__k
-   JMP   .loop@18_start
-.loop@18_break:
-   LDA   #$00
-   STA   __local_main__t_2
-.main@rot@8:
-   LDX   __local_main__t_2
-   LDA   by,X
-   LDX   #$00
-   JSR   mix
-   INC   __local_main__t_2
-   LDA   __local_main__t_2
-   CMP   #$28
-   BCC   .main@rot@8
-   LDA   #$00
-   STA   __local_main__t_2
-.main@rot@9:
-   LDX   __local_main__t_2
-   LDA   buf,X
-   LDX   #$00
-   JSR   mix
-   LDX   __local_main__t_2
-   LDA   sb,X
-   LDX   #$00
-   JSR   mix
-   INC   __local_main__t_2
-   LDA   __local_main__t_2
-   CMP   #$10
-   BCC   .main@rot@9
-   LDA   zp+1
-   CMP   #>by
-   BNE   .thread@0
-   LDA   zp
-   CMP   #<by
-   BEQ   .cmp_true@6
-.thread@0:
-   LDA   #$00
-   BEQ   .cmp_end@7
-.cmp_true@6:
-   LDA   #$01
-.cmp_end@7:
-   LDX   #$00
-   JSR   mix
-   LDA   gp
-   SEC
-   SBC   #<nod
-   STA   HARGS
-   LDA   gp+1
-   JSR   main@run0
-   JSR   mix
-   LDX   gf+1
-   LDA   gf
-   JSR   mix
-   LDX   gf+3
-   LDA   gf+2
-   JSR   mix
+   JSR   sum_rest
    LDA   h+1
    AND   #$7F
    TAX
    LDA   h
    RTS
-
-main@run0:
-   SUBROUTINE
-
-   SBC   #>nod
+.main@reach@0:
+   LDA   g0
+   ASL
+   CLC
+   ADC   g0
+   PHA
+   LDA   __local_main__i
+   AND   #$01
+   ASL
+   STA   __local_main__1
+   ASL
+   CLC
+   ADC   __local_main__1
+   TAX
+   LDA   z1
+   AND   mm+4,X
+   PHA
+   LDA   z1+1
+   AND   mm+5,X
+   STA   __local_main__3
+   LDA   tt+5
+   STA   __local_main__2
+   LDA   z1
+   STA   HARGS
+   LDA   z1+1
    STA   HARGS+1
-   LDA   #$10
+   LDA   #$01
    STA   HARGS+2
-   LDA   #$00
    STA   HARGS+3
-   JSR   sdivmod16
-   LDA   HARGS+4
-   LDX   HARGS+5
-   RTS
+   JSR   udivmod16
+   LDA   HARGS+6
+   STA   __zpabi_f0__a2_0
+   LDA   HARGS+7
+   STA   __zpabi_f0__a2_1
+   LDA   z1
+   ASL
+   STA   __local_main__0
+   LDA   z1+1
+   ROL
+   ASL   __local_main__0
+   ROL
+   ASL   __local_main__0
+   ROL
+   ASL   __local_main__0
+   ROL
+   STA   __zpabi_f0__a3_1
+   LDA   __local_main__0
+   STA   __zpabi_f0__a3_0
+   PLA
+   LDX   __local_main__3
+   LDY   __local_main__2
+   JSR   f0
+   PLA
+   CLC
+   ADC   HARGS+8
+   STA   g0
+   LDX   #$00
+   JSR   mix
+   LDX   g1+1
+   LDA   g1
+   JSR   mix
+   LDA   gp
+   STA   __zpabi_f1__a0_0
+   LDA   gp+1
+   STA   __zpabi_f1__a0_1
+   LDA   #<z1
+   STA   __zpabi_f1__a1_0
+   LDA   #>z1
+   STA   __zpabi_f1__a1_1
+   LDX   #>__local_main__addr_%709
+   LDA   #<__local_main__addr_%709
+   JSR   f1
+   LDA   g1
+   CLC
+   ADC   __local_main__addr_%709
+   STA   g1
+   LDA   g1+1
+   ADC   __local_main__addr_%709+1
+   STA   g1+1
+   LDA   g0
+   LDX   #$00
+   JSR   mix
+   LDX   g1+1
+   LDA   g1
+   JSR   mix
+   LDA   g0
+   AND   #$03
+   ASL
+   TAY
+   LDX   wt+1,Y
+   LDA   gf
+   STA   __zpabi_f2__a1_0
+   LDA   gf+1
+   STA   __zpabi_f2__a1_1
+   LDA   gf+2
+   STA   __zpabi_f2__a1_2
+   LDA   gf+3
+   STA   __zpabi_f2__a1_3
+   LDA   wt,Y
+   JSR   f2
+   STA   __local_main__1
+   STX   __local_main__2
+   LDY   #$00
+   LDA   (__local_main__1),Y
+   CLC
+   ADC   #$03
+   STA   (__local_main__1),Y
+   LDA   g0
+   LDX   #$00
+   JSR   mix
+   LDX   g1+1
+   LDA   g1
+   JSR   mix
+   LDY   #$0E
+   LDA   (gp),Y
+   STA   __local_main__1
+   INY
+   LDA   (gp),Y
+   STA   __local_main__2
+   LDY   #$01
+   LDA   (__local_main__1),Y
+   STA   __local_main__0
+   INY
+   LDA   (__local_main__1),Y
+   STA   __local_main__1
+   LDA   z1
+   SEC
+   SBC   __local_main__0
+   PHA
+   LDA   z1+1
+   SBC   __local_main__1
+   TAX
+   LDY   tt+5
+   LDA   g1
+   EOR   #$FF
+   STA   __zpabi_f0__a2_0
+   LDA   g1+1
+   EOR   #$FF
+   STA   __zpabi_f0__a2_1
+   LDA   g1
+   STA   __zpabi_f0__a3_0
+   LDA   g1+1
+   STA   __zpabi_f0__a3_1
+   PLA
+   JSR   f0
+   LDA   g1
+   EOR   HARGS+8
+   STA   g1
+   LDA   g0
+   LDX   #$00
+   JSR   mix
+   LDX   g1+1
+   LDA   g1
+   JSR   mix
+   LDA   #<(nod+48)
+   STA   __zpabi_f1__a0_0
+   LDA   #>(nod+48)
+   STA   __zpabi_f1__a0_1
+   LDA   #<(wt+4)
+   STA   __zpabi_f1__a1_0
+   LDA   #>(wt+4)
+   STA   __zpabi_f1__a1_1
+   LDX   #>__local_main__addr_%750
+   LDA   #<__local_main__addr_%750
+   JSR   f1
+   LDA   g1
+   CLC
+   ADC   __local_main__addr_%750+1
+   STA   g1
+   BCC   .carry_inc@5
+   INC   g1+1
+.carry_inc@5:
+   LDA   g0
+   LDX   #$00
+   JSR   mix
+   LDX   g1+1
+   LDA   g1
+   JSR   mix
+   LDY   #$09
+   LDA   (gp),Y
+   TAX
+   LDA   #$00
+   STA   __zpabi_f2__a1_0
+   STA   __zpabi_f2__a1_1
+   LDA   #$80
+   STA   __zpabi_f2__a1_2
+   LDA   #$BE
+   STA   __zpabi_f2__a1_3
+   DEY
+   LDA   (gp),Y
+   JSR   f2
+   STA   __local_main__1
+   STX   __local_main__2
+   LDY   #$00
+   LDA   (__local_main__1),Y
+   CLC
+   ADC   #$03
+   STA   (__local_main__1),Y
+   LDA   g0
+   LDX   #$00
+   JSR   mix
+   LDX   g1+1
+   LDA   g1
+   JSR   mix
+   INC   __local_main__i
+   JMP   .loop@20_start
 
 gu:
    DC.L  $0000004D

@@ -38,17 +38,27 @@ uint32_t f0(uint32_t a0, int8_t a1) {
 }
 uint16_t h;
 static void mix(uint16_t v) { h = (uint16_t)((h << 5 | h >> 11) ^ v) + 1; }
+static void sum_scalars(void) {
+  mix(z0); mix(z1); mix((uint16_t)gl); mix((uint16_t)(gl >> 16)); mix(gu.w[0]); mix(gu.w[1]); mix(vw); mix((uint16_t)vl); mix((uint16_t)(vl >> 16));
+}
+static void sum_node(uint8_t k) {
+  mix(nod[k].a); mix(nod[k].w); mix(nod[k].b[k]); mix(nod[k].b[0]); mix(nod[k].n.a); mix(nod[k].n.w); mix(nod[k].u.w[0]); mix(nod[k].u.w[1]); mix((uint16_t)(nod[k].x - nod));
+}
+static void sum_tables(uint8_t k) {
+  mix(tt[k].k); mix((uint8_t)tt[k].s); mix(tt[k].v[1]); mix(wt[k]); mix(m2[k][k]); mix(m2[k][1]); mix(mm[k & 1].w); mix(mm[k & 1].c[k]); mix(vb[k & 1]);
+}
+static void sum_rest(void) {
+  for (uint8_t k = 0; k < 4; k++) { sum_node(k); sum_tables(k); }
+  for (uint8_t k = 0; k < 40; k++) mix(by[k]);
+  for (uint8_t k = 0; k < 16; k++) { mix((uint8_t)buf[k]); mix((uint8_t)sb[k]); }
+  mix((uint16_t)(zp == by)); mix((uint16_t)(gp - nod));
+  union U t; t.f = gf; mix(t.w[0]); mix(t.w[1]);
+}
 int main(void) {
   for (uint8_t i = 0; i < 3; i++) {
   if ((uint8_t)f0(gp->u.l, tt[1].s)) g0++; mix(g0); mix(g1);
   g0 += (uint8_t)f0((uint32_t)(gl ^ gu.l), tt[(z0 + 1) & 3].s); mix(g0); mix(g1);
   }
-  mix(z0); mix(z1); mix((uint16_t)gl); mix((uint16_t)(gl >> 16)); mix(gu.w[0]); mix(gu.w[1]); mix(vw); mix((uint16_t)vl); mix((uint16_t)(vl >> 16));
-  for (uint8_t k = 0; k < 4; k++) { mix(nod[k].a); mix(nod[k].w); mix(nod[k].b[k]); mix(nod[k].b[0]); mix(nod[k].n.a); mix(nod[k].n.w); mix(nod[k].u.w[0]); mix(nod[k].u.w[1]); mix((uint16_t)(nod[k].x - nod));
-    mix(tt[k].k); mix((uint8_t)tt[k].s); mix(tt[k].v[1]); mix(wt[k]); mix(m2[k][k]); mix(m2[k][1]); mix(mm[k & 1].w); mix(mm[k & 1].c[k]); mix(vb[k & 1]); }
-  for (uint8_t k = 0; k < 40; k++) mix(by[k]);
-  for (uint8_t k = 0; k < 16; k++) { mix((uint8_t)buf[k]); mix((uint8_t)sb[k]); }
-  mix((uint16_t)(zp == by)); mix((uint16_t)(gp - nod));
-  union U t; t.f = gf; mix(t.w[0]); mix(t.w[1]);
+  sum_scalars(); sum_rest();
   return h & 0x7FFF;
 }

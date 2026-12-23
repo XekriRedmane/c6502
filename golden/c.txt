@@ -18407,7 +18407,7 @@ end
 job golden/fuzz/aggregates0.c
 run ["c6502", "golden/fuzz/aggregates0.c", "-c", "-o", "unit.o"]
 status 1
-stderr "golden/fuzz/aggregates0.c: error: function 'main': its locals need 805 bytes on the soft stack, but a frame holds at most 253 (local_bytes 805 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/aggregates0.c: error: function 'main': its locals need 395 bytes on the soft stack, but a frame holds at most 253 (local_bytes 395 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
@@ -18432,16 +18432,16 @@ file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b95987
 end
 job golden/fuzz/aggregates2.c
 run ["c6502", "golden/fuzz/aggregates2.c", "-c", "-o", "unit.o"]
-status 1
-stderr "golden/fuzz/aggregates2.c: error: function 'main': its locals need 618 bytes on the soft stack, but a frame holds at most 253 (local_bytes 618 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
-stderr "unit.o: error: No such file or directory\n"
+stderr "c6502: link error: section .text runs past the end of region rom by 533 bytes\n"
+file prog sha256 4c6dc0fb50bc0fd6c63ca6d9ddcab53074d62dd78b2e61560af4fad615e00c00 12620
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 51be832ee7083d48dbebedeb492d37e6284c7e71aec48a709cf1d185bdf36a31 109208
 end
 job golden/fuzz/aggregates3.c
 run ["c6502", "golden/fuzz/aggregates3.c", "-c", "-o", "unit.o"]
@@ -18458,16 +18458,16 @@ file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b95987
 end
 job golden/fuzz/aggregates4.c
 run ["c6502", "golden/fuzz/aggregates4.c", "-c", "-o", "unit.o"]
-status 1
-stderr "golden/fuzz/aggregates4.c: error: function 'main': its locals need 459 bytes on the soft stack, but a frame holds at most 253 (local_bytes 459 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
+file prog sha256 2c003f264d7861e25ddd6f4e4d24c23519a244229ed6385e25bcc1580d798abe 11760
+file prog_t sha256 5038a7acca409430ffc1f03c42aa42f6c85083e292284555b82d6b0b1b2b1b4d 12848
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 57130abf32d76ebbb7c2bb1a0f24d4b6c52c20a30ec9e7846d42c0b8e46265e9 97432
 end
 job golden/fuzz/aggregates5.c
 run ["c6502", "golden/fuzz/aggregates5.c", "-c", "-o", "unit.o"]
@@ -18484,29 +18484,29 @@ file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b95987
 end
 job golden/fuzz/aggregates6.c
 run ["c6502", "golden/fuzz/aggregates6.c", "-c", "-o", "unit.o"]
-status 1
-stderr "golden/fuzz/aggregates6.c: error: function 'main': its locals need 531 bytes on the soft stack, but a frame holds at most 253 (local_bytes 531 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
+file prog sha256 d0624608877ebfc2bef613e19ea6faa7e4ff241cca6592aef4a8a9109838948e 12048
+file prog_t sha256 96d47a1b288aae03a87f5d7bec1e4dee03d4c4679bab0092605bd80fae3e3be9 13008
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 29d4707d319b2cd484ac0a6b42e36b4700d213002790710d95f176279cdf2bf5 99912
 end
 job golden/fuzz/aggregates7.c
 run ["c6502", "golden/fuzz/aggregates7.c", "-c", "-o", "unit.o"]
-status 1
-stderr "golden/fuzz/aggregates7.c: error: function 'main': its locals need 442 bytes on the soft stack, but a frame holds at most 253 (local_bytes 442 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
+file prog sha256 64a0b51c0f203507b38815cc82e5402a84e59e2822611519535fdc761b9a678f 10132
+file prog_t sha256 3a82cc3b5eed427bd9c9c109440964a41ba990ae2e1d7e82cd3dac8abb2612af 11224
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 92c71b7a339e50744082ca8e71d8271645dbf57d70289c6bb4af6fd8fba712f4 80700
 end
 job golden/fuzz/aggregates8.c
 run ["c6502", "golden/fuzz/aggregates8.c", "-c", "-o", "unit.o"]
@@ -18524,7 +18524,7 @@ end
 job golden/fuzz/aggregates9.c
 run ["c6502", "golden/fuzz/aggregates9.c", "-c", "-o", "unit.o"]
 status 1
-stderr "golden/fuzz/aggregates9.c: error: function 'main': its locals need 699 bytes on the soft stack, but a frame holds at most 253 (local_bytes 699 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/aggregates9.c: error: function 'main': its locals need 289 bytes on the soft stack, but a frame holds at most 253 (local_bytes 289 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
 status 1
@@ -18536,16 +18536,16 @@ file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b95987
 end
 job golden/fuzz/aggregates10.c
 run ["c6502", "golden/fuzz/aggregates10.c", "-c", "-o", "unit.o"]
-status 1
-stderr "golden/fuzz/aggregates10.c: error: function 'main': its locals need 484 bytes on the soft stack, but a frame holds at most 253 (local_bytes 484 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
+file prog sha256 1df0e2cb806fc2b08b6bdfa68ddb6e96c0cda4b09e362b1ee61a9dbfdc87f2b0 11632
+file prog_t sha256 682a08d9e2b6a34a89775a5c5acbbb243908f941b310bda464530df9a69ea524 12720
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 fb014ebbe30f654e039cbe547360dbb7e1a8e88170dc81736ef69b40d4f167a3 97972
 end
 job golden/fuzz/aggregates11.c
 run ["c6502", "golden/fuzz/aggregates11.c", "-c", "-o", "unit.o"]
@@ -18562,16 +18562,16 @@ file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b95987
 end
 job golden/fuzz/aggregates12.c
 run ["c6502", "golden/fuzz/aggregates12.c", "-c", "-o", "unit.o"]
-status 1
-stderr "golden/fuzz/aggregates12.c: error: function 'main': its locals need 608 bytes on the soft stack, but a frame holds at most 253 (local_bytes 608 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
-stderr "unit.o: error: No such file or directory\n"
+stderr "c6502: link error: section .text runs past the end of region rom by 1588 bytes\n"
+file prog sha256 54517c737646837e1b873617ec7ee01fb432c6edff63e16d952975a5fbc77740 14304
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 2ed03b848d12a8bdcacd47aff46e10529cbd0e22fb95e28276a2c42fde050154 122028
 end
 job golden/fuzz/aggregates13.c
 run ["c6502", "golden/fuzz/aggregates13.c", "-c", "-o", "unit.o"]
@@ -18588,16 +18588,16 @@ file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b95987
 end
 job golden/fuzz/aggregates14.c
 run ["c6502", "golden/fuzz/aggregates14.c", "-c", "-o", "unit.o"]
-status 1
-stderr "golden/fuzz/aggregates14.c: error: function 'main': its locals need 487 bytes on the soft stack, but a frame holds at most 253 (local_bytes 487 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
+file prog sha256 f34a8986d455c5a6264b9c92abf9fd05d2a568fd684ffc1130a66951d7d90d81 11336
+file prog_t sha256 c25cc61de680a348ab5cc346fc2bcd88cf23308fbb02ffa76973fcf97f014485 12424
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 09f5be7238f97b65f8274269a1a8b871beb6fac451818ad6cbf57d9d580681db 92572
 end
 job golden/fuzz/aggregates15.c
 run ["c6502", "golden/fuzz/aggregates15.c", "-c", "-o", "unit.o"]
@@ -18614,16 +18614,16 @@ file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b95987
 end
 job golden/fuzz/aggregates16.c
 run ["c6502", "golden/fuzz/aggregates16.c", "-c", "-o", "unit.o"]
-status 1
-stderr "golden/fuzz/aggregates16.c: error: function 'main': its locals need 500 bytes on the soft stack, but a frame holds at most 253 (local_bytes 500 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
+file prog sha256 d826267aad1d830fd3432b93be6dac3e486f5fcc6c307b67b8ddc4d0588f8132 10612
+file prog_t sha256 cd290ca412b9d16dd20867df805d345655d474d1b0388ee0a828016a5bd37bf4 11700
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 791f589dcc355dcd614126c0b18d789418412447f029fcddd9d9a7245442f2d5 86064
 end
 job golden/fuzz/aggregates17.c
 run ["c6502", "golden/fuzz/aggregates17.c", "-c", "-o", "unit.o"]
@@ -18640,16 +18640,16 @@ file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b95987
 end
 job golden/fuzz/aggregates18.c
 run ["c6502", "golden/fuzz/aggregates18.c", "-c", "-o", "unit.o"]
-status 1
-stderr "golden/fuzz/aggregates18.c: error: function 'main': its locals need 588 bytes on the soft stack, but a frame holds at most 253 (local_bytes 588 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
 write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
 run ["c6502", "unit.o", "-o", "prog"]
-status 1
-stderr "unit.o: error: No such file or directory\n"
+status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
-stderr "unit.o: error: No such file or directory\n"
+stderr "c6502: link error: section .text runs past the end of region rom by 867 bytes\n"
+file prog sha256 ba2c642f9789137989e3ebb5dc1e5de6f5324c66d3d1bd12677c1ae60fb7de0a 13120
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 1576a79ad55fcbacc5c7417bea48a14e3ee5e6a21f48611be10710e5d0d33f04 113352
 end
 job golden/fuzz/aggregates19.c
 run ["c6502", "golden/fuzz/aggregates19.c", "-c", "-o", "unit.o"]

@@ -1120,8 +1120,25 @@ std::string Generator::prog() {
   globs();
   v_.push_back({"i", "uint8_t"});
   lock_ = {"i"};
-  o += "uint16_t h;\nstatic void mix(uint16_t v) { h = (uint16_t)((h << 5 | h >> 11) ^ v) + 1; }\nint "
-       "main(void) {\n";
+  // The checksum is split into small functions, so that each frame of
+  // the unoptimized build stays within the 253 bytes it can address.
+  o += "uint16_t h;\nstatic void mix(uint16_t v) { h = (uint16_t)((h << 5 | h >> 11) ^ v) + 1; }\n"
+       "static void sum_scalars(void) {\n"
+       "  mix(z0); mix(z1); mix((uint16_t)gl); mix((uint16_t)(gl >> 16)); mix(gu.w[0]); "
+       "mix(gu.w[1]); mix(vw); mix((uint16_t)vl); mix((uint16_t)(vl >> 16));\n}\n"
+       "static void sum_node(uint8_t k) {\n"
+       "  mix(nod[k].a); mix(nod[k].w); mix(nod[k].b[k]); mix(nod[k].b[0]); mix(nod[k].n.a); "
+       "mix(nod[k].n.w); mix(nod[k].u.w[0]); mix(nod[k].u.w[1]); mix((uint16_t)(nod[k].x - nod));\n}\n"
+       "static void sum_tables(uint8_t k) {\n"
+       "  mix(tt[k].k); mix((uint8_t)tt[k].s); mix(tt[k].v[1]); mix(wt[k]); mix(m2[k][k]); "
+       "mix(m2[k][1]); mix(mm[k & 1].w); mix(mm[k & 1].c[k]); mix(vb[k & 1]);\n}\n"
+       "static void sum_rest(void) {\n"
+       "  for (uint8_t k = 0; k < 4; k++) { sum_node(k); sum_tables(k); }\n"
+       "  for (uint8_t k = 0; k < 40; k++) mix(by[k]);\n"
+       "  for (uint8_t k = 0; k < 16; k++) { mix((uint8_t)buf[k]); mix((uint8_t)sb[k]); }\n"
+       "  mix((uint16_t)(zp == by)); mix((uint16_t)(gp - nod));\n"
+       "  union U t; t.f = gf; mix(t.w[0]); mix(t.w[1]);\n}\n"
+       "int main(void) {\n";
   Strings ks;
   for (int round = 0; round < 2; ++round) {
     for (std::size_t k = 0; k < fns_.size(); ++k) {
@@ -1135,19 +1152,7 @@ std::string Generator::prog() {
   } else {
     o += "  uint8_t i = 1;\n" + join(ks, "\n") + "\n";
   }
-  o += "  mix(z0); mix(z1); mix((uint16_t)gl); mix((uint16_t)(gl >> 16)); mix(gu.w[0]); "
-       "mix(gu.w[1]); mix(vw); mix((uint16_t)vl); mix((uint16_t)(vl >> 16));\n"
-       "  for (uint8_t k = 0; k < 4; k++) { mix(nod[k].a); mix(nod[k].w); mix(nod[k].b[k]); "
-       "mix(nod[k].b[0]); mix(nod[k].n.a); mix(nod[k].n.w); mix(nod[k].u.w[0]); mix(nod[k].u.w[1]); "
-       "mix((uint16_t)(nod[k].x - nod));\n"
-       "    mix(tt[k].k); mix((uint8_t)tt[k].s); mix(tt[k].v[1]); mix(wt[k]); mix(m2[k][k]); "
-       "mix(m2[k][1]); mix(mm[k & 1].w); mix(mm[k & 1].c[k]); mix(vb[k & 1]); }\n"
-       "  for (uint8_t k = 0; k < 40; k++) mix(by[k]);\n"
-       "  for (uint8_t k = 0; k < 16; k++) { mix((uint8_t)buf[k]); mix((uint8_t)sb[k]); }\n"
-       "  mix((uint16_t)(zp == by)); mix((uint16_t)(gp - nod));\n"
-       "  union U t; t.f = gf; mix(t.w[0]); mix(t.w[1]);\n"
-       "  return h & 0x7FFF;\n"
-       "}\n";
+  o += "  sum_scalars(); sum_rest();\n  return h & 0x7FFF;\n}\n";
   return o;
 }
 

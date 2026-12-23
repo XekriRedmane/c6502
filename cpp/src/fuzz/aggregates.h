@@ -30,7 +30,10 @@
 // and leave it in the zero-page pointer until its return, and may be
 // `[[c6502::preserves_x]]`, `preserves_y`, or both. `main` calls each
 // function twice and folds each result, every global, and the bytes of
-// a float into a checksum with `mix()`.
+// a float into a checksum with `mix()`. The folds of the globals are in
+// four small functions, since in one they take more than the 253 bytes
+// a frame of the unoptimized build can address, and about half of the
+// programs then compile without -O too.
 //
 // The generator is a port of a Python script, gen6.py, and draws from
 // Python's `random.Random(seed)` stream (py_random.h) in the script's

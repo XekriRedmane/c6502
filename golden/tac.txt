@@ -9143,100 +9143,100 @@ end
 job golden/fuzz/aggregates0.c
 run ["c6502", "golden/fuzz/aggregates0.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 45b9b6ce4ef683c665ef92834606876ddc31d648e43c5b62a0b1779f028edca0 178087
+file out.txt sha256 7c524d269ce6bc46a6e8c8cf24049e6ac93b69383ffbf2e8d09d0265c86b4e3e 179543
 end
 job golden/fuzz/aggregates1.c
 run ["c6502", "golden/fuzz/aggregates1.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 cbaf1dba73ffc57da2feb1fd4e126d56c54e000690ae9e2447c1d158e0f5822f 203258
+file out.txt sha256 9842ba70b1fa9dcef82e0533b64d6f6c1c9071238c585fa5888fc8b902315bd9 204714
 end
 job golden/fuzz/aggregates2.c
 run ["c6502", "golden/fuzz/aggregates2.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 6f3bf8b924de7c318e4421d99854de3f2c3d540603369e74bc9f2281c5229116 108703
+file out.txt sha256 a82724897df2a670f91e4581bdfaec62b6861e4663eb72a378db5c65f5930af2 110159
 end
 job golden/fuzz/aggregates3.c
 run ["c6502", "golden/fuzz/aggregates3.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 f0a72e9eed6b161664f20862f687554244ad0044819b3071a53a01d6cd8b1aef 273228
+file out.txt sha256 e096f3d87ab6ec512e5b9d2f3464221bbea13993d3532aa3583592dc7ae8e87d 274689
 end
 job golden/fuzz/aggregates4.c
 run ["c6502", "golden/fuzz/aggregates4.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 4b53bca5a32e647ef8942e35179b4916862ecefe193027d1755c2fe5f51b886b 96005
+file out.txt sha256 2da1ed34079975869cb48e6c7b59383f8dce5031c3301afa9f06a9c1444ab508 97461
 end
 job golden/fuzz/aggregates5.c
 run ["c6502", "golden/fuzz/aggregates5.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 6a13e029bcf644916fed3794ab437b8f180a591fd1b76b6cfdc2ecfc3100d12c 110164
+file out.txt sha256 752fa39dee2eaacffe1582a39fe2657bf5dec8f5954416c9abe24879d665535e 111610
 end
 job golden/fuzz/aggregates6.c
 run ["c6502", "golden/fuzz/aggregates6.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 d7b2a227bcc79ed1ee136a59d894749c3869de6ac3906d8d17c2eb12f1a0fb2e 96180
+file out.txt sha256 ea11071844bb24f8100470f440bb30719e906f747a8f43306a8954e93efaf309 97630
 end
 job golden/fuzz/aggregates7.c
 run ["c6502", "golden/fuzz/aggregates7.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 d44f422443955123be28f26e945bd75dcea7fdbb3449d6bc63c530d5ecdb7ad7 76708
+file out.txt sha256 22191097885d2803f1e348eda11b2d0c123ef41bd59b7a9d2e5ee63efd48621b 78163
 end
 job golden/fuzz/aggregates8.c
 run ["c6502", "golden/fuzz/aggregates8.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 47351c17d2bf85c87d7398574d957591bbe689c262810004ccec0387aab67bdb 228162
+file out.txt sha256 bc39d3744bf8718c8b15671126e568af46ff2234634b83735f6ae578d8572bb7 229618
 end
 job golden/fuzz/aggregates9.c
 run ["c6502", "golden/fuzz/aggregates9.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 492857131c75666e1d97b28ff97bd69a3f3a9bfc5f9ec2cca87ea1c12750f40e 133056
+file out.txt sha256 1ed2f4f7ad95c4406b943d12156c65bc3d3c3e6aa156732c668eb61c0c52937a 134512
 end
 job golden/fuzz/aggregates10.c
 run ["c6502", "golden/fuzz/aggregates10.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 49a8476c99743c7bdb7687dcf74877367bb4a5c71da45046082b720bc1e8c756 97544
+file out.txt sha256 04eb4f448c6b13291de5f673383aa425139197455ae8ac2b9caa17ef27826b32 99000
 end
 job golden/fuzz/aggregates11.c
 run ["c6502", "golden/fuzz/aggregates11.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 d62d576ee6a9c020674ab6031c52bbe569de2f069dbe0ab2f74f4eb775c8e8bd 176851
+file out.txt sha256 8ac7816c8a58440201e6b2a3d34aa9d76aae5ba1a17aada43f4f9bb493eccdf7 178307
 end
 job golden/fuzz/aggregates12.c
 run ["c6502", "golden/fuzz/aggregates12.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 630c7c3a270199a03ccb27e47002c3b5097d177b230d87c140ce37da1757894e 120380
+file out.txt sha256 2613af781db85d52b4002a8a691eb795fad9ec3bf9eba65d0dc39fcc8c38eb0f 121836
 end
 job golden/fuzz/aggregates13.c
 run ["c6502", "golden/fuzz/aggregates13.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 01eb2d3f83cfdcabc2b31ddaac3173ca89d41477034afc53687ca2035700fd11 287311
+file out.txt sha256 099b232bda9fe37dea60c3eefad346ec0b74e1286df8dec063b59887c7d75896 288777
 end
 job golden/fuzz/aggregates14.c
 run ["c6502", "golden/fuzz/aggregates14.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 6f5e1a461309453a229187d091dbae990de4b5a0314aee0f81d79c57bd4184cd 90341
+file out.txt sha256 113552be07ebdfeea27b128ae8a1097cea1d95cf3c4d6bb3d2391ec419690dc5 91804
 end
 job golden/fuzz/aggregates15.c
 run ["c6502", "golden/fuzz/aggregates15.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 a7be1775f47309e08cdc8a5128ae7f788e948e5cec51495cadba24649385b2d2 192163
+file out.txt sha256 0c2975021a61366f3e97f39dab467a9dc9301a25a61dbcda969d72e2ac382c49 193619
 end
 job golden/fuzz/aggregates16.c
 run ["c6502", "golden/fuzz/aggregates16.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 37e360df6e9f06c28f6727351467e7fe90c749298972220658c2d649513b0bb3 82995
+file out.txt sha256 9fd15a0c412fde47037ba1b3e84d1d3621ae32faaf6339bb83187b737465d48f 84447
 end
 job golden/fuzz/aggregates17.c
 run ["c6502", "golden/fuzz/aggregates17.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 b75acb52a8265766656e7faea20c253e696c3ba9affea6c543027799d939e618 250082
+file out.txt sha256 eea6310849b61bd7cae6979d053486250d6e77baf59b1d53a793a86192511988 251538
 end
 job golden/fuzz/aggregates18.c
 run ["c6502", "golden/fuzz/aggregates18.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 f21ecd2adb1941092b0285fa6999b0fe949d28289bc9ed23ec7cd36d7ea68893 114010
+file out.txt sha256 edf959beec32cf32031c4455d5e35b23f93373b9e873d3fe7f1afbf5da739493 115466
 end
 job golden/fuzz/aggregates19.c
 run ["c6502", "golden/fuzz/aggregates19.c", "--tac", "-o", "out.txt"]
 status 0
-file out.txt sha256 95ceae16ade43f7dfe1b50f46a4608314f8efca1b26621a6ebb7e09f6e06f2b8 170758
+file out.txt sha256 d7b56c10d1c2862f7b9d60d1ae348925c8fe709a566498404103894126d1ef26 172214
 end

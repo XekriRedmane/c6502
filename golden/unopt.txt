@@ -9144,7 +9144,7 @@ end
 job golden/fuzz/aggregates0.c
 run ["c6502", "golden/fuzz/aggregates0.c", "-S", "-o", "out.s"]
 status 1
-stderr "golden/fuzz/aggregates0.c: error: function 'main': its locals need 805 bytes on the soft stack, but a frame holds at most 253 (local_bytes 805 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/aggregates0.c: error: function 'main': its locals need 395 bytes on the soft stack, but a frame holds at most 253 (local_bytes 395 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job golden/fuzz/aggregates1.c
 run ["c6502", "golden/fuzz/aggregates1.c", "-S", "-o", "out.s"]
@@ -9153,8 +9153,8 @@ stderr "golden/fuzz/aggregates1.c: error: function 'f0': its locals need 507 byt
 end
 job golden/fuzz/aggregates2.c
 run ["c6502", "golden/fuzz/aggregates2.c", "-S", "-o", "out.s"]
-status 1
-stderr "golden/fuzz/aggregates2.c: error: function 'main': its locals need 618 bytes on the soft stack, but a frame holds at most 253 (local_bytes 618 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
+file out.s text unopt/fuzz/aggregates2.s
 end
 job golden/fuzz/aggregates3.c
 run ["c6502", "golden/fuzz/aggregates3.c", "-S", "-o", "out.s"]
@@ -9163,8 +9163,8 @@ stderr "golden/fuzz/aggregates3.c: error: function 'f2': its locals need 836 byt
 end
 job golden/fuzz/aggregates4.c
 run ["c6502", "golden/fuzz/aggregates4.c", "-S", "-o", "out.s"]
-status 1
-stderr "golden/fuzz/aggregates4.c: error: function 'main': its locals need 459 bytes on the soft stack, but a frame holds at most 253 (local_bytes 459 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
+file out.s text unopt/fuzz/aggregates4.s
 end
 job golden/fuzz/aggregates5.c
 run ["c6502", "golden/fuzz/aggregates5.c", "-S", "-o", "out.s"]
@@ -9173,13 +9173,13 @@ stderr "golden/fuzz/aggregates5.c: error: function 'f0': its locals need 274 byt
 end
 job golden/fuzz/aggregates6.c
 run ["c6502", "golden/fuzz/aggregates6.c", "-S", "-o", "out.s"]
-status 1
-stderr "golden/fuzz/aggregates6.c: error: function 'main': its locals need 531 bytes on the soft stack, but a frame holds at most 253 (local_bytes 531 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
+file out.s text unopt/fuzz/aggregates6.s
 end
 job golden/fuzz/aggregates7.c
 run ["c6502", "golden/fuzz/aggregates7.c", "-S", "-o", "out.s"]
-status 1
-stderr "golden/fuzz/aggregates7.c: error: function 'main': its locals need 442 bytes on the soft stack, but a frame holds at most 253 (local_bytes 442 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
+file out.s text unopt/fuzz/aggregates7.s
 end
 job golden/fuzz/aggregates8.c
 run ["c6502", "golden/fuzz/aggregates8.c", "-S", "-o", "out.s"]
@@ -9189,12 +9189,12 @@ end
 job golden/fuzz/aggregates9.c
 run ["c6502", "golden/fuzz/aggregates9.c", "-S", "-o", "out.s"]
 status 1
-stderr "golden/fuzz/aggregates9.c: error: function 'main': its locals need 699 bytes on the soft stack, but a frame holds at most 253 (local_bytes 699 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/aggregates9.c: error: function 'main': its locals need 289 bytes on the soft stack, but a frame holds at most 253 (local_bytes 289 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job golden/fuzz/aggregates10.c
 run ["c6502", "golden/fuzz/aggregates10.c", "-S", "-o", "out.s"]
-status 1
-stderr "golden/fuzz/aggregates10.c: error: function 'main': its locals need 484 bytes on the soft stack, but a frame holds at most 253 (local_bytes 484 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
+file out.s text unopt/fuzz/aggregates10.s
 end
 job golden/fuzz/aggregates11.c
 run ["c6502", "golden/fuzz/aggregates11.c", "-S", "-o", "out.s"]
@@ -9203,8 +9203,8 @@ stderr "golden/fuzz/aggregates11.c: error: function 'f2': its locals need 682 by
 end
 job golden/fuzz/aggregates12.c
 run ["c6502", "golden/fuzz/aggregates12.c", "-S", "-o", "out.s"]
-status 1
-stderr "golden/fuzz/aggregates12.c: error: function 'main': its locals need 608 bytes on the soft stack, but a frame holds at most 253 (local_bytes 608 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
+file out.s text unopt/fuzz/aggregates12.s
 end
 job golden/fuzz/aggregates13.c
 run ["c6502", "golden/fuzz/aggregates13.c", "-S", "-o", "out.s"]
@@ -9213,8 +9213,8 @@ stderr "golden/fuzz/aggregates13.c: error: function 'f0': its locals need 393 by
 end
 job golden/fuzz/aggregates14.c
 run ["c6502", "golden/fuzz/aggregates14.c", "-S", "-o", "out.s"]
-status 1
-stderr "golden/fuzz/aggregates14.c: error: function 'main': its locals need 487 bytes on the soft stack, but a frame holds at most 253 (local_bytes 487 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
+file out.s text unopt/fuzz/aggregates14.s
 end
 job golden/fuzz/aggregates15.c
 run ["c6502", "golden/fuzz/aggregates15.c", "-S", "-o", "out.s"]
@@ -9223,8 +9223,8 @@ stderr "golden/fuzz/aggregates15.c: error: function 'f2': its locals need 690 by
 end
 job golden/fuzz/aggregates16.c
 run ["c6502", "golden/fuzz/aggregates16.c", "-S", "-o", "out.s"]
-status 1
-stderr "golden/fuzz/aggregates16.c: error: function 'main': its locals need 500 bytes on the soft stack, but a frame holds at most 253 (local_bytes 500 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
+file out.s text unopt/fuzz/aggregates16.s
 end
 job golden/fuzz/aggregates17.c
 run ["c6502", "golden/fuzz/aggregates17.c", "-S", "-o", "out.s"]
@@ -9233,8 +9233,8 @@ stderr "golden/fuzz/aggregates17.c: error: function 'f2': its locals need 431 by
 end
 job golden/fuzz/aggregates18.c
 run ["c6502", "golden/fuzz/aggregates18.c", "-S", "-o", "out.s"]
-status 1
-stderr "golden/fuzz/aggregates18.c: error: function 'main': its locals need 588 bytes on the soft stack, but a frame holds at most 253 (local_bytes 588 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+status 0
+file out.s text unopt/fuzz/aggregates18.s
 end
 job golden/fuzz/aggregates19.c
 run ["c6502", "golden/fuzz/aggregates19.c", "-S", "-o", "out.s"]

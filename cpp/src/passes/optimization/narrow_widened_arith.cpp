@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <string>
+#include <string_view>
 #include <utility>
 
 #include "bit_precise.h"
@@ -263,6 +264,18 @@ struct Run {
   const PassContext& ctx;
   UseCounts counts;
   std::size_t at = 0;
+  // Whether the function calls itself, so that `select_abi` puts its
+  // locals in a soft-stack frame.
+  bool calls_itself = false;
+  // The names that a Copy, Truncate, or extend reads.
+  NameSet copied;
+  // For each name, how many right shifts by a variable count read it.
+  UseCounts var_shifts;
+  // Whether this is the first run over the function, which rewrites
+  // nothing and counts in `indexable` the shifts of each name that the
+  // second run may rewrite.
+  bool dry = false;
+  UseCounts indexable;
 };
 
 void count_new_uses(UseCounts& counts, const Instrs& replacement) {
@@ -637,47 +650,70 @@ std::optional<ScaledByte> scaled_byte(const ir::Type_val& count, const DefUseEnv
 //
 // The copy to HARGS is 4 bytes a byte from zero page and 5 from an
 // absolute address, which `reroll_copies` makes a 10-byte loop for a
-// static. The read needs x in memory, where a parameter, a static, and
-// a local that isn't in SSA form already are. An x computed into a
-// temporary is stored once either way. An x that a Phi defines takes a
-// home of its own, which its versions don't share, so its value is
-// copied there on top (8 bytes a byte, the copy in and the one out).
-// The load is 3 bytes for an absolute address and 2 in zero page.
+// static. The load is 3 bytes for an absolute address and 2 in zero
+// page. A function that calls itself keeps its locals in a soft-stack
+// frame, where the copy is 5 bytes a byte (`LDA (FP),Y`, `STA`, `INY`)
+// and the load first puts the address of x in DPTR (15 bytes in all).
+// The bytes of an automatic x that the read keeps in memory there are
+// also saved and restored around the call when x is read after it,
+// which the read is charged 3 bytes a byte for. Whether x is read after
+// the call isn't known here, so the charge was determined empirically,
+// on a thousand generated programs that shift wide values.
+//
+// The read needs x in memory, where a parameter's first value, a
+// static, and a local that isn't in SSA form already are. An x that an
+// instruction computes is left alone. Its home would hold all of x for
+// the whole function, out of the zero page that its other values are
+// colored into, and the pointers and values that then don't fit grew
+// some functions by over 200 bytes. An x that a Phi defines would also
+// need copies, since its versions don't share that home. For the same
+// reason, a parameter assigned in the function is left alone, since the
+// read keeps its later versions (`x.1`, `x.2`, ...) out of its slot. An
+// automatic x that is copied, truncated, or extended is charged the copy
+// into a home of its own (4 bytes a byte), which can't share the slot
+// of x either. When another shift of x by a variable count stays a call,
+// the calls share the copy to HARGS and the `JSR` in a run that
+// `outline_runs` makes, so the call that the read replaces is counted
+// without the copy.
 bool index_saves_bytes(const ir::Var& x, int width, int c, const DefUseEnv& env,
-                       const PassContext& ctx) {
-  const Symbol* sym = ctx.symbols->find(x.name);
-  const auto* st = sym != nullptr ? std::get_if<StaticAttr>(&sym->attrs) : nullptr;
-  int load = 2;
-  int copy_old = 4 * width;
-  int copy_new = 0;
-  if (st != nullptr) {
-    load = st->zeropage ? 2 : 3;
-    copy_old = std::min(st->zeropage ? 4 * width : 5 * width, 10);
-  } else if (const ir::Type_instruction* def = env.def_of(x)) {
-    copy_old = 0;
-    if (std::holds_alternative<ir::Phi>(*def)) {
-      copy_new = 8 * width;
-    }
-  }
-  const int read = (c < 3 ? 19 : c == 3 ? 2 : c) + load;
-  const int call = (c == 0 ? 2 : 4 + c) + 5;
-  return read + copy_new < call + copy_old;
-}
-
-// Returns whether `x` is a narrower value widened, through copies,
-// which a shift at its own width reads better.
-bool is_widened(const ir::Var& x, const DefUseEnv& env, int depth = 0) {
-  const ir::Type_instruction* def = env.def_of(x);
-  if (def == nullptr || depth > 4) {
+                       const Run& run) {
+  if (env.def_of(x) != nullptr) {
     return false;
   }
-  if (std::holds_alternative<ir::ZeroExtend>(*def) ||
-      std::holds_alternative<ir::SignExtend>(*def)) {
-    return true;
+  const std::string prefix = x.name + ".";
+  for (auto it = env.def_idx.lower_bound(prefix);
+       it != env.def_idx.end() && it->first.starts_with(prefix); ++it) {
+    const std::string_view rest = std::string_view(it->first).substr(prefix.size());
+    if (!rest.empty() && std::all_of(rest.begin(), rest.end(),
+                                     [](char ch) { return ch >= '0' && ch <= '9'; })) {
+      return false;
+    }
   }
-  const auto* cp = std::get_if<ir::Copy>(def);
-  const auto* v = cp != nullptr ? std::get_if<ir::Var>(&cp->src) : nullptr;
-  return v != nullptr && is_widened(*v, env, depth + 1);
+  const Symbol* sym = run.ctx.symbols->find(x.name);
+  const auto* st = sym != nullptr ? std::get_if<StaticAttr>(&sym->attrs) : nullptr;
+  int load = 2;
+  int copy = 4 * width;
+  int extra = 0;
+  if (st != nullptr) {
+    load = st->zeropage ? 2 : 3;
+    copy = std::min(st->zeropage ? 4 * width : 5 * width, 10);
+  } else {
+    if (run.calls_itself) {
+      load = 15;
+      copy = 5 * width;
+      extra += 3 * width;
+    }
+    if (run.copied.contains(x.name)) {
+      extra += 4 * width;
+    }
+  }
+  // The first run counts the shifts it could rewrite, as if every
+  // shift of x were rewritten.
+  const bool shared =
+      !run.dry && count_of(run.var_shifts, x.name) > count_of(run.indexable, x.name);
+  const int read = (c < 3 ? 19 : c == 3 ? 2 : c) + load + extra;
+  const int call = (c == 0 ? 2 : 4 + c) + 5;
+  return read < call + (shared ? 0 : copy);
 }
 
 // Rewrites a few bits of a wide integer taken at a variable shift, `(x
@@ -734,13 +770,16 @@ std::optional<DefUseRewrite> index_shifted_byte(const ir::Var& dst, const ir::Va
     return std::nullopt;
   }
   // Another reader of the shift keeps the helper's call.
-  if (count_of(run.counts, shifted.name) != 1 || is_widened(*x, env) ||
-      !index_saves_bytes(*x, *width, c, env, ctx)) {
+  if (count_of(run.counts, shifted.name) != 1 || !index_saves_bytes(*x, *width, c, env, run)) {
     return std::nullopt;
   }
   const auto shift_at = env.def_idx.find(shifted.name);
   if (shift_at == env.def_idx.end() || !var_unchanged(*x, shift_at->second, at, env, ctx) ||
       !var_unchanged(count->v, count->at, at, env, ctx)) {
+    return std::nullopt;
+  }
+  if (run.dry) {
+    run.indexable[x->name] += 1;
     return std::nullopt;
   }
   const auto temp = [&](const std::string& suffix) {
@@ -841,6 +880,9 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
   const std::size_t trunc_idx = run.at++;
   const PassContext& ctx = run.ctx;
   if (const auto* bin = std::get_if<ir::Binary>(&instr)) {
+    if (run.dry) {
+      return index_masked_shift(*bin, trunc_idx, env, run);
+    }
     if (auto r = narrow_masked_shift(*bin, trunc_idx, env, run)) {
       return r;
     }
@@ -870,6 +912,9 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
     if (auto r = index_shifted_byte(*dst, *trunc_src, 0xFF, trunc_idx, {}, env, run)) {
       return r;
     }
+  }
+  if (run.dry) {
+    return std::nullopt;
   }
   if (is_compare_op(bin->op)) {
     return narrow_compare(*bin, *trunc_src, *dst, trunc_idx, env, run);
@@ -982,10 +1027,39 @@ std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const De
 
 ir::Function apply_narrow_widened_arith(ir::Function fn, const PassContext& ctx) {
   Run run{ctx, count_uses(fn.instructions)};
-  return framework::run_def_use(std::move(fn), ctx,
-                                [&](const ir::Type_instruction& instr, const DefUseEnv& env) {
-                                  return rewrite(instr, env, run);
-                                });
+  for (const auto& instr : fn.instructions) {
+    const ir::Type_val* src = nullptr;
+    if (const auto* call = std::get_if<ir::FunctionCall>(&instr)) {
+      run.calls_itself = run.calls_itself || call->name == fn.name;
+    } else if (const auto* copy = std::get_if<ir::Copy>(&instr)) {
+      src = &copy->src;
+    } else if (const auto* trunc = std::get_if<ir::Truncate>(&instr)) {
+      src = &trunc->src;
+    } else if (const auto* zext = std::get_if<ir::ZeroExtend>(&instr)) {
+      src = &zext->src;
+    } else if (const auto* sext = std::get_if<ir::SignExtend>(&instr)) {
+      src = &sext->src;
+    } else if (const auto* bin = std::get_if<ir::Binary>(&instr);
+               bin != nullptr && ir::kind(bin->op) == BK::RightShift &&
+               !std::holds_alternative<ir::Constant>(bin->src2)) {
+      if (const auto* x = std::get_if<ir::Var>(&bin->src1)) {
+        run.var_shifts[x->name] += 1;
+      }
+    }
+    if (const auto* v = src != nullptr ? std::get_if<ir::Var>(src) : nullptr) {
+      run.copied.insert(v->name);
+    }
+  }
+  const auto rewrite_one = [&](const ir::Type_instruction& instr, const DefUseEnv& env) {
+    return rewrite(instr, env, run);
+  };
+  if (!run.var_shifts.empty()) {
+    run.dry = true;
+    framework::run_def_use(fn, ctx, rewrite_one);
+    run.dry = false;
+    run.at = 0;
+  }
+  return framework::run_def_use(std::move(fn), ctx, rewrite_one);
 }
 
 }  // namespace c6502::passes

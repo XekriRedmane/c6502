@@ -37,7 +37,7 @@ switch ((uint8_t)(e0.b & 15)) {
 case 1: e2 = e2; break;
 case 2: s1 = (int16_t)(uint16_t)(as[w0 & 3].w | (uint16_t)(w0 - 255u)); break;
 case 3: ++e1.a; break;
-case 4: e2.b = (uint8_t)((uint8_t)(vg & 4 ? 16 : (uint8_t)~v0) >> (e2.b & 7)); break;
+case 4: e2.b = (uint8_t)((uint8_t)((uint8_t)(vg & 4 ? 16 : (uint8_t)~v0) >> (e2.b & 7)) ^ (uint8_t)((l0 >> 2 * (uint8_t)((e2.b & 7) & 7)) & 15u)); break;
 case 5: e1 = e1; 
 case 6: e1 = e1; break;
 case 7: as[g2 & 3].a = (uint8_t)(128 ^ (uint8_t)(uint8_t)(v0 + as[w1 & 3].a)); return;
@@ -100,7 +100,7 @@ B24 i8 = 0;
 for (i6 = -2; i6; i6++) {
 if ((uint8_t)(254 & 7) != (uint8_t)((uint8_t)(v1 - 7) & (uint8_t)(g1 ^ e0.b))) {
 --g2;
-e0.a = (uint8_t)((uint16_t)(uint8_t)((uint8_t)(a1[vg & 7] >> (81 & 7)) & ae[g2 & 1].b) * (uint16_t)e2.a);
+e0.a = (uint8_t)((uint16_t)(uint8_t)((uint8_t)((uint8_t)(a1[vg & 7] >> (81 & 7)) ^ (uint8_t)(((uint32_t)a1[vg & 7] >> 1 * (uint8_t)((81 & 7) & 7)) & 1u)) & ae[g2 & 1].b) * (uint16_t)e2.a);
 }
 a0[v1 & 15] = (uint8_t)((uint8_t)(g0 % (108 | 1)) + g0);
 }
@@ -111,7 +111,7 @@ for (i8 = 262; i8 > 0xFE; i8--) {
 if (!vg) {
 if (128 != 127) {
 a0[12] |= (uint8_t)((uint8_t)(ae[0].b + ae[g2 & 1].a) & (uint8_t)i7);
-ae[g0 & 1].b = (uint8_t)((uint8_t)((uint16_t)a0[i7 & 15] * (uint16_t)(uint8_t)(i7 - e0.a)) >> ((uint8_t)(25 + v1) & 7));
+ae[g0 & 1].b = (uint8_t)((uint8_t)((uint8_t)((uint16_t)a0[i7 & 15] * (uint16_t)(uint8_t)(i7 - e0.a)) >> ((uint8_t)(25 + v1) & 7)) ^ (uint8_t)(((B24)(uint8_t)((uint16_t)a0[i7 & 15] * (uint16_t)(uint8_t)(i7 - e0.a)) >> 4 * (uint8_t)(((uint8_t)(25 + v1) & 7) & 3)) & 504u));
 } else {
 as[g0 & 3].a = (uint8_t)((uint8_t)((uint8_t)(e0.a - vg) >> (g2 & 7)) | 128);
 e2.b = 254;
@@ -185,7 +185,7 @@ for (i14 = 262; i14 > 0xFE; i14--) {
 f1();
 e1.a = p1;
 }
-ae[w1 & 1].a ^= (uint8_t)((uint8_t)e1.a >> 7);
+ae[w1 & 1].a ^= (uint8_t)((uint8_t)((uint8_t)e1.a >> 7) ^ (uint8_t)(uint8_t)((B40)(uint8_t)e1.a >> 4 * (uint8_t)((g0 & 7) & 7)));
 return (int16_t)ae[g0 & 1].w;
 }
 uint16_t acc = 1;

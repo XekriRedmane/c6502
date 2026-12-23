@@ -9079,7 +9079,7 @@ end
 job golden/fuzz/mixed7.c
 run ["c6502", "golden/fuzz/mixed7.c", "-S", "-o", "out.s"]
 status 1
-stderr "golden/fuzz/mixed7.c: error: function 'f0': its locals need 297 bytes on the soft stack, but a frame holds at most 253 (local_bytes 297 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/mixed7.c: error: function 'f0': its locals need 333 bytes on the soft stack, but a frame holds at most 253 (local_bytes 333 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job golden/fuzz/mixed8.c
 run ["c6502", "golden/fuzz/mixed8.c", "-S", "-o", "out.s"]
@@ -9109,7 +9109,7 @@ end
 job golden/fuzz/mixed13.c
 run ["c6502", "golden/fuzz/mixed13.c", "-S", "-o", "out.s"]
 status 1
-stderr "golden/fuzz/mixed13.c: error: function 'f0': its locals need 342 bytes on the soft stack, but a frame holds at most 253 (local_bytes 342 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/mixed13.c: error: function 'f0': its locals need 400 bytes on the soft stack, but a frame holds at most 253 (local_bytes 400 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job golden/fuzz/mixed14.c
 run ["c6502", "golden/fuzz/mixed14.c", "-S", "-o", "out.s"]
@@ -9119,12 +9119,12 @@ end
 job golden/fuzz/mixed15.c
 run ["c6502", "golden/fuzz/mixed15.c", "-S", "-o", "out.s"]
 status 1
-stderr "golden/fuzz/mixed15.c: error: function 'f3': its locals need 378 bytes on the soft stack, but a frame holds at most 253 (local_bytes 378 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/mixed15.c: error: function 'f3': its locals need 458 bytes on the soft stack, but a frame holds at most 253 (local_bytes 458 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job golden/fuzz/mixed16.c
 run ["c6502", "golden/fuzz/mixed16.c", "-S", "-o", "out.s"]
 status 1
-stderr "golden/fuzz/mixed16.c: error: function 'f1': it reads or writes the byte at frame offset 256, but the `LDY #offset` of each frame access reaches at most 255 (frame offset 256 out of range 1..255); a large array fits better as a `static` or a global\n"
+stderr "golden/fuzz/mixed16.c: error: function 'f1': its locals need 265 bytes on the soft stack, but a frame holds at most 253 (local_bytes 265 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job golden/fuzz/mixed17.c
 run ["c6502", "golden/fuzz/mixed17.c", "-S", "-o", "out.s"]

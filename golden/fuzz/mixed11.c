@@ -81,7 +81,7 @@ uint8_t i6 = 0;
 int8_t i8 = 0;
 for (i6 = 3; i6; i6--) {
 switch ((uint8_t)((uint8_t)(254 - 255) & 15)) {
-case 1: ae[g1 & 1].w = (uint16_t)((uint16_t)((uint16_t)(v1 - 0u) & aw[i6 & 7]) << ((uint8_t)(127 >> 6) & 7)); break;
+case 1: ae[g1 & 1].w = (uint16_t)((uint16_t)((uint16_t)(v1 - 0u) & aw[i6 & 7]) << ((uint8_t)((uint8_t)(127 >> 6) ^ (uint8_t)((l0 >> 2 * (uint8_t)((e2.a & 7) & 7)) & 1u)) & 7)); break;
 case 2: v0 = (int16_t)(uint16_t)(18658u ^ (uint16_t)(w1 | v1)); return;
 case 3: --e0.w; break;
 case 4: v1 &= w1; break;
@@ -115,7 +115,7 @@ do {
 if ((uint16_t)(9824u | (uint16_t)(as[v0 & 3].w ^ 65535u)) > 256u) break;
 i9++;
 } while (i9);
-e1.w += (uint16_t)((uint16_t)e1.w * (uint16_t)(uint16_t)(w0 >> 5));
+e1.w += (uint16_t)((uint16_t)e1.w * (uint16_t)(uint16_t)((uint16_t)(w0 >> 5) ^ (uint16_t)(((int32_t)w0 >> 8 * (uint8_t)((v0 & 7) & 3)) & 504u)));
 out: return 16;
 }
 
@@ -140,7 +140,7 @@ w1 = w0;
 for (i10 = 262; i10 > 0xFE; i10--) {
 if (s1) break;
 for (i11 = 5; i11; i11--) {
-aw[g2 & 7] = (uint16_t)((uint16_t)(w0 + 35559u) >> 3);
+aw[g2 & 7] = (uint16_t)((uint16_t)((uint16_t)(w0 + 35559u) >> 3) ^ (uint16_t)((w0 >> 4 * (uint8_t)((128 & 7) & 3)) & 31u));
 }
 }
 --e0.l;

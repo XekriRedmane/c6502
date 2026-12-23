@@ -87,10 +87,10 @@ static uint16_t f3(struct P2 p0, struct P2 p1) {
 uint8_t v0 = (uint8_t)(2 + (uint8_t)e1.a);
 uint8_t i7 = 0;
 switch (p0.a) {
-case 0: ae[v0 & 1].a = (uint8_t)((uint8_t)(3 >> 7) ^ e0.b); return 39875u;
+case 0: ae[v0 & 1].a = (uint8_t)((uint8_t)((uint8_t)(3 >> 7) ^ (uint8_t)(((uint64_t)3 >> 8 * (uint8_t)((e2.a & 7) & 7)) & 112u)) ^ e0.b); return 39875u;
 case 1: if (g2 & 1) {
 e2 = p0;
-p0.a = (uint8_t)((uint8_t)(e2.a < e2.b ? ae[v0 & 1].b : (uint8_t)(v0 >> (p1.a & 7))) - (uint8_t)~(uint8_t)(2 - p1.b));
+p0.a = (uint8_t)((uint8_t)(e2.a < e2.b ? ae[v0 & 1].b : (uint8_t)((uint8_t)(v0 >> (p1.a & 7)) ^ (uint8_t)(uint8_t)(l0 >> 2 * (uint8_t)((p1.a & 7) & 7)))) - (uint8_t)~(uint8_t)(2 - p1.b));
 } break;
 case 2: { uint8_t t5 = p1.b; p1.b = e1.a; e1.a = t5; } break;
 case 3: e2 = p0; break;

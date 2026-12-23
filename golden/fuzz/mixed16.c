@@ -99,7 +99,7 @@ i4++;
 { uint8_t t5 = g0; g0 = a0[p0 & 15]; a0[p0 & 15] = t5; }
 w1 = f1((uint8_t)(p0 - 1), (B12)(p1 ^ (B12)1UL), p2);
 e0 = (struct P9){(uint8_t)as[p0 & 3].a, (uint32_t)(e0.l + v1), (int8_t)7, aw[v0 & 7], 3};
-out: return (uint16_t)(255u >> 1);
+out: return (uint16_t)((uint16_t)(255u >> 1) ^ (uint16_t)(((uint16_t)255u >> 8 * (uint8_t)((127 & 7) & 1)) & 504u));
 }
 
 static struct P6 f2(uint8_t p0, uint8_t p1, struct P9 * p2) {
@@ -151,7 +151,7 @@ dumpg();
 { uint8_t r3 = f0(); mix((uint8_t)r3); }
 dumpg();
 { uint16_t r4 = f1(3, (B12)((B12)((B12)305419896UL | (B12)3029UL) & (B12)4294967295UL), 3); mixw((uint16_t)r4); }
-{ struct P6 r5 = f2((uint8_t)(ae[1].b >> 1), e1.a, &ae[g2 & 1]); mixl((uint32_t)r5.l); mixw((uint16_t)r5.w); }
+{ struct P6 r5 = f2((uint8_t)((uint8_t)(ae[1].b >> 1) ^ (uint8_t)(uint8_t)((B40)ae[1].b >> 2 * (uint8_t)((a0[w0 & 15] & 7) & 7))), e1.a, &ae[g2 & 1]); mixl((uint32_t)r5.l); mixw((uint16_t)r5.w); }
 dumpg();
 return acc & 0x7FFF;
 }

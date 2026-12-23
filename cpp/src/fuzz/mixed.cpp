@@ -108,7 +108,7 @@ struct Arr {
 
 class Generator {
  public:
-  explicit Generator(asdl::Int seed) : r_(seed) {
+  explicit Generator(asdl::Int seed) : r_(seed), fields_(seed + 7919) {
     theme_ = pick({"mix", "byte", "byte", "word", "wide", "struct"});
   }
 
@@ -125,6 +125,7 @@ class Generator {
   Strings atoms(const std::string& t, bool write = false);
   std::string index(int n);
   std::string expr(const std::string& t, int d = 0);
+  std::string field(const std::string& t, const std::string& left, const std::string& masked);
   std::string condition(int d = 0);
   std::vector<Fn> callees() const { return nocall_ ? std::vector<Fn>{} : fns_; }
   std::string value(const std::string& t, int d = 1, bool returned = false);
@@ -139,6 +140,9 @@ class Generator {
   std::tuple<Fn, std::string> function(int i, const std::string& force = "");
 
   py_random::Random r_;
+  // The draws of `field`, apart from `r_`'s, so that the seeds from
+  // before it name the programs they named.
+  py_random::Random fields_;
   std::string theme_;
   int uid_ = 0;
   std::vector<Fn> fns_;
@@ -251,6 +255,43 @@ std::string Generator::index(int n) {
   return pick(bytes) + " & " + std::to_string(n - 1);
 }
 
+// Returns a few bits of a wider value at a variable shift, `(x >> k *
+// n) & M` or `(uint8_t)(x >> k * n)`, converted to `t`. The source is a
+// variable of the wider type or `left` converted to it, and `masked`, a
+// byte from 0 to 7, gives n, which is cut down so that the shift stays
+// inside the source. Some masks span two bytes of the source at some
+// shifts.
+std::string Generator::field(const std::string& t, const std::string& left,
+                             const std::string& masked) {
+  static const Strings kWide = {"uint16_t", "uint32_t", "uint64_t", "B24", "B40", "int32_t"};
+  const std::string& w = kWide[fields_.choice_index(kWide.size())];
+  const int bits = w == "int32_t" ? 32 : width(w);
+  Strings named;
+  for (const auto& v : vars_) {
+    if (v.type == w) {
+      named.push_back(v.name);
+    }
+  }
+  std::string src = "(" + w + ")" + left;
+  if (!named.empty() && fields_.random() < .6) {
+    src = named[fields_.choice_index(named.size())];
+  }
+  static const int kScales[] = {1, 2, 4, 8};
+  const int k = kScales[fields_.choice_index(std::size(kScales))];
+  int n = 7;
+  while (k * n >= bits) {
+    n >>= 1;
+  }
+  const std::string count =
+      std::to_string(k) + " * (uint8_t)(" + masked + " & " + std::to_string(n) + ")";
+  static const asdl::Int kMasks[] = {1, 3, 0x0F, 0x1F, 0x70, 0xFF, 0x1F8};
+  const asdl::Int m = kMasks[fields_.choice_index(std::size(kMasks))];
+  if (fields_.random() < .25) {
+    return "(" + t + ")(uint8_t)(" + src + " >> " + count + ")";
+  }
+  return "(" + t + ")((" + src + " >> " + count + ") & " + decimal(m) + "u)";
+}
+
 std::string Generator::expr(const std::string& t, int d) {
   const double x = r_.random();
   if (const std::optional<std::string> u = unsigned_of(t)) {
@@ -289,7 +330,11 @@ std::string Generator::expr(const std::string& t, int d) {
     const std::string fixed = decimal(r_.randrange(1, std::min(width(t), 9)));
     const std::string masked = "(" + expr("uint8_t", d + 2) + " & 7)";
     const std::string count = pick({fixed, masked});
-    return "(" + t + ")(" + left + " " + op + " " + count + ")";
+    const std::string shifted = "(" + t + ")(" + left + " " + op + " " + count + ")";
+    if (op == ">>" && fields_.random() < .4) {
+      return "(" + t + ")(" + shifted + " ^ " + field(t, left, masked) + ")";
+    }
+    return shifted;
   }
   if (x < .92) {
     const std::string m = t == "uint8_t" ? "uint16_t" : t;

@@ -10,16 +10,16 @@ e2	EQU	$2C
 f0:
    SUBROUTINE
 
-   ; prologue: 7 arg bytes, 169 local bytes
+   ; prologue: 7 arg bytes, 204 local bytes
    SEC
    LDA   SSP
-   SBC   #$AB
+   SBC   #$CE
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$AA
+   LDY   #$CD
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -611,20 +611,20 @@ f0:
    BNE   .lb_skip@1
    JMP   .loop@4_break
 .lb_skip@1:
-   LDY   #$B0
+   LDY   #$D3
    LDA   (FP),Y
    LDY   #$82
    STA   (FP),Y
-   LDY   #$B1
+   LDY   #$D4
    LDA   (FP),Y
    LDY   #$83
    STA   (FP),Y
-   LDY   #$B2
+   LDY   #$D5
    LDA   (FP),Y
    LDY   #$84
    STA   (FP),Y
    LDA   b0
-   LDY   #$B0
+   LDY   #$D3
    STA   (FP),Y
    LDA   b0+1
    INY
@@ -834,23 +834,160 @@ f0:
    LDA   #$00
    INY
    STA   (FP),Y
+   LDA   vg
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   AND   #$07
+   LDY   #$AC
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$AE
+   STA   (FP),Y
+   TAX
+   LDA   a1,X
+   INY
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDA   #<e1
+   INY
+   STA   (FP),Y
+   LDA   #>e1
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDA   e1
+   LDY   #$B4
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   AND   #$07
+   LDY   #$B7
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   AND   #$07
+   LDY   #$B9
+   STA   (FP),Y
+   LDY   #$BB
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   LDY   #$BA
+   STA   (FP),Y
+   LDY   #$BD
+   STA   (FP),Y
+   LDA   #$02
+   STA   HARGS
+   DEY
+   LDA   (FP),Y
+   JSR   umul8x8
+   LDY   #$BF
+   STA   (FP),Y
+   LDA   HARGS+1
+   DEY
+   STA   (FP),Y
+   LDY   #$B0
+   LDA   (FP),Y
+   LDY   #$C0
+   STA   (FP),Y
+   LDY   #$B1
+   LDA   (FP),Y
+   LDY   #$C1
+   STA   (FP),Y
+   LDY   #$BE
+   LDA   (FP),Y
+   TAX
+   BEQ   .shift_done@7
+.shift_loop@6:
+   LDY   #$C1
+   LDA   (FP),Y
+   LSR
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   ROR
+   STA   (FP),Y
+   DEX
+   BNE   .shift_loop@6
+.shift_done@7:
+   LDY   #$C0
+   LDA   (FP),Y
+   AND   #$F8
+   LDY   #$C2
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   AND   #$01
+   LDY   #$C3
+   STA   (FP),Y
+   DEY
+   LDA   (FP),Y
+   LDY   #$C4
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDA   #$00
+   INY
+   STA   (FP),Y
+   LDY   #$A7
+   LDA   (FP),Y
+   LDY   #$C5
+   EOR   (FP),Y
+   LDY   #$C7
+   STA   (FP),Y
+   LDY   #$C9
+   STA   (FP),Y
+   INY
+   STA   (FP),Y
+   LDY   #$A8
+   LDA   (FP),Y
+   LDY   #$C8
+   STA   (FP),Y
+   LDA   #$00
+   LDY   #$CB
+   STA   (FP),Y
    INY
    STA   (FP),Y
    STA   HARGS+9
    STA   HARGS+10
-   LDY   #$A7
+   LDY   #$CA
    LDA   (FP),Y
    STA   HARGS+8
 
    ; epilogue
    CLC
    LDA   FP
-   ADC   #$B2
+   ADC   #$D5
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$AA
+   LDY   #$CD
    LDA   (FP),Y
    TAX
    INY
@@ -1773,9 +1910,9 @@ dumpg:
    CMP   #$10
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@6
+   BVC   .cmp_novf@8
    EOR   #$80
-.cmp_novf@6:
+.cmp_novf@8:
    ASL
    LDA   #$00
    ROL
@@ -1840,9 +1977,9 @@ dumpg:
    CMP   #$08
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@7
+   BVC   .cmp_novf@9
    EOR   #$80
-.cmp_novf@7:
+.cmp_novf@9:
    ASL
    LDA   #$00
    ROL
@@ -1907,9 +2044,9 @@ dumpg:
    CMP   #$08
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@8
+   BVC   .cmp_novf@10
    EOR   #$80
-.cmp_novf@8:
+.cmp_novf@10:
    ASL
    LDA   #$00
    ROL
@@ -1989,9 +2126,9 @@ dumpg:
    CMP   #$04
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@9
+   BVC   .cmp_novf@11
    EOR   #$80
-.cmp_novf@9:
+.cmp_novf@11:
    ASL
    LDA   #$00
    ROL
@@ -2087,9 +2224,9 @@ dumpg:
    CMP   #$04
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@10
+   BVC   .cmp_novf@12
    EOR   #$80
-.cmp_novf@10:
+.cmp_novf@12:
    ASL
    LDA   #$00
    ROL
@@ -2270,9 +2407,9 @@ dumpg:
    CMP   #$02
    LDA   #$00
    SBC   #$00
-   BVC   .cmp_novf@11
+   BVC   .cmp_novf@13
    EOR   #$80
-.cmp_novf@11:
+.cmp_novf@13:
    ASL
    LDA   #$00
    ROL

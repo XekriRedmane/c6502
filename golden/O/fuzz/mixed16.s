@@ -89,7 +89,7 @@ __local_f0__4	EQU	$93
 ; item acc section=.data local=false zero=false
 ; item __zp_init section=.text local=false zero=false
 ; branches f0 count=10 weights=4:1,5:1,6:1,7:16,8:2,9:2
-; branches f1 count=13 weights=3:2,8:2,11:1,12:2
+; branches f1 count=14 weights=3:2,8:2,11:1,12:2,13:2
 ; branches f2 count=2 weights=1:2
 ; branches dumpg count=6 weights=0:2,1:2,2:2,3:2,4:2,5:2
 ; zp l0 size=4 at=auto def=true init=$4D,$00,$00,$00 local=true
@@ -98,9 +98,9 @@ __local_f0__4	EQU	$93
 ; zp g1 size=1 at=auto def=true init=$6D weight=11 local=true
 ; zp g2 size=1 at=auto def=true init=$51 weight=10
 ; zp s1 size=2 at=auto def=true init=$67,$00 weight=18
-; zp w0 size=2 at=auto def=true init=$25,$00 weight=12 local=true
+; zp w0 size=2 at=auto def=true init=$25,$00 weight=13 local=true
 ; zp g0 size=1 at=auto def=true init=$39 weight=5
-; runtime hargs_size=32 hargs_need=0
+; runtime hargs_size=32 hargs_need=10
 ; soft_stack
 ; @zp-link-meta-end
 
@@ -527,8 +527,14 @@ f1:
    STA   e0+7
    LDA   #$03
    STA   e0+8
-   LDX   #$00
-   LDA   #$7F
+   LDA   #$FF
+   LDX   #$08
+.shift_loop@6:
+   LSR
+   DEX
+   BNE   .shift_loop@6
+   AND   #$F8
+   EOR   #$7F
 
    ; epilogue
    PHA
@@ -865,16 +871,16 @@ mix:
 main:
    SUBROUTINE
 
-   ; prologue: 0 arg bytes, 12 local bytes
+   ; prologue: 0 arg bytes, 13 local bytes, 1 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$0E
+   SBC   #$0F
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$0D
+   LDY   #$0E
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -883,6 +889,9 @@ main:
    STA   FP
    LDA   SSP+1
    STA   FP+1
+   LDA   $C0
+   LDY   #$01
+   STA   (FP),Y
 
    JSR   f0
    STA   $84
@@ -933,7 +942,7 @@ main:
    STA   __zpabi_f2__p1
    CLC
    LDA   FP
-   ADC   #$01
+   ADC   #$02
    STA   $84
    LDA   FP+1
    ADC   #$00
@@ -945,7 +954,7 @@ main:
    LDA   $84
    LDX   $85
    JSR   f2
-   LDY   #$01
+   LDY   #$02
    LDA   (FP),Y
    STA   $87
    INY
@@ -966,7 +975,7 @@ main:
    LDA   $84
    STA   __zpabi_mixl__v_3
    JSR   mixl
-   LDY   #$05
+   LDY   #$06
    LDA   (FP),Y
    STA   $85
    INY
@@ -1002,7 +1011,31 @@ main:
    STA   $84
    JSR   mixw
    LDA   ae+17
+   STA   $85
    LSR
+   STA   $C0
+   LDA   w0
+   AND   #$0F
+   TAX
+   LDA   a0,X
+   AND   #$07
+   AND   #$07
+   STA   $84
+   ASL
+   STA   HARGS+8
+   LDA   $85
+   STA   HARGS
+   LDA   #$00
+   STA   HARGS+1
+   STA   HARGS+2
+   STA   HARGS+3
+   STA   HARGS+4
+   STA   HARGS+5
+   STA   HARGS+6
+   STA   HARGS+7
+   JSR   lsr64
+   LDA   $C0
+   EOR   HARGS+9
    TAY
    LDA   e1
    STA   $86
@@ -1020,7 +1053,7 @@ main:
    STA   __zpabi_f2__p2_1
    CLC
    LDA   FP
-   ADC   #$07
+   ADC   #$08
    STA   $84
    LDA   FP+1
    ADC   #$00
@@ -1030,7 +1063,7 @@ main:
    LDA   $84
    LDX   $85
    JSR   f2
-   LDY   #$07
+   LDY   #$08
    LDA   (FP),Y
    STA   $87
    INY
@@ -1051,7 +1084,7 @@ main:
    LDA   $84
    STA   __zpabi_mixl__v_3
    JSR   mixl
-   LDY   #$0B
+   LDY   #$0C
    LDA   (FP),Y
    STA   $85
    INY
@@ -1072,14 +1105,17 @@ main:
    PHA
    TXA
    PHA
+   LDY   #$01
+   LDA   (FP),Y
+   STA   $C0
    CLC
    LDA   FP
-   ADC   #$0E
+   ADC   #$0F
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$0D
+   LDY   #$0E
    LDA   (FP),Y
    TAX
    INY

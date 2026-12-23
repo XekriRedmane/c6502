@@ -11,7 +11,8 @@ q0	EQU	$2F
 g0	EQU	$37
 w0	EQU	$38
 l0	EQU	$3A
-s0	EQU	$3E
+b0	EQU	$3E
+s0	EQU	$41
 __zpabi_f1__p2_0	EQU	$80
 __zpabi_mixl__v_0	EQU	$80
 __zpabi_f1__p2_1	EQU	$81
@@ -64,7 +65,6 @@ __local_mix__v	EQU	$92
 ; item mix section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item main@run1 section=.text local=true zero=false
-; item b0 section=.data local=false zero=false
 ; item s1 section=.data local=true zero=false
 ; item e0 section=.data local=true zero=false
 ; item a0 section=.bss local=false zero=true
@@ -87,6 +87,7 @@ __local_mix__v	EQU	$92
 ; zp g0 size=1 at=auto def=true init=$53 weight=5
 ; zp w0 size=2 at=auto def=true init=$09,$00 weight=9
 ; zp l0 size=4 at=auto def=true init=$10,$00,$00,$00 weight=17
+; zp b0 size=3 at=auto def=true init=$6A,$00,$00 weight=9
 ; zp s0 size=1 at=auto def=true init=$6F weight=3 local=true
 ; runtime hargs_size=32 hargs_need=0
 ; @zp-link-meta-end
@@ -546,10 +547,6 @@ main@run1:
    STA   __zpabi_f1__p2_1
    RTS
 
-b0:
-   DC.B  $6A
-   DS.B  2
-
 s1:
    DC.W  $005F
 
@@ -590,6 +587,8 @@ __zp_init:
    STA   l0+1
    STA   l0+2
    STA   l0+3
+   STA   b0+1
+   STA   b0+2
    STA   e1+2
    STA   q0+1
    STA   q0+2
@@ -610,6 +609,8 @@ __zp_init:
    STA   w1
    LDA   #$10
    STA   l0
+   LDA   #$6A
+   STA   b0
    LDA   #$6F
    STA   s0
    LDA   #$2E

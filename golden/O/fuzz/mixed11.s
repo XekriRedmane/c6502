@@ -8,8 +8,8 @@ b0	EQU	$2B
 s0	EQU	$2E
 e1	EQU	$2F
 e2	EQU	$32
-s1	EQU	$34
-w0	EQU	$36
+w0	EQU	$34
+s1	EQU	$36
 g1	EQU	$38
 g0	EQU	$39
 w1	EQU	$3A
@@ -42,15 +42,15 @@ __local_f6__1	EQU	$85
 __zpabi_f4__p1_1	EQU	$85
 __local_dumpg__1	EQU	$86
 __local_f2__1	EQU	$86
-__local_f4__0	EQU	$86
 __local_f2__2	EQU	$87
 __local_f3__i6	EQU	$87
-__local_f4__1	EQU	$87
 __local_dumpg__3	EQU	$88
 __local_f4__2	EQU	$88
 __local_dumpg__4	EQU	$89
 __local_f4__3	EQU	$89
+__local_f4__4	EQU	$8A
 __local_mixw__v_1	EQU	$8A
+__local_f4__5	EQU	$8B
 __local_mix__1	EQU	$8D
 __local_mix__2	EQU	$8E
 __local_mix__3	EQU	$8F
@@ -62,7 +62,7 @@ __local_mix__v	EQU	$90
 ; def f1 params= locals=__local_f1__t4_1,__local_f1__t4_0,__local_f1__0,__local_f1__i3 indirect=false in_cycle=false
 ; def f2 params= locals=__local_f2__compound_literal_2,__local_f2__compound_literal_1,__local_f2__compound_literal_0,__local_f2__0,__local_f2__i5_1,__local_f2__i5_0,__local_f2__1,__local_f2__2 indirect=false in_cycle=false
 ; def f3 params= locals=__local_f3__compound_literal_7,__local_f3__compound_literal_6,__local_f3__v1_1,__local_f3__compound_literal_4,__local_f3__compound_literal_3,__local_f3__compound_literal_2,__local_f3__compound_literal_1,__local_f3__i6,__local_f3__v1_0 indirect=false in_cycle=false
-; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p0_2,__zpabi_f4__p0_3,__zpabi_f4__p1_0,__zpabi_f4__p1_1 locals=__local_f4__0,__local_f4__1,__local_f4__2,__local_f4__3 indirect=false in_cycle=false nz=true
+; def f4 params=__zpabi_f4__p0_0,__zpabi_f4__p0_1,__zpabi_f4__p0_2,__zpabi_f4__p0_3,__zpabi_f4__p1_0,__zpabi_f4__p1_1 locals=__local_f4__0,__local_f4__1,__local_f4__2,__local_f4__3,__local_f4__4,__local_f4__5 indirect=false in_cycle=false nz=true
 ; def f5 params= locals= indirect=true in_cycle=false
 ; def f6 params=__zpabi_f6__p0_0,__zpabi_f6__p0_1,__zpabi_f6__p1_0,__zpabi_f6__p1_1 locals=__local_f6__p0_1,__local_f6__p0_0,__local_f6__0,__local_f6__1,__local_f6__2,__local_f6__3,__local_f6__addr_@33.v1,__local_f6__5 indirect=false in_cycle=false param_regs=A,X,, carry=true
 ; def main params= locals= indirect=false in_cycle=false
@@ -125,8 +125,8 @@ __local_mix__v	EQU	$90
 ; zp s0 size=1 at=auto def=true init=$01
 ; zp e1 size=3 at=auto def=true init=$19,$42,$00
 ; zp e2 size=2 at=auto def=true init=$25,$3F
+; zp w0 size=2 at=auto def=true init=$39,$00 weight=147 local=true
 ; zp s1 size=2 at=auto def=true init=$04,$00 weight=83
-; zp w0 size=2 at=auto def=true init=$39,$00 weight=82 local=true
 ; zp g1 size=1 at=auto def=true init=$66 weight=25 local=true
 ; zp g0 size=1 at=auto def=true init=$39 weight=18
 ; zp w1 size=2 at=auto def=true init=$0B,$00 weight=30
@@ -628,33 +628,34 @@ f4:
    STA   e1+2
 .if_end@6:
    LDA   e1+1
-   STA   __local_f4__3
+   STA   __local_f4__5
    LDA   e1+2
-   STA   __local_f4__2
+   STA   __local_f4__4
    LDA   w0
-   STA   __local_f4__0
+   STA   __local_f4__2
    LDA   w0+1
-   STA   __local_f4__1
+   STA   __local_f4__3
    LDX   #$05
 .shift_loop@4:
-   LSR   __local_f4__1
-   ROR   __local_f4__0
+   LSR   __local_f4__3
+   ROR   __local_f4__2
    DEX
    BNE   .shift_loop@4
-   LDA   __local_f4__3
-   STA   HARGS
-   LDA   __local_f4__2
-   STA   HARGS+1
-   LDA   __local_f4__0
+   AND   #$F8
+   EOR   __local_f4__2
    STA   HARGS+2
-   LDA   __local_f4__1
-   STA   HARGS+3
-   JSR   mul16
    LDA   __local_f4__3
+   STA   HARGS+3
+   LDA   __local_f4__5
+   STA   HARGS
+   LDA   __local_f4__4
+   STA   HARGS+1
+   JSR   mul16
+   LDA   __local_f4__5
    CLC
    ADC   HARGS+4
    STA   e1+1
-   LDA   __local_f4__2
+   LDA   __local_f4__4
    ADC   HARGS+5
    STA   e1+2
    LDA   #$10
@@ -754,53 +755,59 @@ f5:
 .if_end@9:
 .if_end@8:
    LDA   #$06
-   STA   $85
+   STA   $87
    LDY   #$01
    LDA   #$00
-   STA   $84
+   STA   $86
 .f5@rot@4:
    LDA   s1
    ORA   s1+1
    BNE   .loop@13_break
    LDA   #$05
-   STA   $84
+   STA   $86
    LDA   #$00
-   STA   $83
+   STA   $85
 .f5@rot@3:
    LDA   w0
    CLC
    ADC   #$E7
-   STA   $81
+   STA   $83
    LDA   w0+1
    ADC   #$8A
    LSR
-   ROR   $81
+   ROR   $83
    LSR
-   ROR   $81
+   ROR   $83
    LSR
+   STA   $84
+   ROR   $83
+   LDA   w0
+   AND   #$1F
+   EOR   $83
    STA   $82
-   ROR   $81
+   LDA   $84
+   STA   $81
    LDA   g2
    AND   #$07
    ASL
    TAX
-   LDA   $81
-   STA   aw,X
    LDA   $82
+   STA   aw,X
+   LDA   $81
    STA   aw+1,X
-   LDA   $84
+   LDA   $86
    SEC
    SBC   #$01
-   STA   $84
+   STA   $86
    BCS   .loop@14_start
-   DEC   $83
+   DEC   $85
 .loop@14_start:
-   ORA   $83
+   ORA   $85
    BNE   .f5@rot@3
-   LDA   $85
+   LDA   $87
    SEC
    SBC   #$01
-   STA   $85
+   STA   $87
    BCS   .loop@13_start
    DEY
 .loop@13_start:
@@ -822,7 +829,7 @@ f5:
    BCS   .carry_inc@6
    DEC   e0+4
 .carry_inc@6:
-   LDA   $84
+   LDA   $86
 
    ; epilogue
    PHA

@@ -20,7 +20,10 @@
 // first parameter, may take a parameter's or a local's address into a
 // pointer `q` that reads and writes it in pieces, may have a volatile
 // local, may leave a loop by `goto`, and may be
-// `[[c6502::preserves_x]]`, `preserves_y`, or both. Each global that
+// `[[c6502::preserves_x]]`, `preserves_y`, or both. A right shift may
+// have a few bits of a wider value XORed into it, taken at a shift by a
+// variable multiple of 1, 2, 4, or 8 under a mask or a byte truncate,
+// with draws from a stream of their own. Each global that
 // isn't an array is in zero page with a chance of one in three, and a
 // volatile global is added in half of the seeds. `main` calls each
 // function twice and folds each result and every global into a checksum

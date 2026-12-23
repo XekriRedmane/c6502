@@ -57,6 +57,14 @@
 
 namespace c6502::fuzz::loops {
 
+// The first seed whose programs of loops over bytes may count down
+// through 0, with `while (i--)`, `for (i = n - 1; i != 0xFF; i--)`,
+// `for (i = n; i-- > 0;)`, `do ... while (i-- != 0)`, and, over an
+// `int8_t`, `do ... while (--i >= 0)` and `for (i = n - 1; i >= 0;
+// i--)`. A function's outermost such loop may start from any byte.
+// `c6502cpp fuzz loops --start 1000000000` reaches them.
+constexpr asdl::Int kCountdownSeeds = 1'000'000'000;
+
 // Returns the program for `seed`, with no expected return.
 GeneratedProgram make_program(asdl::Int seed);
 

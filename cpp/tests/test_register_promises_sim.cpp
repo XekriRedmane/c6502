@@ -227,6 +227,27 @@ int main(void) { probe(); return t[3] + t[1]; }
   }
 }
 
+TEST_CASE("register_promises: a save that parks nothing in the other register") {
+  // `ky` has nothing in A at its save, so it saves Y by `TYA; PHA` and
+  // writes X nowhere. `kx` calls it and promises X, and used to save X
+  // around the call because `ky` counted as writing X.
+  const std::string src = R"c(unsigned char t[16], n;
+unsigned char *p = t;
+[[c6502::preserves_y]] void ky(void) { p[3] += 5; }
+[[c6502::preserves_x]] void kx(void) { ky(); n++; }
+int main(void) { probe(); probe(); return t[3] + n; }
+)c";
+  CHECK_FALSE(has(body(src, true, "ky"), "TAX"));
+  CHECK_FALSE(has(body(src, true, "kx"), "TXA"));
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    const auto r = run_probe(src, optimize, {"ky", "kx"});
+    CHECK(r.memory[kOut + 1] == kY);
+    CHECK(r.memory[kOut + 2] == kX);
+    CHECK(r.return_int() == 22);
+  }
+}
+
 TEST_CASE("register_promises: a select of constants after the save keeps out of X") {
   // Under -O, late_select_constant runs after the save code is placed.
   // It used to build `g2 != p3` as `LDX #0` ... `LDX #1`, and `main`'s

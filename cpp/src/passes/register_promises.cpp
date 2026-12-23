@@ -58,6 +58,65 @@ bool has_frame(const ir::Ret& r) { return r.arg_bytes + r.local_bytes != 0; }
 // it returns, once every function keeps its promise.
 using Summaries = std::map<std::string, std::array<bool, 2>, std::less<>>;
 
+// The registers whose values have to survive a save or a restore.
+struct Live {
+  bool a = false;
+  bool x = false;
+  bool y = false;
+};
+
+// Returns what has to survive the restore that `keep_promise` puts
+// before `ins`, or none when `ins` doesn't leave the function. A way out
+// is a return, or a jump to a function that comes back.
+std::optional<Live> exit_live(const ir::Type_instruction& ins, const LabelMap& labels,
+                              const NameSet& noreturn) {
+  if (const auto* ret = as<ir::Ret>(ins)) {
+    return Live{.a = ret->save_a, .x = ret->save_x, .y = ret->save_y};
+  }
+  if (const auto* r = as<ir::Return>(ins)) {
+    return Live{.a = r->save_a, .x = r->save_x, .y = r->save_y};
+  }
+  if (const auto* jump = as<ir::Jump>(ins);
+      jump != nullptr && !labels.contains(jump->target) && !noreturn.contains(jump->target)) {
+    return Live{.a = contains(jump->reg_args, "A"),
+                .x = contains(jump->reg_args, "X"),
+                .y = contains(jump->reg_args, "Y")};
+  }
+  return std::nullopt;
+}
+
+// Returns what has to survive the save at the start of `instrs`.
+Live entry_live(Instrs instrs, const LabelMap& labels) {
+  return Live{.a = !a_dead_at(instrs, labels, 0),
+              .x = !x_dead_at(instrs, labels, 0),
+              .y = !y_dead_at(instrs, labels, 0)};
+}
+
+// Returns whether a save or a restore of one register, with `live`
+// across it, parks A in the other register `t`, which then has to be
+// free: nothing reads it, and the function doesn't promise it, since a
+// promised register that the function never writes holds the caller's
+// value all along.
+bool parks_a_in(std::string_view t, const Live& live, const NameSet& promised) {
+  return live.a && !(t == "X" ? live.x : live.y) && !promised.contains(t);
+}
+
+// Returns whether `keep_promise`, saving the one register that `fn`
+// promises, parks A in the other register `t` at the save or at one of
+// the restores.
+bool save_parks_a_in(const ir::Function& fn, std::string_view t, const NameSet& noreturn) {
+  const LabelMap labels(fn.instructions);
+  bool any_exit = false;
+  bool parks = false;
+  for (const auto& ins : fn.instructions) {
+    if (const auto live = exit_live(ins, labels, noreturn)) {
+      any_exit = true;
+      parks = parks || parks_a_in(t, *live, {});
+    }
+  }
+  return any_exit && (parks || parks_a_in(t, entry_live(fn.instructions, labels), {}));
+}
+
 class Analysis {
  public:
   Analysis(const ir::Program& prog, const AsmContext& ctx, bool optimized,
@@ -72,9 +131,9 @@ class Analysis {
     }
     // The summaries only grow, from all false, so a cycle of calls that
     // writes a register nowhere is found to keep it. A function that
-    // keeps one index register by saving it may hold A in the other one
-    // across the save and the restore (`save`), so it counts as writing
-    // the other one unless it promises that one too.
+    // keeps one index register by saving it holds A in the other one
+    // across the save or a restore where A is live and the other one
+    // isn't (`save`), so there it counts as writing the other one.
     for (bool changed = true; changed;) {
       changed = false;
       for (const ir::Function* fn : fns) {
@@ -83,7 +142,8 @@ class Analysis {
           const std::string_view other = kRegs[1 - k];
           if (!w && !ctx_.keeps_register(fn->name, kRegs[k]) &&
               (writes(*fn, kRegs[k]) ||
-               (ctx_.keeps_register(fn->name, other) && writes(*fn, other)))) {
+               (ctx_.keeps_register(fn->name, other) && writes(*fn, other) &&
+                save_parks_a_in(*fn, kRegs[k], noreturn_)))) {
             w = true;
             changed = true;
           }
@@ -140,7 +200,7 @@ class Analysis {
     return false;
   }
 
-  bool is_noreturn(const std::string& name) const { return noreturn_.contains(name); }
+  const NameSet& noreturn() const { return noreturn_; }
 
  private:
   const AsmContext& ctx_;
@@ -148,21 +208,6 @@ class Analysis {
   const NameSet& noreturn_;
   Summaries summaries_;
 };
-
-// The registers whose values have to survive a save or a restore.
-struct Live {
-  bool a = false;
-  bool x = false;
-  bool y = false;
-};
-
-// Returns whether `t` can hold A while the other index register goes to
-// or comes from the stack: nothing reads it, and the function doesn't
-// promise it, since a promised register that the function never writes
-// holds the caller's value all along.
-bool free_temp(std::string_view t, const Live& live, const NameSet& promised) {
-  return !(t == "X" ? live.x : live.y) && !promised.contains(t);
-}
 
 Instructions save(const std::vector<std::string_view>& rs, const Live& live,
                   const NameSet& promised) {
@@ -179,7 +224,7 @@ Instructions save(const std::vector<std::string_view>& rs, const Live& live,
   }
   if (rs.size() == 1) {
     const std::string_view t = rs[0] == "X" ? "Y" : "X";
-    if (free_temp(t, live, promised)) {
+    if (parks_a_in(t, live, promised)) {
       out.push_back(ir::Mov{.src = reg("A"), .dst = reg(t)});
       push(rs[0]);
       out.push_back(ir::Mov{.src = reg(t), .dst = reg("A")});
@@ -209,7 +254,7 @@ Instructions restore(const std::vector<std::string_view>& rs, const Live& live,
   }
   if (rs.size() == 1) {
     const std::string_view t = rs[0] == "X" ? "Y" : "X";
-    if (free_temp(t, live, promised)) {
+    if (parks_a_in(t, live, promised)) {
       out.push_back(ir::Mov{.src = reg("A"), .dst = reg(t)});
       pull(rs[0]);
       out.push_back(ir::Mov{.src = reg(t), .dst = reg("A")});
@@ -345,17 +390,12 @@ void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& ana
   }
   const Instructions& instrs = fn.instructions;
   const LabelMap labels(instrs);
-  const auto is_exit = [&](const ir::Type_instruction& ins) {
-    if (isa<ir::Return, ir::Ret>(ins)) {
-      return true;
-    }
-    const auto* jump = as<ir::Jump>(ins);
-    return jump != nullptr && !labels.contains(jump->target) &&
-           !analysis.is_noreturn(jump->target);
+  const auto exit = [&](const ir::Type_instruction& ins) {
+    return exit_live(ins, labels, analysis.noreturn());
   };
   bool any_exit = false;
   for (const auto& ins : instrs) {
-    any_exit = any_exit || is_exit(ins);
+    any_exit = any_exit || exit(ins).has_value();
     if (const auto* t = as<ir::JumpTable>(ins); t != nullptr && !t->return_to) {
       for (const auto& target : t->targets) {
         if (!labels.contains(target)) {
@@ -368,12 +408,10 @@ void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& ana
   if (!any_exit) {
     return;
   }
-  const Live at_entry{.a = !a_dead_at(instrs, labels, 0),
-                      .x = !x_dead_at(instrs, labels, 0),
-                      .y = !y_dead_at(instrs, labels, 0)};
-  Instructions out = save(rs, at_entry, promised);
+  Instructions out = save(rs, entry_live(instrs, labels), promised);
   for (const auto& ins : instrs) {
-    if (!is_exit(ins)) {
+    const std::optional<Live> live = exit(ins);
+    if (!live) {
       out.push_back(ins);
       continue;
     }
@@ -385,39 +423,26 @@ void keep_promise(ir::Function& fn, const NameSet& promised, const Analysis& ana
                               "', which doesn't give it back");
         }
       }
-      const Live live{.a = contains(jump->reg_args, "A"),
-                      .x = contains(jump->reg_args, "X"),
-                      .y = contains(jump->reg_args, "Y")};
-      for (auto& i : restore(rs, live, promised)) {
+      for (auto& i : restore(rs, *live, promised)) {
         out.push_back(std::move(i));
       }
       out.push_back(ins);
       continue;
     }
-    bool save_a = false;
-    bool save_x = false;
     bool save_c = false;
-    bool save_y = false;
     if (const auto* ret = as<ir::Ret>(ins)) {
-      save_a = ret->save_a;
-      save_x = ret->save_x;
       save_c = ret->save_c;
-      save_y = ret->save_y;
       if (has_frame(*ret)) {
         spell_out_ret(*ret, out);
       }
     } else {
-      const auto& r = std::get<ir::Return>(ins);
-      save_a = r.save_a;
-      save_x = r.save_x;
-      save_c = r.save_c;
-      save_y = r.save_y;
+      save_c = std::get<ir::Return>(ins).save_c;
     }
-    for (auto& i : restore(rs, Live{.a = save_a, .x = save_x, .y = save_y}, promised)) {
+    for (auto& i : restore(rs, *live, promised)) {
       out.push_back(std::move(i));
     }
     out.push_back(
-        ir::Return{.save_a = save_a, .save_x = save_x, .save_c = save_c, .save_y = save_y});
+        ir::Return{.save_a = live->a, .save_x = live->x, .save_c = save_c, .save_y = live->y});
   }
   fn.instructions = std::move(out);
 }

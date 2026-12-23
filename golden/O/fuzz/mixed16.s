@@ -575,7 +575,6 @@ f2:
    LDA   #$04
    STA   __local_f2__i6
 .f2@rot@0:
-   DEC   __local_f2__i6
    LDA   s0
    STA   __local_f2__v0
    STY   s0
@@ -583,11 +582,11 @@ f2:
    LDY   #$00
    STA   (__zpabi_f2__p2_0),Y
    LDY   __local_f2__v0
-   LDA   __local_f2__i6
-   CMP   #$FF
-   BNE   .f2@rot@0
+   DEC   __local_f2__i6
+   BPL   .f2@rot@0
    JSR   f0
-   LDA   #$03
+   LDA   __local_f2__i6
+   AND   #$03
    ASL
    ASL
    TAX

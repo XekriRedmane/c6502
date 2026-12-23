@@ -330,9 +330,7 @@ f0:
    STA   __local_f0__i7
 .loop@2_start:
    DEC   __local_f0__i7
-   LDA   __local_f0__i7
-   CMP   #$FF
-   BNE   .f0@reach@0
+   BPL   .f0@reach@0
 .loop@2_break:
    LDY   __local_f0__6
    LDA   (__local_f0__2),Y

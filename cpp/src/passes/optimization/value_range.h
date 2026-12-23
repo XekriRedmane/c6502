@@ -54,6 +54,14 @@ class Guards {
   int block_at(std::size_t index) const;
   // Returns the range the jumps prove for `name` in `block`, or none.
   std::optional<Interval> fact(std::string_view name, int block) const;
+  // Returns the block whose instructions define `name`, or -1.
+  int def_block(std::string_view name) const;
+  // Returns the range the jumps prove for `name` on the edge from the
+  // block that starts with the label `pred` into `block`, which is what
+  // they prove in `pred` together with what the jump that ends `pred`
+  // proves on the edge.
+  // Returns none when they prove nothing, and when no such edge exists.
+  std::optional<Interval> edge_fact(std::string_view name, std::string_view pred, int block) const;
 
  private:
   struct Fact {
@@ -61,11 +69,21 @@ class Guards {
     Interval range;
     int next = -1;
   };
+  std::optional<Interval> facts_from(std::string_view name, int head) const;
+
   std::vector<int> block_of_;
   // The head of each block's list in `facts_`, which goes on into the
   // lists of the blocks that dominate it.
   std::vector<int> head_;
   std::vector<Fact> facts_;
+  // The blocks that each block jumps to and falls into, or -1, and the
+  // heads of the lists that hold on those two edges.
+  std::vector<int> taken_;
+  std::vector<int> fall_;
+  std::vector<int> taken_head_;
+  std::vector<int> fall_head_;
+  std::map<std::string, int, std::less<>> label_block_;
+  std::map<std::string, std::size_t, std::less<>> def_idx_;
 };
 
 // Where a query is asked: the guards of the function and the index of
@@ -107,6 +125,16 @@ std::optional<Interval> def_range(const tac_ast::Type_instruction& ins,
                                   const c99_ast::Type_data_type& t, const DefOf& def_of,
                                   const SymbolTable* symbols, const NameSet* ssa_dsts,
                                   const Site* site = nullptr);
+
+// Returns the values that the byte operand `val` holds in its countdown
+// reading, or none. That reading is the signed one for a signed byte,
+// and for an unsigned byte the unsigned one with 255 read as -1. A loop
+// counter that steps down past 0 to 255, and is tested against 255, has
+// no interval as its own range, and one from -1 up in this reading. The
+// arguments are those of `range`.
+std::optional<Interval> countdown_range(const tac_ast::Type_val& val, const DefOf& def_of,
+                                        const SymbolTable* symbols, const NameSet* ssa_dsts,
+                                        const Site* site = nullptr);
 
 // Returns the largest value `val` can hold when `range` proves it is
 // never negative, or none.

@@ -15,6 +15,7 @@ enum class JumpFoldRule {
   kLnot,
   kLnotOfZeroOrOne,
   kNonnegativeCompare,
+  kCountdownTest,
 };
 
 // Returns `fn` with the rules `rules` applied in one sweep of a
@@ -24,7 +25,7 @@ enum class JumpFoldRule {
 tac_ast::Function run_jump_fold_rules(tac_ast::Function fn, const framework::PassContext& ctx,
                                       std::span<const JumpFoldRule> rules);
 
-// Returns `fn` with all seven rules applied in the order of the driver's
+// Returns `fn` with all eight rules applied in the order of the driver's
 // rule set. A comparison and the jump on it, a `&` and the jump on it,
 // and a `!` and the jump on it each fold into one jump in the same sweep,
 // since the three rules match different producers.

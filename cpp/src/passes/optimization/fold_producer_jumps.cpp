@@ -7,6 +7,7 @@
 
 #include "passes/optimization/and_zero_jump_fold.h"
 #include "passes/optimization/cmp_zero_jump_fold.h"
+#include "passes/optimization/countdown_test.h"
 #include "passes/optimization/lnot_jump_fold.h"
 #include "passes/optimization/nonnegative_compare.h"
 
@@ -42,14 +43,16 @@ RuleEntry entry_of(JumpFoldRule rule) {
       return {&lnot_jump_fold::lnot_of_zero_or_one_at, 1};
     case JumpFoldRule::kNonnegativeCompare:
       return {&nonnegative_compare::nonnegative_compare_at, 1};
+    case JumpFoldRule::kCountdownTest:
+      return {&countdown_test::countdown_test_at, 1};
   }
   return {nullptr, 0};
 }
 
-constexpr std::array<JumpFoldRule, 7> kAllRules = {
+constexpr std::array<JumpFoldRule, 8> kAllRules = {
     JumpFoldRule::kCmpZero,  JumpFoldRule::kNarrowValueCompare, JumpFoldRule::kNarrowJumpCompare,
     JumpFoldRule::kAndZero,  JumpFoldRule::kLnot,               JumpFoldRule::kLnotOfZeroOrOne,
-    JumpFoldRule::kNonnegativeCompare,
+    JumpFoldRule::kNonnegativeCompare, JumpFoldRule::kCountdownTest,
 };
 
 }  // namespace

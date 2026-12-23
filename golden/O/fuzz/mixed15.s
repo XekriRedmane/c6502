@@ -753,8 +753,7 @@ f3:
    STA   __local_f3__i7
 .loop@15_continue:
    LDA   __local_f3__i7
-   CMP   #$FF
-   BEQ   .f3@asm_ssa_split@2
+   BMI   .f3@asm_ssa_split@2
    DEC   __local_f3__i7
    LDA   g1
    BEQ   .loop@15_continue

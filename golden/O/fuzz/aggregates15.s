@@ -382,6 +382,7 @@ f2:
    STA   __local_f2__i16
    BNE   .loop@11_start
 .f2@rot@1:
+   LDA   __local_f2__i16
    AND   #$03
    ASL
    ASL
@@ -397,9 +398,7 @@ f2:
    STA   tt+1,X
 .loop@11_start:
    DEC   __local_f2__i16
-   LDA   __local_f2__i16
-   CMP   #$FF
-   BNE   .f2@rot@1
+   BPL   .f2@rot@1
 .default@12:
 .switch@0_break:
    LDA   #<ps
@@ -465,9 +464,7 @@ f2:
    STA   __local_f2__i19
 .loop@14_start:
    DEC   __local_f2__i19
-   LDA   __local_f2__i19
-   CMP   #$FF
-   BNE   .f2@reach@0
+   BPL   .f2@reach@0
 .loop@14_break:
    LDA   #<(nod+32)
    LDX   #>(nod+32)

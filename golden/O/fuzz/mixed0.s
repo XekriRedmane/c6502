@@ -456,9 +456,7 @@ f2:
    LDA   #$06
    STA   __local_f2__i6
 .loop@4_start:
-   LDA   __local_f2__i6
-   CMP   #$FF
-   BEQ   .loop@4_break
+   BMI   .loop@4_break
    LDA   __local_f2__v0_0
    BEQ   .case@6
    CMP   #$01

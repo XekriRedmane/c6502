@@ -98,7 +98,7 @@ end
 job examples/ali_baba/ai.c
 run ["c6502", "examples/ali_baba/ai.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 905a28dd131005111a458b282e0168df96df33fe4557eb6588e0517e619debb7 89504
+file out.txt sha256 06234804fb85bdf6ed0d366e432dd9622e5c279824f766d7ca5dd9c053ddb129 89356
 end
 job examples/ali_baba/combat.c
 run ["c6502", "examples/ali_baba/combat.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -153,7 +153,7 @@ end
 job examples/ali_baba/text.c
 run ["c6502", "examples/ali_baba/text.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 cfd2f20bea6181c0b57f4fa961ea43b5d0469c567be5776102cf6b7f27ac743f 43671
+file out.txt sha256 75a68a74edd7493a1787b8adf31c5feb272e7ed3e7831ca8646730d555d588a5 43597
 end
 job examples/ali_baba/turn.c
 run ["c6502", "examples/ali_baba/turn.c", "-I", "examples/ali_baba", "--tac", "-O", "-o", "out.txt"]
@@ -238,7 +238,7 @@ end
 job examples/zork/input.c
 run ["c6502", "examples/zork/input.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 d395d6c3a0d94e8384e7341e9a8d2d848817be5368326323ea0d0c4adbdf4865 90142
+file out.txt sha256 4073177023121dec4e2658ab859820534cbc8d4b063612b94b25d386866cdfd6 90066
 end
 job examples/zork/main.c
 run ["c6502", "examples/zork/main.c", "-I", "examples/zork", "--tac", "-O", "-o", "out.txt"]
@@ -9043,7 +9043,7 @@ end
 job golden/fuzz/mixed0.c
 run ["c6502", "golden/fuzz/mixed0.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 0645f78a81a62e68b75a437339363eaa0f4a6d8f01f9c1bd6ecd5e64092fb2ee 82746
+file out.txt sha256 175c2a475f0207befac829e26838adfe948f15b16342e605ea184aa42ed21a18 82672
 end
 job golden/fuzz/mixed1.c
 run ["c6502", "golden/fuzz/mixed1.c", "--tac", "-O", "-o", "out.txt"]
@@ -9118,12 +9118,12 @@ end
 job golden/fuzz/mixed15.c
 run ["c6502", "golden/fuzz/mixed15.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 18b2ee95ce80fe2c4d1648625b89ca30caedddad9957347ea9a9e5030ff2d4d4 106715
+file out.txt sha256 9d4feb798dd376793a9f0381411ab3fe67805660209043974876e85d463b07d5 106641
 end
 job golden/fuzz/mixed16.c
 run ["c6502", "golden/fuzz/mixed16.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 9a2a05c547c0a97e761cffb70a09d19628cb72e2f782001987012d51fb38e13f 81805
+file out.txt sha256 68374c43fc51395b99b4138d84d57017b379dd2c1e475a2957a563e079564115 81731
 end
 job golden/fuzz/mixed17.c
 run ["c6502", "golden/fuzz/mixed17.c", "--tac", "-O", "-o", "out.txt"]
@@ -9208,7 +9208,7 @@ end
 job golden/fuzz/aggregates13.c
 run ["c6502", "golden/fuzz/aggregates13.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 7245ae0b6112459052710fb064dc2efba671eff7bc9400953844dd79399d27fb 168344
+file out.txt sha256 ec8b0b1a9906655e58c3d753718fedb86c14b1a032c6010d3f63d5a601f67fd4 168270
 end
 job golden/fuzz/aggregates14.c
 run ["c6502", "golden/fuzz/aggregates14.c", "--tac", "-O", "-o", "out.txt"]
@@ -9218,7 +9218,7 @@ end
 job golden/fuzz/aggregates15.c
 run ["c6502", "golden/fuzz/aggregates15.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 2430da0e1fb37b1851dcc2c3a2229a38b233ac4db480684c36d28e5a7b64473e 114179
+file out.txt sha256 ff3b9b2b9708da3e430b51b52cbc1f570aa1d2cbe6739ab1c8f5154668a71bf8 114031
 end
 job golden/fuzz/aggregates16.c
 run ["c6502", "golden/fuzz/aggregates16.c", "--tac", "-O", "-o", "out.txt"]

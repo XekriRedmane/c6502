@@ -35,7 +35,10 @@ operand `x` and `T` the destination's type.
   or from 0 to the smaller of `hi` and `b - 1`, or `[0, hi]` of `a` for
   a divisor known to be nonnegative.
 - `a == b` and the other compares, `!a`: from 0 to 1.
-- `Phi`: the smallest range that holds every argument's.
+- `Phi`: the smallest range that holds every argument's. With a `Site`,
+  a byte Phi that counts down by one, on edges whose jumps keep it from
+  stepping past its lowest value, is bounded by the values it starts
+  from (`Walk::counter`).
 
 The walk back through definitions stops at a depth of 12, and at a Var
 it is already walking (a loop's Phi), where the type and the jumps are
@@ -320,9 +323,14 @@ struct Walk {
         for (const auto& a : phi.args) {
           const Range x = range(std::get<ir::PhiArg>(a).source, -1, depth, visiting);
           if (!x) {
-            return std::nullopt;
+            hull.reset();
+            break;
           }
           hull = hull ? Interval{std::min(hull->lo, x->lo), std::max(hull->hi, x->hi)} : *x;
+        }
+        const Range counted = counter(phi, t, depth, visiting);
+        if (counted && (counted->lo >= 0 || !is_unsigned_type(t))) {
+          return fits(hull ? meet(*hull, *counted) : *counted, t);
         }
         return fits(hull, t);
       }
@@ -449,6 +457,192 @@ struct Walk {
       default:
         return std::nullopt;
     }
+  }
+
+  // Returns whether `d` is defined as `p - 1`.
+  bool steps_down(const ir::Var& d, const std::string& p) const {
+    const ir::Type_instruction* ins = def_of(d);
+    const auto* b = ins != nullptr ? std::get_if<ir::Binary>(ins) : nullptr;
+    if (b == nullptr || !std::holds_alternative<ir::Subtract>(b->op)) {
+      return false;
+    }
+    const auto* src = std::get_if<ir::Var>(&b->src1);
+    const auto* k = std::get_if<ir::Constant>(&b->src2);
+    return src != nullptr && src->name == p && k != nullptr && int_const(k->const_) == 1;
+  }
+
+  // Returns the countdown reading of `r`, a range of an unsigned byte
+  // read at its own type, or none when it has none.
+  static Range unsigned_as_countdown(const Interval& r) {
+    if (r.hi <= 254) {
+      return r;
+    }
+    return r.lo == 255 ? Range(Interval{-1, -1}) : std::nullopt;
+  }
+
+  // Returns the values of `h`, in the countdown reading, that `fact`,
+  // read at the byte's own type, allows, or none when it allows none.
+  static Range allowed(const Interval& h, const Interval& fact, bool is_unsigned) {
+    if (!is_unsigned) {
+      const Interval m{std::max(h.lo, fact.lo), std::min(h.hi, fact.hi)};
+      return m.lo <= m.hi ? Range(m) : std::nullopt;
+    }
+    const Int lo = std::max({h.lo, fact.lo, Int{0}});
+    const Int hi = std::min(h.hi, fact.hi);
+    if (h.lo < 0 && fact.hi == 255) {
+      return Interval{-1, lo <= hi ? hi : -1};
+    }
+    return lo <= hi ? Range(Interval{lo, hi}) : std::nullopt;
+  }
+
+  /* Returns the values of the byte Phi `phi`, of type `t`, in the
+  countdown reading (`countdown_range`), when it counts down by one: each
+  argument is either a value from outside the loop, or a Var `d` defined
+  as `phi - 1`, a step. The arguments from outside give the highest
+  value `S`, and the result is `[L, S]` for the first `L`, from their
+  lowest value, 1, 0, and -1, that the steps keep. The steps keep `L`
+  when, on each step's edge, the values of `[L, S]` that the jumps allow
+  there, less 1, and then those that the jumps allow `d`, lie in `[L, S]`
+  too. By induction over the runs of the edges, the Phi then never holds
+  a value outside `[L, S]`.
+
+  So `for (i = 99; i != 255; i--)` gives -1 to 99, and `do ... while (i--
+  != 0)` from 191 gives 0 to 191, since the step's edge is taken only
+  while the old value is nonzero. A step that would take the value below
+  -1, or a signed one below -128, wraps, and no `L` is kept. */
+  Range counter(const ir::Phi& phi, const c99::Type_data_type& t, int depth,
+                const std::set<std::string>& visiting) const {
+    const auto* p = std::get_if<ir::Var>(&phi.dst);
+    const auto w = int_width(t);
+    if (guards == nullptr || p == nullptr || !w || *w != 1) {
+      return std::nullopt;
+    }
+    const int into = guards->def_block(p->name);
+    if (into < 0) {
+      return std::nullopt;
+    }
+    const bool is_unsigned = is_unsigned_type(t);
+    const Int floor = is_unsigned ? -1 : -128;
+    struct Step {
+      const std::string* pred;
+      const std::string* name;
+    };
+    std::vector<Step> steps;
+    Range entry;
+    for (const auto& a : phi.args) {
+      const auto& arg = std::get<ir::PhiArg>(a);
+      const auto* d = std::get_if<ir::Var>(&arg.source);
+      if (d != nullptr && ssa.contains(d->name) && steps_down(*d, p->name)) {
+        steps.push_back(Step{&arg.pred_label, &d->name});
+        continue;
+      }
+      // A value from outside the loop is bounded by the jumps on its
+      // edge into the Phi, such as a test before the loop.
+      Range r = range(arg.source, -1, depth, visiting);
+      if (r && d != nullptr) {
+        if (const auto f = guards->edge_fact(d->name, arg.pred_label, into)) {
+          r = meet(*r, *f);
+        }
+      }
+      if (r && is_unsigned) {
+        r = unsigned_as_countdown(*r);
+      }
+      if (!r) {
+        return std::nullopt;
+      }
+      entry = entry ? Interval{std::min(entry->lo, r->lo), std::max(entry->hi, r->hi)} : *r;
+    }
+    if (steps.empty() || !entry) {
+      return std::nullopt;
+    }
+    std::vector<Int> lows{entry->lo};
+    for (const Int lo : {Int{1}, Int{0}, Int{-1}}) {
+      if (lo < lows.back()) {
+        lows.push_back(lo);
+      }
+    }
+    for (const Int lo : lows) {
+      const Interval h{lo, entry->hi};
+      bool kept = true;
+      for (const Step& s : steps) {
+        Range before = h;
+        if (const auto f = guards->edge_fact(p->name, *s.pred, into)) {
+          before = allowed(h, *f, is_unsigned);
+        }
+        if (!before) {
+          continue;
+        }
+        Range after = Interval{before->lo - 1, before->hi - 1};
+        if (after->lo < floor) {
+          kept = false;
+          break;
+        }
+        if (const auto f = guards->edge_fact(*s.name, *s.pred, into)) {
+          after = allowed(*after, *f, is_unsigned);
+        }
+        if (after && !within(*after, h)) {
+          kept = false;
+          break;
+        }
+      }
+      if (kept) {
+        return h;
+      }
+    }
+    return std::nullopt;
+  }
+
+  // Returns the values of the byte operand `val` in the countdown
+  // reading.
+  Range countdown(const ir::Type_val& val, int block, int depth,
+                  const std::set<std::string>& visiting) const {
+    const auto cls = operand_class(val, symbols);
+    if (!cls || cls->first != 1) {
+      return std::nullopt;
+    }
+    const Range r = range(val, block, depth, visiting);
+    if (!r || cls->second) {
+      return r;
+    }
+    if (const Range c = unsigned_as_countdown(*r)) {
+      return c;
+    }
+    const auto* var = std::get_if<ir::Var>(&val);
+    if (var == nullptr || !ssa.contains(var->name) || depth >= kMaxDepth ||
+        visiting.contains(var->name)) {
+      return std::nullopt;
+    }
+    const ir::Type_instruction* ins = def_of(*var);
+    if (ins == nullptr) {
+      return std::nullopt;
+    }
+    std::set<std::string> inner = visiting;
+    inner.insert(var->name);
+    return countdown_def(*var, *ins, block, depth + 1, inner);
+  }
+
+  // Returns the values of the unsigned byte `var`, which `ins` defines,
+  // in the countdown reading, from that definition. `visiting` holds
+  // `var`.
+  Range countdown_def(const ir::Var& var, const ir::Type_instruction& ins, int block, int depth,
+                      const std::set<std::string>& visiting) const {
+    if (const auto* phi = std::get_if<ir::Phi>(&ins)) {
+      return counter(*phi, *var_type(var, symbols), depth, visiting);
+    }
+    // `a - 1` of an unsigned `a` from 0 up is one less, with 0 giving
+    // 255, which reads -1.
+    const auto* b = std::get_if<ir::Binary>(&ins);
+    if (b != nullptr && std::holds_alternative<ir::Subtract>(b->op)) {
+      const auto* k = std::get_if<ir::Constant>(&b->src2);
+      const auto src = operand_class(b->src1, symbols);
+      if (k != nullptr && int_const(k->const_) == 1 && src && src->first == 1 && !src->second) {
+        const Range a = countdown(b->src1, block, depth, visiting);
+        if (a && a->lo >= 0) {
+          return Interval{a->lo - 1, a->hi - 1};
+        }
+      }
+    }
+    return std::nullopt;
   }
 };
 
@@ -701,7 +895,8 @@ Range satisfying(BK op, Int k, const Interval& all) {
 Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
                const NameSet* ssa_dsts) {
   block_of_.assign(count, -1);
-  std::map<std::string, std::size_t, std::less<>> def_idx;
+  auto& def_idx = def_idx_;
+  auto& label_block = label_block_;
   // `taken` and `fall` are the blocks that the instruction at `last`
   // jumps to and falls into, or -1 for none.
   struct Block {
@@ -712,7 +907,6 @@ Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
     int idom = -1;
   };
   std::vector<Block> blocks;
-  std::map<std::string, int, std::less<>> label_block;
   bool open = false;
   for (std::size_t i = 0; i < count; ++i) {
     const ir::Type_instruction* ins = at(i);
@@ -962,6 +1156,21 @@ Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
     }
     head_[b] = head;
   }
+  taken_.assign(n, -1);
+  fall_.assign(n, -1);
+  taken_head_.assign(n, -1);
+  fall_head_.assign(n, -1);
+  for (const int b : order) {
+    const Block& blk = blocks[b];
+    taken_[b] = blk.taken;
+    fall_[b] = blk.fall;
+    taken_head_[b] = head_[b];
+    fall_head_[b] = head_[b];
+    if (blk.taken >= 0 && blk.fall >= 0 && blk.taken != blk.fall) {
+      add_edge(blk, true, taken_head_[b]);
+      add_edge(blk, false, fall_head_[b]);
+    }
+  }
 }
 
 const Guards& guards_of(framework::RuleEnv& env, const framework::PassContext& ctx) {
@@ -982,13 +1191,44 @@ std::optional<Interval> Guards::fact(std::string_view name, int block) const {
   if (block < 0 || block >= static_cast<int>(head_.size())) {
     return std::nullopt;
   }
+  return facts_from(name, head_[block]);
+}
+
+std::optional<Interval> Guards::facts_from(std::string_view name, int head) const {
   std::optional<Interval> r;
-  for (int f = head_[block]; f >= 0; f = facts_[f].next) {
+  for (int f = head; f >= 0; f = facts_[f].next) {
     if (facts_[f].name == name) {
       r = r ? meet(*r, facts_[f].range) : facts_[f].range;
     }
   }
   return r;
+}
+
+int Guards::def_block(std::string_view name) const {
+  const auto it = def_idx_.find(name);
+  return it == def_idx_.end() ? -1 : block_at(it->second);
+}
+
+std::optional<Interval> Guards::edge_fact(std::string_view name, std::string_view pred,
+                                          int block) const {
+  const auto it = label_block_.find(pred);
+  if (it == label_block_.end() || block < 0) {
+    return std::nullopt;
+  }
+  const int p = it->second;
+  if (p >= static_cast<int>(taken_.size())) {
+    return std::nullopt;
+  }
+  if (taken_[p] == block && fall_[p] == block) {
+    return facts_from(name, head_[p]);
+  }
+  if (taken_[p] == block) {
+    return facts_from(name, taken_head_[p]);
+  }
+  if (fall_[p] == block) {
+    return facts_from(name, fall_head_[p]);
+  }
+  return std::nullopt;
 }
 
 std::optional<int> int_width(const c99::Type_data_type& t) {
@@ -1051,6 +1291,12 @@ std::optional<Interval> def_range(const ir::Type_instruction& ins, const c99::Ty
     return by_type;
   }
   return by_def;
+}
+
+std::optional<Interval> countdown_range(const ir::Type_val& val, const DefOf& def_of,
+                                        const SymbolTable* symbols, const NameSet* ssa_dsts,
+                                        const Site* site) {
+  return make_walk(def_of, symbols, ssa_dsts, site).countdown(val, site_block(site), 0, {});
 }
 
 std::optional<Int> max_value(const ir::Type_val& val, const DefOf& def_of,

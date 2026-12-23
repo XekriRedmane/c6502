@@ -193,3 +193,14 @@ TEST_CASE("type checker: a constexpr or auto object can't name itself in its ini
   CHECK(error_of("int f(void) { auto y = y; return y; }")
             .find("the initializer of `auto` object `y` uses the name `y`") != std::string::npos);
 }
+
+// A parameter's own qualifiers aren't part of the function's type (C23
+// 6.7.7.4), so a declaration and a definition may differ in them. A
+// qualifier in the pointed-to type is part of the type.
+TEST_CASE("type checker: declarations of a function may qualify a parameter differently") {
+  CHECK(error_of("void f(const int x); void f(int x) { (void)x; }") == "no error");
+  CHECK(error_of("int g(int y); int g(const int y) { return y; } int g(volatile int);") ==
+        "no error");
+  CHECK(error_of("void h(const int *p); void h(int *p) { (void)p; }")
+            .find("incompatible redeclaration of 'h'") != std::string::npos);
+}

@@ -400,6 +400,7 @@ cpp/build/bin/c6502cpp fuzz calls --start 0 --count 300        # calling convent
 cpp/build/bin/c6502cpp fuzz stmts --start 0 --count 300        # control flow and storage
 cpp/build/bin/c6502cpp fuzz loops --start 0 --count 300 -j 12  # loops and goto graphs
 cpp/build/bin/c6502cpp fuzz mixed --start 0 --count 300 -j 12  # wide values, structs, and call chains
+cpp/build/bin/c6502cpp fuzz aggregates --start 0 --count 300 -j 12  # pointers, structs, unions, and strings
 bash fuzz/build_yarpgen.sh                                     # once, before the next line
 cpp/build/bin/c6502cpp fuzz yarpgen --start 0 --count 100      # YARPGen's programs
 cpp/build/bin/c6502cpp fuzz reduce fuzz_out/calls/calls534.c   # shrink a failing program

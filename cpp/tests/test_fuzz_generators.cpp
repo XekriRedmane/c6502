@@ -1,10 +1,11 @@
-// The fuzzers' generators (src/fuzz/exprs.h, calls.h, stmts.h, loops.h, and
-// mixed.h) against the programs in golden/fuzz/.
+// The fuzzers' generators (src/fuzz/exprs.h, calls.h, stmts.h, loops.h,
+// mixed.h, and aggregates.h) against the programs in golden/fuzz/.
 #include <optional>
 #include <string>
 
 #include "compile_case.h"
 #include "doctest.h"
+#include "fuzz/aggregates.h"
 #include "fuzz/calls.h"
 #include "fuzz/exprs.h"
 #include "fuzz/loops.h"
@@ -46,6 +47,16 @@ TEST_CASE("fuzz: the loops generator writes golden/fuzz/'s programs") {
     CHECK(p.expected == std::nullopt);
   }
   CHECK(fuzz::loops::make_program(7) == fuzz::loops::make_program(7));
+}
+
+TEST_CASE("fuzz: the aggregates generator writes golden/fuzz/'s programs") {
+  for (int seed = 0; seed < 20; ++seed) {
+    INFO("seed " << seed);
+    const fuzz::GeneratedProgram p = fuzz::aggregates::make_program(seed);
+    CHECK(p.source == read_repo_file("golden/fuzz/aggregates" + std::to_string(seed) + ".c"));
+    CHECK(p.expected == std::nullopt);
+  }
+  CHECK(fuzz::aggregates::make_program(7) == fuzz::aggregates::make_program(7));
 }
 
 TEST_CASE("fuzz: the mixed generator writes golden/fuzz/'s programs") {

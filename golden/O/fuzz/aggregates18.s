@@ -35,7 +35,6 @@ __local_f0__1	EQU	$8B
 __local_mix__4	EQU	$8B
 __local_f0__2	EQU	$8C
 __local_mix__5	EQU	$8C
-__local_f0__3	EQU	$8D
 __local_mix__v_1	EQU	$8D
 __local_f0__a1	EQU	$8E
 __local_mix__v_0	EQU	$8E
@@ -126,27 +125,19 @@ f0:
    ASL
    ASL
    ASL
-   STA   __local_f0__3
-   LDA   #>(nod+10)
-   STA   __local_f0__1
-   LDA   #<(nod+10)
-   CLC
-   ADC   __local_f0__3
-   STA   __local_f0__3
-   BCC   .carry_inc@0
-   INC   __local_f0__1
-.carry_inc@0:
+   STA   __local_f0__2
    LDA   __local_f0__a1
    CLC
    ADC   #$01
    AND   #$01
    ASL
+   ORA   __local_f0__2
    CLC
-   ADC   __local_f0__3
+   ADC   #<(nod+10)
    STA   __local_f0__0
-   BCC   .carry_inc@1
-   INC   __local_f0__1
-.carry_inc@1:
+   LDA   #>(nod+10)
+   ADC   #$00
+   STA   __local_f0__1
    LDY   #$00
    LDA   (__local_f0__0),Y
    STA   mm+10
@@ -371,9 +362,9 @@ sum_rest:
    CLC
    ADC   __local_sum_rest__0
    STA   __local_sum_rest__t_3
-   BCC   .carry_inc@3
+   BCC   .carry_inc@1
    INC   __local_sum_rest__t_2
-.carry_inc@3:
+.carry_inc@1:
    LDY   __local_sum_rest__k
    LDA   (__local_sum_rest__t_3),Y
    LDX   #$00
@@ -429,8 +420,7 @@ sum_rest:
    LDX   wt+1,Y
    JSR   mix
    LDA   __local_sum_rest__k
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    TAX
    LDA   m2,X
    LDX   #$00
@@ -445,8 +435,7 @@ sum_rest:
    ASL
    STA   __local_sum_rest__t_2
    ASL
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    STA   __local_sum_rest__t_3
    CLC
    ADC   #<mm

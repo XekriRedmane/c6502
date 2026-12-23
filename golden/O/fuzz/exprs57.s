@@ -213,8 +213,7 @@ ckd9:
    ASL
    STA   __local_ckd9__0
    ASL
-   CLC
-   ADC   __local_ckd9__0
+   ORA   __local_ckd9__0
    BEQ   .tail@0
    LDA   #$01
 .tail@0:

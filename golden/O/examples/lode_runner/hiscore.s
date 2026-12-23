@@ -208,8 +208,8 @@ DISK_IO	EQU	$C088
 ; item str@2 section=.rodata local=true zero=false
 ; item str@3 section=.rodata local=true zero=false
 ; item __zp_init section=.text local=false zero=false
-; branches hi_score_screen count=5 weights=1:1,2:1,3:8,4:16
-; branches record_hi_score_data_to_disk count=24 weights=3:1,4:1,5:2,6:16,7:1,9:2,11:2,14:1,15:1,16:1,17:2,18:1,19:1,20:1,21:1,22:2,23:2
+; branches hi_score_screen count=4 weights=1:1,2:1,3:16
+; branches record_hi_score_data_to_disk count=22 weights=3:1,4:2,5:16,6:1,8:2,10:2,12:1,13:1,14:1,15:2,16:1,17:1,18:1,19:1,20:2,21:2
 ; zp PLAYER_COL size=1 at=$00 def=false init=
 ; zp PLAYER_ROW size=1 at=$01 def=false init=
 ; zp PLAYER_X_ADJ size=1 at=$02 def=false init=
@@ -343,16 +343,12 @@ hi_score_screen:
    JSR   put_string
    LDA   #$00
    STA   __local_hi_score_screen__i
-   CLC
 .hi_score_screen@rot@0:
-   LDA   #>HI_SCORES
-   STA   __local_hi_score_screen__1
    LDA   #$04
-   ADC   __local_hi_score_screen__3
+   ORA   __local_hi_score_screen__3
    STA   __local_hi_score_screen__0
-   BCC   .carry_inc@0
-   INC   __local_hi_score_screen__1
-.carry_inc@0:
+   LDA   #$1F
+   STA   __local_hi_score_screen__1
    LDY   __local_hi_score_screen__i
    LDA   (__local_hi_score_screen__0),Y
    JSR   bcd_to_decimal2
@@ -411,15 +407,11 @@ record_hi_score_data_to_disk:
    ROL
    JMP   .i0@end
 .i0_if_end@3:
-   LDA   #>HI_SCORES
-   STA   __local_record_hi_score_data_to_disk__3
    LDA   #$04
-   CLC
-   ADC   __local_record_hi_score_data_to_disk__4
+   ORA   __local_record_hi_score_data_to_disk__4
    STA   __local_record_hi_score_data_to_disk__2
-   BCC   .carry_inc@1
-   INC   __local_record_hi_score_data_to_disk__3
-.carry_inc@1:
+   LDA   #$1F
+   STA   __local_record_hi_score_data_to_disk__3
    LDA   #$00
    STA   __local_record_hi_score_data_to_disk__i
 .record_hi_score_data_to_disk@rot@1:
@@ -463,15 +455,11 @@ record_hi_score_data_to_disk:
    STA   HI_SCORES+2,X
    LDA   LEVELNUM
    STA   HI_SCORES+3,X
-   LDA   #>HI_SCORES
-   STA   __local_record_hi_score_data_to_disk__i
    TXA
-   CLC
-   ADC   #$04
+   ORA   #$04
    STA   __local_record_hi_score_data_to_disk__1
-   BCC   .carry_inc@2
-   INC   __local_record_hi_score_data_to_disk__i
-.carry_inc@2:
+   LDA   #$1F
+   STA   __local_record_hi_score_data_to_disk__i
    LDA   SCORE+3
    STA   HI_SCORES+4,X
    LDA   SCORE+2

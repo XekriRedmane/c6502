@@ -585,4 +585,30 @@ TEST_CASE("slot_sharing sim: a parameter passed on to two callees") {
   }
 }
 
+TEST_CASE("slot_sharing sim: an owner that passes a member another value keeps its parameter") {
+  // f3 passes p on as f0's b and f1's b, which makes all three one
+  // share. f1 passes 3 as f0's b while its own b is still to be
+  // returned, so f1's b can't be in those bytes.
+  const std::string src = R"c(
+    #include <stdint.h>
+    uint8_t g = 1;
+    void f0(uint32_t x, uint8_t a, uint8_t b) {}
+    uint8_t f1(uint16_t x, uint8_t a, uint8_t b) {
+        f0(0x10000UL, a, 3);
+        return b;
+    }
+    uint8_t f3(uint16_t x, uint8_t y, uint8_t p) {
+        f0(1UL, p, p);
+        return f1(x, p, p);
+    }
+    int main(void) { return f3(0, 0, g); }
+    )c";
+  for (const Pipeline pipeline : kBothPipelines) {
+    for (const Inlining inlining : {Inlining::kOn, Inlining::kOff}) {
+      INFO("pipeline=" << pipeline << " inlining=" << (inlining == Inlining::kOn));
+      CHECK(run_of(src, pipeline, inlining) == 1);
+    }
+  }
+}
+
 }  // namespace c6502::suite

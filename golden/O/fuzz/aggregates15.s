@@ -116,8 +116,7 @@ f0:
    ASL
    STA   __local_f0__1
    ASL
-   CLC
-   ADC   __local_f0__1
+   ORA   __local_f0__1
    CLC
    ADC   #<mm
    STA   __local_f0__1
@@ -256,8 +255,7 @@ f2:
    ASL
    STA   __local_f2__q23
    ASL
-   CLC
-   ADC   __local_f2__q23
+   ORA   __local_f2__q23
    TAX
    LDA   mm+4,X
    STA   HARGS
@@ -784,8 +782,7 @@ sum_rest:
    LDX   wt+1,Y
    JSR   mix
    LDA   __local_sum_rest__k
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    TAX
    LDA   m2,X
    LDX   #$00
@@ -800,8 +797,7 @@ sum_rest:
    ASL
    STA   __local_sum_rest__t_2
    ASL
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    STA   __local_sum_rest__t_3
    CLC
    ADC   #<mm
@@ -985,8 +981,7 @@ main:
    ASL
    STA   __local_main__1
    ASL
-   CLC
-   ADC   __local_main__1
+   ORA   __local_main__1
    TAX
    LDA   z1
    AND   mm+4,X

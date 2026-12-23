@@ -41,7 +41,8 @@
 // A function *writes* the bytes when it calls a member's owner and
 // passes, for that member's parameter, anything but its own value in the
 // bytes, or when it's a holder and assigns its variable. Then, for each
-// bound variable `v` of a function `F`,
+// bound variable `v` of a function `F`, and, for rules 1 and 2, for each
+// member's parameter `v` in the body of its owner `F`,
 //
 // 1. a call in `F` to a member's owner passes `v` (or a local sharing
 //    its home) for that parameter, or `v` is dead after the call and
@@ -1029,48 +1030,70 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
         }
       }
       const auto indexes = member_indexes(share, slots);
-      const tac::Function& fn = *fns.at(b.fn);
-      const std::vector<NameSet>& lv = live.at(b.fn);
-      for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
-        const auto* call = asdl::as<tac::FunctionCall>(fn.instructions[i]);
-        if (call == nullptr) {
-          continue;
-        }
-        const bool v_live = lv[i].contains(b.var) && !defines(*call, b.var);
-        const bool passed = std::any_of(call->args.begin(), call->args.end(),
-                                        [&](const tac::Type_val& a) {
-                                          const std::string* n = var_name(a);
-                                          return n != nullptr && *n == b.var;
-                                        });
-        if (const auto it = indexes.find(call->name); it != indexes.end()) {
-          for (const std::size_t j : it->second) {
-            const std::string* arg = j < call->args.size() ? var_name(call->args[j]) : nullptr;
-            const bool mine = arg != nullptr && group.contains(*arg);
-            if (!mine && (v_live || passed)) {
-              bad.insert(bi);
+      // Returns whether `var` of `fname`, kept in the bytes with the
+      // names in `group`, breaks rule 1 or 2, or rule 3 when `rule3`.
+      const auto breaks = [&](const std::string& fname, const std::string& var,
+                              const NameSet& group, bool rule3) {
+        const tac::Function& fn = *fns.at(fname);
+        const std::vector<NameSet>& lv = live.at(fname);
+        for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
+          const auto* call = asdl::as<tac::FunctionCall>(fn.instructions[i]);
+          if (call == nullptr) {
+            continue;
+          }
+          const bool v_live = lv[i].contains(var) && !defines(*call, var);
+          const bool passed = std::any_of(call->args.begin(), call->args.end(),
+                                          [&](const tac::Type_val& a) {
+                                            const std::string* n = var_name(a);
+                                            return n != nullptr && *n == var;
+                                          });
+          if (const auto it = indexes.find(call->name); it != indexes.end()) {
+            for (const std::size_t j : it->second) {
+              const std::string* arg = j < call->args.size() ? var_name(call->args[j]) : nullptr;
+              const bool mine = arg != nullptr && group.contains(*arg);
+              if (!mine && (v_live || passed)) {
+                return true;
+              }
             }
           }
-        }
-        if (!v_live) {
-          continue;
-        }
-        NameSet called{call->name};
-        if (const NameSet* r = reach.find(call->name)) {
-          called.insert(r->begin(), r->end());
-        }
-        for (const auto& c : called) {
-          if (c != b.fn && writers[k].contains(c)) {
-            bad.insert(bi);
-            break;
+          if (!v_live) {
+            continue;
           }
-        }
-        if (global_owner) {
+          NameSet called{call->name};
+          if (const NameSet* r = reach.find(call->name)) {
+            called.insert(r->begin(), r->end());
+          }
           for (const auto& c : called) {
-            if (!fns.contains(c) && !fixed.contains(c) && !extern_owners.contains(c)) {
-              bad.insert(bi);
-              break;
+            if (c != fname && writers[k].contains(c)) {
+              return true;
             }
           }
+          if (rule3 && global_owner) {
+            for (const auto& c : called) {
+              if (!fns.contains(c) && !fixed.contains(c) && !extern_owners.contains(c)) {
+                return true;
+              }
+            }
+          }
+        }
+        return false;
+      };
+      if (breaks(b.fn, b.var, group, true)) {
+        bad.insert(bi);
+      }
+      // The owner keeps its parameter in the bytes too, and rules 1 and 2
+      // apply to it in the owner's body. An owner that passes another
+      // value to a member's owner while its parameter is live would
+      // otherwise overwrite its own parameter. Rule 3 isn't checked here.
+      // When the owner calls a function in another unit while its
+      // parameter is live, and that function passes another value to a
+      // different member's owner, the parameter is overwritten. The
+      // linker doesn't catch this case either, since the share's `live`
+      // record covers only the bound variables.
+      if (live.contains(b.owner)) {
+        const std::vector<std::string>& ps = params.at(b.owner);
+        if (b.index < ps.size() && breaks(b.owner, ps[b.index], NameSet{ps[b.index]}, false)) {
+          bad.insert(bi);
         }
       }
     }

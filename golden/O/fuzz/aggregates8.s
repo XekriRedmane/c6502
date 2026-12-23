@@ -229,8 +229,7 @@ f0:
    ASL
    STA   $81
    ASL
-   CLC
-   ADC   $81
+   ORA   $81
    CLC
    ADC   #<mm
    STA   $81
@@ -389,8 +388,7 @@ f1:
    ASL
    STA   $81
    ASL
-   CLC
-   ADC   $81
+   ORA   $81
    TAX
    LDA   mm+4,X
    STA   $81
@@ -1176,8 +1174,7 @@ f3:
    ADC   #$01
    AND   #$03
    TAY
-   CLC
-   ADC   __local_f3__1
+   ORA   __local_f3__1
    TAX
    LDA   nod+39
    STA   m2,X
@@ -1326,8 +1323,7 @@ sum_rest:
    LDX   wt+1,Y
    JSR   mix
    LDA   __local_sum_rest__k
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    TAX
    LDA   m2,X
    LDX   #$00
@@ -1342,8 +1338,7 @@ sum_rest:
    ASL
    STA   __local_sum_rest__t_2
    ASL
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    STA   __local_sum_rest__t_3
    CLC
    ADC   #<mm

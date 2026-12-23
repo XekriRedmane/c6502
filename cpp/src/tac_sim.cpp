@@ -1030,6 +1030,13 @@ std::int64_t Simulator::address_of_var(Frame& frame, const std::string& name) {
   // If it has a value already, the value moves into the memory.
   const SymInfo& info = sym_info(name);
   if (info.sym == nullptr) fail("unknown var: " + pyrepr::string(name));
+  // An object at a fixed address is at that address of the memory, where
+  // `IndexedStore` and `IndexedConstLoad` reach it too.
+  if (info.is_static) {
+    if (const auto& fixed = std::get<passes::StaticAttr>(info.sym->attrs).address) {
+      return static_cast<std::int64_t>(*fixed);
+    }
+  }
   const std::int64_t size = size_of(info.sym->type);
   const std::int64_t addr = memory_.allocate(size);
   frame.local_addr[name] = addr;

@@ -11,6 +11,7 @@
 #include "passes/optimization/dead_loop_elimination.h"
 #include "passes/optimization/dead_store_elimination.h"
 #include "passes/optimization/direct_member_access.h"
+#include "passes/optimization/disjoint_add.h"
 #include "passes/optimization/distribute_constant.h"
 #include "passes/optimization/divmod_hoist.h"
 #include "passes/optimization/fold_producer_jumps.h"
@@ -107,6 +108,9 @@ PhaseDriver make_driver() {
       {"hoist_subtract_to_compare", &hoist_subtract_to_compare, "HoistSubtractToCompare"},
       {"hoist_divmod_pairs", &hoist_divmod_pairs, "HoistDivmodPairs"},
       {"count_loops_down", &count_loops_down, "CountLoopsDown"},
+      // After the fixed point, whose index and constant folds read an
+      // add, and after every pass here that matches one.
+      {"or_disjoint_adds", &or_disjoint_adds, "OrDisjointAdds"},
       // After every pass that reads a value range, since the jumps into
       // `unreachable()` are what bound the paths past them. Dropping a
       // jump leaves its compare unread and can leave a block unreachable.

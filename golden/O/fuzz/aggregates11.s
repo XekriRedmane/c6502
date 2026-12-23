@@ -81,7 +81,7 @@ __local_mix__v_0	EQU	$8E
 ; item __zp_init section=.text local=false zero=false
 ; split ft@split table=ft width=2 count=4
 ; branches f0 count=1 weights=0:2
-; branches f2 count=28 weights=5:1,6:2,14:1,15:1,16:1,17:2,18:1,20:16,21:1,22:1,23:2,25:1,26:1,27:2
+; branches f2 count=26 weights=5:1,6:2,12:1,13:1,14:1,15:2,16:1,18:16,19:1,20:1,21:2,23:1,24:1,25:2
 ; branches sum_rest count=7 weights=0:1,1:1,2:2,3:2
 ; branches mix count=1 weights=0:2
 ; zp z0 size=1 at=auto def=true init=$09
@@ -417,24 +417,16 @@ f2:
    ADC   #$01
    JSR   f2@run4
    STA   __local_f2__n16
-   LDA   #>(nod+10)
-   STA   __local_f2__compound_literal_4
-   LDA   #<(nod+10)
-   CLC
-   ADC   __local_f2__n16
-   STA   __local_f2__n16
-   BCC   .carry_inc@3
-   INC   __local_f2__compound_literal_4
-.carry_inc@3:
    LDA   g0
    AND   #$01
    ASL
+   ORA   __local_f2__n16
    CLC
-   ADC   __local_f2__n16
+   ADC   #<(nod+10)
    STA   __local_f2__compound_literal_5
-   BCC   .carry_inc@4
-   INC   __local_f2__compound_literal_4
-.carry_inc@4:
+   LDA   #>(nod+10)
+   ADC   #$00
+   STA   __local_f2__compound_literal_4
    LDY   #$00
    LDA   (__local_f2__compound_literal_5),Y
    STA   __local_f2__n16
@@ -518,8 +510,7 @@ f2:
    ASL
    STA   __local_f2__n16
    ASL
-   CLC
-   ADC   __local_f2__n16
+   ORA   __local_f2__n16
    TAX
    LDA   #$00
    STA   mm,X
@@ -545,9 +536,9 @@ f2:
    CLC
    ADC   __local_f2__n16
    STA   __local_f2__compound_literal_5
-   BCC   .carry_inc@6
+   BCC   .carry_inc@4
    INC   __local_f2__compound_literal_4
-.carry_inc@6:
+.carry_inc@4:
    LDY   #$00
    LDA   (__local_f2__compound_literal_5),Y
    STA   __local_f2__n4_1
@@ -663,9 +654,9 @@ f2:
    SEC
    SBC   #$01
    STA   __local_f2__compound_literal_5
-   BCS   .carry_inc@7
+   BCS   .carry_inc@5
    DEC   __local_f2__compound_literal_4
-.carry_inc@7:
+.carry_inc@5:
    LDA   (__local_f2__compound_literal_5),Y
    TAX
    LDA   (__local_f2__q14),Y
@@ -731,9 +722,9 @@ sum_rest:
    CLC
    ADC   __local_sum_rest__0
    STA   __local_sum_rest__t_3
-   BCC   .carry_inc@8
+   BCC   .carry_inc@6
    INC   __local_sum_rest__t_2
-.carry_inc@8:
+.carry_inc@6:
    LDY   __local_sum_rest__k
    LDA   (__local_sum_rest__t_3),Y
    LDX   #$00
@@ -789,8 +780,7 @@ sum_rest:
    LDX   wt+1,Y
    JSR   mix
    LDA   __local_sum_rest__k
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    TAX
    LDA   m2,X
    LDX   #$00
@@ -805,8 +795,7 @@ sum_rest:
    ASL
    STA   __local_sum_rest__t_2
    ASL
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    STA   __local_sum_rest__t_3
    CLC
    ADC   #<mm
@@ -989,9 +978,9 @@ main:
    STA   $81
    LDA   $82
    CMP   #$FD
-   BCC   .carry_inc@9
+   BCC   .carry_inc@7
    INC   $81
-.carry_inc@9:
+.carry_inc@7:
    LDA   z0
    AND   #$03
    TAY

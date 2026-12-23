@@ -547,8 +547,7 @@ f4:
    LDA   __local_f4__a0
    AND   #$03
    PHA
-   CLC
-   ADC   __local_f4__q13
+   ORA   __local_f4__q13
    TAX
    LDY   #$08
    LDA   (gp),Y
@@ -559,8 +558,7 @@ f4:
    ADC   m2,X
    STA   __local_f4__compound_literal_1
    PLA
-   CLC
-   ADC   __local_f4__q13
+   ORA   __local_f4__q13
    TAX
    LDA   __local_f4__compound_literal_1
    STA   m2,X
@@ -736,8 +734,7 @@ sum_rest:
    LDX   wt+1,Y
    JSR   mix
    LDA   __local_sum_rest__k
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    TAX
    LDA   m2,X
    LDX   #$00
@@ -752,8 +749,7 @@ sum_rest:
    ASL
    STA   __local_sum_rest__t_2
    ASL
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    STA   __local_sum_rest__t_3
    CLC
    ADC   #<mm

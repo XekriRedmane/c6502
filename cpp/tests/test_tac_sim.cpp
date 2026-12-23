@@ -543,6 +543,12 @@ TEST_CASE("tac_sim: an object that another unit defines") {
   CHECK_THROWS_WITH_AS(run("extern unsigned char KBD [[c6502::address(0xC000)]];\n"
                            "int main(void) { while (!(KBD & 0x80)) ; return KBD; }"),
                        "'KBD'", SimError);
+  // A pointer into an array at a fixed address points at that address
+  // in every function, so f reads the byte that main wrote.
+  CHECK(run("extern unsigned char T [[c6502::address(0x9000)]][0x400];\n"
+            "static unsigned char f(unsigned i) { return *(T + i); }\n"
+            "int main(void) { unsigned char *p = T + 0x123; *p = 77; return f(0x123); }") ==
+        Int(77));
   const std::string src =
       "struct s { char a[3]; };\n"
       "extern struct s ext;\n"

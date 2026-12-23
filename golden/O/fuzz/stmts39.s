@@ -317,10 +317,9 @@ f16:
    JMP   .if_end@5
 .if_else@6:
    LDA   gs6+3
-   ADC   gs6+1
+   ORA   gs6+1
    PHA
    LDA   __local_f16__4
-   CLC
    ADC   __local_f16__4
    STA   __local_f16__2
    LDY   #$00

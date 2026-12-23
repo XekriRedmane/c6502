@@ -595,8 +595,7 @@ check:
    STA   HARGS+1
    JSR   mul8
    LDA   HARGS+2
-   CLC
-   ADC   __local_check__v2
+   ORA   __local_check__v2
    BNE   .if_end@23
    LDA   __local_check__v0_0
    EOR   #$FF

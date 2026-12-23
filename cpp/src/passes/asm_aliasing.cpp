@@ -478,14 +478,20 @@ bool may_alias(const MemLoc& loc, const ir::Type_operand& op, const AsmContext& 
       }
       if (loc.kind == K::kCallWrite && direct && options.call_writes != nullptr) {
         if (const auto it = options.call_writes->find(callee); it != options.call_writes->end()) {
-          return std::any_of(it->second.begin(), it->second.end(),
+          // A call may leave anything in DPTR, whatever its summary
+          // holds (call_writes.h).
+          const auto dptr = [&](asdl::Int k) {
+            return may_alias(ir::Data{.name = "DPTR", .offset = k}, op, ctx, options);
+          };
+          return dptr(0) || dptr(1) ||
+                 std::any_of(it->second.begin(), it->second.end(),
                              [&](const MemLoc& w) { return may_alias(w, op, ctx, options); });
         }
       }
       if (d == nullptr) {
         return true;
       }
-      return !(loc.kind == K::kCallRead && d->name == "DPTR" && direct);
+      return !(loc.kind == K::kCallRead && is_call_scratch(*d) && direct);
     }
     case K::kAny:
       return true;

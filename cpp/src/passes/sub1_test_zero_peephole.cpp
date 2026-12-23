@@ -4,6 +4,7 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_aliasing.h"
 #include "passes/asm_liveness.h"
 
 namespace c6502::passes {
@@ -39,7 +40,8 @@ bool outputs_dead_at(Instrs instrs, const LabelMap& labels, std::size_t idx) {
          c_dead_at(instrs, labels, idx, homes);
 }
 
-std::optional<ir::Branch> try_match(Instrs instrs, const LabelMap& labels, std::size_t start) {
+std::optional<ir::Branch> try_match(Instrs instrs, const LabelMap& labels, std::size_t start,
+                                    const AsmContext& ctx, const MayAliasOptions& alias) {
   if (start + 7 > instrs.size()) {
     return std::nullopt;
   }
@@ -57,7 +59,15 @@ std::optional<ir::Branch> try_match(Instrs instrs, const LabelMap& labels, std::
     return std::nullopt;
   }
   const auto* i3 = as<ir::Mov>(instrs[start + 3]);
-  if (i3 == nullptr || !is_reg_a_op(i3->src) || i3->dst == m) {
+  if (i3 == nullptr || !is_reg_a_op(i3->src)) {
+    return std::nullopt;
+  }
+  // The `CMP M` reads M after the store, so the store may not reach M,
+  // by its name or through a pointer or an index. M is a pseudo only
+  // before the register allocation. The lowering then loads DPTR through
+  // A after the `SBC`, so no store through a pointer stands right after
+  // the `SBC`, and only a store that names M reaches it here.
+  if (isa<ir::Pseudo>(m) ? i3->dst == m : writes_memory(*i3, m, ctx, alias)) {
     return std::nullopt;
   }
   const auto* i4 = as<ir::Mov>(instrs[start + 4]);
@@ -94,14 +104,14 @@ std::optional<ir::Branch> try_match(Instrs instrs, const LabelMap& labels, std::
   return ir::Branch{.cond = flipped, .target = i6->target};
 }
 
-void rewrite_function(ir::Function& fn) {
+void rewrite_function(ir::Function& fn, const AsmContext& ctx, const MayAliasOptions& alias) {
   const auto& instrs = fn.instructions;
   const LabelMap labels(instrs);
   std::vector<ir::Type_instruction> out;
   bool changed = false;
   std::size_t i = 0;
   while (i < instrs.size()) {
-    std::optional<ir::Branch> branch = try_match(instrs, labels, i);
+    std::optional<ir::Branch> branch = try_match(instrs, labels, i, ctx, alias);
     if (!branch) {
       out.push_back(instrs[i]);
       ++i;
@@ -121,10 +131,12 @@ void rewrite_function(ir::Function& fn) {
 
 }  // namespace
 
-asm_ast::Program apply_sub1_test_zero_peephole(asm_ast::Program prog) {
+asm_ast::Program apply_sub1_test_zero_peephole(asm_ast::Program prog, const AsmContext& ctx,
+                                               const SymbolAddrs* zp_slot_symbols) {
+  const MayAliasOptions alias{.zp_slot_symbols = zp_slot_symbols};
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      rewrite_function(*fn);
+      rewrite_function(*fn, ctx, alias);
     }
   }
   return prog;

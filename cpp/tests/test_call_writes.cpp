@@ -96,6 +96,25 @@ TEST_CASE("call_writes: the alias query takes a direct call to write only its su
   CHECK(may_alias(other, kO, ctx, with));
 }
 
+TEST_CASE("call_writes: a direct call reads no byte of DPTR and may write both") {
+  // The dead-store walk takes DPTR's value to die at such a call, so a
+  // caller can't keep it across the call even when the callee's summary
+  // leaves DPTR alone.
+  const ir::Program prog{.top_level = {function_of("g", {store(kM), ir::Return{}})}};
+  const CallWrites w = call_writes(prog, {});
+  const AsmContext ctx;
+  const MayAliasOptions with{.call_writes = &w};
+  const MemLoc reads{.kind = MemLoc::Kind::kCallRead, .op = ir::Data{.name = "g", .offset = 0}};
+  const MemLoc writes{.kind = MemLoc::Kind::kCallWrite, .op = ir::Data{.name = "g", .offset = 0}};
+  for (const ir::Type_operand dptr :
+       {ir::Type_operand{ir::Data{.name = "DPTR", .offset = 0}},
+        ir::Type_operand{ir::Data{.name = "DPTR", .offset = 1}}}) {
+    CHECK(is_call_scratch(dptr));
+    CHECK(!may_alias(reads, dptr, ctx, with));
+    CHECK(may_alias(writes, dptr, ctx, with));
+  }
+}
+
 TEST_CASE("call_writes: a parameter byte copied into a local counts as written") {
   // slot_coalescing may later give `__local_g__n` the slot
   // `__zpabi_g__w_0` it copies, and the DEC of the local then writes the

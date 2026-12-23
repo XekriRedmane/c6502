@@ -1,3 +1,4 @@
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -157,6 +158,39 @@ TEST_CASE("reroll_copies leaves copies that the loop would change") {
     in.push_back(ir::Label{.name = ".z"});
     in = with_return(in);
     CHECK(run(in) == in);
+  }
+}
+
+TEST_CASE("reroll_copies leaves stores through a pointer that a pointer may reach") {
+  // `q` is a user zero-page pointer at $40, so `q` may point at its own
+  // bytes, and the store to `q[0]` or `q[1]` then sends the stores after
+  // it elsewhere. The loop stores from the last byte down, so it would
+  // send other stores elsewhere.
+  Instrs in;
+  for (int k = 0; k < 4; ++k) {
+    in.push_back(mov(data("buf", k), kA));
+    in.push_back(mov(kA, ir::IndirectZp{.address = 0x40, .offset = k}));
+  }
+  in = with_return(in);
+  const ir::Type_top_level buf =
+      ir::StaticVariable{.name = "buf", .is_global = false, .init = {ir::ZeroInit{.bytes = 4}}};
+  c6502::passes::UserZpGlobals user;
+  user.addrs = {{"q", 0x40}};
+  user.bytes = {0x40, 0x41};
+  user.pinned = {"q"};
+  c6502::passes::AsmContext ctx;
+  ctx.user_zp = std::make_shared<const c6502::passes::UserZpGlobals>(user);
+  const ir::Program out = apply_reroll_copies(program(in, {buf}), ctx);
+  CHECK(std::get<ir::Function>(out.top_level[0]).instructions == in);
+  SUBCASE("a compiler slot, which no pointer reaches, rerolls") {
+    Instrs slot;
+    for (int k = 0; k < 4; ++k) {
+      slot.push_back(mov(data("buf", k), kA));
+      slot.push_back(mov(kA, ir::IndirectZp{.address = 0x80, .offset = k}));
+    }
+    slot = with_return(slot);
+    const ir::Program rolled = apply_reroll_copies(program(slot, {buf}), ctx);
+    CHECK(std::get<ir::Function>(rolled.top_level[0]).instructions != slot);
   }
 }
 

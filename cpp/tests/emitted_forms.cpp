@@ -258,9 +258,14 @@ std::vector<ir::Type_instruction> returns() {
 }
 
 std::optional<std::string> code_of(const ir::Type_instruction& instr) {
+  return code_of(std::vector<ir::Type_instruction>{instr}, true);
+}
+
+std::optional<std::string> code_of(const std::vector<ir::Type_instruction>& instrs,
+                                   bool strict) {
   try {
     const ir::Program prog{.top_level = {ir::Function{
-                               .name = "f", .is_global = true, .instructions = {instr}}}};
+                               .name = "f", .is_global = true, .instructions = instrs}}};
     const auto lowered = passes::lower_to_asm2(prog);
     std::string text = symbol_text();
     text += "f:\n";
@@ -278,6 +283,9 @@ std::optional<std::string> code_of(const ir::Type_instruction& instr) {
       std::int64_t value = r.addend;
       if (r.symbol) {
         const auto it = kAddresses.find(r.symbol->name);
+        if (!strict && it == kAddresses.end()) {
+          return std::nullopt;
+        }
         REQUIRE(it != kAddresses.end());
         value += it->second;
       }
@@ -294,6 +302,9 @@ std::optional<std::string> code_of(const ir::Type_instruction& instr) {
           code.at(r.offset + 1) = static_cast<char>(value >> 8);
           break;
         default:
+          if (!strict) {
+            return std::nullopt;
+          }
           FAIL("relocation of type " << int{r.type});
       }
     }

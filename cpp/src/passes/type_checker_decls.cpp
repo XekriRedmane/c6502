@@ -372,6 +372,14 @@ void TypeChecker::check_file_scope_var_body(ir::Type_var_decl& vd) {
       asdl::isa<ir::Structure, ir::Union, ir::Array>(strip_quals(vd.data_type)) && !is_extern;
   check_well_formed(vd.data_type, "file-scope object " + pyrepr::string(vd.name),
                     require_complete);
+  if (init_names_itself(vd) && symbols.find(vd.name) == nullptr) {
+    // The object is in scope in its own initializer, as in `void *q =
+    // &q;`, so it's declared before the initializer is checked, and the
+    // declaration after the check merges with this one.
+    const bool is_static = vd.storage_class && asdl::isa<ir::Static>(*vd.storage_class);
+    add_or_merge_static_object(vd.name, vd.data_type, Tentative{}, !is_static, vd.placement,
+                               vd.section);
+  }
   InitialValue initial;
   if (!vd.init) {
     if (is_extern) {

@@ -9141,3 +9141,103 @@ run ["c6502", "golden/fuzz/mixed19.c", "-S", "-o", "out.s", "-O"]
 status 0
 file out.s text O/fuzz/mixed19.s
 end
+job golden/fuzz/aggregates0.c
+run ["c6502", "golden/fuzz/aggregates0.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates0.s
+end
+job golden/fuzz/aggregates1.c
+run ["c6502", "golden/fuzz/aggregates1.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates1.s
+end
+job golden/fuzz/aggregates2.c
+run ["c6502", "golden/fuzz/aggregates2.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates2.s
+end
+job golden/fuzz/aggregates3.c
+run ["c6502", "golden/fuzz/aggregates3.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates3.s
+end
+job golden/fuzz/aggregates4.c
+run ["c6502", "golden/fuzz/aggregates4.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates4.s
+end
+job golden/fuzz/aggregates5.c
+run ["c6502", "golden/fuzz/aggregates5.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates5.s
+end
+job golden/fuzz/aggregates6.c
+run ["c6502", "golden/fuzz/aggregates6.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates6.s
+end
+job golden/fuzz/aggregates7.c
+run ["c6502", "golden/fuzz/aggregates7.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates7.s
+end
+job golden/fuzz/aggregates8.c
+run ["c6502", "golden/fuzz/aggregates8.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates8.s
+end
+job golden/fuzz/aggregates9.c
+run ["c6502", "golden/fuzz/aggregates9.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates9.s
+end
+job golden/fuzz/aggregates10.c
+run ["c6502", "golden/fuzz/aggregates10.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates10.s
+end
+job golden/fuzz/aggregates11.c
+run ["c6502", "golden/fuzz/aggregates11.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates11.s
+end
+job golden/fuzz/aggregates12.c
+run ["c6502", "golden/fuzz/aggregates12.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates12.s
+end
+job golden/fuzz/aggregates13.c
+run ["c6502", "golden/fuzz/aggregates13.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates13.s
+end
+job golden/fuzz/aggregates14.c
+run ["c6502", "golden/fuzz/aggregates14.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates14.s
+end
+job golden/fuzz/aggregates15.c
+run ["c6502", "golden/fuzz/aggregates15.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates15.s
+end
+job golden/fuzz/aggregates16.c
+run ["c6502", "golden/fuzz/aggregates16.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates16.s
+end
+job golden/fuzz/aggregates17.c
+run ["c6502", "golden/fuzz/aggregates17.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates17.s
+end
+job golden/fuzz/aggregates18.c
+run ["c6502", "golden/fuzz/aggregates18.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates18.s
+end
+job golden/fuzz/aggregates19.c
+run ["c6502", "golden/fuzz/aggregates19.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/fuzz/aggregates19.s
+end

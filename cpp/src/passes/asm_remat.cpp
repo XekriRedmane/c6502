@@ -202,15 +202,6 @@ ir::Type_operand* alu_read(ir::Type_instruction& instr, const std::string& name)
   }
 }
 
-bool writes_local(const ir::Type_instruction& instr, const std::string& name) {
-  for (const auto& dst : dsts_of(instr)) {
-    if (matches_local(dst, name)) {
-      return true;
-    }
-  }
-  return false;
-}
-
 long find_a_producer(const InstrVec& instrs, std::size_t i) {
   for (long k = static_cast<long>(i) - 1; k >= 0; --k) {
     const ir::Type_instruction& instr = instrs[static_cast<std::size_t>(k)];
@@ -554,12 +545,18 @@ std::vector<std::size_t> Pass::eligible_uses(const InstrVec& out, std::size_t i,
                                              const std::string& local_name) const {
   std::vector<std::size_t> uses;
   const auto* indexed = as<ir::IndexedData>(recomp);
+  // The search ends at any write that may reach the slot, such as
+  // `STA slot,Y` on an array whose first byte the slot is, or a store
+  // through a pointer to a slot whose address is taken.
+  const ir::Data slot{.name = local_name, .offset = 0};
+  const MayAliasOptions options{.zp_slot_symbols = &slots_};
   // A branch out of the block leaves the reads after it reachable only
   // from the store, so the search goes on past it. Whether the store is
   // still read on the way the branch goes is for `mem_dead_after`.
   for (std::size_t j = i + 1; j < out.size(); ++j) {
     const ir::Type_instruction& cur = out[j];
-    if ((is_block_boundary(cur) && !isa<ir::Branch>(cur)) || writes_local(cur, local_name)) {
+    if ((is_block_boundary(cur) && !isa<ir::Branch>(cur)) ||
+        writes_memory(cur, slot, proof_ctx_, options)) {
       break;
     }
     ir::Type_instruction probe = cur;

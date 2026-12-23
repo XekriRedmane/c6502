@@ -537,7 +537,10 @@ OptimizedAsmFunction optimize_function(ir::Function fn, const StaticNames& stati
     ir::Program prog;
     prog.top_level.emplace_back(std::move(fn));
     pass_order::ran("sub1_test_zero_peephole");
-    prog = apply_sub1_test_zero_peephole(std::move(prog));
+    // An empty context gives the aliasing rules less to prove bytes
+    // apart with, so a store may be taken to reach M where it doesn't,
+    // which only costs a fold.
+    prog = apply_sub1_test_zero_peephole(std::move(prog), AsmContext{}, nullptr);
     fn = std::move(std::get<ir::Function>(prog.top_level[0]));
   }
   asm_dump::after("sub1_test_zero_peephole", fn);
@@ -663,7 +666,7 @@ OptimizedAsmFunction optimize_function(ir::Function fn, const StaticNames& stati
   // otherwise miss each other in the cycle check. After the rewrite
   // they are `Mov(ZP($A), ZP($B))`, which the check on storage handles.
   pass_order::ran("apply_coloring");
-  fn = apply_coloring(std::move(fn), coloring, local_pool);
+  fn = apply_coloring(std::move(fn), coloring, local_pool, &in_frame);
   asm_dump::after("apply_coloring", fn);
   pass_order::ran("from_ssa");
   NameSet frame = in_frame;

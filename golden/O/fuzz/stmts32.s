@@ -206,9 +206,7 @@ f9:
    JSR   fin0@run2
    LDA   @1.s12
    STA   __zpabi_mix__v_0
-   LDA   #$00
-   AND   @1.s12+1
-   STA   __zpabi_mix__v_1
+   LDA   @1.s12+1
    JSR   mix
    LDA   gs8+1
    CLC

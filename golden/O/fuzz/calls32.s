@@ -477,8 +477,10 @@ f0:
    JSR   f1
    LDY   #$04
    LDA   (FP),Y
+   STA   DPTR
    INY
    LDA   (FP),Y
+   STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
    STA   $86

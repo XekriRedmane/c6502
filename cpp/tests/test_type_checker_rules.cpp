@@ -5,6 +5,7 @@
 
 #include "asdl/runtime.h"
 #include "c99_ast.h"
+#include "compile_case.h"
 #include "doctest.h"
 #include "errors.h"
 #include "passes/front_end.h"
@@ -158,4 +159,37 @@ TEST_CASE("type checker: an array type larger than SIZE_MAX is rejected") {
         "TypeCheckError: file-scope object 't': the array type is 76800" + too_big);
   CHECK(error_of("void f(void) { char *p = (char (*)[70000])0; }") ==
         "TypeCheckError: cast target: the array type is 70000" + too_big);
+}
+
+// C99 §6.2.1p7 starts an object's scope at the end of its declarator, so
+// its initializer may name it. Each program returns 1.
+TEST_CASE("type checker: an initializer names the object it initializes") {
+  const char* programs[] = {
+      "void *q = &q; int main(void) { return q == &q; }",
+      "static void *q = &q; int main(void) { return q == &q; }",
+      "int main(void) { static void *p = &p; return p == &p; }",
+      "int main(void) { void *p = &p; return p == &p; }",
+      "int x = sizeof x; int main(void) { return x == sizeof(int); }",
+      "int main(void) { int x = sizeof x; return x == sizeof(int); }",
+      "void *a[2] = {a, &a[1]}; int main(void) { return a[0] == a && a[1] == &a[1]; }",
+      "int main(void) { static void *a[2] = {a, &a[1]}; return a[0] == a && a[1] == &a[1]; }",
+      "struct S { struct S *p; int v; }; struct S s = {&s, 1};\n"
+      "int main(void) { return s.p->v; }",
+      "struct S { struct S *p; int v; };\n"
+      "int main(void) { static struct S s = {&s, 1}; struct S t = {&t, 1}; "
+      "return s.p->v == t.p->v; }",
+  };
+  for (const char* src : programs) {
+    INFO(src);
+    CHECK(c6502::suite::run_program(src) == c6502::asdl::Int(1));
+  }
+}
+
+TEST_CASE("type checker: a constexpr or auto object can't name itself in its initializer") {
+  CHECK(error_of("constexpr int y = y;").find("the initializer of `constexpr` object 'y' names "
+                                              "'y'") != std::string::npos);
+  CHECK(error_of("int f(void) { constexpr int y = y + 1; return y; }")
+            .find("the initializer of `constexpr` object 'y' names 'y'") != std::string::npos);
+  CHECK(error_of("int f(void) { auto y = y; return y; }")
+            .find("the initializer of `auto` object `y` uses the name `y`") != std::string::npos);
 }

@@ -12,7 +12,6 @@
 #include "bit_precise.h"
 #include "errors.h"
 #include "passes/optimization/var_visit.h"
-#include "passes/recursion_saves.h"
 #include "passes/shift_cost.h"
 #include "passes/significant_bytes.h"
 #include "rtlib/helpers.h"
@@ -832,7 +831,7 @@ bool top_bit_of(const Translator& t, const tac::Type_val& b, const tac::Type_val
   }
   const auto* yv = as<tac::Var>(y);
   for (int i = k + 1; i < j; ++i) {
-    for (const auto d : passes::recursion_saves::defs_in(instrs[i])) {
+    for (const auto d : passes::defs_in(instrs[i])) {
       if (yv != nullptr && d == yv->name) {
         return false;
       }

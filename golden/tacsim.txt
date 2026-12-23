@@ -9527,3 +9527,123 @@ result {"value": 8389}
 optimized {"value": 8389}
 found null
 end
+job golden/fuzz/aggregates0.c
+tacsim ["golden/fuzz/aggregates0.c"]
+result {"value": 12490}
+optimized {"value": 12490}
+found null
+end
+job golden/fuzz/aggregates1.c
+tacsim ["golden/fuzz/aggregates1.c"]
+result {"value": 11931}
+optimized {"value": 11931}
+found null
+end
+job golden/fuzz/aggregates2.c
+tacsim ["golden/fuzz/aggregates2.c"]
+result {"value": 8401}
+optimized {"value": 8401}
+found null
+end
+job golden/fuzz/aggregates3.c
+tacsim ["golden/fuzz/aggregates3.c"]
+result {"value": 2038}
+optimized {"value": 2038}
+found null
+end
+job golden/fuzz/aggregates4.c
+tacsim ["golden/fuzz/aggregates4.c"]
+result {"value": 29877}
+optimized {"value": 29877}
+found null
+end
+job golden/fuzz/aggregates5.c
+tacsim ["golden/fuzz/aggregates5.c"]
+result {"value": 11468}
+optimized {"value": 11468}
+found null
+end
+job golden/fuzz/aggregates6.c
+tacsim ["golden/fuzz/aggregates6.c"]
+result {"value": 29774}
+optimized {"value": 29774}
+found null
+end
+job golden/fuzz/aggregates7.c
+tacsim ["golden/fuzz/aggregates7.c"]
+result {"value": 17601}
+optimized {"value": 17601}
+found null
+end
+job golden/fuzz/aggregates8.c
+tacsim ["golden/fuzz/aggregates8.c"]
+result {"value": 16187}
+optimized {"value": 16187}
+found null
+end
+job golden/fuzz/aggregates9.c
+tacsim ["golden/fuzz/aggregates9.c"]
+result {"value": 4800}
+optimized {"value": 4800}
+found null
+end
+job golden/fuzz/aggregates10.c
+tacsim ["golden/fuzz/aggregates10.c"]
+result {"value": 29434}
+optimized {"value": 29434}
+found null
+end
+job golden/fuzz/aggregates11.c
+tacsim ["golden/fuzz/aggregates11.c"]
+result {"value": 6145}
+optimized {"value": 6145}
+found null
+end
+job golden/fuzz/aggregates12.c
+tacsim ["golden/fuzz/aggregates12.c"]
+result {"value": 16261}
+optimized {"value": 16261}
+found null
+end
+job golden/fuzz/aggregates13.c
+tacsim ["golden/fuzz/aggregates13.c"]
+result {"value": 22123}
+optimized {"value": 22123}
+found null
+end
+job golden/fuzz/aggregates14.c
+tacsim ["golden/fuzz/aggregates14.c"]
+result {"value": 12341}
+optimized {"value": 12341}
+found null
+end
+job golden/fuzz/aggregates15.c
+tacsim ["golden/fuzz/aggregates15.c"]
+result {"value": 19856}
+optimized {"value": 19856}
+found null
+end
+job golden/fuzz/aggregates16.c
+tacsim ["golden/fuzz/aggregates16.c"]
+result {"value": 13156}
+optimized {"value": 13156}
+found null
+end
+job golden/fuzz/aggregates17.c
+tacsim ["golden/fuzz/aggregates17.c"]
+result {"value": 26485}
+optimized {"value": 26485}
+found null
+end
+job golden/fuzz/aggregates18.c
+tacsim ["golden/fuzz/aggregates18.c"]
+result {"value": 27596}
+optimized {"value": 27596}
+found null
+end
+job golden/fuzz/aggregates19.c
+tacsim ["golden/fuzz/aggregates19.c"]
+result {"value": 11271}
+optimized {"value": 11271}
+found null
+end

@@ -330,14 +330,15 @@ const ir::Type_operand* instr_destination(const ir::Type_instruction& instr) {
 // `src_reg`, which would change the value, and isn't a call, a label, a
 // branch, a jump, a return, a prologue, an allocation of the stack, or a
 // `DecimalArith`. The writes include the `LDY #off` before an access of
-// a pseudo left for the frame, as in `LDA p2` for a parameter `p2` in
-// the soft-stack frame, which is `LDY #7; LDA (FP),Y`.
+// a pseudo that `homes` puts in the frame, as in `LDA p2` for a
+// parameter `p2` in the soft-stack frame, which is `LDY #7; LDA (FP),Y`.
 //
 // A write of A doesn't break the chain. One is common, since every read
 // of an `IndexedData` goes through A, and the rewrite of an index stays
 // sound through the instruction that writes A, which reads the index
 // register before anything has changed it.
-bool instr_breaks_transfer_chain(const ir::Type_instruction& instr, char dst_reg, char src_reg) {
+bool instr_breaks_transfer_chain(const ir::Type_instruction& instr, char dst_reg, char src_reg,
+                                 const PseudoHomes& homes) {
   using K = ir::Kind_instruction;
   switch (ir::kind(instr)) {
     case K::Call:
@@ -354,7 +355,7 @@ bool instr_breaks_transfer_chain(const ir::Type_instruction& instr, char dst_reg
       break;
   }
   const auto loc = [](char r) { return r == 'X' ? kLocX : kLocY; };
-  return (effects(instr, PseudoHomes{}).writes & (loc(dst_reg) | loc(src_reg))) != 0;
+  return (effects(instr, homes).writes & (loc(dst_reg) | loc(src_reg))) != 0;
 }
 
 // Returns whether index register `r` ('X' or 'Y') is dead at
@@ -367,14 +368,13 @@ bool instr_breaks_transfer_chain(const ir::Type_instruction& instr, char dst_reg
 // argument as a read on every edge, so an X that an `LDX #5` on one edge
 // writes for the Phi counts as a read of the X live on another edge. Any
 // other instruction reads and kills what asm_effects.h gives for it, with
-// the pseudos the coloring leaves in memory or in the frame.
+// the pseudos the coloring leaves in the homes that `homes` gives.
 bool index_reg_dead_from(const InstrVec& instrs, const LabelMap& labels, std::size_t start,
-                         char r) {
+                         char r, const PseudoHomes& homes) {
   const auto is_r = [&](const ir::Type_operand& op) {
     return isa<ir::Reg>(op) && reg_letter(op) == r;
   };
   const Locs loc = r == 'X' ? kLocX : kLocY;
-  const PseudoHomes homes;
   std::string block;
   for (std::size_t k = start; k-- > 0;) {
     if (const auto* l = as<ir::Label>(instrs[k])) {
@@ -488,7 +488,7 @@ bool index_reg_dead_from(const InstrVec& instrs, const LabelMap& labels, std::si
 // stays, since dropping it would leave R undefined there. So does a
 // chain whose run ends at anything but a write of R while R is still
 // live, since the code after the run reads the R the chain set.
-InstrVec rewrite_redundant_transfers(const InstrVec& instrs) {
+InstrVec rewrite_redundant_transfers(const InstrVec& instrs, const PseudoHomes& homes) {
   InstrVec out;
   std::size_t i = 0;
   const std::size_t n = instrs.size();
@@ -546,7 +546,7 @@ InstrVec rewrite_redundant_transfers(const InstrVec& instrs) {
         }
       }
       const ir::Type_instruction& now = rewritten ? *rewritten : instr;
-      const bool should_stop = instr_breaks_transfer_chain(now, chain->dst, chain->src);
+      const bool should_stop = instr_breaks_transfer_chain(now, chain->dst, chain->src, homes);
       rewritten_run.push_back(now);
       ++j;
       if (should_stop) {
@@ -565,7 +565,7 @@ InstrVec rewrite_redundant_transfers(const InstrVec& instrs) {
     // `LDA arr,Y; TAY; LDA arr+1,X`. The chain set R for that access, so
     // it stays unless R is dead where the run ends.
     if (any_rewritten && !aborted && !redefines_dst && check_dead_at < n) {
-      aborted = !index_reg_dead_from(instrs, LabelMap(instrs), check_dead_at, chain->dst);
+      aborted = !index_reg_dead_from(instrs, LabelMap(instrs), check_dead_at, chain->dst, homes);
     }
     if (any_rewritten && !aborted) {
       for (auto& r : rewritten_run) {
@@ -581,7 +581,8 @@ InstrVec rewrite_redundant_transfers(const InstrVec& instrs) {
 }
 
 asm_ast::Function apply_coloring(asm_ast::Function fn, const Coloring& coloring,
-                                 const std::vector<asdl::Int>* local_pool) {
+                                 const std::vector<asdl::Int>* local_pool,
+                                 const NameSet* frame_names) {
   if (coloring.assignments.empty() && coloring.hwreg_assignments.empty()) {
     return fn;
   }
@@ -599,9 +600,19 @@ asm_ast::Function apply_coloring(asm_ast::Function fn, const Coloring& coloring,
   // of a chain across registers may hold a chain through one register
   // that the next sweep finds.
   if (!coloring.hwreg_assignments.empty()) {
+    PseudoHomes homes;
+    if (frame_names != nullptr) {
+      homes.others = kHomeAbsolute;
+      for (const std::string& name : *frame_names) {
+        homes.named.insert_or_assign(name, kHomeFrame);
+      }
+      for (const std::string& name : coloring.spilled) {
+        homes.named.insert_or_assign(name, kHomeFrame);
+      }
+    }
     while (true) {
       const std::size_t prev_len = instrs.size();
-      instrs = rewrite_redundant_transfers(instrs);
+      instrs = rewrite_redundant_transfers(instrs, homes);
       if (instrs.size() == prev_len) {
         break;
       }

@@ -19,6 +19,17 @@
 //     which no location of the caller's names, so a function that
 //     writes through one has no summary. An indexed write may reach any
 //     byte of its object, whatever the index holds.
+//   * DPTR is scratch at a call (`is_call_scratch`). A function called
+//     directly never reads it before writing it, and a call may leave
+//     any value in it, so the alias query (`may_alias` in
+//     asm_aliasing.h) takes every call to write both of its bytes, with
+//     a summary or without. A function may then use it freely, as
+//     index_move_scratch does, since its value at a return is never
+//     read, and the dead-store walk (asm_dead_store.h) takes its value
+//     to die at a direct call and at a return. The `icall` trampoline
+//     reads it, since it jumps through it. SSP, FP, and HARGS have no
+//     such convention: a call may read them, and writes them as its
+//     summary says.
 //   * The passes that run after the summaries were taken add no write
 //     to a function that its callers' rewrites depend on.
 //     `check_call_writes` checks this for the parameter slots. A
@@ -50,6 +61,11 @@ namespace c6502::passes {
 // when called, by name. Each location is a `Data` or `ZP` byte, a whole
 // object (`kObject`), or the hardware stack.
 using CallWrites = std::map<std::string, std::vector<MemLoc>, std::less<>>;
+
+// Returns whether `op` is a byte of DPTR, which is scratch at a call by
+// the convention at the top of this file: its value dies at a direct
+// call (not one through `icall`) and at a return.
+bool is_call_scratch(const asm_ast::Type_operand& op);
 
 // Returns the summary of each function of `prog` that has one, by the
 // conventions at the top of this file. `noreturn` names the functions

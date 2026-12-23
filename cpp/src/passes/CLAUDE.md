@@ -44,6 +44,21 @@ doesn't show.
   `return_to` through an `RTS` or a `JMP f`, which the liveness walks
   take for a return from the function, so a walk after it would find
   the slots that the code after the switch reads dead in the case.
+- `late_volatile_fold` folds a volatile load into the `ADC`, `SBC`,
+  `AND`, `ORA`, `EOR`, or `CMP` after it (cmp_through_tmp_fold.h),
+  which carries no volatile bit, so it runs after the last pass that
+  may drop, repeat, or reorder such an instruction. It runs right after
+  `register_promises`, since it follows the slots' liveness, which a
+  walk after `apply_jump_table_returns` gets wrong. None of the passes
+  after it drops, repeats, or reorders one of these instructions that
+  reads memory. `apply_tests_after_nz_calls` drops only immediate forms
+  (`CMP #0`, `ORA #0`, `AND #$FF`, `EOR #0`), `branch_known_a` only a
+  `CMP #k` and code that no run reaches, and `short_jumps` only code
+  that no run reaches. `late_select_constant` moves only a constant
+  load across a compare. `join_sink`, `shared_tails`, and
+  `outline_runs` move code whole, so each run still executes the
+  instruction once and in the same order. A pass added after it
+  keeps to this, or the fold moves after the new pass.
 - `bcd_in_place` runs after `copy_through_index` and before
   `apply_jump_table_returns`. It makes the only `DecimalArith` with an
   `IndexedData` operand, which the passes before it don't expect, and

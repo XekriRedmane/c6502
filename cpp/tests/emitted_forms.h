@@ -63,6 +63,13 @@ std::vector<Colored> colorings(const asm_ast::Type_instruction& instr);
 // or none when the lowering, the emitter, or the assembler rejects it.
 std::optional<std::string> code_of(const asm_ast::Type_instruction& instr);
 
+// Returns the bytes of a function whose body is `instrs`, as `code_of`
+// does for one instruction. A branch to a label in `instrs` assembles
+// to its displacement. A reference to a symbol outside `kAddresses`
+// fails the test when `strict` is true, and gives none otherwise.
+std::optional<std::string> code_of(const std::vector<asm_ast::Type_instruction>& instrs,
+                                   bool strict);
+
 bool is_return(const asm_ast::Type_instruction& instr);
 
 // Returns `code_of(instr)`, without the `RTS` that ends a return's

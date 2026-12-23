@@ -435,6 +435,11 @@ NameSet collect_escaped_names(const InstrVec& instrs, const std::vector<bool>* s
         out.insert(lo->name);
       } else if (const auto* hi = as<ir::ImmLabelHigh>(op)) {
         out.insert(hi->name);
+      } else if (const auto* x = as<ir::IndexedData>(op)) {
+        // An indexed read may reach any byte of the object, even one
+        // below its offset, as `copied_y_index` writes `x-1,X` for a
+        // `DEY` before `x,Y`.
+        out.insert(x->name);
       }
     }
   }

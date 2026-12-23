@@ -13,6 +13,12 @@ register allocator.
   draws from a random stream of its own, as `choose_bit_precise`,
   `crng`, `arng`, and `stmts`'s `volatile` RNG do, so that the older
   draws stay where they were.
+- A new shape that adds to an existing program, even from a stream of
+  its own, changes the programs of the seeds that draw it. Such a
+  shape is drawn only from a high seed on, as `mixed`'s reads of a few
+  bits at a variable shift are from `mixed::kFieldSeeds`
+  (cpp/src/fuzz/mixed.h). `c6502cpp fuzz mixed --start 1000000000`
+  runs them.
 - `calls` puts `register` only on the functions that
   `soft_stack_functions` (cpp/src/fuzz/calls.cpp) leaves off the soft
   stack, which it computes from the compiler's zp_abi rules. If the

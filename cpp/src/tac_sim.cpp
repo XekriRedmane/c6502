@@ -1364,6 +1364,15 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
         write(frame, l.dst, v.value);
         return std::nullopt;
       }
+      if (!base && sym_info(l.name).sym != nullptr && asdl::isa<ir::Var>(l.index)) {
+        // A byte of an automatic integer at a variable index, which
+        // narrow_widened_arith makes.
+        const Read v = read(frame, ir::Var{.name = l.name});
+        const Read idx = read(frame, l.index);
+        const std::int64_t k = address(l.offset) + static_cast<std::int64_t>(idx.value & 0xFF);
+        write(frame, l.dst, k < 0 || k >= 8 ? 0 : v.value >> (8 * k));
+        return std::nullopt;
+      }
       if (!base) fail("IndexedLoad on unknown static " + pyrepr::string(l.name));
       const Read idx = read(frame, l.index);
       const std::int64_t at = *base + address(l.offset) + static_cast<std::int64_t>(idx.value & 0xFF);

@@ -75,5 +75,31 @@ TEST_CASE("asm_remat: runs") {
 
 }  // namespace remat_cost_sim
 
+// `copied_y_index` reads `a[j - 1]` as `LDA a-1,X`, which names the
+// address before the array. Taking that address for the only byte the
+// read reaches dropped the store of `a[0]`, and the program returned
+// 63.
+TEST_CASE("asm_remat: an indexed read below the object keeps its stores") {
+  const char* src = R"c(#include <stdint.h>
+volatile uint8_t z = 5;
+uint16_t f(uint8_t n, uint8_t m, uint8_t i) {
+    uint8_t a[2];
+    a[0] = n; a[1] = m;
+    uint16_t h = i;
+    for (uint8_t j = 4; j != 0; j--) {
+        if (j >= 1 && j <= 2) {
+            h = (uint16_t)(h * 3u + (int8_t)a[(uint8_t)(j - 1)]);
+        }
+    }
+    return h;
+}
+int main(void) { return f(z, z + 1, z) & 0x7FFF; }
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    CHECK(build_sim(src, optimize).run().return_int() == 68);
+  }
+}
+
 }  // namespace
 }  // namespace c6502::suite

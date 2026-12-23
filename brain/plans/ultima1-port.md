@@ -168,7 +168,18 @@ own pointer, a DPTR that isn't set again after a call, a volatile
 global's read dropped by `cmp_through_tmp_fold`, `byte_index_sum`
 defining a name twice, `void *q = &q;` rejected, and preserves_x
 functions that save a register they needn't. A follow-up branch has
-them, beside LSR32_NIBBLE (rank 7) for `engine_text`.
+them.
+
+Then LSR32_NIBBLE (rank 7, 707104926): 1.54M cycles and 5 bytes saved.
+Units +0.1% in bytes and +1.1% in cycles, `engine_text` +9.1%, and the
+same 28 units are over. With `lsr32` out of the link, `umul8x8`
+crosses the page at $DC00, which costs seven units up to 3,580 cycles
+each. The linker reorders by the weights of loop branches in compiled
+functions, and a helper has none. Forms left as a call because the read
+is larger are a static's bit (8 bytes more, about 420 cycles a test
+less, estimated) and a nibble of an array element or a member. Robert
+hasn't decided whether loops may spend those bytes. Next: BITFIELD_ADDR
+(rank 8) for `makeindata`.
 C:/w/u1loop/measure_cycles.sh OUTDIR prints the table.
 
 A comment edit broke size_table.sh, and the merge script had neither

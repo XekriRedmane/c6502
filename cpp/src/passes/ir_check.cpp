@@ -17,6 +17,8 @@
 #include "passes/optimization/cfg.h"
 #include "passes/optimization/var_visit.h"
 #include "passes/optimization_asm/all_operands.h"
+#include "passes/type_checker.h"
+#include "passes/type_checking_types.h"
 #include "rtlib/helpers.h"
 
 namespace c6502::passes::ir_check {
@@ -231,6 +233,40 @@ std::vector<std::string> ssa_problems(const tac::Function& fn, const NameSet& ss
   return problems;
 }
 
+// Returns what's wrong with the accesses of `fn` to an automatic object
+// at a variable index. tac.asdl allows only the read of one byte of an
+// integer of 2 to 8 bytes, at an offset inside it.
+std::vector<std::string> automatic_index_problems(const tac::Function& fn,
+                                                  const SymbolTable& symbols) {
+  std::vector<std::string> problems;
+  const auto automatic = [&](const std::string& name) {
+    const Symbol* sym = symbols.find(name);
+    return sym != nullptr && std::holds_alternative<LocalAttr>(sym->attrs);
+  };
+  for (const auto& instr : fn.instructions) {
+    if (const auto* store = std::get_if<tac::IndexedSymbolStore>(&instr);
+        store != nullptr && isa<tac::Var>(store->index) && automatic(store->name)) {
+      problems.push_back("a store to the automatic object " + store->name +
+                         " at a variable index");
+    }
+    const auto* load = std::get_if<tac::IndexedLoad>(&instr);
+    if (load == nullptr || !isa<tac::Var>(load->index) || !automatic(load->name)) {
+      continue;
+    }
+    const type_checking::Type& t = symbols.find(load->name)->type;
+    const asdl::Int size = type_checking::is_integer_type(t) ? type_checking::sizeof_type(t) : 0;
+    const auto* dst = std::get_if<tac::Var>(&load->dst);
+    const Symbol* dst_sym = dst != nullptr ? symbols.find(dst->name) : nullptr;
+    if (size < 2 || size > 8 || load->plane != 0 || load->offset < 0 || load->offset >= size ||
+        dst_sym == nullptr || type_checking::sizeof_type(dst_sym->type) != 1) {
+      problems.push_back("a read of the automatic object " + load->name +
+                         " at a variable index and offset " + asdl::int_to_string(load->offset) +
+                         " that isn't one byte of an integer of 2 to 8 bytes inside it");
+    }
+  }
+  return problems;
+}
+
 std::vector<std::string> temp_problems(const tac::Function& fn, const Names& uses,
                                        const Names& defs) {
   std::set<std::string_view, std::less<>> defined(fn.params.begin(), fn.params.end());
@@ -347,6 +383,9 @@ std::vector<std::string> tac_problems(const tac::Function& fn, const SymbolTable
       if (!symbols->contains(n)) {
         problems.push_back(std::string(n) + " isn't in the symbol table");
       }
+    }
+    if (problems.empty()) {
+      problems = automatic_index_problems(fn, *symbols);
     }
   }
   if (!problems.empty()) {

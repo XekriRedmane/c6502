@@ -169,7 +169,9 @@ std::vector<Mode> disagreements(const Results& res, std::optional<std::int64_t> 
 bool over_limit(const Results& res, const std::vector<Mode>& bad) {
   const Result timeout = std::string("TIMEOUT");
   return !bad.empty() && res[Mode::kOpt] == res[Mode::kTac] &&
-         std::all_of(bad.begin(), bad.end(), [&](Mode m) { return res[m] == timeout; });
+         std::all_of(bad.begin(), bad.end(), [&](Mode m) {
+           return res[m] == timeout || (m == Mode::kUnopt && is_backend_limit(res[m]));
+         });
 }
 
 std::string format_result(const Results& res) {

@@ -227,6 +227,13 @@ TEST_CASE("fuzz: a program is over the limit when only timeouts disagree and -O 
   CHECK_FALSE(over(fuzz::Results{{five, timeout, Result(std::int64_t{6})}}, std::nullopt));
   CHECK_FALSE(over(fuzz::Results{{timeout, five, five}}, std::nullopt));
   CHECK_FALSE(over(fuzz::Results{{five, timeout, five}}, 6));
+  // An unoptimized build past the frame limit shows no fault either, as
+  // in `fuzz aggregates` seed 424756, where the TAC interpreter and -O
+  // both ran past their limits.
+  const Result frame(std::string("ERR AssemblerError: local_bytes 399 out of range 0..253"));
+  CHECK(over(fuzz::Results{{timeout, frame, timeout}}, std::nullopt));
+  CHECK_FALSE(over(fuzz::Results{{five, frame, timeout}}, std::nullopt));
+  CHECK_FALSE(over(fuzz::Results{{timeout, frame, five}}, std::nullopt));
 }
 
 TEST_CASE("fuzz: expected_of reads the first // expect: line as a signed 16-bit int") {

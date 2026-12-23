@@ -140,8 +140,9 @@ class Generator {
   std::tuple<Fn, std::string> function(int i, const std::string& force = "");
 
   py_random::Random r_;
-  // The draws of `field`, apart from `r_`'s, so that the seeds from
-  // before it name the programs they named.
+  // The draws of `field` and of the choice to call it. They're apart
+  // from `r_`'s, so that a field added to a shift changes nothing else
+  // in the seed's program.
   py_random::Random fields_;
   std::string theme_;
   int uid_ = 0;

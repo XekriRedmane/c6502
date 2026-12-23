@@ -44,12 +44,22 @@ module TAC {
         -- starting at `name + index` — its width comes from the
         -- symbol table, so a uint16 dst reads 2 consecutive bytes.
         --
-        -- Only emitted by `c99_to_tac` for `arr[i]` where `arr` is a
-        -- static-storage Array whose total byte size fits in Y's
-        -- 0..255 range. tac_to_asm lowers as: stage `index` into Y
-        -- (LDA index; TAY), then one `LDA name+k,Y; STA dst[k]` pair
-        -- per dst byte (6502 absolute,Y addressing on a static
-        -- label).
+        -- `c99_to_tac` emits it for `arr[i]` where `arr` is a
+        -- static-storage Array whose total byte size fits in X's
+        -- 0..255 range, and TAC passes make more of them. tac_to_asm
+        -- lowers as: stage `index` into X (LDA index; TAX), then one
+        -- `LDA name+k,X; STA dst[k]` pair per dst byte (6502
+        -- absolute,X addressing on a static label).
+        --
+        -- `name` may also be an automatic object. With a constant
+        -- index it's a volatile scalar, or an aggregate whose member
+        -- is read in place. With a variable index it's an integer of
+        -- 2 to 8 bytes, `dst` is one byte, and `plane` is 0, as
+        -- `passes/optimization/narrow_widened_arith.h` makes it for a
+        -- few bits of the integer at a variable shift. The integer
+        -- then has to be in memory, and the read may be of any of its
+        -- bytes.
+        --
         -- The `is_volatile` bit on this and the other indexed /
         -- indirect-indexed variants carries the same meaning as on
         -- `Load` / `Store` — set when the access derives from a

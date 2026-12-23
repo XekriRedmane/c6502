@@ -563,7 +563,9 @@ std::optional<asdl::Int> constant_of(const ir::Type_val& val) {
 
 // Returns the byte `v` and the power `c` of a shift count that is
 // `ZeroExtend(v)` times 2^c, computed at a width of at least 2 bytes,
-// where `255 << c` can't wrap for a `c` up to 7.
+// where `255 << c` can't wrap for a `c` up to 7. A count that is itself
+// an unsigned byte is its own `v`, with a `c` of 0, since a product
+// computed in a byte may have wrapped.
 std::optional<ScaledByte> scaled_byte(const ir::Type_val& count, const DefUseEnv& env,
                                       const PassContext& ctx, int depth = 0) {
   const auto* s = std::get_if<ir::Var>(&count);
@@ -746,8 +748,9 @@ std::optional<DefUseRewrite> index_shifted_byte(const ir::Var& dst, const ir::Va
   return rw;
 }
 
-// `index_shifted_byte` at `d = t & M`, where `t` is either the shift
-// itself or a byte truncated from it that nothing else reads.
+// Returns what `index_shifted_byte` gives for `d = t & M`, where `t` is
+// either the shift itself or a byte truncated from it that nothing else
+// reads.
 std::optional<DefUseRewrite> index_masked_shift(const ir::Binary& bin, std::size_t at,
                                                 const DefUseEnv& env, Run& run) {
   const PassContext& ctx = run.ctx;

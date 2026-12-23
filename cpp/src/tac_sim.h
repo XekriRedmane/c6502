@@ -208,6 +208,9 @@ class Simulator {
   std::int64_t address_of(Frame& frame, const tac_ast::Type_val& v);
   std::int64_t address_of_var(Frame& frame, const std::string& name);
   std::optional<std::int64_t> static_address(const std::string& name);
+  // Returns the address of an object at a fixed address
+  // (`[[c6502::address(addr)]]`), or none for any other name.
+  std::optional<std::int64_t> fixed_address(const std::string& name) const;
   std::int64_t static_slot(const std::string& name);
   bool is_unset(const Frame& frame, const tac_ast::Type_val& v) const;
   static void unset(Frame& frame, const tac_ast::Type_val& v);

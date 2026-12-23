@@ -151,6 +151,14 @@ TEST_CASE("index_inc_cmp_y needs the temporary dead and the compiler's") {
         {ir::Branch{.cond = ir::NE{}, .target = ".top"}, kRts});
     CHECK(run(instrs) == instrs);
   }
+  SUBCASE("a compare against the temporary itself") {
+    // `CMP tmp` reads the stepped byte, and `CPY tmp` after the rewrite
+    // would read the byte from before the dropped `STA` and `INC`.
+    for (const auto& tmp : {kTmp, ir::Type_operand(ir::ZP{.address = 0x85, .offset = 0})}) {
+      const Instrs instrs = concat(pattern(tmp, tmp), {kRts});
+      CHECK(run(instrs) == instrs);
+    }
+  }
   SUBCASE("a BIT after the match") {
     // The `LDY #0` ends the Y liveness walk before it reaches the `BIT`,
     // and the `LDA #1` ends the A liveness walk, since `BIT` reads A.

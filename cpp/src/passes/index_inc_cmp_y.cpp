@@ -6,6 +6,7 @@
 #include <utility>
 #include <vector>
 
+#include "passes/asm_aliasing.h"
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
 #include "passes/slot_prefix.h"
@@ -106,6 +107,11 @@ std::optional<Match> match_pattern(const Instructions& instrs, const LabelMap& l
   }
   const auto* e = as<ir::Compare>(instrs[i + 4]);
   if (e == nullptr || !is_reg_a(e->left) || !cpy_addressable(e->right)) {
+    return std::nullopt;
+  }
+  // The rewrite drops the store and the step of `tmp`, so the `CPY` may
+  // not read `tmp`'s byte by any name.
+  if (reads_memory(instrs[i + 4], tmp, ctx)) {
     return std::nullopt;
   }
   if (!a_dead_at(instrs, labels, i + 5)) {

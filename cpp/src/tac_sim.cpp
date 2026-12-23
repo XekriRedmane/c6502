@@ -1414,17 +1414,27 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
       }
       if (!base) fail("IndexedSymbolStore on unknown static " + pyrepr::string(s.name));
       const Read idx = read(frame, s.index);
+      const std::int64_t at = *base + address(s.offset) + static_cast<std::int64_t>(idx.value & 0xFF);
+      if (is_aggregate_var(s.src)) {
+        // A whole struct written into an array, such as `as[i] = a;`.
+        memcpy(at, address_of(frame, s.src), size_of(symbol(std::get<ir::Var>(s.src).name).type));
+        return std::nullopt;
+      }
       const Read v = read(frame, s.src);
-      memory_.store(*base + address(s.offset) + static_cast<std::int64_t>(idx.value & 0xFF), v.value,
-                    v.ti.width);
+      memory_.store(at, v.value, v.ti.width);
       return std::nullopt;
     }
     case K::IndexedStore: {
       const auto& s = std::get<ir::IndexedStore>(ins);
       const Read idx = read(frame, s.index);
+      const auto at =
+          static_cast<std::int64_t>(low64(s.address + Int(idx.value & 0xFF)) & 0xFFFF);
+      if (is_aggregate_var(s.src)) {
+        memcpy(at, address_of(frame, s.src), size_of(symbol(std::get<ir::Var>(s.src).name).type));
+        return std::nullopt;
+      }
       const Read v = read(frame, s.src);
-      memory_.store(static_cast<std::int64_t>(low64(s.address + Int(idx.value & 0xFF)) & 0xFFFF),
-                    v.value, v.ti.width);
+      memory_.store(at, v.value, v.ti.width);
       return std::nullopt;
     }
     case K::IndexedConstLoad: {

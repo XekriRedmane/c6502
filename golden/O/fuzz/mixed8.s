@@ -236,9 +236,10 @@ f0:
    SEC
    ADC   a1
    STA   __local_f0__compound_literal_0
-   LDA   e1
+   LDA   vg
+   EOR   #$FF
    SEC
-   SBC   vg
+   ADC   e1
    AND   #$03
    CLC
    ADC   __local_f0__compound_literal_0
@@ -293,9 +294,10 @@ f0:
    STA   __local_f0__v0
    RTS
 .if_else@1:
-   LDA   e2
+   LDA   vg
+   EOR   #$FF
    SEC
-   SBC   vg
+   ADC   e2
    STA   __local_f0__compound_literal_1
    LDA   __local_f0__vv
    AND   #$07

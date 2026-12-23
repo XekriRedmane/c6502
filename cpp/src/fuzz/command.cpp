@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <exception>
 #include <filesystem>
+#include <functional>
 #include <map>
 #include <optional>
 #include <stdexcept>
@@ -24,6 +25,7 @@
 #include "compile_command.h"
 #include "diagnostics.h"
 #include "errors.h"
+#include "fuzz/aggregates.h"
 #include "fuzz/bit_precise_types.h"
 #include "fuzz/calls.h"
 #include "fuzz/exprs.h"
@@ -51,10 +53,11 @@ constexpr const char* kUsage =
     "       c6502cpp fuzz run PATH...\n"
     "       c6502cpp fuzz reduce [--tac-opt] PATH\n"
     "       c6502cpp fuzz tac-passes PATH...\n"
-    "GENERATOR is exprs, calls, stmts, loops, mixed, or yarpgen. The mixed seeds\n"
-    "from 1000000000 on also read a few bits of a wide value at a variable shift.\n";
+    "GENERATOR is exprs, calls, stmts, loops, mixed, aggregates, or yarpgen. The\n"
+    "mixed seeds from 1000000000 on also read a few bits of a wide value at a\n"
+    "variable shift.\n";
 
-enum class Generator { kExprs, kCalls, kStmts, kLoops, kMixed, kYarpgen };
+enum class Generator { kExprs, kCalls, kStmts, kLoops, kMixed, kAggregates, kYarpgen };
 
 std::optional<Generator> generator_named(const std::string& name) {
   if (name == "exprs") return Generator::kExprs;
@@ -62,6 +65,7 @@ std::optional<Generator> generator_named(const std::string& name) {
   if (name == "stmts") return Generator::kStmts;
   if (name == "loops") return Generator::kLoops;
   if (name == "mixed") return Generator::kMixed;
+  if (name == "aggregates") return Generator::kAggregates;
   if (name == "yarpgen") return Generator::kYarpgen;
   return std::nullopt;
 }
@@ -95,6 +99,7 @@ GeneratedProgram make_program(Generator g, Int seed, const Setup& setup) {
     case Generator::kStmts: return stmts::make_program(seed);
     case Generator::kLoops: return loops::make_program(seed);
     case Generator::kMixed: return mixed::make_program(seed);
+    case Generator::kAggregates: return aggregates::make_program(seed);
     case Generator::kYarpgen: return yarpgen::make_program(seed, yarpgen::binary(setup.root));
   }
   throw std::logic_error("no such generator");
@@ -106,12 +111,24 @@ struct SeedOutcome {
   std::vector<Mode> bad;
 };
 
-SeedOutcome check_seed(Generator g, Int seed, const Setup& setup) {
+// Runs the seed's program on each path. The unoptimized build runs last,
+// and `partial`, when given, receives the outcome before it starts, with
+// `TIMEOUT` in its place, so that a worker stopped at the time limit
+// while the unoptimized build runs leaves the other two results behind.
+SeedOutcome check_seed(Generator g, Int seed, const Setup& setup,
+                       const std::function<void(const SeedOutcome&)>& partial = nullptr) {
   GeneratedProgram p = make_program(g, seed, setup);
   SeedOutcome o;
-  o.results = setup.runner.run_all(p.source);
-  o.bad = disagreements(o.results, p.expected);
   o.source = std::move(p.source);
+  o.results[Mode::kTac] = setup.runner.run_tac(o.source);
+  o.results[Mode::kOpt] = setup.runner.run_asm(o.source, true);
+  if (partial) {
+    o.results[Mode::kUnopt] = std::string("TIMEOUT");
+    o.bad = disagreements(o.results, p.expected);
+    partial(o);
+  }
+  o.results[Mode::kUnopt] = setup.runner.run_asm(o.source, false);
+  o.bad = disagreements(o.results, p.expected);
   return o;
 }
 
@@ -196,27 +213,58 @@ long process_id() {
 #endif
 }
 
-bool report(const std::string& prog, std::int64_t seed, const SeedOutcome& o, const fs::path& dir,
-            bool verbose, int& rejected) {
+// The counts of a run's programs that weren't right.
+struct Tally {
+  int wrong = 0;
+  int rejected = 0;
+  int over_limit = 0;
+
+  std::string text(std::int64_t count) const {
+    return std::to_string(wrong) + " wrong, " + std::to_string(over_limit) + " over the limit, " +
+           std::to_string(rejected) + " rejected, of " + std::to_string(count) + " programs";
+  }
+};
+
+// Writes the seed's program to `dir` and returns the path.
+std::string save_program(const std::string& prog, std::int64_t seed, const std::string& source,
+                         const fs::path& dir) {
+  const std::string path = compile_command::path_text(dir / (prog + std::to_string(seed) + ".c"));
+  if (compile_command::write_bytes(path, source) != 0) {
+    throw std::runtime_error("can't write " + path);
+  }
+  return path;
+}
+
+// Reports the seed's outcome, counts it in `tally`, and writes a wrong
+// program to `dir`. `stopped` is the time limit in seconds when the
+// worker ran past it, after it left a partial record.
+void report(const std::string& prog, std::int64_t seed, const SeedOutcome& o, const fs::path& dir,
+            bool verbose, Tally& tally, std::optional<std::int64_t> stopped = std::nullopt) {
   const std::string head = "seed " + std::to_string(seed) + ": ";
+  const std::string why =
+      stopped ? ", the worker ran past " + std::to_string(*stopped) + " s in the unoptimized build"
+              : "";
   const bool only_limits =
       !o.bad.empty() && std::find(o.bad.begin(), o.bad.end(), Mode::kTac) == o.bad.end() &&
       std::all_of(o.bad.begin(), o.bad.end(), [&](Mode m) { return is_backend_limit(o.results[m]); });
   if (only_limits) {
-    ++rejected;
+    ++tally.rejected;
     out(head + "rejected " + format_result(o.results) + "\n");
-    return false;
+    return;
   }
   if (o.bad.empty()) {
     if (verbose) out(head + "ok " + format_result(o.results) + "\n");
-    return false;
+    return;
   }
-  const std::string path = compile_command::path_text(dir / (prog + std::to_string(seed) + ".c"));
-  if (compile_command::write_bytes(path, o.source) != 0) {
-    throw std::runtime_error("can't write " + path);
+  if (over_limit(o.results, o.bad)) {
+    ++tally.over_limit;
+    out(head + "over the limit" + why + " " + format_result(o.results) + "\n");
+    return;
   }
-  out(head + "WRONG " + format_result(o.results) + " -> " + argparse::path_str(path) + "\n");
-  return true;
+  ++tally.wrong;
+  const std::string path = save_program(prog, seed, o.source, dir);
+  out(head + "WRONG" + why + " " + format_result(o.results) + " -> " + argparse::path_str(path) +
+      "\n");
 }
 
 int fuzz_main(Generator g, const std::string& prog, const std::vector<std::string>& args,
@@ -227,7 +275,7 @@ int fuzz_main(Generator g, const std::string& prog, const std::vector<std::strin
   ap.add_store({"--out"}, "out", "directory for failing programs (default fuzz_out/<name>)");
   ap.add_store({"-j", "--jobs"}, "jobs", "processes to run seeds in (default 1)", "", "int", is_int);
   ap.add_store({"--time-limit"}, "time_limit",
-               "seconds a seed may take before it counts as wrong (default 300)", "", "int",
+               "seconds a seed may take before its worker is stopped (default 300)", "", "int",
                is_int);
   ap.add_store_true({"--verbose"}, "also write a line for each program that passed");
   const argparse::Namespace ns = parse(ap, args);
@@ -247,11 +295,12 @@ int fuzz_main(Generator g, const std::string& prog, const std::vector<std::strin
     return 1;
   }
   fs::create_directories(dir);
-  int wrong = 0;
-  int rejected = 0;
+  Tally tally;
   // Each seed runs in a worker process of its own, which is stopped when
-  // it runs past the time limit, so that a compile that never ends counts
-  // as a wrong program and the run goes on.
+  // it runs past the time limit, so that the run goes on past a compile
+  // that never ends. A worker stopped in the unoptimized build has left
+  // the other two results in its record (`check_seed`), which `report`
+  // judges as it judges any other. One stopped earlier counts as wrong.
   const fs::path records = fs::temp_directory_path() / ("c6502-fuzz-" + std::to_string(process_id()));
   fs::create_directories(records);
   auto record_path = [&](std::int64_t seed) {
@@ -272,22 +321,23 @@ int fuzz_main(Generator g, const std::string& prog, const std::vector<std::strin
     const processes::Children::Exit e = children.wait_any(limit);
     done[seed_of.at(e.id)] = e;
     for (auto it = done.find(reported); it != done.end(); it = done.find(reported)) {
-      if (it->second.timed_out) {
+      const std::string record = record_path(reported);
+      if (it->second.timed_out && fs::exists(compile_command::utf8_path(record))) {
+        report(prog, reported, outcome_of(compile_command::read_text(record)), dir, verbose, tally,
+               limit.count());
+      } else if (it->second.timed_out) {
         const std::string path =
-            compile_command::path_text(dir / (prog + std::to_string(reported) + ".c"));
-        if (compile_command::write_bytes(path, make_program(g, reported, setup).source) != 0) {
-          throw std::runtime_error("can't write " + path);
-        }
+            save_program(prog, reported, make_program(g, reported, setup).source, dir);
         out("seed " + std::to_string(reported) + ": TIMEOUT, the worker ran past " +
             std::to_string(limit.count()) + " s -> " + argparse::path_str(path) + "\n");
-        ++wrong;
+        ++tally.wrong;
       } else if (it->second.status != 0) {
         err("seed " + std::to_string(reported) + ": the worker failed with status " +
             std::to_string(it->second.status) + "\n");
         ++failed;
       } else {
-        const SeedOutcome o = outcome_of(compile_command::read_text(record_path(reported)));
-        wrong += report(prog, reported, o, dir, verbose, rejected) ? 1 : 0;
+        report(prog, reported, outcome_of(compile_command::read_text(record)), dir, verbose,
+               tally);
       }
       done.erase(it);
       ++reported;
@@ -296,13 +346,11 @@ int fuzz_main(Generator g, const std::string& prog, const std::vector<std::strin
   std::error_code ec;
   fs::remove_all(records, ec);
   if (failed != 0) {
-    out(std::to_string(wrong) + " wrong, " + std::to_string(rejected) + " rejected, of " +
-        std::to_string(count) + " programs, and " + std::to_string(failed) + " workers failed\n");
+    out(tally.text(count) + ", and " + std::to_string(failed) + " workers failed\n");
     return 1;
   }
-  out(std::to_string(wrong) + " wrong, " + std::to_string(rejected) + " rejected, of " +
-      std::to_string(count) + " programs\n");
-  return wrong != 0 ? 1 : 0;
+  out(tally.text(count) + "\n");
+  return tally.wrong != 0 ? 1 : 0;
 }
 
 int worker(const std::vector<std::string>& args, const Setup& setup) {
@@ -311,8 +359,19 @@ int worker(const std::vector<std::string>& args, const Setup& setup) {
     err(kUsage);
     return 2;
   }
-  const SeedOutcome o = check_seed(*g, py_int::parse(args[1], 10, "seed"), setup);
-  return compile_command::write_bytes(args[2], record_of(o)) == 0 ? 0 : 1;
+  // The partial record goes to a file of its own and is renamed into
+  // place, so that a worker stopped while it writes leaves no record cut
+  // short.
+  const auto write = [&](const SeedOutcome& o) {
+    const std::string tmp = args[2] + ".tmp";
+    if (compile_command::write_bytes(tmp, record_of(o)) != 0) return false;
+    std::error_code ec;
+    fs::rename(compile_command::utf8_path(tmp), compile_command::utf8_path(args[2]), ec);
+    return !ec;
+  };
+  const SeedOutcome o = check_seed(*g, py_int::parse(args[1], 10, "seed"), setup,
+                                   [&](const SeedOutcome& p) { write(p); });
+  return write(o) ? 0 : 1;
 }
 
 int programs(const std::vector<std::string>& args, const Setup& setup) {

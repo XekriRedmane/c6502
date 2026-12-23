@@ -260,6 +260,13 @@ TEST_CASE("adc_commute reads mem when A comes from X between") {
         lda(zp(0x80)) + sta(zp(0x80)) + txa + kClc + adc(zp(0x80)) + sta(data("r"));
     CHECK(run(text) == expect(text));
   }
+  SUBCASE("but not when the store changes the pointer M is read through") {
+    // `STA $80` writes the low byte of the pointer of `($80),Y`, so
+    // `ADC ($80),Y` after it would read another byte.
+    const string text = lda("IndirectZpY(128)") + sta(zp(0x80)) + txa + kClc + adc(zp(0x80)) +
+                        sta(data("r"));
+    CHECK(run(text) == expect(text));
+  }
 }
 
 TEST_CASE("adc_commute reads mem at a join that every way stores to the temporary") {
@@ -367,4 +374,23 @@ int main(void) {
     CHECK_FALSE(r.timed_out);
     CHECK(r.return_int() == 0);
   }
+}
+
+// The row pointer `r` lives in $80, and the code of `(*r)[j] ^= j +
+// a.k` holds `LDA ($80),Y; STA $80; TXA; CLC; ADC $80`. An
+// `ADC ($80),Y` in its place reads through the overwritten low byte.
+TEST_CASE("adc_commute: a store to a pointer's own byte before the reread") {
+  using namespace c6502::suite;
+  const std::string src = R"c(
+struct T { unsigned char k, s, v[2]; };
+struct T tt = {1, 2};
+unsigned char m[4][4], g;
+void f(unsigned char d, struct T a) {
+  if (d) f(0, a);
+  for (unsigned char (*r)[4] = m; r < m + 4; r++)
+    for (unsigned char j = 0; j < 4; j++) (*r)[j] ^= j + a.k;
+}
+int main(void) { f(g, tt); return m[0][1]; }
+)c";
+  CHECK(both_paths(src) == PipelineReturns{2, 2});
 }

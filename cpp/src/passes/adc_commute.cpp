@@ -212,9 +212,11 @@ ir::Type_instruction replace_src(const ir::Type_instruction& op,
 // [CLC|SEC]; OP temp` that starts at `i`, with `mem`, or none. `mem` is
 // a byte in memory or an immediate. `temp` holds `mem` at the
 // operation, so `OP mem` reads the same byte, and the store and the
-// load are then left for `asm_dead_store` and `dead_a_arith`. `mem` may
-// not share a byte with `temp`, which the store would change, nor be
-// volatile, since it is read twice until the load goes.
+// load are then left for `asm_dead_store` and `dead_a_arith`. The store
+// stays until then and runs before the new read of `mem`, so it may
+// neither write a byte of `mem` nor change which byte `mem` names, as
+// `STA $80` does for `($80),Y`. `mem` may not be volatile either, since
+// it is read twice until the load goes.
 std::optional<std::pair<std::size_t, ir::Type_operand>> try_match_transfer(
     const Instructions& instrs, std::size_t i, const AsmContext& ctx) {
   if (i + 3 >= instrs.size() || !is_lda_compat(instrs[i]) || !is_sta(instrs[i + 1])) {
@@ -222,7 +224,7 @@ std::optional<std::pair<std::size_t, ir::Type_operand>> try_match_transfer(
   }
   const ir::Type_operand& mem = std::get<ir::Mov>(instrs[i]).src;
   const ir::Type_operand& temp = std::get<ir::Mov>(instrs[i + 1]).dst;
-  if (maybe_aliases(mem, temp, ctx)) {
+  if (maybe_aliases(mem, temp, ctx) || moves_address(instrs[i + 1], mem, ctx)) {
     return std::nullopt;
   }
   const auto* transfer = as<ir::Mov>(instrs[i + 2]);
@@ -376,8 +378,11 @@ std::optional<Match> try_match_reload(const Instructions& instrs, const LabelMap
   if (indexed == nullptr) {
     return std::nullopt;
   }
-  const Locs reg = loc_of(indexed->index);
   const ir::Type_operand& temp = std::get<ir::Mov>(instrs[i]).dst;
+  // The store to `temp` runs before the second read of `src` too.
+  if (writes_memory(instrs[i], src, ctx)) {
+    return std::nullopt;
+  }
   for (std::size_t j = i + 1; j < instrs.size() && j <= i + kReloadBand; ++j) {
     const ir::Type_instruction& ins = instrs[j];
     if (is_lda_compat(ins)) {
@@ -395,7 +400,7 @@ std::optional<Match> try_match_reload(const Instructions& instrs, const LabelMap
     if (!isa<ir::Mov, ir::Add, ir::Sub, ir::And, ir::Or, ir::Xor, ir::ClearCarry,
              ir::SetCarry, ir::Inc, ir::Dec, ir::ArithmeticShiftLeft, ir::LogicalShiftRight,
              ir::RotateLeft, ir::RotateRight, ir::Compare, ir::BitTest>(ins) ||
-        touches_temp || writes_memory(ins, src, ctx) || (effects(ins).writes & reg) != 0) {
+        touches_temp || writes_memory(ins, src, ctx) || moves_address(ins, src, ctx)) {
       return std::nullopt;
     }
   }

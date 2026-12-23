@@ -332,8 +332,9 @@ f18:
    STA   ga3+3
    LDA   __local_f18__p20_0
    STA   ga3+2
+   LDA   g2
    CLC
-   ADC   g2
+   ADC   __local_f18__p20_0
    STA   __local_f18__l22
    BCC   .carry_inc@1
    INC   __local_f18__p20_1

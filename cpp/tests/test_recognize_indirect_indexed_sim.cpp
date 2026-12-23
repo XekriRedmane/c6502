@@ -466,6 +466,24 @@ int main(void) {
   CHECK(a == b);
 }
 
+// `a2.v[g0 & 1] &= 6` loads and stores through one address `p + 1`, so
+// both accesses use one `<p>.y1 = i + 1`, defined once after `p`'s
+// definition. build_sim runs the IR checks, which reject a name defined
+// twice.
+TEST_CASE("recognize_indirect_indexed: a load and a store share the index sum") {
+  const std::string src = R"c(
+struct T { unsigned char s; unsigned char v[2]; };
+unsigned char g0 = 1;
+unsigned char f1(struct T a2) {
+  a2.v[g0 & 1] &= 6;
+  return a2.v[1];
+}
+struct T t = {1, {2, 7}};
+int main(void) { return f1(t); }
+)c";
+  CHECK(both_paths(src) == PipelineReturns{6, 6});
+}
+
 }  // namespace shared_index
 
 }  // namespace

@@ -23,6 +23,7 @@
 #include "passes/call_writes.h"
 #include "passes/branch_known_a.h"
 #include "passes/carry_known.h"
+#include "passes/cmp_through_tmp_fold.h"
 #include "passes/copy_through_index.h"
 #include "passes/counter_to_index_reg.h"
 #include "passes/dual_index_promotion.h"
@@ -217,6 +218,12 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   prog = apply_register_promises(std::move(prog), ctx, /*optimized=*/true, args.noreturn,
                                  inline_string_fns);
   asm_dump::after("register_promises", prog);
+  // The fold of volatile loads runs after the last pass that may drop or
+  // repeat the instruction it makes, and before jump_table_returns, since
+  // it reads the slots' liveness.
+  pass_order::ran("late_volatile_fold");
+  prog = apply_late_volatile_fold(std::move(prog), ctx, &args.slot_symbols);
+  asm_dump::after("late_volatile_fold", prog);
   pass_order::ran("jump_table_returns");
   prog = apply_jump_table_returns(std::move(prog), nz, keeps);
   asm_dump::after("jump_table_returns", prog);

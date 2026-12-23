@@ -90,7 +90,7 @@ __local_f0__4	EQU	$93
 ; item __zp_init section=.text local=false zero=false
 ; branches f0 count=10 weights=4:1,5:1,6:1,7:16,8:2,9:2
 ; branches f1 count=13 weights=3:2,8:2,11:1,12:2
-; branches f2 count=2 weights=1:2
+; branches f2 count=1 weights=0:2
 ; branches dumpg count=6 weights=0:2,1:2,2:2,3:2,4:2,5:2
 ; zp l0 size=4 at=auto def=true init=$4D,$00,$00,$00 local=true
 ; zp s0 size=1 at=auto def=true init=$20
@@ -171,8 +171,8 @@ f0:
    BPL   .if_else@6
    LDA   vg
    STA   __local_f0__2
-   LDA   e0+8
-   ORA   vg
+   LDA   vg
+   ORA   e0+8
    CLC
    ADC   __local_f0__2
    LDX   #$FF
@@ -256,8 +256,8 @@ f1:
    INY
    STA   (FP),Y
 
-   LDA   #$80
-   EOR   vg
+   LDA   vg
+   EOR   #$80
    SEC
    SBC   #$51
    STA   $C1
@@ -569,12 +569,9 @@ f2:
    JSR   f0@run1
    TAX
    LDY   ae+5,X
-   LDA   #$00
-   AND   vg
-   BNE   .if_end@18
+   LDA   vg
    LDA   s1
    STA   e1
-.if_end@18:
    LDA   #$04
    STA   __local_f2__i6
 .f2@rot@0:

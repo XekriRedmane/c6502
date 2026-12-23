@@ -314,6 +314,8 @@ test_auto_arrow:
    BNE   .tail@0
    LDA   __local_test_auto_arrow__in+1
    BNE   .tail@0
+   LDA   __local_test_auto_arrow__in
+   BNE   .tail@0
    LDA   __local_test_auto_arrow__s+16
    STA   __local_test_auto_arrow__1
    LDA   #$7B

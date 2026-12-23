@@ -47,7 +47,9 @@
 //     order gives the same bytes. Two `Data` names are different objects
 //     (asm_aliasing.h), and a pointer may reach any byte other than a
 //     name in the pointer proof (`unreachable_by_pointer`). A store
-//     can't write a byte of the pointer the run reads through.
+//     can't write a byte of the pointer the run reads through, nor of
+//     the pointer it writes through, which a store through a user
+//     zero-page pointer may do.
 //   * A, the counter, and the register that carried the bytes are dead
 //     after the run, since the loop leaves the counter at $FF and A
 //     with the byte at the lowest address, and so are N and Z, which
@@ -224,6 +226,16 @@ bool writes_pointer(const Place& dst, const Place& src, const AsmContext& ctx) {
   return *dst.unit_addr == base || *dst.unit_addr == base + 1;
 }
 
+// Returns whether `dst` is written through a pointer in a user zero-page
+// object, which may point at its own bytes, so that a store through it
+// moves the stores after it. DPTR has no address in the program, so no
+// pointer reaches it. An address-taken local in a compiler slot can hold
+// a pointer to itself too, and this returns false for one.
+bool writes_own_pointer(const Place& dst, const AsmContext& ctx) {
+  return dst.space == Space::kPointer && dst.base >= 0 &&
+         (ctx.is_user_zp_byte(dst.base) || ctx.is_user_zp_byte(dst.base + 1));
+}
+
 bool in_zero_page(const Place& p) { return p.unit_addr && *p.unit_addr <= 0xFF; }
 
 // The size of an access to `p` written out, without a pointer's
@@ -349,6 +361,9 @@ class Reroller {
       return std::nullopt;
     }
     for (std::size_t a = 0; a < group.size(); ++a) {
+      if (writes_own_pointer(group[a].dst, ctx_)) {
+        return std::nullopt;
+      }
       for (std::size_t b = 0; b < group.size(); ++b) {
         if (writes_pointer(group[a].dst, group[b].src, ctx_) ||
             (a != b && may_overlap(group[a].src, group[b].dst, ctx_))) {

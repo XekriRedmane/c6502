@@ -1,6 +1,7 @@
 #include "passes/optimization/recognize_indirect_indexed.h"
 
 #include <algorithm>
+#include <map>
 #include <set>
 #include <tuple>
 
@@ -376,9 +377,13 @@ Int byte_max(const ir::Type_val& v, const DefUseEnv& env, int depth = 0) {
   return 0xFF;
 }
 
+// The index sums that several accesses share, by name, each with the
+// pointer after whose definition it goes.
+using SharedSums = std::map<std::string, std::pair<std::string, ir::Type_instruction>, std::less<>>;
+
 std::optional<Moved> byte_index_sum(const ir::Type_val& ptr_val, const ir::Type_val& k,
                                     const Access& m, const DefUseEnv& env, const PassContext& ctx,
-                                    const UseCounts& uses) {
+                                    const UseCounts& uses, SharedSums& shared) {
   if (ctx.symbols == nullptr || ctx.ssa_dsts == nullptr) {
     return std::nullopt;
   }
@@ -417,10 +422,22 @@ std::optional<Moved> byte_index_sum(const ir::Type_val& ptr_val, const ir::Type_
       continue;
     }
     const std::string name = ptr->name + ".y" + asdl::int_to_string(kv);
-    narrow_widened_arith::register_temp(ctx, b->name, name);
     const ir::Var t{.name = name};
+    ir::Type_instruction sum = ir::Binary{.op = ir::Add{}, .src1 = *b, .src2 = k, .dst = t};
+    if (use_count(uses, m.addr->name) > 1) {
+      // The address has other accesses, such as the store of `p[i+1]
+      // &= 6` after its load, which take the same name. The sum goes
+      // once, after `ptr`'s definition, which comes before every use of
+      // the address.
+      if (!shared.contains(name)) {
+        narrow_widened_arith::register_temp(ctx, b->name, name);
+        shared.emplace(name, std::pair{ptr->name, std::move(sum)});
+      }
+      return Moved{.ptr = *base, .index = t, .pre = {}};
+    }
+    narrow_widened_arith::register_temp(ctx, b->name, name);
     Instrs pre;
-    pre.push_back(ir::Binary{.op = ir::Add{}, .src1 = *b, .src2 = k, .dst = t});
+    pre.push_back(std::move(sum));
     return Moved{.ptr = *base, .index = t, .pre = std::move(pre)};
   }
   return std::nullopt;
@@ -508,7 +525,7 @@ std::optional<DefUseRewrite> through_copy(const Access& m, const DefUseEnv& env,
 // that the rewrite computes, if there is one, to `bases`.
 std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& env,
                                             const PassContext& ctx, const UseCounts& uses,
-                                            NameSet& bases) {
+                                            NameSet& bases, SharedSums& shared) {
   const ir::Var& addr = *m.addr;
   const auto chain = recognize_extend_add_chain(addr, env, ctx, uses);
   if (chain) {
@@ -534,7 +551,7 @@ std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& en
   if (use_count(uses, addr.name) == 1) {
     drop.push_back(addr.name);
   }
-  if (auto folded = byte_index_sum(ptr, index, m, env, ctx, uses)) {
+  if (auto folded = byte_index_sum(ptr, index, m, env, ctx, uses, shared)) {
     return finish(m, ctx, folded->ptr, folded->index, std::move(drop), std::move(folded->pre),
                   env);
   }
@@ -737,6 +754,7 @@ ir::Function recognize_indirect_indexed(ir::Function fn, const PassContext& ctx)
   const UseCounts uses = count_uses(fn.instructions);
   std::size_t next = 0;
   NameSet bases;
+  SharedSums shared;
   ir::Function out = framework::run_def_use(
       std::move(fn), ctx, [&](const ir::Type_instruction& instr, const DefUseEnv& env) {
         Access m;
@@ -756,8 +774,25 @@ ir::Function recognize_indirect_indexed(ir::Function fn, const PassContext& ctx)
         } else {
           return std::optional<DefUseRewrite>();
         }
-        return rewrite_access(m, env, ctx, uses, bases);
+        return rewrite_access(m, env, ctx, uses, bases, shared);
       });
+  if (!shared.empty()) {
+    Instrs with_sums;
+    with_sums.reserve(out.instructions.size() + shared.size());
+    for (auto& ins : out.instructions) {
+      std::vector<std::string> defined;
+      for (const auto d : defs_in(ins)) {
+        defined.emplace_back(d);
+      }
+      with_sums.push_back(std::move(ins));
+      for (const auto& [name, sum] : shared) {
+        if (std::find(defined.begin(), defined.end(), sum.first) != defined.end()) {
+          with_sums.push_back(sum.second);
+        }
+      }
+    }
+    out.instructions = std::move(with_sums);
+  }
   // `offset_from_extend_chain` puts each `<addr>.base = p + k` just
   // before its access, which is often inside a loop that doesn't change
   // `p`. LICM has already run, so the pass moves those adds itself.

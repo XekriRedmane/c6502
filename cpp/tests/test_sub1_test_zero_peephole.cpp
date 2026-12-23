@@ -12,7 +12,9 @@ using c6502::asm_text::instructions;
 using c6502::asm_text::program;
 
 std::string run(std::string_view instrs) {
-  return instructions(c6502::passes::apply_sub1_test_zero_peephole(program(instrs)));
+  const c6502::passes::AsmContext ctx;
+  return instructions(
+      c6502::passes::apply_sub1_test_zero_peephole(program(instrs), ctx, nullptr));
 }
 
 // `LDA n; SEC; SBC #1; TAX`, the four instructions the rewrite keeps.
@@ -89,6 +91,12 @@ TEST_CASE("sub1_test_zero compares the loaded and the compared operands whole") 
   }
   SUBCASE("a store of the decrement back into the compared byte") {
     unchanged(with(R"(Data("n" 0))", R"(Data("n" 0))", R"(Data("n" 0))"));
+  }
+  SUBCASE("a store that may reach the compared byte by its address") {
+    // The pointer at $80 or `tab` indexed by X may name n, and the
+    // `CMP n` after the store then reads the decrement.
+    unchanged(with(R"(Data("n" 0))", "IndirectZpY(128)", R"(Data("n" 0))"));
+    unchanged(with(R"(Data("n" 0))", R"(IndexedData("tab" 0 X))", R"(Data("n" 0))"));
   }
   SUBCASE("a branch to a label outside the function") {
     const std::string text =

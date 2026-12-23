@@ -94,6 +94,7 @@
 #include "errors.h"
 #include "passes/asm_context.h"
 #include "passes/call_edges.h"
+#include "passes/optimization/var_visit.h"
 #include "passes/recursion_saves.h"
 #include "passes/replace_pseudoregisters.h"
 #include "passes/type_checker.h"
@@ -340,7 +341,7 @@ NameSet in_memory(const tac::Function& fn) {
 NameSet changed_names(const tac::Function& fn) {
   NameSet out = in_memory(fn);
   for (const auto& instr : fn.instructions) {
-    for (const auto d : recursion_saves::defs_in(instr)) {
+    for (const auto d : defs_in(instr)) {
       out.emplace(d);
     }
   }
@@ -505,7 +506,7 @@ NameSet copy_group(const tac::Function& fn, const std::string& var,
         }
       }
       NameSet defined;
-      for (const auto d : recursion_saves::defs_in(instr)) {
+      for (const auto d : defs_in(instr)) {
         defined.emplace(d);
       }
       if (defined.contains(t) && intersects(live[k], group)) {
@@ -748,7 +749,7 @@ std::vector<NameSet> writers_of(const OrderedMap<std::string, const tac::Functio
     const tac::Function& fn = *fns.at(b.fn);
     const bool assigns = std::any_of(
         fn.instructions.begin(), fn.instructions.end(), [&](const tac::Type_instruction& instr) {
-          const auto defs = recursion_saves::defs_in(instr);
+          const auto defs = defs_in(instr);
           return std::find(defs.begin(), defs.end(), b.var) != defs.end();
         });
     if (assigns) {

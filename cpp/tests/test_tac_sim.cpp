@@ -239,6 +239,18 @@ TEST_CASE("tac_sim: an element of an array of structs is loaded whole") {
             "}") == Int(305));
 }
 
+TEST_CASE("tac_sim: a whole struct is stored into an element of an array of structs") {
+  // `mm[g & 1] = a` is an `IndexedSymbolStore` from a struct temporary.
+  CHECK(run("struct M { unsigned char c[4]; unsigned w; };\n"
+            "struct M mm[2] = {{{1, 2, 3, 4}, 5}, {{6}, 7}};\n"
+            "unsigned char g = 1;\n"
+            "int main(void) {\n"
+            "    struct M a = {{9}, 8};\n"
+            "    mm[g & 1] = a;\n"
+            "    return mm[1].w + mm[1].c[0];\n"
+            "}") == Int(17));
+}
+
 TEST_CASE("tac_sim: the locals of calls past 64 KiB in all keep off the statics") {
   // The calls take 128,000 bytes of `buf` in all. Before each frame's
   // memory was released at its return, the 16-bit pointer into a later

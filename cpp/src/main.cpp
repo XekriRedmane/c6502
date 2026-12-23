@@ -121,10 +121,10 @@ const char kUsage[] =
     "writes each event and the machine's state at the end (src/sim/game_run.h).\n"
     "\n"
     "fuzz generates random programs with one of the generators (exprs,\n"
-    "calls, stmts, loops, mixed, or yarpgen), runs each on the TAC interpreter\n"
-    "and in the simulator in both pipelines, and saves those some path gets\n"
-    "wrong. Its other forms write the programs, check given files, reduce a\n"
-    "failing program, and find the TAC pass that changes a result\n"
+    "calls, stmts, loops, mixed, aggregates, or yarpgen), runs each on the TAC\n"
+    "interpreter and in the simulator in both pipelines, and saves those some\n"
+    "path gets wrong. Its other forms write the programs, check given files,\n"
+    "reduce a failing program, and find the TAC pass that changes a result\n"
     "(src/fuzz/command.h).\n";
 
 // Returns the command line as UTF-8. On Windows the `argv` of `main` is

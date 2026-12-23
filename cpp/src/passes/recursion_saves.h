@@ -75,10 +75,6 @@ SavePlan plan_saves(const tac_ast::Function& fn, const NameSet& members,
 
 namespace recursion_saves {
 
-// Returns the names `instr` writes, an `IndirectIndexedLoad`'s
-// destination among them. The views are into `instr`.
-std::vector<std::string_view> defs_in(const tac_ast::Type_instruction& instr);
-
 // Returns the names live just after each instruction of `fn`.
 std::vector<NameSet> live_out(const tac_ast::Function& fn);
 

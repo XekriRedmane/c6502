@@ -126,6 +126,27 @@ TEST_CASE("hwreg_pinning: a Phi's edge decides whether X is read after the run")
         ir::Type_operand{ir::IndexedData{.name = "arr", .offset = 0, .index = ir::Y{}}});
 }
 
+TEST_CASE("hwreg_pinning: a read of a pseudo ends the run only when it may be in the frame") {
+  // `TYA; TAX; LDA p; STA arr,X`. A frame slot `p` is read by
+  // `LDY #off; LDA (FP),Y`, so with no homes given the read ends the run
+  // and the chain stays. With `p` at an absolute address it reads no
+  // register, and the store is indexed by Y. spa_main.c in
+  // examples/ultima1 has this shape.
+  const ir::Type_operand p = ir::Pseudo{.name = "p", .offset = 0};
+  const ir::Type_operand arr = ir::IndexedData{.name = "arr", .offset = 0, .index = ir::X{}};
+  const List in = {mov(kY, kA), mov(kA, kX), mov(p, kA), mov(kA, arr), ir::Return{}};
+  CHECK(c6502::passes::rewrite_redundant_transfers(in) == in);
+  c6502::passes::PseudoHomes absolute;
+  absolute.others = c6502::passes::kHomeAbsolute;
+  const List result = c6502::passes::rewrite_redundant_transfers(in, absolute);
+  REQUIRE(result.size() == 3);
+  CHECK(std::get<ir::Mov>(result[1]).dst ==
+        ir::Type_operand{ir::IndexedData{.name = "arr", .offset = 0, .index = ir::Y{}}});
+  c6502::passes::PseudoHomes frame = absolute;
+  frame.named.insert_or_assign("p", c6502::passes::kHomeFrame);
+  CHECK(c6502::passes::rewrite_redundant_transfers(in, frame) == in);
+}
+
 TEST_CASE("hwreg_pinning: TestApplyColoringHwReg::test_match_transfer_chain_returns_letters") {
   // The chain's two letters and its length, which is always 2, are
   // ("Y", "X", 2).

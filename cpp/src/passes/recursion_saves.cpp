@@ -39,7 +39,7 @@ NameSet names_of(const tac::Type_instruction& instr) {
   for (const auto n : uses_in(instr)) {
     out.emplace(n);
   }
-  for (const auto n : recursion_saves::defs_in(instr)) {
+  for (const auto n : defs_in(instr)) {
     out.emplace(n);
   }
   return out;
@@ -278,7 +278,7 @@ SavePlan plan_saves(const tac::Function& fn, const NameSet& members, const Symbo
       continue;
     }
     NameSet defined;
-    for (const auto d : recursion_saves::defs_in(instr)) {
+    for (const auto d : defs_in(instr)) {
       defined.emplace(d);
     }
     std::vector<std::string> saved;
@@ -290,7 +290,7 @@ SavePlan plan_saves(const tac::Function& fn, const NameSet& members, const Symbo
     std::map<std::string, std::size_t, std::less<>> last_def;
     const NameSet saved_set(saved.begin(), saved.end());
     for (std::size_t k = block_start; k < i; ++k) {
-      for (const auto d : recursion_saves::defs_in(fn.instructions[k])) {
+      for (const auto d : defs_in(fn.instructions[k])) {
         if (saved_set.count(d) != 0) {
           last_def[std::string(d)] = k;
         }
@@ -336,16 +336,6 @@ SavePlan plan_saves(const tac::Function& fn, const NameSet& members, const Symbo
 }
 
 namespace recursion_saves {
-
-std::vector<std::string_view> defs_in(const tac::Type_instruction& instr) {
-  if (const auto* load = as<tac::IndirectIndexedLoad>(instr)) {
-    if (const std::string* n = var_name(load->dst)) {
-      return {*n};
-    }
-    return {};
-  }
-  return ::c6502::passes::defs_in(instr);
-}
 
 std::vector<NameSet> live_out(const tac::Function& fn) {
   const tac_cfg::Cfg cfg = tac_cfg::build_cfg(fn);

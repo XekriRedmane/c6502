@@ -1222,7 +1222,7 @@ std::map<std::string, std::vector<const tac::Type_instruction*>, std::less<>> de
     const std::vector<tac::Type_instruction>& instrs) {
   std::map<std::string, std::vector<const tac::Type_instruction*>, std::less<>> out;
   for (const auto& ins : instrs) {
-    for (const auto d : passes::recursion_saves::defs_in(ins)) {
+    for (const auto d : passes::defs_in(ins)) {
       out[std::string(d)].push_back(&ins);
     }
   }

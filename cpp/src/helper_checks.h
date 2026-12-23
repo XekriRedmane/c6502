@@ -49,8 +49,9 @@ Values tac_values(const tac_ast::Function& fn);
 Values stage_values(const json::Value& v);
 
 // Returns the values of the TAC CFG and its analyses on each function
-// of `fns`, and of `recursion_saves::defs_in` on each instruction of
-// `instrs`.
+// of `fns`, and of `defs_in` (var_visit.h) on each instruction of
+// `instrs`, under the name `recursion_saves_defs_in` that the records
+// give it.
 Values cfg_values(const std::vector<const tac_ast::Function*>& fns,
                   const std::vector<const tac_ast::Type_instruction*>& instrs);
 

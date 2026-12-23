@@ -400,15 +400,19 @@ cpp/build/bin/c6502cpp fuzz calls --start 0 --count 300        # calling convent
 cpp/build/bin/c6502cpp fuzz stmts --start 0 --count 300        # control flow and storage
 cpp/build/bin/c6502cpp fuzz loops --start 0 --count 300 -j 12  # loops and goto graphs
 cpp/build/bin/c6502cpp fuzz mixed --start 0 --count 300 -j 12  # wide values, structs, and call chains
+cpp/build/bin/c6502cpp fuzz aggregates --start 0 --count 300 -j 12  # pointers, structs, unions, and strings
 bash fuzz/build_yarpgen.sh                                     # once, before the next line
 cpp/build/bin/c6502cpp fuzz yarpgen --start 0 --count 100      # YARPGen's programs
 cpp/build/bin/c6502cpp fuzz reduce fuzz_out/calls/calls534.c   # shrink a failing program
 ```
 
-Failing programs land in `fuzz_out/`. A seed whose compile and runs
-take longer than `--time-limit` seconds (300 by default) is stopped and
-counts as wrong. `c6502cpp fuzz` with no arguments prints the usage of
-each of its forms.
+Failing programs land in `fuzz_out/`. A program whose unoptimized
+build runs past the cycle limit, or past `--time-limit` seconds (300 by
+default) for the whole seed, counts as "over the limit" when its `-O`
+build agrees with the TAC interpreter, and as wrong otherwise. A seed
+stopped at the time limit before its unoptimized build counts as wrong.
+`c6502cpp fuzz` with no arguments prints the usage of each of its
+forms.
 
 ### The IR classes
 

@@ -419,11 +419,19 @@ main:
    LDA   __local_main__page
    STA   __local_main__2
    LDA   (__local_main__1),Y
-   CMP   (__local_main__1),Y
+   TAX
+   LDA   (__local_main__1),Y
+   STA   __local_main__0
+   TXA
+   CMP   __local_main__0
    BNE   .i0_loop@0_start
    EOR   #$FF
+   TAX
    STA   (__local_main__1),Y
-   CMP   (__local_main__1),Y
+   LDA   (__local_main__1),Y
+   STA   __local_main__0
+   TXA
+   CMP   __local_main__0
    BNE   .i0_loop@0_start
    EOR   #$FF
    STA   (__local_main__1),Y

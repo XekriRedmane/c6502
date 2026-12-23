@@ -27,6 +27,7 @@ GUARD_PHASE	EQU	$64
 PADDLE_VALUES	EQU	$65
 __local_check_for_input__sprite	EQU	$80
 __local_check_for_input__g	EQU	$81
+__local_detect_lack_of_joystick__1	EQU	$81
 __local_check_for_input__z	EQU	$82
 __local_detect_lack_of_joystick__n_1	EQU	$82
 __local_poll_for_key__n	EQU	$82
@@ -66,6 +67,7 @@ DEMO_MOVE_TURNS	EQU	$AB
 DEMO_RUNNING	EQU	$AC
 LEVEL_SAVED	EQU	$AD
 __local_past_threshold__reading	EQU	$B1
+__local_read_paddles__1	EQU	$B1
 BLOCK_DATA	EQU	$DF
 DOS_CURRENT_TRACK	EQU	$0478
 LEVEL_MAP	EQU	$0800
@@ -306,7 +308,9 @@ read_paddles:
    INC   PADDLE_VALUES
 .if_end@1:
    LDA   PADDL
-   ORA   PADDL+1
+   STA   __local_read_paddles__1
+   LDA   PADDL+1
+   ORA   __local_read_paddles__1
    BPL   .read_paddles@rts@0
 .if_end@2:
    LDA   PADDLE_VALUES
@@ -811,7 +815,9 @@ detect_lack_of_joystick:
    STA   __local_detect_lack_of_joystick__n_1
 .detect_lack_of_joystick@rot@7:
    LDA   PADDL
-   ORA   PADDL+1
+   STA   __local_detect_lack_of_joystick__1
+   LDA   PADDL+1
+   ORA   __local_detect_lack_of_joystick__1
    BPL   .detect_lack_of_joystick@rts@0
 .if_end@65:
    LDA   __local_detect_lack_of_joystick__n_0

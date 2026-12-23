@@ -9,7 +9,6 @@
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/decimal_arith.h"
-#include "passes/known_state.h"
 #include "passes/slot_prefix.h"
 
 namespace c6502::passes {
@@ -180,15 +179,14 @@ bool matches_pattern(const ir::Type_instruction& a, const ir::Type_instruction& 
   const auto* lda = as<ir::Mov>(a);
   const auto* sta = as<ir::Mov>(b);
   const auto* ldo = as<ir::Mov>(c);
-  // A volatile load of a volatile local (`compiler_owned`) stays a
-  // `Mov`, which carries the volatile bit. The folded compare has none,
-  // and known_state would take its operand for the value stored last,
-  // which makes `x != x` a constant 0. A volatile load of any other byte
-  // folds and loses the bit too, so dead_a_arith drops that read when
-  // nothing uses the result.
-  if (!(lda != nullptr && (!lda->is_volatile || !compiler_owned(lda->src)) &&
-        (!lda->is_volatile || (ldo != nullptr && !ldo->is_volatile)) &&
-        is_reg_a(lda->dst) && sta != nullptr && !sta->is_volatile && is_reg_a(sta->src) &&
+  // A volatile load stays a `Mov`, the one instruction that carries a
+  // volatile bit. The folded compare or operation has none, so
+  // dead_a_arith dropped the read when nothing used its result (`g = v +
+  // (3 ^ v); g = 1;` read `v` once), and known_state took a volatile
+  // local's read for the value stored last, which made `x != x` a
+  // constant 0.
+  if (!(lda != nullptr && !lda->is_volatile && is_reg_a(lda->dst) && sta != nullptr &&
+        !sta->is_volatile && is_reg_a(sta->src) &&
         is_stable_mem(sta->dst) && ldo != nullptr && !ldo->is_volatile && is_reg_a(ldo->dst) &&
         tmp_cmp != nullptr && is_stable_mem(*tmp_cmp))) {
     return false;

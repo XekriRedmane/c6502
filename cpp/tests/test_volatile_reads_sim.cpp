@@ -64,6 +64,32 @@ TEST_CASE("volatile reads: a volatile local read twice in one expression") {
   }
 }
 
+// Each read happens though nothing uses the value it returns. Folded
+// into an operation, which carries no volatile bit, a read was dropped
+// with the operation's dead result: `g = v + (3 ^ v); g = 1;` read `v`
+// once.
+TEST_CASE("volatile reads: two reads whose values nothing uses") {
+  const char* ops[] = {"+", "-", "&", "|", "^", "==", "<"};
+  const char* bodies[] = {
+      "g = (unsigned char)(v OP (unsigned char)(3 ^ v)); g = 1; return g;",
+      "(void)(v OP v); return 1;",
+      "unsigned char t = v; t = t OP v; return 1;",
+      "if (v OP v) { g = 1; } return 1;",
+  };
+  for (const char* op : ops) {
+    for (const char* body : bodies) {
+      std::string text = body;
+      text.replace(text.find("OP"), 2, op);
+      const std::string src =
+          "volatile unsigned char v;\nunsigned char g;\nint main(void) { " + text + " }\n";
+      for (const Pipeline pipeline : kBothPipelines) {
+        INFO(pipeline << " " << text);
+        check_reads(src, pipeline, "v", 1);
+      }
+    }
+  }
+}
+
 // cmp_through_tmp_fold folded the second read into the compare, which
 // carries no volatile bit, and the known store of 5 then made the
 // compare's result a constant, so one read was left and `x != x` gave

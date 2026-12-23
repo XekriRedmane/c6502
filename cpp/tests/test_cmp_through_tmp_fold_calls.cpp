@@ -544,8 +544,10 @@ TEST_CASE("cmp_through_tmp_fold: test_cmp_through_tmp_fold.py::TestCmpThroughTmp
       "output\n"
       "Program([\n"
       "  Function(\"f\" false [] [\n"
+      "    Mov(Data(\"WNDBTM\" 0) Reg(A) true)\n"
+      "    Mov(Reg(A) Data(\"tmp\" 0) false)\n"
       "    Mov(Data(\"line\" 0) Reg(A) false)\n"
-      "    Compare(Reg(A) Data(\"WNDBTM\" 0))\n"
+      "    Compare(Reg(A) Data(\"tmp\" 0))\n"
       "  ])\n"
       "])\n");
 }

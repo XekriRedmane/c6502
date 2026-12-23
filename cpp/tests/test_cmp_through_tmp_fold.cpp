@@ -39,14 +39,13 @@ TEST_CASE("cmp_through_tmp_fold folds a compare through a temporary") {
     const std::string other = data("beam_y");
     CHECK(run(lda(src) + sta(tmp) + lda(other) + cmp(tmp)) == expect(lda(other) + cmp(src)));
   }
-  SUBCASE("a volatile source") {
-    // `++CURR_LINE >= WNDBTM`, with the Monitor's volatile WNDBTM. The
-    // CMP still reads it once.
-    const std::string src = data("WNDBTM");
-    const std::string tmp = data("tmp");
-    const std::string other = data("line");
-    CHECK(run("Mov(" + src + " Reg(A) true) " + sta(tmp) + lda(other) + cmp(tmp)) ==
-          expect(lda(other) + cmp(src)));
+  SUBCASE("a volatile source stays a load") {
+    // `++CURR_LINE >= WNDBTM`, with the Monitor's volatile WNDBTM. A
+    // Compare has no volatile bit, so a pass after the fold could drop
+    // the read with the Compare when its flags are dead.
+    const std::string text = "Mov(" + data("WNDBTM") + " Reg(A) true) " + sta(data("tmp")) +
+                             lda(data("line")) + cmp(data("tmp"));
+    CHECK(run(text) == expect(text));
   }
   SUBCASE("two volatile loads stay") {
     // Folding would read the second volatile byte first.

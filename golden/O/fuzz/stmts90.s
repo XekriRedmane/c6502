@@ -540,7 +540,9 @@ f20:
    LDA   #$00
    STA   gs7+5
    LDA   z5
-   ORA   z5+1
+   STA   __local_f20__p21_1
+   LDA   z5+1
+   ORA   __local_f20__p21_1
    BEQ   .and_false@3
    LDY   #$01
    LDA   (gp9),Y

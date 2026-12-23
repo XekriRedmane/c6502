@@ -30,8 +30,8 @@ namespace c6502::passes {
 // `AddOverflow` or `AddCarry`, whose flags the code generator takes
 // from the add's own chain. Outside SSA form, or without a symbol
 // table, it returns `fn`. A rewrite with more than two terms, or of a
-// fixed address, adds the temporaries `<dst>.or<k>` to the symbols and
-// the SSA names.
+// pointer, adds the temporaries `<dst>.or<k>` to the symbols and the SSA
+// names.
 tac_ast::Function or_disjoint_adds(tac_ast::Function fn, const framework::PassContext& ctx);
 
 }  // namespace c6502::passes

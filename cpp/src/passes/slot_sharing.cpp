@@ -1084,9 +1084,12 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
       // The owner keeps its parameter in the bytes too, and rules 1 and 2
       // apply to it in the owner's body. An owner that passes another
       // value to a member's owner while its parameter is live would
-      // otherwise overwrite its own parameter. Rule 3 doesn't apply,
-      // since a function in another unit that calls back into the owner
-      // overwrites the owner's parameter bytes with or without a share.
+      // otherwise overwrite its own parameter. Rule 3 isn't checked here.
+      // When the owner calls a function in another unit while its
+      // parameter is live, and that function passes another value to a
+      // different member's owner, the parameter is overwritten. The
+      // linker doesn't catch this case either, since the share's `live`
+      // record covers only the bound variables.
       if (live.contains(b.owner)) {
         const std::vector<std::string>& ps = params.at(b.owner);
         if (b.index < ps.size() && breaks(b.owner, ps[b.index], NameSet{ps[b.index]}, false)) {

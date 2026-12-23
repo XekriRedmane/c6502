@@ -25,7 +25,8 @@ using framework::DefUseEnv;
 using framework::DefUseRewrite;
 using framework::PassContext;
 
-// The deepest chain of adds a rewrite takes apart.
+// A sum is taken apart only while its chain has fewer terms and inner
+// sums than this.
 constexpr int kMaxTerms = 8;
 
 const c99::Type_data_type& strip(const c99::Type_data_type& t) {
@@ -69,8 +70,8 @@ c99::Type_data_type type_of(const Class& c) {
   }
 }
 
-// Returns whether `v` is the result of `<`, `<=`, `>`, or `>=`, or an
-// extend or copy of one.
+// Returns whether `v` is the result of `<`, `<=`, `>`, or `>=`, or a
+// zero extend or copy of one.
 bool ordering_compare(const ir::Type_val& v, const value_range::DefOf& def_of) {
   const ir::Type_val* at = &v;
   for (int depth = 0; depth < 4; ++depth) {
@@ -160,8 +161,8 @@ class Rewriter {
         return std::nullopt;
       }
       if (sym != nullptr && is_pointer(sym->type)) {
-        // A pointer copied from an integer, such as the OR that an
-        // earlier sum of a fixed address became, is that integer's term.
+        // A pointer that an earlier rewrite made a copy of an OR, as it
+        // does for a sum with a fixed address, stands for that OR.
         if (auto i = copied_int(*v, env)) {
           t = *i;
           v = std::get_if<ir::Var>(&t);

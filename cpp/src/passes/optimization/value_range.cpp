@@ -56,9 +56,9 @@ and a shift is tested against `T`'s largest value before it is made.
 which an interval can't express. `(x & 7) << 7` may hold bits 7 to 9
 only, where its range, 0 to 0x380, takes in bits 0 to 6 too. The mask of
 each SSA name holds the bits that both its definition, by the functions
-of `bits`, and its range allow. A Phi takes the
-bits of all its arguments, and a name the walk is already in takes
-every bit. */
+of `bits`, and its range allow. A Phi takes the bits of all its
+arguments, and a name the walk is already in takes every bit its range
+allows. */
 #include "passes/optimization/value_range.h"
 
 #include <algorithm>

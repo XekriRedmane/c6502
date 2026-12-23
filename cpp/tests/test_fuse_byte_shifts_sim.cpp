@@ -24,8 +24,8 @@ std::uint16_t checksum(F f) {
 }
 
 // Returns a program whose function `f<k>` stores in `out[k]` the
-// checksum over every byte of the shifts by `a` and then by the k-th
-// pair's `b`, right then left for even k and left then right for odd k.
+// checksum over every byte of the shifts by `a` and then by `k / 2 + 1`,
+// right then left for even k and left then right for odd k.
 std::string program(int a) {
   std::string src = "#include <stdint.h>\nuint16_t out[14];\n";
   std::string calls;

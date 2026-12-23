@@ -333,11 +333,12 @@ std::string Generator::pack_term(const std::string& b) {
 }
 
 // Returns a sum or OR of two to four bit fields of a byte, converted to
-// `t`, of which some share no bit and some carry, as the address of a
-// hi-res screen line does. In some it is the offset of a byte read from
-// one of three tables at fixed addresses (`pk`, `po`, and `pp`), which
-// main fills first. The byte is a variable or `left` converted to a
-// byte.
+// `t`, as the address of a hi-res screen line is computed. In some
+// programs the fields share no bit, and in others they overlap and
+// carry. With a chance of 0.3 the sum is instead the offset of a byte
+// read from one of three tables at fixed addresses (`pk`, `po`, and
+// `pp`), which main fills first. The byte is a variable or `left`
+// converted to a byte.
 std::string Generator::pack(const std::string& t, const std::string& left) {
   Strings named;
   for (const auto& v : vars_) {

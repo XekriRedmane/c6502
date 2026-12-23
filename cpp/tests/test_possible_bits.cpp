@@ -53,8 +53,8 @@ Mask subset(Mask mask, std::mt19937_64& rng) { return mask & rng(); }
 Symbol local(c99::Type_data_type t) { return Symbol{.type = std::move(t), .attrs = LocalAttr{}}; }
 
 // Returns `possible_bits` of the Var `name` in a function of `body`,
-// where `b` and `c` are bytes, `s` a signed byte, and every other name
-// an `unsigned int`, except `i` and `j`, which are `int`.
+// where `b`, `c`, `n`, `m`, and `k` are bytes, `s` is a signed byte, `i`
+// and `j` are `int`, and every other name is an `unsigned int`.
 std::optional<Mask> mask_of(const std::string& body, const char* name) {
   SymbolTable symbols{{"b", local(c99::UChar{})}, {"c", local(c99::UChar{})},
                       {"s", local(c99::SChar{})}, {"n", local(c99::UChar{})},
@@ -185,8 +185,8 @@ TEST_CASE("possible_bits: add and multiply cover random 16- and 32-bit values") 
   for (const int width : {16, 32}) {
     const Mask top = bits::all(width);
     for (int round = 0; round < 20000; ++round) {
-      // Masks of few bits are where a wrong rule shows, so most rounds
-      // keep a quarter of the bits.
+      // Masks of few bits are where a wrong rule shows, so each mask
+      // keeps about a quarter of the bits.
       const Mask ma = rng() & rng() & top;
       const Mask mb = rng() & rng() & top;
       const Mask sum = bits::add(ma, mb, width);
@@ -211,8 +211,8 @@ TEST_CASE("possible_bits: disjoint operands add without carries") {
 }
 
 TEST_CASE("possible_bits: the fields of a hi-res line address") {
-  // (b & 7) * 0x400 + (b >> 3 & 7) * 0x80 + (b >> 6) * 0x28, as
-  // strength reduction leaves it.
+  // (b & 7) * 0x400 + (b >> 3 & 7) * 0x80 + (b >> 6) * 0x28, with a
+  // shift for each multiply by a power of two.
   const std::string body =
       "  Binary(BitwiseAnd Var(\"b\") Constant(ConstUChar(7)) Var(\"n\"))\n"
       "  ZeroExtend(Var(\"n\") Var(\"t\"))\n"
@@ -239,8 +239,8 @@ TEST_CASE("possible_bits: a signed shift copies a sign that may be one") {
 }
 
 TEST_CASE("possible_bits: a loop's Phi takes every bit of its arguments") {
-  // t = 1 at entry, and t + 2 around the loop, which the walk meets
-  // again at the Phi and takes as every bit.
+  // t is 1 at entry and t + 2 around the loop. The mask of t + 2 reads
+  // t while the walk is already in it, and so takes t as every bit.
   const std::string body =
       "  Label(\"top\")\n"
       "  Phi(Var(\"t\") [PhiArg(\"entry\" Constant(ConstUInt(1))) PhiArg(\"top\" Var(\"u\"))])\n"

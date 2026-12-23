@@ -7217,9 +7217,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `u2d` (a runtime helper that has no 6502 code in the runtime library yet, so give its address with --defsym)\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=calloc=0x9000", "--defsym=d2u=0x9002", "--defsym=malloc=0x9004", "--defsym=u2d=0x9006", "-o", "prog_t"]
 status 0
-file prog_t sha256 39a7a8cc436cd68a755cc6d60fbacd0f8d2ce7ca879e189524094f5949d7da8c 22528
+file prog_t sha256 3d1941b181612f7eb0765da8eef8557a7488ec4071f7a9a0a61f43bad2f8c8e4 22532
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 1578281b9d40f8a048c7a1f2e028af3645f522ba9dbb59391a6b22031605aaa9 78776
+file unit.o sha256 3723dab12ec845255f5ef91b40d503c55d8358c2d05b9342f482e5603e97e06e 78844
 end
 job tests/chapter_18/valid/no_structure_parameters/scalar_member_access/static_structs.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/scalar_member_access/static_structs.c", "-c", "-O", "-o", "unit.o"]

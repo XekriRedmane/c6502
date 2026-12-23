@@ -9,10 +9,10 @@ register allocator.
   and docs/ cite seeds as reproductions of their bugs.
   cpp/tests/test_fuzz_generators.cpp checks only seeds 0 to 99 of
   `exprs`, `calls`, and `stmts`, and 0 to 19 of `loops`, `mixed`, and
-  `aggregates`, against golden/fuzz/. A new random choice in a generator therefore
-  draws from a random stream of its own, as `choose_bit_precise`,
-  `crng`, `arng`, and `stmts`'s `volatile` RNG do, so that the older
-  draws stay where they were.
+  `aggregates`, against golden/fuzz/. A new random choice in a
+  generator therefore draws from a random stream of its own, as
+  `choose_bit_precise`, `crng`, `arng`, and `stmts`'s `volatile` RNG
+  do, so that the older draws stay where they were.
 - A new shape that adds to an existing program, even from a stream of
   its own, changes the programs of the seeds that draw it. Such a
   shape is drawn only from a high seed on, as `mixed`'s reads of a few

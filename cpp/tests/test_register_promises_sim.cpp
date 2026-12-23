@@ -229,8 +229,8 @@ int main(void) { probe(); return t[3] + t[1]; }
 
 TEST_CASE("register_promises: a save that parks nothing in the other register") {
   // `ky` has nothing in A at its save, so it saves Y by `TYA; PHA` and
-  // writes X nowhere. `kx` calls it and promises X, and used to save X
-  // around the call because `ky` counted as writing X.
+  // writes X nowhere. `kx`, which calls it and promises X, then has
+  // nothing to save.
   const std::string src = R"c(unsigned char t[16], n;
 unsigned char *p = t;
 [[c6502::preserves_y]] void ky(void) { p[3] += 5; }

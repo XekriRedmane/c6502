@@ -29,18 +29,16 @@
 // first parameter, may point a byte pointer at the bytes of a parameter
 // and leave it in the zero-page pointer until its return, and may be
 // `[[c6502::preserves_x]]`, `preserves_y`, or both. `main` calls each
-// function twice and folds each result, every global, and the bytes of
-// a float into a checksum with `mix()`. The folds of the globals are in
-// four small functions, since in one they take more than the 253 bytes
-// a frame of the unoptimized build can address, and about half of the
-// programs then compile without -O too.
+// function in two places, which half the seeds put in a loop of three
+// rounds, and folds each result, the globals, and the bytes of a float
+// into a checksum with `mix()`. It leaves out `gd` and `ps`. The folds
+// of the globals are in four small functions, since in one they take
+// more than the 253 bytes a frame of the unoptimized build can address,
+// and about half of the programs then compile without -O too.
 //
-// The generator is a port of a Python script, gen6.py, and draws from
-// Python's `random.Random(seed)` stream (py_random.h) in the script's
-// order. Its programs differ from the script's only where a whole struct
-// is copied into an element of an array, which the script does through a
-// pointer and this generator does with `=`. It has no model of the
-// result, so the TAC interpreter is the reference. Each program ends and has no undefined behavior by
+// The generator draws from Python's `random.Random(seed)` stream
+// (py_random.h). It has no model of the result, so the TAC interpreter
+// is the reference. Each program ends and has no undefined behavior by
 // construction. A loop's counter is written only by its step, a loop in
 // a loop makes no calls, a recursive function's depth is its first
 // argument masked to 3, an index is masked to its array, a divisor is

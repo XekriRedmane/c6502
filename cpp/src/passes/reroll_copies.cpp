@@ -226,11 +226,11 @@ bool writes_pointer(const Place& dst, const Place& src, const AsmContext& ctx) {
   return *dst.unit_addr == base || *dst.unit_addr == base + 1;
 }
 
-// Returns whether a store through the pointer that `dst` writes through
-// may write a byte of that pointer, which moves the stores after it. Only
-// a user zero-page object can be a pointer's target among the bytes that
-// hold pointers, since the program never takes the address of the
-// runtime's bytes or of a compiler slot (asm_aliasing.h).
+// Returns whether `dst` is written through a pointer in a user zero-page
+// object, which may point at its own bytes, so that a store through it
+// moves the stores after it. DPTR has no address in the program, so no
+// pointer reaches it. An address-taken local in a compiler slot can hold
+// a pointer to itself too, and this returns false for one.
 bool writes_own_pointer(const Place& dst, const AsmContext& ctx) {
   return dst.space == Space::kPointer && dst.base >= 0 &&
          (ctx.is_user_zp_byte(dst.base) || ctx.is_user_zp_byte(dst.base + 1));

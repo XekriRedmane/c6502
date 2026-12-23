@@ -20,10 +20,9 @@ using Int = asdl::Int;
 using Strings = std::vector<std::string>;
 using Fields = std::vector<std::pair<std::string, std::string>>;
 
-// Each draw below is made in a statement of its own, in the order of the
-// Python script's draws, since C++ leaves the order of a call's
-// arguments and of an operator's operands unspecified, and a seed has
-// to keep naming the same program.
+// Each draw below is made in a statement of its own, since C++ leaves
+// the order of a call's arguments and of an operator's operands
+// unspecified, and a seed has to keep naming the same program.
 
 const char* const kHeader =
     "#include <stdint.h>\n"

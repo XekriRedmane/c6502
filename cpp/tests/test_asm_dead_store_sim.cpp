@@ -42,9 +42,9 @@ int main(void) { return wrap(); }
 
 TEST_CASE("asm_dead_store sim: DPTR set before a call and used after it") {
   // f1 sets DPTR to `vp3 + 1`, calls f0, and stores through DPTR. The
-  // store of DPTR before the call went because DPTR dies at a call, and
-  // the one after it because f0's summary left DPTR alone, so f1 stored
-  // through whatever DPTR held.
+  // stores of DPTR before the call go, because DPTR dies at a call, so
+  // the ones after it have to stay, though f0's summary leaves DPTR
+  // alone.
   const char* src = R"c(
 #include <stdint.h>
 union U { uint32_t l; uint16_t w[2]; uint8_t b[4]; float f; };

@@ -466,11 +466,10 @@ int main(void) {
   CHECK(a == b);
 }
 
-// `a2.v[g0 & 1] &= 6` loads and stores through one address `p + 1`, and
-// each access defined its own `<p>.y1 = i + 1`, which the IR checks
-// stopped as a name defined twice. The sum is now defined once, after
-// `p`'s definition, and both accesses use it. build_sim runs the IR
-// checks.
+// `a2.v[g0 & 1] &= 6` loads and stores through one address `p + 1`, so
+// both accesses use one `<p>.y1 = i + 1`, defined once after `p`'s
+// definition. build_sim runs the IR checks, which reject a name defined
+// twice.
 TEST_CASE("recognize_indirect_indexed: a load and a store share the index sum") {
   const std::string src = R"c(
 struct T { unsigned char s; unsigned char v[2]; };

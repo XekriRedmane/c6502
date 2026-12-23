@@ -102,11 +102,11 @@ int main(void) { return f(z, z + 1, z) & 0x7FFF; }
   }
 }
 
-// The search for reads of a staging store's slot ended only at a store
-// that named the slot. `STA a,Y` and a store through a pointer to `a`
-// may write `a[0]` too, and remat replaced the read of `a[0]` after them
-// with a read of the byte `a[0]` was copied from. Each program returned
-// one less than it should.
+// `STA a,Y` and a store through a pointer to `a` may write `a[0]`, so
+// the search for reads of a staging store's slot ends at them as it does
+// at a store that names the slot. A read of the byte `a[0]` was copied
+// from, in place of the read of `a[0]` after such a store, makes each
+// program return one less.
 TEST_CASE("asm_remat: an indexed or pointer store ends the reads of a slot") {
   const std::pair<const char*, int> cases[] = {
       {R"c(#include <stdint.h>

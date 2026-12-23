@@ -20,10 +20,11 @@ asm_ast::Program apply_cmp_through_tmp_fold(asm_ast::Program prog, const AsmCont
 // once it is folded, and this runs after the last pass that may drop,
 // repeat, or reorder an `ADC`, `SBC`, `AND`, `ORA`, `EOR`, or `CMP` that
 // reads memory (cpp/src/passes/CLAUDE.md). The read moves past the
-// load of `other` only, and past no call. That load is a load of memory
-// that isn't volatile, a `PLA`, or a `TXA` or `TYA`. A `TXA` or `TYA`
-// goes, with the `TAX` or `TAY` that made the copy, when nothing else
-// reads the copy. Where `other`'s load is the volatile one and the
+// load of `other` only. That load is a load of memory that isn't
+// volatile, a `PLA`, or a `TXA` or `TYA`. A `TXA` or `TYA` goes, with
+// the `TAX` or `TAY` that made the copy, when only stores of A follow
+// the copy and nothing else reads it. Where `other`'s load is the
+// volatile one and the
 // operation is an `ADC`, `AND`, `ORA`, or `EOR`, whose operands commute,
 // `LDA src` takes the place of that load and the operation reads
 // `other`, so the volatile read still comes after the read of `src`.

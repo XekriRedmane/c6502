@@ -218,8 +218,9 @@ std::optional<Fold> matches_pattern(const ir::Type_instruction& a, const ir::Typ
   const auto* ldo = as<ir::Mov>(c);
   // A volatile load stays a `Mov`, the one instruction that carries a
   // volatile bit, until the late run. The folded compare or operation
-  // has none, so in the sweep dead_a_arith dropped the read when nothing
-  // used its result (`g = v + (3 ^ v); g = 1;` read `v` once).
+  // has none, so in the sweep dead_a_arith would drop the read with a
+  // result that nothing uses, such as that of `3 ^ v` in
+  // `g = v + (3 ^ v); g = 1;`.
   if (!(lda != nullptr && is_reg_a(lda->dst) && sta != nullptr && !sta->is_volatile &&
         is_reg_a(sta->src) && is_stable_mem(sta->dst) && tmp_cmp != nullptr &&
         is_stable_mem(*tmp_cmp) && operands_equal(sta->dst, *tmp_cmp))) {

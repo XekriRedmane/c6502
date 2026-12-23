@@ -377,9 +377,8 @@ int main(void) {
 }
 
 // The row pointer `r` lives in $80, and the code of `(*r)[j] ^= j +
-// a.k` came out as `LDA ($80),Y; STA $80; TXA; CLC; ADC $80`, which the
-// transfer rewrite made `ADC ($80),Y` with the pointer's low byte
-// already overwritten. -O returned 1.
+// a.k` holds `LDA ($80),Y; STA $80; TXA; CLC; ADC $80`. An
+// `ADC ($80),Y` in its place reads through the overwritten low byte.
 TEST_CASE("adc_commute: a store to a pointer's own byte before the reread") {
   using namespace c6502::suite;
   const std::string src = R"c(

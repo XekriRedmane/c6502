@@ -63,8 +63,10 @@ std::optional<ir::Branch> try_match(Instrs instrs, const LabelMap& labels, std::
     return std::nullopt;
   }
   // The `CMP M` reads M after the store, so the store may not reach M,
-  // by its name or through a pointer or an index. A pseudo is a local
-  // whose address is never taken, so only its own name reaches it.
+  // by its name or through a pointer or an index. M is a pseudo only
+  // before the register allocation. The lowering then loads DPTR through
+  // A after the `SBC`, so no store through a pointer stands right after
+  // the `SBC`, and only a store that names M reaches it here.
   if (isa<ir::Pseudo>(m) ? i3->dst == m : writes_memory(*i3, m, ctx, alias)) {
     return std::nullopt;
   }

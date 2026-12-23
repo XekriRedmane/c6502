@@ -1,6 +1,7 @@
 // Random code over the operands whose reads depend on other state, run
-// through each pass of the peephole sweep and through each other asm
-// pass that takes no arguments. The code before and after a pass runs in
+// through each pass of the peephole sweep, through each registered asm
+// pass that runs without arguments, and through the whole of
+// `optimized_region`. The code before and after a pass runs in
 // the simulator from the same random states, and the memory below the
 // code must come out the same. Each program mixes reads through the
 // pointer at $80 (`(zp),Y`) and reads of `tab` indexed by X and by Y with
@@ -364,9 +365,9 @@ struct Outcome {
   std::vector<std::string> wrong;
 };
 
-// Runs `before` and `after` from `states` random states of `gen`, and
-// adds the program to `out.wrong`, with `name`, when they leave
-// different memory.
+// Runs `before` and `after` from six random states of `gen`, and adds
+// the program to `out.wrong`, with `name`, when they leave different
+// memory.
 void compare(const std::string& name, const Instrs& before, const Instrs& after, Gen& gen,
              Outcome& out) {
   ++out.changed;

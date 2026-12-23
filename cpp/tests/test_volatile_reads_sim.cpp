@@ -64,10 +64,9 @@ TEST_CASE("volatile reads: a volatile local read twice in one expression") {
   }
 }
 
-// Each read happens though nothing uses the value it returns. Folded
-// into an operation, which carries no volatile bit, a read was dropped
-// with the operation's dead result: `g = v + (3 ^ v); g = 1;` read `v`
-// once.
+// Each read happens though nothing uses the value it returns. A read
+// folded into an operation, which carries no volatile bit, before the
+// last pass that drops dead operations would go with its result.
 TEST_CASE("volatile reads: two reads whose values nothing uses") {
   const char* ops[] = {"+", "-", "&", "|", "^", "==", "<"};
   const char* bodies[] = {

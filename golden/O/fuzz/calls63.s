@@ -89,7 +89,7 @@ __local_f5__2	EQU	$0206
 ; call main -> f0
 ; call rec -> rec
 ; call sfwd -> ssum
-; share member=f4:__zpabi_f4__p0_0,__zpabi_f4__p0_1 holder=f2 live=f2:f4 forward=f2>f4 writer=f2
+; share member=f4:__zpabi_f4__p0_0,__zpabi_f4__p0_1 holder=f2 live=f2:f4 live=f4:__c6502_php,__c6502_plp,__c6502_sei,f5,sfwd,ssum forward=f2>f4 writer=f2
 ; item sfwd section=.text local=false zero=false into=ssum
 ; item ssum section=.text local=false zero=false
 ; item rec section=.text local=false zero=false

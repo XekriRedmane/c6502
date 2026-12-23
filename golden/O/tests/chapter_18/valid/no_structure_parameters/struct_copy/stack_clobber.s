@@ -50,7 +50,7 @@ __local_validate_array__3	EQU	$95
 ; call test_store -> validate_array
 ; call validate_array -> exit
 ; call validate_static -> validate_array
-; share member=validate_array:__zpabi_validate_array__code_0,__zpabi_validate_array__code_1 member=validate_static:__zpabi_validate_static__code_0,__zpabi_validate_static__code_1 forward=validate_static>validate_array
+; share member=validate_array:__zpabi_validate_array__code_0,__zpabi_validate_array__code_1 member=validate_static:__zpabi_validate_static__code_0,__zpabi_validate_static__code_1 live=validate_array:exit forward=validate_static>validate_array
 ; item increment_y section=.text local=false zero=false
 ; item test_copy section=.text local=false zero=false into=test_copy@tail0
 ; item test_copy@tail0 section=.text local=true zero=false

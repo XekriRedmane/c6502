@@ -89,7 +89,7 @@ __local_f5__2	EQU	$AD
 ; call f3 -> f5
 ; call f4 -> f5
 ; call main -> f0
-; share member=f2:__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p1_2,__zpabi_f2__p1_3 member=f4:__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p2_2,__zpabi_f4__p2_3 live=f2:f4 forward=f2>f4
+; share member=f2:__zpabi_f2__p1_0,__zpabi_f2__p1_1,__zpabi_f2__p1_2,__zpabi_f2__p1_3 member=f4:__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p2_2,__zpabi_f4__p2_3 live=f2:f4 live=f4:f5 forward=f2>f4
 ; item f5 section=.text local=false zero=false
 ; item f4 section=.text local=false zero=false
 ; item f3 section=.text local=false zero=false

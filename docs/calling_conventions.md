@@ -960,6 +960,20 @@ checks, for the whole program, that nothing such a call reaches
 writes those bytes, and stops with an error naming the function that
 does.
 
+Inside one file, a function that passes a value it still needs to a
+callee may keep the value in the callee's parameter bytes, and the
+callee keeps its parameter there too. While such a value is live, a
+call that leaves the file can come back into it and write the bytes.
+So the compiler keeps a value there across such a call only when no
+function of the file that other files can call, one with external
+linkage or whose address is taken, takes a parameter in the bytes or
+reaches a function that writes them. A function that reaches the one
+holding the value doesn't count, because calling it while that
+function runs makes a cycle, which the linker rejects. The link
+metadata also records the calls that each value in the bytes is live
+across, a callee's own parameter included, and the linker repeats the
+check for the whole program.
+
 Every unit of a program has to be compiled with `-O`, or every one
 without it, because a unit compiled without `-O` passes every call's
 arguments on the soft stack. The linker rejects a program that mixes

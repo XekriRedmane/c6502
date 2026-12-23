@@ -61,9 +61,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `perspective_xoff_hi`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=companion_dir=0x9000", "--defsym=companion_pos_hi=0x9002", "--defsym=companion_pos_lo=0x9004", "--defsym=companion_row=0x9006", "--defsym=companion_state=0x9008", "--defsym=draw_sprite=0x900A", "--defsym=entity_hit_row=0x900C", "--defsym=entity_hit_state=0x900E", "--defsym=floor_thresh=0x9010", "--defsym=hit_flag=0x9012", "--defsym=perspective_xoff_hi=0x9014", "--defsym=perspective_xoff_lo=0x9016", "--defsym=prng=0x9018", "-o", "prog_t"]
 status 0
-file prog_t sha256 98106e4d149b347d2e6e3067ed89dc812fddf1cba10e67c381d22d027e8f5e20 13020
+file prog_t sha256 4e70f16f1ca1d0ee998b664f3b481c7eb209eb9b2536180124139f901e2d88ef 13524
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 7fc89425d8c2eaddaebcb6f7b6d91735cdbd313e56b072f696713d7f0e6d114b 39128
+file unit.o sha256 c5fc797d741aa57300cf40cbd5ec4ea8160837ec96627ef0cffcf3d907319475 39904
 end
 job examples/do_ascend.c
 run ["c6502", "examples/do_ascend.c", "-c", "-O", "-o", "unit.o"]
@@ -7425,9 +7425,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `exit`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=exit=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 4ab30e749689e3befc69f5c1a3f307853976f51017555a2c9ead0b32def2ba9f 9448
+file prog_t sha256 e21a291b6ee9cdf84c13120046a2b8ee6eb5174b887c9187fc313f1d7abdaaeb 9472
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 0b2ee4977458776364ec767db4e972b8d74d61f22d57ebebbd103837d84dff8e 24536
+file unit.o sha256 839b84964b1c464619d5ca1e091495c0a3d4ad9567b0f29b74001374c69017fe 24588
 end
 job tests/chapter_18/valid/parameters/incomplete_param_type.c
 run ["c6502", "tests/chapter_18/valid/parameters/incomplete_param_type.c", "-c", "-O", "-o", "unit.o"]
@@ -8394,9 +8394,9 @@ status 1
 stderr "c6502: link error: unit.o: undefined symbol `exit`\n"
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=exit=0x9000", "-o", "prog_t"]
 status 0
-file prog_t sha256 6eec40e080a9cf9bf86c0803e849aa5d8043d5cd1199e200190a9e98ede83991 5808
+file prog_t sha256 1117ba5b9beeb15eff1159cb732ceb030624581eabbb1d576f751a004fa30075 5836
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 fdc1c7c1721cf3f9356ba3dd537d1b0fc5e6345d77396ac1ac37725b180afd79 8856
+file unit.o sha256 ce9857eeedca2a1908044c1642137ecf84f442b3c04c392333815a97d90e69ce 8904
 end
 job tests/chapter_19/copy_propagation/int_only/constant_propagation.c
 run ["c6502", "tests/chapter_19/copy_propagation/int_only/constant_propagation.c", "-c", "-O", "-o", "unit.o"]
@@ -16386,7 +16386,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "--defsym=mul64=0x900
 status 1
 stderr "c6502: link error: function(s) on a cycle in their own TU's call graph (recursion is supported only when every call in the cycle is marked `[[c6502::save_hardware_stack]]`): ['rec']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 3a9c1962ce8ab3c069c49bdd3bce6a5b5a4b7919a989d91cc2d37284dd440caa 42316
+file unit.o sha256 6f6d49e3e75020ca96fdfbdc60256bb1ed5feb2449c715a6e5773f5da39c38dc 42428
 end
 job golden/fuzz/calls64.c
 run ["c6502", "golden/fuzz/calls64.c", "-c", "-O", "-o", "unit.o"]
@@ -16539,10 +16539,10 @@ run ["c6502", "unit.o", "-o", "prog"]
 status 0
 run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 0
-file prog sha256 9363b94d5a85fb209c3296c9db92643661a2867586f5d46f325dcbe498a64d39 10396
-file prog_t sha256 7a08521013a2194f6682bf5fe9f59ea91240caa69d1a7e323885c4521ca343e0 11080
+file prog sha256 1a6005417d7cc2bbc6419a72436f498a453337a87a137bf0a7fba8ff50e8dd68 10404
+file prog_t sha256 11cb2c40b18cb3715f261580f654d92da6bab007f8a5c8587d3d61288ea7bc78 11092
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 529d7e347daad529cc614247961018a3b9d1b5fc30454c6081f96e6e083a2043 30084
+file unit.o sha256 d29a678b5b96839c96c0fa995bd56482da95e19cff629a35fbbdd0a68275bada 30108
 end
 job golden/fuzz/calls76.c
 run ["c6502", "golden/fuzz/calls76.c", "-c", "-O", "-o", "unit.o"]

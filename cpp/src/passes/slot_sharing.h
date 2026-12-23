@@ -24,10 +24,10 @@ namespace c6502::passes {
 // each function whose parameter slots are in it with those slots, low
 // byte first, all of one width. `holders` are the functions that keep
 // a local there. `live`, `forwards`, and `writers` are for the linker:
-// each function with a value there paired with the callees it is live
-// across, the (caller, owner) pairs whose every call passes the
-// caller's own value, and the holders that assign theirs, each in the
-// order `find_shares` made it.
+// each function with a value there, a member's owner included, paired
+// with the callees it is live across, the (caller, owner) pairs whose
+// every call passes the caller's own value, and the holders that assign
+// theirs, each in the order `find_shares` made it.
 struct SlotShare {
   std::vector<std::pair<std::string, std::vector<std::string>>> members;
   std::vector<std::string> holders;

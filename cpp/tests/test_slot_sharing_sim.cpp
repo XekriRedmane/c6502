@@ -585,6 +585,53 @@ TEST_CASE("slot_sharing sim: a parameter passed on to two callees") {
   }
 }
 
+TEST_CASE("slot_sharing sim: an owner's parameter live across a call into another unit") {
+  // f3 passes p on as f0's b and f1's b, which makes all three one
+  // share. f1's b is live across its call of ext in the other unit,
+  // which calls f0 with 3 as its b, so f1's b can't be in those bytes.
+  const std::string a = R"c(
+    #include <stdint.h>
+    extern void ext(void);
+    volatile uint8_t vv;
+    void f0(uint32_t x, uint8_t a, uint8_t b) { vv = b; vv = a; vv = x; }
+    uint8_t f1(uint16_t x, uint8_t a, uint8_t b) { ext(); vv = x; vv = a; return b; }
+    uint8_t f3(uint16_t x, uint8_t y, uint8_t p) { f0(1UL, p, p); return f1(x, p, p); }
+    uint8_t g = 1;
+    int main(void) { return f3(0, 0, g); }
+    )c";
+  const std::string b = R"c(
+    #include <stdint.h>
+    void f0(uint32_t x, uint8_t a, uint8_t b);
+    void ext(void) { f0(7UL, 7, 3); }
+    )c";
+  // The same with static owners. The other unit reaches f0 through h,
+  // which has external linkage and passes 3 as f0's b.
+  const std::string a_static = R"c(
+    #include <stdint.h>
+    extern void ext(void);
+    volatile uint8_t vv;
+    static void f0(uint32_t x, uint8_t a, uint8_t b) { vv = b; vv = a; vv = x; }
+    void h(void) { f0(7UL, 7, 3); }
+    static uint8_t f1(uint16_t x, uint8_t a, uint8_t b) { ext(); vv = x; vv = a; return b; }
+    static uint8_t f3(uint16_t x, uint8_t y, uint8_t p) { f0(1UL, p, p); return f1(x, p, p); }
+    uint8_t g = 1;
+    int main(void) { return f3(0, 0, g); }
+    )c";
+  const std::string b_static = R"c(
+    void h(void);
+    void ext(void) { h(); }
+    )c";
+  for (const Inlining inlining : {Inlining::kOn, Inlining::kOff}) {
+    INFO("inlining=" << (inlining == Inlining::kOn));
+    const Linked l = link_units({a, b}, inlining);
+    REQUIRE_MESSAGE(l.status == 0, l.err);
+    CHECK(sim::build_linked_sim(l.exe).run().return_int() == 1);
+    const Linked s = link_units({a_static, b_static}, inlining);
+    REQUIRE_MESSAGE(s.status == 0, s.err);
+    CHECK(sim::build_linked_sim(s.exe).run().return_int() == 1);
+  }
+}
+
 TEST_CASE("slot_sharing sim: an owner that passes a member another value keeps its parameter") {
   // f3 passes p on as f0's b and f1's b, which makes all three one
   // share. f1 passes 3 as f0's b while its own b is still to be

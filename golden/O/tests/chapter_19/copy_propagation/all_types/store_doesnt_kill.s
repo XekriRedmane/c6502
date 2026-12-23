@@ -30,7 +30,7 @@ __local_check_pointers__a_0	EQU	$92
 ; call main -> target
 ; call target -> callee
 ; call target -> check_pointers
-; share member=check_pointers:__zpabi_check_pointers__ptr2_0,__zpabi_check_pointers__ptr2_1 member=target:__zpabi_target__ptr2_0,__zpabi_target__ptr2_1 forward=target>check_pointers
+; share member=check_pointers:__zpabi_check_pointers__ptr2_0,__zpabi_check_pointers__ptr2_1 member=target:__zpabi_target__ptr2_0,__zpabi_target__ptr2_1 live=check_pointers:exit forward=target>check_pointers
 ; item check_pointers section=.text local=false zero=false
 ; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false into=callee

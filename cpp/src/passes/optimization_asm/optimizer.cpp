@@ -663,7 +663,7 @@ OptimizedAsmFunction optimize_function(ir::Function fn, const StaticNames& stati
   // otherwise miss each other in the cycle check. After the rewrite
   // they are `Mov(ZP($A), ZP($B))`, which the check on storage handles.
   pass_order::ran("apply_coloring");
-  fn = apply_coloring(std::move(fn), coloring, local_pool);
+  fn = apply_coloring(std::move(fn), coloring, local_pool, &in_frame);
   asm_dump::after("apply_coloring", fn);
   pass_order::ran("from_ssa");
   NameSet frame = in_frame;

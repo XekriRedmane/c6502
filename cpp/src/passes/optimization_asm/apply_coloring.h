@@ -8,6 +8,8 @@
 
 #include "asdl/runtime.h"
 #include "asm_ast.h"
+#include "passes/asm_context.h"
+#include "passes/asm_effects.h"
 #include "passes/optimization/register_allocation.h"
 
 namespace c6502::passes {
@@ -30,9 +32,15 @@ namespace c6502::passes {
 //
 // When something is pinned to X or Y, the chains of transfers that the
 // substitution leaves before an indexed access are then removed (see
-// `rewrite_redundant_transfers`).
+// `rewrite_redundant_transfers`). `frame_names` are the pseudos that
+// `replace_pseudoregisters` may put in the soft-stack frame, as
+// `color_graph` takes them. The spilled pseudos go there too, and every
+// other pseudo goes to an absolute address. Without `frame_names`, any
+// pseudo may be in the frame, so each access to one counts as a write
+// of Y.
 asm_ast::Function apply_coloring(asm_ast::Function fn, const Coloring& coloring,
-                                 const std::vector<asdl::Int>* local_pool = nullptr);
+                                 const std::vector<asdl::Int>* local_pool = nullptr,
+                                 const NameSet* frame_names = nullptr);
 
 // The match of a chain of two transfers, the letters of its source and
 // destination registers.
@@ -49,9 +57,10 @@ std::optional<TransferChain> match_transfer_chain(
     const std::vector<asm_ast::Type_instruction>& instrs, std::size_t start);
 
 // Returns `instrs` without the chains of transfers that the pinning of a
-// pseudo to X or Y leaves in the setup of an `IndexedData`'s index. The
-// comment at its definition gives the rules.
+// pseudo to X or Y leaves in the setup of an `IndexedData`'s index, with
+// each pseudo left in the homes that `homes` gives. The comment at its
+// definition gives the rules.
 std::vector<asm_ast::Type_instruction> rewrite_redundant_transfers(
-    const std::vector<asm_ast::Type_instruction>& instrs);
+    const std::vector<asm_ast::Type_instruction>& instrs, const PseudoHomes& homes = {});
 
 }  // namespace c6502::passes

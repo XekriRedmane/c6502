@@ -113,6 +113,10 @@ class Rewriter {
           }
         }
       }
+      if (const auto* b = std::get_if<ir::Binary>(&ins);
+          b != nullptr && asdl::isa<ir::AddOverflow, ir::AddCarry>(b->op)) {
+        flagged_.emplace_back(b->src1, b->src2);
+      }
       if (const auto* phi = std::get_if<ir::Phi>(&ins)) {
         const auto& dst = std::get<ir::Var>(phi->dst).name;
         for (const auto& a : phi->args) {
@@ -127,7 +131,7 @@ class Rewriter {
   std::optional<DefUseRewrite> rewrite(const ir::Type_instruction& instr, const DefUseEnv& env,
                                        std::size_t at) {
     const auto* binary = std::get_if<ir::Binary>(&instr);
-    if (binary == nullptr || !std::holds_alternative<ir::Add>(binary->op)) {
+    if (binary == nullptr || !std::holds_alternative<ir::Add>(binary->op) || flagged(*binary)) {
       return std::nullopt;
     }
     const auto* dst = std::get_if<ir::Var>(&binary->dst);
@@ -305,7 +309,7 @@ class Rewriter {
       const ir::Type_instruction* def = env.def_of(*var);
       const auto* add = def != nullptr ? std::get_if<ir::Binary>(def) : nullptr;
       const Symbol* sym = ctx_.symbols->find(var->name);
-      if (add != nullptr && std::holds_alternative<ir::Add>(add->op) && it->second < root &&
+      if (add != nullptr && std::holds_alternative<ir::Add>(add->op) && !flagged(*add) && it->second < root &&
           sym != nullptr && !address_offset(*add, env) &&
           (is_pointer(sym->type) ? width == 2 : value_range::int_width(sym->type) == width)) {
         chain.sums.push_back(var->name);
@@ -336,6 +340,17 @@ class Rewriter {
     const ir::Type_instruction* def = var != nullptr ? env.def_of(*var) : nullptr;
     const auto* get = def != nullptr ? std::get_if<ir::GetAddress>(def) : nullptr;
     return get != nullptr ? object_address(get->operand) : std::nullopt;
+  }
+
+  // Returns whether `add` has the operands of an `AddOverflow` or an
+  // `AddCarry`, which the code generator takes from the flags of the
+  // add's own ADC chain (`ckd_add`), so that an OR would leave them a
+  // chain of their own.
+  bool flagged(const ir::Binary& add) const {
+    return std::ranges::any_of(flagged_, [&](const auto& p) {
+      return (p.first == add.src1 && p.second == add.src2) ||
+             (p.first == add.src2 && p.second == add.src1);
+    });
   }
 
   // Returns the OR that the pointer `p` copies, when an earlier rewrite
@@ -424,6 +439,8 @@ class Rewriter {
   std::multimap<std::string, std::string> phi_args_;
   // The names that an add reads.
   std::set<std::string> add_reads_;
+  // The operands of each `AddOverflow` and `AddCarry`.
+  std::vector<std::pair<ir::Type_val, ir::Type_val>> flagged_;
   // The definitions of the temporaries that this sweep's rewrites made,
   // which `env` doesn't hold, so that a later chain with one of their
   // results as a term reads their bits.

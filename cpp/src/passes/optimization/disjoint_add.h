@@ -26,7 +26,9 @@ namespace c6502::passes {
 // definition of one of its arguments. A sum with the term 1, or with an
 // ordering compare's result, stays an add, since the 6502 adds those
 // with an increment or the carry, and so does a byte added to a fixed
-// address, which is an index. Outside SSA form, or without a symbol
+// address, which is an index. So does an add with the operands of an
+// `AddOverflow` or `AddCarry`, whose flags the code generator takes
+// from the add's own chain. Outside SSA form, or without a symbol
 // table, it returns `fn`. A rewrite with more than two terms, or of a
 // fixed address, adds the temporaries `<dst>.or<k>` to the symbols and
 // the SSA names.

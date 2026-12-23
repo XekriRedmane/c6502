@@ -156,5 +156,27 @@ TEST_CASE("disjoint_add: fields of every byte give C's values in both pipelines"
   }
 }
 
+TEST_CASE("disjoint_add: the add whose overflow ckd_add reads stays an add") {
+  // The code generator takes the overflow from the flags of the sum's
+  // own ADC chain, from exprs seed 7000182, where an OR of -16 and 2 or 3
+  // cost a second chain and 12 bytes.
+  const std::string src =
+      "volatile unsigned char v;\n"
+      "int f(void) {\n"
+      "    short r;\n"
+      "    return __c6502_ckd_add(&r, (long)-16, 2 + (v >= 11)) != 0 || r != -14;\n"
+      "}\n"
+      "int main(void) { v = 3; return f(); }\n";
+  for (const std::string& line : function_body(codegen(src, Pipeline::kOptimized), "f")) {
+    CHECK_MESSAGE(!contains(line, "ORA"), line);
+  }
+  for (const Pipeline pipeline : kBothPipelines) {
+    INFO("pipeline=" << pipeline);
+    SimOptions options;
+    options.optimize = optimized(pipeline);
+    CHECK(build_sim(src, options).run().return_int() == 0);
+  }
+}
+
 }  // namespace
 }  // namespace c6502::suite

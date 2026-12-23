@@ -97,6 +97,11 @@ Own own_writes(const ir::Function& fn, const std::set<std::string, std::less<>>&
 
 }  // namespace
 
+bool is_call_scratch(const ir::Type_operand& op) {
+  const auto* d = as<ir::Data>(op);
+  return d != nullptr && d->name == "DPTR";
+}
+
 CallWrites call_writes(const ir::Program& prog, const NameSet& noreturn) {
   std::map<std::string, const ir::Function*, std::less<>> fns;
   std::set<std::string, std::less<>> defined;

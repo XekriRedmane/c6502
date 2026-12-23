@@ -40,4 +40,40 @@ int main(void) { return wrap(); }
   }
 }
 
+TEST_CASE("asm_dead_store sim: DPTR set before a call and used after it") {
+  // f1 sets DPTR to `vp3 + 1`, calls f0, and stores through DPTR. The
+  // store of DPTR before the call went because DPTR dies at a call, and
+  // the one after it because f0's summary left DPTR alone, so f1 stored
+  // through whatever DPTR held.
+  const char* src = R"c(
+#include <stdint.h>
+union U { uint32_t l; uint16_t w[2]; uint8_t b[4]; float f; };
+struct N { uint8_t a; uint16_t w; };
+struct S { uint8_t a; uint16_t w; uint8_t b[4]; struct N n; union U u; struct S *x; };
+uint8_t g0 = 0;
+extern struct S nod[4];
+struct S nod[4] = {{1, 2, {3, 4, 5, 6}, {7, 8}, {.l = 9}, &nod[1]},
+                   {11, 300, {1}, {2, 600}, {.b = {1, 2, 3, 4}}, &nod[2]},
+                   {.x = &nod[3]},
+                   {.a = 255, .x = &nod[0]}};
+struct S *gp = &nod[2];
+uint8_t vb[3] = {1, 2, 3};
+uint16_t f0(struct N a0, uint16_t a1, uint32_t a2) { return 0; }
+uint16_t f1(union U a0, float a1, uint16_t a2) {
+  uint8_t *vp3 = &vb[1];
+  vp3[1] ^= f0((struct N){g0, a2}, gp->u.w[0], 0);
+  gp->u.l--;
+  return 0;
+}
+uint16_t h;
+void mix(uint16_t v) { h = (h ^ v) + 1; }
+int main(void) {
+  for (uint8_t i = 0; i < 3; i++) g0 = f1((union U){.f = 1.5f}, 3e7f, 32767u);
+  for (uint8_t k = 0; k < 4; k++) mix(nod[k].u.w[1]);
+  return h;
+}
+)c";
+  CHECK(both_paths(src) == PipelineReturns{-1026, -1026});
+}
+
 }  // namespace c6502::suite

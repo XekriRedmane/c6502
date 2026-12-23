@@ -24,15 +24,6 @@ bool starts_with(std::string_view s, std::string_view prefix) {
   return s.substr(0, prefix.size()) == prefix;
 }
 
-// Returns whether `target` is a byte of DPTR, the scratch pointer that
-// a function called directly neither reads on entry nor keeps, so its
-// value dies at such a call and at a return. The `icall` trampoline
-// jumps through it.
-bool is_call_scratch(const ir::Type_operand& target) {
-  const auto* d = as<ir::Data>(target);
-  return d != nullptr && d->name == "DPTR";
-}
-
 }  // namespace
 
 bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
@@ -59,6 +50,9 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
       continue;
     }
     const ir::Type_instruction& next = instrs[j];
+    // DPTR's value dies at a direct call (call_writes.h), and
+    // `may_alias` takes every call to write it, so no later read relies
+    // on the value stored here.
     if (const auto* call = as<ir::Call>(next);
         call != nullptr && call->name != rtlib::kIcall && is_call_scratch(target)) {
       continue;

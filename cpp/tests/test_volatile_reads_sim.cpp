@@ -105,4 +105,38 @@ TEST_CASE("volatile reads: a volatile local that holds a constant") {
   }
 }
 
+// cpx_cpy folded a read of v in the else arm into `CPX __local_main__v`,
+// which carries no volatile bit, so known_state took v for ordinary
+// memory, and memory_value_propagation then took the reads of `v != v`
+// to give the 16 stored before them, and the else arm ran. With the
+// reads answered 1 and 2, the then arm runs, and its `v--` reads v once
+// more.
+TEST_CASE("volatile reads: a volatile local read by a compare in another arm") {
+  const std::string src = R"c(
+      unsigned char g = 5, h = 129;
+      unsigned w;
+      int main(void) {
+        volatile unsigned char v = 16;
+        if (v != v) {
+          v--;
+        } else if (v == (unsigned char)((unsigned char)((unsigned char)v >> 3) +
+                                        (unsigned char)(v + v))) {
+          switch ((unsigned char)((unsigned char)v >> 5) & 3) {
+            case 0: g = v; break;
+            case 1: h ^= v; break;
+            case 3: g = (unsigned char)(v | (unsigned char)((unsigned char)(v < v ? g : v) != v ? v : v));
+          }
+          w += v * 256u;
+        }
+        return (int)((w + g + h * 3) & 0x7FFF);
+      }
+  )c";
+  sim::Simulation s = build_sim(src, Pipeline::kOptimized);
+  const auto addr = static_cast<std::uint16_t>(s.symbol("__local_main__v"));
+  int reads = 0;
+  s.cpu.set_io(addr, addr, [&](std::uint16_t) { return static_cast<std::uint8_t>(++reads); }, {});
+  CHECK(s.run().return_int() == 5 + 129 * 3);
+  CHECK(reads == 3);
+}
+
 }  // namespace c6502::suite

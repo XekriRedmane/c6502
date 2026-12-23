@@ -7,6 +7,7 @@
 
 #include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
+#include "passes/known_state.h"
 
 namespace c6502::passes {
 
@@ -51,6 +52,14 @@ std::optional<ir::Type_instruction> try_fuse_through_tmp(const ir::Function& fn,
   const auto* cmp = as<ir::Compare>(instrs[i + 2]);
   if (!(load != nullptr && is_reg_a(load->dst) &&
         isa<ir::Imm, ir::Data, ir::ZP>(load->src))) {
+    return std::nullopt;
+  }
+  // The compare carries no volatile bit, and the known-state analysis
+  // takes a compiler-owned byte that a non-volatile instruction names for
+  // ordinary memory, whose reads give the value last stored. A volatile
+  // local therefore stays a load, as `volatile_foldable` keeps it in
+  // late_volatile_fold.
+  if (load->is_volatile && compiler_owned(load->src)) {
     return std::nullopt;
   }
   if (!(store != nullptr && is_reg_a(store->src) && !store->is_volatile &&

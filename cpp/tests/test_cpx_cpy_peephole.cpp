@@ -83,4 +83,13 @@ TEST_CASE("cpx_cpy rewrites LDA M; STA t; CPX t as CPX M") {
   SUBCASE("A is read after the compare") {
     check_kept(std::string(head) + R"(Mov(Reg(A) Data("q" 0) false) )" + tail);
   }
+  SUBCASE("a volatile local stays a load") {
+    // `CPX __local_f__v` would name the local with no volatile bit, and
+    // memory_value_propagation would then take each later read of it to
+    // give the value last stored.
+    check_kept(R"(Mov(Data("__local_f__v" 0) Reg(A) true)
+                  Mov(Reg(A) Data("__local_f__0" 0) false)
+                  Compare(Reg(X) Data("__local_f__0" 0)) Branch(CS ".l") )" +
+               std::string(tail));
+  }
 }

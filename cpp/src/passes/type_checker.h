@@ -331,6 +331,10 @@ class TypeChecker {
   std::optional<ValueTree> structure_constant_init(c99_ast::Type_var_decl& vd);
   void begin_constexpr(c99_ast::Type_var_decl& vd);
   void end_constexpr(c99_ast::Type_var_decl& vd);
+  // Returns whether the initializer of `vd` names `vd` itself, which C99
+  // §6.2.1p7 allows, since the object's scope starts at the end of its
+  // declarator, as in `void *q = &q;`.
+  static bool init_names_itself(const c99_ast::Type_var_decl& vd);
   static bool has_address(const ValueTree& value);
   std::optional<std::string> volatile_part(const Type& t, std::set<std::string>* seen = nullptr);
   void check_constexpr_init(const Exp& init, const Type& t, const std::string& name);

@@ -5,6 +5,7 @@
 #include "builtin_functions.h"
 #include "fp_arith.h"
 #include "passes/designators.h"
+#include "parser_walk.h"
 #include "passes/type_checker.h"
 #include "pyrepr.h"
 
@@ -983,6 +984,13 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
          " is automatic (declare it `static` or at file scope)");
   }
   if (is_static) {
+    if (init_names_itself(vd)) {
+      // The object is in scope in its own initializer, as in `static
+      // void *p = &p;`, so it's declared before the initializer is
+      // checked. The declaration after the check replaces this one.
+      symbols.insert_or_assign(
+          vd.name, Symbol{.type = vd.data_type, .attrs = StaticAttr{.initial_value = Tentative{}}});
+    }
     InitialValue initial;
     if (!vd.init) {
       // `static int x;` and `static int a[N];` are zero-initialized (C99
@@ -1155,8 +1163,26 @@ std::optional<ValueTree> TypeChecker::structure_constant_init(ir::Type_var_decl&
   return named->value;
 }
 
+bool TypeChecker::init_names_itself(const ir::Type_var_decl& vd) {
+  bool named = false;
+  if (vd.init) {
+    parser::walk_exp(*vd.init, [&](const Exp& e) {
+      if (const auto* v = std::get_if<ir::Var>(&e)) {
+        named = named || v->name == vd.name;
+      }
+    });
+  }
+  return named;
+}
+
 void TypeChecker::begin_constexpr(ir::Type_var_decl& vd) {
   const std::string name = display_name(vd.name);
+  if (init_names_itself(vd)) {
+    fail("the initializer of `constexpr` object " + pyrepr::string(name) + " names " +
+         pyrepr::string(name) +
+         ", whose value isn't known until the initializer ends, and c6502 takes no use of it "
+         "there (C23 §6.7.2p6 requires a constant expression)");
+  }
   if (const auto volatile_desc = volatile_part(vd.data_type)) {
     fail("`constexpr` object " + pyrepr::string(name) + " has " + *volatile_desc +
          ", and a constexpr object can't have a volatile type, or a member of one (C23 "

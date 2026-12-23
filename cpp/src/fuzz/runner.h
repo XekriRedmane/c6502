@@ -75,6 +75,15 @@ bool is_backend_limit(const Result& r);
 // no reference.
 std::vector<Mode> disagreements(const Results& res, std::optional<std::int64_t> expected);
 
+// Returns whether the program behind `res` ran past a limit and showed
+// no miscompile. That is, `bad` (from `disagreements`) holds only paths
+// whose result is `TIMEOUT`, and the `-O` path's result is the TAC
+// path's. The unoptimized code often runs several times as many cycles
+// as the optimized code, so it can reach `kMaxCycles` in a program whose
+// `-O` build ends in time, and only a disagreement of `-O` with the TAC
+// interpreter shows a fault of the optimizer.
+bool over_limit(const Results& res, const std::vector<Mode>& bad);
+
 // Returns `tac=<r> unopt=<r> opt=<r>`.
 std::string format_result(const Results& res);
 

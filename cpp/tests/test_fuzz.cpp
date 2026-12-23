@@ -212,6 +212,23 @@ TEST_CASE("fuzz: disagreements take the TAC result as the reference without an e
   CHECK(fuzz::format_result(tac_error) == "tac=ERR TacSimError: x unopt=5 opt=5");
 }
 
+TEST_CASE("fuzz: a program is over the limit when only timeouts disagree and -O is right") {
+  using fuzz::Result;
+  const Result five(std::int64_t{5});
+  const Result timeout(std::string("TIMEOUT"));
+  const auto over = [](const fuzz::Results& r, std::optional<std::int64_t> expected) {
+    return fuzz::over_limit(r, fuzz::disagreements(r, expected));
+  };
+  CHECK(over(fuzz::Results{{five, timeout, five}}, std::nullopt));
+  CHECK(over(fuzz::Results{{five, timeout, five}}, 5));
+  CHECK(over(fuzz::Results{{timeout, timeout, timeout}}, std::nullopt));
+  CHECK_FALSE(over(fuzz::Results{{five, five, five}}, std::nullopt));
+  CHECK_FALSE(over(fuzz::Results{{five, five, timeout}}, std::nullopt));
+  CHECK_FALSE(over(fuzz::Results{{five, timeout, Result(std::int64_t{6})}}, std::nullopt));
+  CHECK_FALSE(over(fuzz::Results{{timeout, five, five}}, std::nullopt));
+  CHECK_FALSE(over(fuzz::Results{{five, timeout, five}}, 6));
+}
+
 TEST_CASE("fuzz: expected_of reads the first // expect: line as a signed 16-bit int") {
   CHECK(fuzz::expected_of("int main(void) { return 0; }\n") == std::nullopt);
   CHECK(fuzz::expected_of("//expect:7\n// expect: 8\n") == 7);

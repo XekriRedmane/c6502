@@ -166,6 +166,12 @@ std::vector<Mode> disagreements(const Results& res, std::optional<std::int64_t> 
   return out;
 }
 
+bool over_limit(const Results& res, const std::vector<Mode>& bad) {
+  const Result timeout = std::string("TIMEOUT");
+  return !bad.empty() && res[Mode::kOpt] == res[Mode::kTac] &&
+         std::all_of(bad.begin(), bad.end(), [&](Mode m) { return res[m] == timeout; });
+}
+
 std::string format_result(const Results& res) {
   std::string out;
   for (Mode m : kModes) {

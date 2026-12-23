@@ -18,7 +18,8 @@ register allocator.
   shape is drawn only from a high seed on, as `mixed`'s reads of a few
   bits at a variable shift are from `mixed::kFieldSeeds`
   (cpp/src/fuzz/mixed.h). `c6502cpp fuzz mixed --start 1000000000`
-  runs them.
+  runs them. Its sums of bit fields of a byte are drawn from
+  `mixed::kPackSeeds` on, and `--start 2000000000` runs them.
 - `calls` puts `register` only on the functions that
   `soft_stack_functions` (cpp/src/fuzz/calls.cpp) leaves off the soft
   stack, which it computes from the compiler's zp_abi rules. If the

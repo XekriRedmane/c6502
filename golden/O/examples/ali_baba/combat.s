@@ -2150,8 +2150,7 @@ handle_mob_encounter:
    ASL   __local_handle_mob_encounter__courage
    ASL   __local_handle_mob_encounter__courage
    LDA   __local_handle_mob_encounter__courage
-   CLC
-   ADC   #$03
+   ORA   #$03
    PHA
    JSR   step_prng
    STA   __local_handle_mob_encounter__courage

@@ -74,7 +74,7 @@ __local_mix__v_0	EQU	$8E
 ; branches f2 count=8 weights=2:1,3:1,4:1,5:1,6:1,7:1
 ; branches sum_rest count=7 weights=0:1,1:1,2:2,3:2
 ; branches mix count=1 weights=0:2
-; branches main count=4 weights=0:1,1:1,2:1,3:1
+; branches main count=2 weights=0:1,1:1
 ; zp z0 size=1 at=auto def=true init=$09
 ; zp z1 size=2 at=auto def=true init=$34,$12
 ; zp gl size=4 at=auto def=true init=$EF,$CD,$AB,$89
@@ -259,8 +259,7 @@ f1:
    ASL
    STA   __local_f1__1
    ASL
-   CLC
-   ADC   __local_f1__1
+   ORA   __local_f1__1
    TAX
    LDA   __local_f1__p23_0
    CLC
@@ -769,8 +768,7 @@ sum_rest:
    LDX   wt+1,Y
    JSR   mix
    LDA   __local_sum_rest__k
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    TAX
    LDA   m2,X
    LDX   #$00
@@ -785,8 +783,7 @@ sum_rest:
    ASL
    STA   __local_sum_rest__t_2
    ASL
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    STA   __local_sum_rest__t_3
    CLC
    ADC   #<mm
@@ -996,8 +993,7 @@ main:
    ASL
    STA   $81
    ASL
-   CLC
-   ADC   $81
+   ORA   $81
    TAX
    LDA   mm+4,X
    STA   $83
@@ -1083,26 +1079,20 @@ main:
    ASL
    ASL
    ASL
-   STA   $83
+   STA   $82
    LDA   #>(nod+10)
-   STA   $81
-   LDA   #<(nod+10)
-   CLC
-   ADC   $83
    STA   $83
-   BCC   .carry_inc@4
-   INC   $81
-.carry_inc@4:
    LDA   $C1
    LSR
    AND   #$01
    ASL
+   ORA   $82
    CLC
-   ADC   $83
+   ADC   #<(nod+10)
    STA   $80
-   BCC   .carry_inc@5
-   INC   $81
-.carry_inc@5:
+   LDA   #>(nod+10)
+   ADC   #$00
+   STA   $81
    LDY   #$00
    LDA   ($80),Y
    STA   $82

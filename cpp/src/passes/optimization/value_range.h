@@ -5,6 +5,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <functional>
 #include <map>
 #include <optional>
@@ -112,5 +113,46 @@ std::optional<Interval> def_range(const tac_ast::Type_instruction& ins,
 std::optional<asdl::Int> max_value(const tac_ast::Type_val& val, const DefOf& def_of,
                                    const SymbolTable* symbols, const NameSet* ssa_dsts,
                                    const Site* site = nullptr);
+
+// Returns the bits that may be one in the integer operand `val`, read as
+// its bit pattern at its type's width, or none for an operand that isn't
+// an integer of 1, 2, 4, or 8 bytes. A bit outside the mask is zero in
+// every value `val` can hold. The rules of `bits` below give a
+// definition's mask, the range of each SSA name narrows it too, and the
+// arguments are those of `range`.
+std::optional<std::uint64_t> possible_bits(const tac_ast::Type_val& val, const DefOf& def_of,
+                                           const SymbolTable* symbols, const NameSet* ssa_dsts,
+                                           const Site* site = nullptr);
+
+// The transfer functions of `possible_bits`. Each takes the masks of the
+// bits that may be one in its operands and returns the mask of the bits
+// that may be one in the result, at `width` bits, from 1 to 64. Every
+// function is monotone: a larger operand mask never gives a smaller
+// result.
+namespace bits {
+
+// Returns the mask of `width` ones.
+std::uint64_t all(int width);
+// `a + b`, modulo 2^width. A bit may be one when either operand's may
+// be or when a carry may come into it.
+std::uint64_t add(std::uint64_t a, std::uint64_t b, int width);
+// `a * b`, modulo 2^width, as the sum of `a << j` over the bits `j` of
+// `b`. Signed operands give the same bits, since the low `width` bits of
+// a product don't depend on signedness.
+std::uint64_t multiply(std::uint64_t a, std::uint64_t b, int width);
+// `a << k`. A count of `width` or more, which C leaves undefined, gives
+// every bit.
+std::uint64_t shift_left(std::uint64_t a, int k, int width);
+// `a >> k`, which copies the sign bit into the bits it frees when
+// `is_signed`. A count of `width` or more gives every bit.
+std::uint64_t shift_right(std::uint64_t a, int k, int width, bool is_signed);
+// The extend of a `from`-bit value to `to` bits, which copies the sign
+// bit into the new bits when `is_signed`.
+std::uint64_t extend(std::uint64_t a, int from, int to, bool is_signed);
+// The values of `r`, read at `width` bits. A range that may be negative
+// gives every bit.
+std::uint64_t of_interval(const Interval& r, int width);
+
+}  // namespace bits
 
 }  // namespace c6502::passes::value_range

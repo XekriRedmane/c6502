@@ -295,8 +295,7 @@ f1:
    ASL
    ASL
    ASL
-   CLC
-   ADC   __local_f1__compound_literal_1
+   ORA   __local_f1__compound_literal_1
    TAX
    LDA   ae,X
    STA   __local_f1__addr_@3.v0

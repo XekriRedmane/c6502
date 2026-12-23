@@ -515,8 +515,7 @@ num_to_decimal:
    BNE   .if_end@6
 .num_to_decimal@ssa_block@7:
    LDA   #$B0
-   CLC
-   ADC   __local_num_to_decimal__value_1
+   ORA   __local_num_to_decimal__value_1
    LDY   #$00
    STA   (__local_num_to_decimal__out),Y
    LDA   #$01

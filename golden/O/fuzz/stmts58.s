@@ -403,11 +403,9 @@ main:
    STA   ga5+1,X
    TYA
    STA   ga5,X
-   CLC
-   ADC   #$80
+   ORA   #$80
    STA   __zpabi_mix__v_0
-   LDA   #$00
-   ADC   #$FF
+   LDA   #$FF
    JSR   fin0@run1
    LDA   g2
    SEC

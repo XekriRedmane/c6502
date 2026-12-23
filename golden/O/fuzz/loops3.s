@@ -480,12 +480,11 @@ main:
    BCC   .main@rot@3
    LDA   #$00
    STA   __local_main__i_1
-   CLC
 .main@rot@4:
    LDA   #$30
    STA   __local_main__0
-   LDA   __local_main__i_1
-   ADC   #$50
+   LDA   #$50
+   ORA   __local_main__i_1
    STA   __local_main__i_0
    LDY   #$00
    LDA   (__local_main__0),Y

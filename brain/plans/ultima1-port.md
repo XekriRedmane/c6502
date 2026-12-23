@@ -180,8 +180,19 @@ each. The linker reorders by the weights of loop branches in compiled
 functions, and a helper has none. Forms left as a call because the read
 is larger are a static's bit (8 bytes more, about 420 cycles a test
 less, estimated) and a nibble of an array element or a member. Robert
-hasn't decided whether loops may spend those bytes. Next: BITFIELD_ADDR
-(rank 8) for `makeindata`.
+hasn't decided whether loops may spend those bytes.
+
+Then BITFIELD_ADDR (rank 8), as the pass `disjoint_add` with
+`possible_bits` in value_range, and `fuse_byte_shifts`: 0.70M cycles and
+16 bytes saved. Units +0.1% in bytes and +1.0% in cycles, `makeindata`
++9.6% in bytes and +9.4% in cycles, and the same 28 units are over.
+What's left of `makeindata` is the loop's end (`DEC; LDA; CMP #$FF;
+BNE`), `(line >> 6) * 0x28` from the bits in place, and ARG_PARK. Its
+review found that slot_sharing misses an owner's own parameter when
+another unit calls back (C:/w/u1loop/bitfaults/h/a2.c and b2.c), which a
+follow-up branch has. Next: counters that count down through 0, with
+DEC_TOP (rank 12), for `makeindata` and `stuph_draw`. Then a new
+analysis, since round 9's table is from before all of these.
 C:/w/u1loop/measure_cycles.sh OUTDIR prints the table.
 
 A comment edit broke size_table.sh, and the merge script had neither

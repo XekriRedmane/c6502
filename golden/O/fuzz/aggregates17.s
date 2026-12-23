@@ -274,8 +274,7 @@ f1:
    ASL
    STA   __local_f1__1
    ASL
-   CLC
-   ADC   __local_f1__1
+   ORA   __local_f1__1
    CLC
    ADC   #<mm
    STA   __local_f1__1
@@ -312,8 +311,7 @@ f1:
    ASL
    STA   __local_f1__1
    ASL
-   CLC
-   ADC   __local_f1__1
+   ORA   __local_f1__1
    TAX
    LDY   #$05
    LDA   (FP),Y
@@ -604,14 +602,9 @@ f2:
    BEQ   .if_end@10
 .jcmp_skip@1:
    LDA   __zpabi_f2__a1_0
-   LSR
-   LDA   #$00
-   ROR
-   LSR
-   LSR
-   LSR
-   LSR
-   LSR
+   ASL
+   ASL
+   AND   #$04
    STA   DPTR
    PLA
    TAY
@@ -982,8 +975,7 @@ sum_rest:
    LDX   wt+1,Y
    JSR   mix
    LDA   __local_sum_rest__k
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    TAX
    LDA   m2,X
    LDX   #$00
@@ -998,8 +990,7 @@ sum_rest:
    ASL
    STA   __local_sum_rest__t_2
    ASL
-   CLC
-   ADC   __local_sum_rest__t_2
+   ORA   __local_sum_rest__t_2
    STA   __local_sum_rest__t_3
    CLC
    ADC   #<mm

@@ -1169,8 +1169,7 @@ f1:
    SBC   g0
    STA   $83
    LDA   $C8
-   CLC
-   ADC   #$02
+   ORA   #$02
    STA   $82
    CLC
    LDA   FP

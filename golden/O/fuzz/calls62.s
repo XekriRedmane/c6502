@@ -24,7 +24,7 @@ g0	EQU	$26
 ; item f0 section=.text local=false zero=false
 ; item main section=.text local=false zero=false
 ; item __zp_init section=.text local=false zero=false
-; branches f1 count=18 weights=0:2,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:8,13:16,14:16,15:1,16:1,17:1
+; branches f1 count=17 weights=0:2,1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:8,12:16,13:16,14:1,15:1,16:1
 ; zp g0 size=1 at=auto def=true init=$76 weight=45
 ; runtime hargs_size=32 hargs_need=9
 ; soft_stack
@@ -409,14 +409,14 @@ f1:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   $82
+   STA   $81
    LDY   #$15
    LDA   (FP),Y
    INY
    LDA   (FP),Y
    LDY   #$01
    LDA   (DPTR),Y
-   STA   $81
+   STA   $82
    LDA   $83
    LDX   #$FF
    SEC
@@ -425,16 +425,15 @@ f1:
    SBC   #$FF
    BCS   .div_loop@3
    TXA
-   ADC   $82
+   ORA   $81
+   STA   $81
+   LDA   $82
    STA   $80
-   BCC   .carry_inc@0
-   INC   $81
-.carry_inc@0:
    LDY   #$15
    LDA   (FP),Y
    INY
    LDA   (FP),Y
-   LDA   $80
+   LDA   $81
    LDY   #$00
    STA   (DPTR),Y
    LDY   #$15
@@ -443,7 +442,7 @@ f1:
    INY
    LDA   (FP),Y
    STA   DPTR+1
-   LDA   $81
+   LDA   $80
    LDY   #$01
    STA   (DPTR),Y
    LDA   #$00
@@ -648,11 +647,11 @@ f1:
    LDA   $CC
    ADC   $80
    STA   $CC
-   BCC   .carry_inc@1
+   BCC   .carry_inc@0
    INC   $CB
-   BNE   .carry_inc@1
+   BNE   .carry_inc@0
    INC   $CA
-.carry_inc@1:
+.carry_inc@0:
    INC   $C9
    BNE   .lb_skip@0
    INC   $C8

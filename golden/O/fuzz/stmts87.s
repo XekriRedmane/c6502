@@ -19,8 +19,6 @@ __zpabi_mix__v_3	EQU	$89
 __local_main__0	EQU	$8A
 __local_main__l25	EQU	$8E
 __local_f11__1	EQU	$90
-__local_f11__2	EQU	$91
-__local_f11__3	EQU	$92
 __local_f11__4	EQU	$93
 __local_f11__l18	EQU	$96
 __local_f11__5	EQU	$97
@@ -275,20 +273,17 @@ f11:
 .lnot_true@14:
    LDA   #$01
 .lnot_end@15:
-   STA   __zpabi_mix__v_1
+   STA   __zpabi_mix__v_0
    LDA   __zpabi_f11__p14_0
    ASL
-   STA   __local_f11__2
+   STA   __local_f11__1
    LDA   __zpabi_f11__p14_1
    ROL
-   STA   __local_f11__3
-   LDA   __zpabi_mix__v_1
-   CLC
-   ADC   __local_f11__2
-   STA   __local_f11__1
-   LDA   #$00
-   ADC   __local_f11__3
    STA   __zpabi_mix__v_1
+   LDA   __zpabi_mix__v_0
+   ORA   __local_f11__1
+   STA   __zpabi_mix__v_0
+   LDA   __zpabi_mix__v_1
    BMI   .sx_neg@16
    LDA   #$00
    BEQ   .sx_done@17
@@ -296,8 +291,6 @@ f11:
    LDA   #$FF
 .sx_done@17:
    JSR   fin0@run2
-   LDA   __local_f11__1
-   STA   __zpabi_mix__v_0
    JSR   mix
    LDY   #$00
    LDA   (__zpabi_f11__pp15_0),Y
@@ -386,17 +379,17 @@ f11:
    STA   g1
 .case@5:
    LDA   __local_f11__l18
-   STA   __local_f11__2
+   STA   __zpabi_mix__v_1
    LDA   __local_f11__5
-   ASL   __local_f11__2
+   ASL   __zpabi_mix__v_1
    ROL
-   ASL   __local_f11__2
+   ASL   __zpabi_mix__v_1
    ROL
-   ASL   __local_f11__2
+   ASL   __zpabi_mix__v_1
    ROL
-   ASL   __local_f11__2
+   ASL   __zpabi_mix__v_1
    ROL
-   LDX   __local_f11__2
+   LDX   __zpabi_mix__v_1
    STX   __local_f11__l18
    STA   __local_f11__5
    LDA   __local_f11__l17
@@ -408,7 +401,7 @@ f11:
    LDA   __local_f11__10
    LDA   __local_f11__11
    LDA   __local_f11__12
-   LDA   __local_f11__2
+   LDA   __zpabi_mix__v_1
    CLC
    ADC   __local_f11__1
    AND   #$07

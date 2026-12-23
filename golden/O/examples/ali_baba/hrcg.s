@@ -471,12 +471,7 @@ hrcg_row_address:
    ROR
    STA   __local_hrcg_row_address__1
    TYA
-   LSR
-   LSR
-   LSR
-   ASL
-   ASL
-   ASL
+   AND   #$F8
    STA   __local_hrcg_row_address__0
    ASL
    STA   __local_hrcg_row_address__row

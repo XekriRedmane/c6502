@@ -50,7 +50,15 @@ took it. `Guards` gives the ranges, per SSA name per block.
 
 A bound of an 8-byte type is below 2^64, so every sum and difference
 fits an `asdl::Int`. A product does when both factors are below 2^63,
-and a shift is tested against `T`'s largest value before it is made. */
+and a shift is tested against `T`'s largest value before it is made.
+
+`possible_bits` walks the same definitions for the bits that may be one,
+which an interval can't express. `(x & 7) << 7` may hold bits 7 to 9
+only, where its range, 0 to 0x380, takes in bits 0 to 6 too. The mask of
+each SSA name holds the bits that both its definition, by the functions
+of `bits`, and its range allow. A Phi takes the bits of all its
+arguments, and a name the walk is already in takes every bit its range
+allows. */
 #include "passes/optimization/value_range.h"
 
 #include <algorithm>
@@ -440,6 +448,164 @@ struct Walk {
         return fits(Interval{0, 1}, t);
       default:
         return std::nullopt;
+    }
+  }
+};
+
+// The walk of `possible_bits`, which reads each SSA name's range from
+// `walk` and keeps the mask of each name and block it has computed.
+struct BitsWalk {
+  const Walk& walk;
+  std::map<std::pair<std::string, int>, std::uint64_t> memo;
+
+  std::uint64_t of(const ir::Type_val& val, int block, int depth, std::set<std::string>& visiting) {
+    const auto cls = operand_class(val, walk.symbols);
+    const int width = 8 * cls->first;
+    const std::uint64_t top = bits::all(width);
+    if (const auto* c = std::get_if<ir::Constant>(&val)) {
+      const auto raw = bit_precise::raw_value(c->const_);
+      return raw ? static_cast<std::uint64_t>(bit_precise::wrap(*raw, width, false)) : top;
+    }
+    const auto& var = std::get<ir::Var>(val);
+    if (!walk.ssa.contains(var.name)) {
+      return top;
+    }
+    const auto key = std::pair{var.name, block};
+    if (const auto it = memo.find(key); it != memo.end()) {
+      return it->second;
+    }
+    std::uint64_t m = top;
+    if (const Range r = walk.range(val, block, 0, {})) {
+      m &= bits::of_interval(*r, width);
+    }
+    const ir::Type_instruction* ins = walk.def_of(var);
+    if (ins != nullptr && depth < kMaxDepth && !visiting.contains(var.name)) {
+      visiting.insert(var.name);
+      m &= of_def(*ins, width, cls->second, block, depth + 1, visiting);
+      visiting.erase(var.name);
+    }
+    memo.emplace(key, m);
+    return m;
+  }
+
+  // Returns the mask of an operand of a `width`-bit operation. A
+  // constant of another class counts as its value when the width holds
+  // it, and a Var of another width as every bit.
+  std::uint64_t operand(const ir::Type_val& v, int width, int block, int depth,
+                        std::set<std::string>& visiting) {
+    const std::uint64_t top = bits::all(width);
+    const auto cls = operand_class(v, walk.symbols);
+    if (!cls) {
+      return top;
+    }
+    if (8 * cls->first == width) {
+      return of(v, block, depth, visiting);
+    }
+    const auto* c = std::get_if<ir::Constant>(&v);
+    const auto value = c != nullptr ? int_const(c->const_) : std::nullopt;
+    if (value && *value >= 0 && *value <= static_cast<Int>(top)) {
+      return static_cast<std::uint64_t>(*value);
+    }
+    return top;
+  }
+
+  // Returns a constant shift count, or none.
+  static std::optional<int> count(const ir::Type_val& v) {
+    const auto* c = std::get_if<ir::Constant>(&v);
+    const auto value = c != nullptr ? int_const(c->const_) : std::nullopt;
+    if (!value || *value < 0 || *value > 64) {
+      return std::nullopt;
+    }
+    return static_cast<int>(*value);
+  }
+
+  std::uint64_t of_def(const ir::Type_instruction& ins, int width, bool is_signed, int block,
+                       int depth, std::set<std::string>& visiting) {
+    const std::uint64_t top = bits::all(width);
+    // The mask of a conversion's source at its own width, and that
+    // width in bits, or none for a source that isn't an integer.
+    const auto source = [&](const ir::Type_val& src) -> std::optional<std::pair<std::uint64_t, int>> {
+      const auto cls = operand_class(src, walk.symbols);
+      if (!cls) {
+        return std::nullopt;
+      }
+      return std::pair{of(src, block, depth, visiting), 8 * cls->first};
+    };
+    switch (ir::kind(ins)) {
+      case ir::Kind_instruction::ZeroExtend:
+      case ir::Kind_instruction::SignExtend: {
+        const bool sign = std::holds_alternative<ir::SignExtend>(ins);
+        const auto& src = sign ? std::get<ir::SignExtend>(ins).src : std::get<ir::ZeroExtend>(ins).src;
+        const auto s = source(src);
+        if (!s || s->second > width) {
+          return top;
+        }
+        return bits::extend(s->first, s->second, width, sign && operand_class(src, walk.symbols)->second);
+      }
+      case ir::Kind_instruction::Truncate: {
+        const auto s = source(std::get<ir::Truncate>(ins).src);
+        return s ? s->first & top : top;
+      }
+      case ir::Kind_instruction::Copy: {
+        const auto s = source(std::get<ir::Copy>(ins).src);
+        return s && s->second == width ? s->first : top;
+      }
+      case ir::Kind_instruction::Unary:
+        return std::holds_alternative<ir::LogicalNot>(std::get<ir::Unary>(ins).op) ? 1 & top : top;
+      case ir::Kind_instruction::Binary: {
+        const auto& b = std::get<ir::Binary>(ins);
+        const auto m = [&](const ir::Type_val& v) { return operand(v, width, block, depth, visiting); };
+        switch (ir::kind(b.op)) {
+          case BK::BitwiseAnd:
+            return m(b.src1) & m(b.src2);
+          case BK::BitwiseOr:
+          case BK::BitwiseXor:
+            return m(b.src1) | m(b.src2);
+          case BK::Add:
+            return bits::add(m(b.src1), m(b.src2), width);
+          case BK::Subtract: {
+            const auto* c = std::get_if<ir::Constant>(&b.src2);
+            const auto k = c != nullptr ? bit_precise::raw_value(c->const_) : std::nullopt;
+            if (!k) {
+              return top;
+            }
+            return bits::add(m(b.src1), static_cast<std::uint64_t>(bit_precise::wrap(-*k, width, false)),
+                             width);
+          }
+          case BK::Multiply:
+            return bits::multiply(m(b.src1), m(b.src2), width);
+          case BK::LeftShift:
+          case BK::RightShift: {
+            const auto k = count(b.src2);
+            if (!k) {
+              return top;
+            }
+            if (ir::kind(b.op) == BK::LeftShift) {
+              return bits::shift_left(m(b.src1), *k, width);
+            }
+            const auto cls = operand_class(b.src1, walk.symbols);
+            return bits::shift_right(m(b.src1), *k, width, cls ? cls->second : is_signed);
+          }
+          case BK::Equal:
+          case BK::NotEqual:
+          case BK::LessThan:
+          case BK::LessOrEqual:
+          case BK::GreaterThan:
+          case BK::GreaterOrEqual:
+            return 1 & top;
+          default:
+            return top;
+        }
+      }
+      case ir::Kind_instruction::Phi: {
+        std::uint64_t out = 0;
+        for (const auto& a : std::get<ir::Phi>(ins).args) {
+          out |= operand(std::get<ir::PhiArg>(a).source, width, -1, depth, visiting);
+        }
+        return out;
+      }
+      default:
+        return top;
     }
   }
 };
@@ -896,5 +1062,81 @@ std::optional<Int> max_value(const ir::Type_val& val, const DefOf& def_of,
   }
   return r->hi;
 }
+
+std::optional<std::uint64_t> possible_bits(const ir::Type_val& val, const DefOf& def_of,
+                                           const SymbolTable* symbols, const NameSet* ssa_dsts,
+                                           const Site* site) {
+  if (!operand_class(val, symbols)) {
+    return std::nullopt;
+  }
+  const Walk walk = make_walk(def_of, symbols, ssa_dsts, site);
+  BitsWalk bw{walk, {}};
+  std::set<std::string> visiting;
+  return bw.of(val, site_block(site), 0, visiting);
+}
+
+namespace bits {
+
+std::uint64_t all(int width) { return width >= 64 ? ~std::uint64_t{0} : (std::uint64_t{1} << width) - 1; }
+
+std::uint64_t add(std::uint64_t a, std::uint64_t b, int width) {
+  std::uint64_t out = 0;
+  // Whether a carry may come into bit `i`.
+  std::uint64_t carry = 0;
+  for (int i = 0; i < width; ++i) {
+    const std::uint64_t x = (a >> i) & 1;
+    const std::uint64_t y = (b >> i) & 1;
+    out |= (x | y | carry) << i;
+    carry = (x & y) | (x & carry) | (y & carry);
+  }
+  return out;
+}
+
+std::uint64_t multiply(std::uint64_t a, std::uint64_t b, int width) {
+  std::uint64_t out = 0;
+  for (int j = 0; j < width; ++j) {
+    if (((b >> j) & 1) != 0) {
+      out = add(out, shift_left(a, j, width), width);
+    }
+  }
+  return out;
+}
+
+std::uint64_t shift_left(std::uint64_t a, int k, int width) {
+  if (k < 0 || k >= width) {
+    return all(width);
+  }
+  return (a << k) & all(width);
+}
+
+std::uint64_t shift_right(std::uint64_t a, int k, int width, bool is_signed) {
+  if (k < 0 || k >= width) {
+    return all(width);
+  }
+  const std::uint64_t top = all(width);
+  a &= top;
+  std::uint64_t out = a >> k;
+  if (is_signed && ((a >> (width - 1)) & 1) != 0) {
+    out |= top & ~(top >> k);
+  }
+  return out;
+}
+
+std::uint64_t extend(std::uint64_t a, int from, int to, bool is_signed) {
+  a &= all(from);
+  if (is_signed && from < to && ((a >> (from - 1)) & 1) != 0) {
+    a |= all(to) & ~all(from);
+  }
+  return a;
+}
+
+std::uint64_t of_interval(const Interval& r, int width) {
+  if (r.lo < 0 || r.hi > static_cast<Int>(all(width))) {
+    return all(width);
+  }
+  return all(bit_length(r.hi));
+}
+
+}  // namespace bits
 
 }  // namespace c6502::passes::value_range

@@ -327,6 +327,110 @@ std::optional<framework::Instrs> build_multiply(const ir::Binary& b, RuleEnv& en
   return std::nullopt;
 }
 
+// The bytes and cycles of an unsigned shift of a byte in A by `k`, as
+// `inline_left_shift_const` and `inline_right_shift_const` in
+// tac_to_asm_arith.cpp lower it. A shift by 6 rotates through C and
+// masks, and a shift by 7 is `ASL A; LDA #0; ROL A` or its mirror.
+std::pair<int, int> byte_shift_cost(int k) {
+  if (k == 6) {
+    return {5, 8};
+  }
+  if (k == 7) {
+    return {4, 6};
+  }
+  return {k, 2 * k};
+}
+
+// Returns the one shift and AND that give `(x >> a) << b` or
+// `(x << a) >> b` of an unsigned byte, where the inner shift's result
+// has no other reader, when they take fewer bytes than the two shifts,
+// or as many bytes and fewer cycles. Both shifts keep the bits of `x`
+// in one run, which a shift by the difference puts in place and the
+// AND cuts to length. `(line >> 6) * 0x28` is `((line >> 6) << 3) +
+// ((line >> 6) << 5)` after `two_term_multiply`, and `(line >> 6) << 3`
+// is `(line >> 3) & 0x18`, 5 bytes against 8.
+std::optional<framework::Instrs> fuse_byte_shifts(const ir::Binary& b, RuleEnv& env,
+                                                  std::size_t at, const PassContext& ctx) {
+  const auto* dst = std::get_if<ir::Var>(&b.dst);
+  const auto* inner_var = std::get_if<ir::Var>(&b.src1);
+  const ir::Type_const* outer_k = int_const(b.src2);
+  if (dst == nullptr || inner_var == nullptr || outer_k == nullptr || ctx.symbols == nullptr ||
+      ctx.ssa_dsts == nullptr || !ctx.ssa_dsts->contains(inner_var->name)) {
+    return std::nullopt;
+  }
+  const auto is_ubyte = [&](const std::string& name) {
+    const Symbol* sym = ctx.symbols->find(name);
+    return sym != nullptr && strength_reduction::scalar_int_size(sym->type) == 1 &&
+           value_range::is_unsigned_type(sym->type);
+  };
+  if (!is_ubyte(dst->name) || !is_ubyte(inner_var->name)) {
+    return std::nullopt;
+  }
+  const std::size_t* uses = env.use_count.find(inner_var->name);
+  if (uses == nullptr || *uses != 1) {
+    return std::nullopt;
+  }
+  const auto* inner = std::get_if<ir::Binary>(env.def_of(b.src1));
+  if (inner == nullptr) {
+    return std::nullopt;
+  }
+  const bool outer_left = std::holds_alternative<ir::LeftShift>(b.op);
+  const bool inner_left = std::holds_alternative<ir::LeftShift>(inner->op);
+  if (outer_left == inner_left || !std::holds_alternative<ir::RightShift>(outer_left ? inner->op : b.op)) {
+    return std::nullopt;
+  }
+  const ir::Type_const* inner_k = int_const(inner->src2);
+  const auto* x = std::get_if<ir::Var>(&inner->src1);
+  if (inner_k == nullptr || x == nullptr || !ctx.ssa_dsts->contains(x->name) || !is_ubyte(x->name)) {
+    return std::nullopt;
+  }
+  // A Phi's value read past the inner shift may overlap the value that
+  // its loop gives it next, which keeps SSA destruction from giving the
+  // two one slot, so a Phi is only read where it was.
+  const ir::Type_instruction* x_def = env.def_of(inner->src1);
+  const auto inner_at = env.def_idx.find(inner_var->name);
+  if (x_def != nullptr && std::holds_alternative<ir::Phi>(*x_def) &&
+      (inner_at == env.def_idx.end() || inner_at->second + 1 != at)) {
+    return std::nullopt;
+  }
+  const asdl::Int a = raw(*inner_k);
+  const asdl::Int c = raw(*outer_k);
+  if (a < 1 || a > 7 || c < 1 || c > 7) {
+    return std::nullopt;
+  }
+  const int ka = static_cast<int>(a);
+  const int kb = static_cast<int>(c);
+  const int mask = inner_left ? ((0xFF << ka) & 0xFF) >> kb : ((0xFF >> ka) << kb) & 0xFF;
+  // The new shift's count, positive to the left.
+  const int d = inner_left ? ka - kb : kb - ka;
+  const int natural = d >= 0 ? (0xFF << d) & 0xFF : 0xFF >> -d;
+  const bool needs_and = (natural & ~mask) != 0;
+  const auto [shift_bytes, shift_cycles] = byte_shift_cost(d >= 0 ? d : -d);
+  const int new_bytes = shift_bytes + (needs_and ? 2 : 0);
+  const int new_cycles = shift_cycles + (needs_and ? 2 : 0);
+  const int old_bytes = byte_shift_cost(ka).first + byte_shift_cost(kb).first;
+  const int old_cycles = byte_shift_cost(ka).second + byte_shift_cost(kb).second;
+  if (new_bytes > old_bytes || (new_bytes == old_bytes && new_cycles >= old_cycles)) {
+    return std::nullopt;
+  }
+  framework::Instrs out;
+  ir::Type_val shifted = *x;
+  if (d != 0) {
+    const ir::Type_val into = needs_and ? ir::Type_val{temp(ctx, dst->name)} : b.dst;
+    if (d > 0) {
+      out.push_back(binary(ir::LeftShift{}, *x, shift_count(d), into));
+    } else {
+      out.push_back(binary(ir::RightShift{}, *x, shift_count(-d), into));
+    }
+    shifted = into;
+  }
+  if (needs_and) {
+    out.push_back(binary(ir::BitwiseAnd{}, shifted, ir::Constant{.const_ = ir::ConstUChar{mask}},
+                         b.dst));
+  }
+  return out;
+}
+
 bool is_unsigned(const ir::Type_val& val, const SymbolTable* symbols) {
   if (const auto* c = std::get_if<ir::Constant>(&val)) {
     return asdl::isa<ir::ConstUChar, ir::ConstUInt, ir::ConstULong, ir::ConstULongLong>(c->const_);
@@ -499,6 +603,10 @@ tac_ast::Function reduce_strength(tac_ast::Function fn, const PassContext& ctx) 
             break;
           case BK::Modulo:
             rep = build_modulo(*b, env, i, ctx);
+            break;
+          case BK::LeftShift:
+          case BK::RightShift:
+            rep = fuse_byte_shifts(*b, env, i, ctx);
             break;
           default:
             break;

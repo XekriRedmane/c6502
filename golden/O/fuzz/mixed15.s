@@ -200,8 +200,7 @@ f0:
    ASL
    ASL
    ASL
-   CLC
-   ADC   __local_f0__i2_0
+   ORA   __local_f0__i2_0
    CLC
    ADC   #<ae
    STA   __local_f0__i2_0
@@ -691,8 +690,7 @@ f3:
    ASL
    ASL
    ASL
-   CLC
-   ADC   __local_f3__0
+   ORA   __local_f3__0
    CLC
    ADC   #<ae
    STA   __local_f3__0

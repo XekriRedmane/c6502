@@ -1,5 +1,6 @@
 #include "passes/optimization/narrow_widened_arith.h"
 
+#include <algorithm>
 #include <string>
 #include <utility>
 
@@ -622,6 +623,63 @@ std::optional<ScaledByte> scaled_byte(const ir::Type_val& count, const DefUseEnv
   return got;
 }
 
+// Returns whether reading byte s / 8 of x and shifting it by s % 8, for
+// a count `s = v << c`, takes fewer bytes than the call of the helper
+// that shifts x, by an estimate of the code each one makes for a
+// `width`-byte x. The estimate leaves out what the two share, such as
+// the mask and `v << c` itself.
+//
+//   the call:  copy x to HARGS, store the count (2 bytes when c = 0,
+//              else 4 + c), JSR (3), and read the result (2)
+//   the read:  for c < 3, r = s & 7 and q = s / 8 into X and Y and a
+//              byte shift loop (19 bytes), for c = 3, LDY v (2), and
+//              for c > 3, LDA v, ASLs, and TAY (c), and then the load
+//
+// The copy to HARGS is 4 bytes a byte from zero page and 5 from an
+// absolute address, which `reroll_copies` makes a 10-byte loop for a
+// static. The read needs x in memory, where a parameter, a static, and
+// a local that isn't in SSA form already are. An x computed into a
+// temporary is stored once either way. An x that a Phi defines takes a
+// home of its own, which its versions don't share, so its value is
+// copied there on top (8 bytes a byte, the copy in and the one out).
+// The load is 3 bytes for an absolute address and 2 in zero page.
+bool index_saves_bytes(const ir::Var& x, int width, int c, const DefUseEnv& env,
+                       const PassContext& ctx) {
+  const Symbol* sym = ctx.symbols->find(x.name);
+  const auto* st = sym != nullptr ? std::get_if<StaticAttr>(&sym->attrs) : nullptr;
+  int load = 2;
+  int copy_old = 4 * width;
+  int copy_new = 0;
+  if (st != nullptr) {
+    load = st->zeropage ? 2 : 3;
+    copy_old = std::min(st->zeropage ? 4 * width : 5 * width, 10);
+  } else if (const ir::Type_instruction* def = env.def_of(x)) {
+    copy_old = 0;
+    if (std::holds_alternative<ir::Phi>(*def)) {
+      copy_new = 8 * width;
+    }
+  }
+  const int read = (c < 3 ? 19 : c == 3 ? 2 : c) + load;
+  const int call = (c == 0 ? 2 : 4 + c) + 5;
+  return read + copy_new < call + copy_old;
+}
+
+// Returns whether `x` is a narrower value widened, through copies,
+// which a shift at its own width reads better.
+bool is_widened(const ir::Var& x, const DefUseEnv& env, int depth = 0) {
+  const ir::Type_instruction* def = env.def_of(x);
+  if (def == nullptr || depth > 4) {
+    return false;
+  }
+  if (std::holds_alternative<ir::ZeroExtend>(*def) ||
+      std::holds_alternative<ir::SignExtend>(*def)) {
+    return true;
+  }
+  const auto* cp = std::get_if<ir::Copy>(def);
+  const auto* v = cp != nullptr ? std::get_if<ir::Var>(&cp->src) : nullptr;
+  return v != nullptr && is_widened(*v, env, depth + 1);
+}
+
 // Rewrites a few bits of a wide integer taken at a variable shift, `(x
 // >> s) & M` or `(uint8_t)(x >> s)` (M = 0xFF), to read one byte of the
 // object x at an index. The shift count is `s = v * 2^c` with `v` a byte,
@@ -673,6 +731,11 @@ std::optional<DefUseRewrite> index_shifted_byte(const ir::Var& dst, const ir::Va
   const int c = count->c;
   const int max_r = c < 3 ? 8 - (1 << c) : 0;
   if (max_r + bit_length(mask) > 8 || (*width == 2 && c < 3)) {
+    return std::nullopt;
+  }
+  // Another reader of the shift keeps the helper's call.
+  if (count_of(run.counts, shifted.name) != 1 || is_widened(*x, env) ||
+      !index_saves_bytes(*x, *width, c, env, ctx)) {
     return std::nullopt;
   }
   const auto shift_at = env.def_idx.find(shifted.name);
@@ -741,9 +804,7 @@ std::optional<DefUseRewrite> index_shifted_byte(const ir::Var& dst, const ir::Va
   rw.is_list = true;
   rw.replacement = std::move(out);
   rw.drop_defs = std::move(also_drop);
-  if (count_of(run.counts, shifted.name) == 1) {
-    rw.drop_defs.push_back(shifted.name);
-  }
+  rw.drop_defs.push_back(shifted.name);
   count_new_uses(run.counts, rw.replacement);
   return rw;
 }

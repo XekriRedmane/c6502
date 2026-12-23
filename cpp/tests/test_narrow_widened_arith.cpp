@@ -120,8 +120,8 @@ uint8_t byte16(uint16_t x, uint8_t i) { return (uint8_t)(x >> (8 * i)); }
   INFO(digits);
   CHECK_FALSE(suite::contains(digits, "lsr32"));
   CHECK(suite::contains(digits, "   LDA   __zpabi_print_digits__bcd_0,Y\n"));
-  // A volatile source is read whole into a temporary, each byte once,
-  // and the temporary is indexed.
+  // A volatile source is read whole, each byte once, and never at an
+  // index.
   const std::string vol = body("\nprint_volatile:", "\nbit16:");
   INFO(vol);
   CHECK(suite::count(vol, "   LDA   vbcd\n") == 1);
@@ -138,6 +138,49 @@ uint8_t byte16(uint16_t x, uint8_t i) { return (uint8_t)(x >> (8 * i)); }
   const std::string byte = body("\nbyte16:", "\n\n");
   INFO(byte);
   CHECK_FALSE(suite::contains(byte, "ROR"));
+}
+
+// The read of one byte is left out where it takes more bytes than the
+// call of lsr32. Each function here grew with it, by the bytes given.
+// The rest of the program shows the forms it still takes.
+TEST_CASE("narrow_widened_arith: a few bits at a variable shift stay a call where that's smaller") {
+  const std::string src = R"(#include <stdint.h>
+void put(uint8_t v);
+uint32_t g; uint32_t arr[8];
+struct S { uint8_t a; uint32_t m; } *sp;
+/* lsr32's result is read again, 62 to 86 bytes. */
+uint32_t keep(uint32_t x, uint8_t i) { uint32_t t = x >> (4 * i); put(t & 15); return t; }
+/* A byte widened, which its own shift reads, 11 to 28. */
+uint8_t wide8(uint8_t x, uint8_t i) { return ((uint32_t)x >> i) & 1; }
+/* A static, which reroll_copies copies to HARGS in a loop, 15 to 28. */
+uint8_t gbit(uint8_t i) { return (g >> i) & 1; }
+/* An array element and a member, copied either way, 34 to 40 and 32 to 38. */
+uint8_t anib(uint8_t k, uint8_t i) { return (arr[k] >> (4 * i)) & 15; }
+uint8_t snib(uint8_t i) { return (sp->m >> (4 * i)) & 15; }
+/* x changes in the loop, so its versions need copies, 68 to 77. */
+void mixloop(uint32_t x, uint8_t n) {
+    for (uint8_t i = n; i-- != 0;) { put((x >> (4 * i)) & 15); x ^= 0x11111111; }
+}
+uint8_t gbyte(uint8_t i) { return (uint8_t)(g >> (8 * i)); }
+uint8_t abyte(uint8_t k, uint8_t i) { return (uint8_t)(arr[k] >> (8 * i)); }
+)";
+  const std::string text = suite::codegen(src, true);
+  const auto body = [&](const std::string& name) {
+    const std::size_t start = text.find("\n" + name + ":");
+    REQUIRE(start != std::string::npos);
+    const std::size_t end = text.find("\n\n", start + 1);
+    return text.substr(start, end - start);
+  };
+  for (const char* name : {"keep", "wide8", "gbit", "anib", "snib", "mixloop"}) {
+    const std::string fn = body(name);
+    INFO(fn);
+    CHECK_FALSE(suite::contains(fn, "shift_loop"));
+  }
+  for (const char* name : {"gbyte", "abyte"}) {
+    const std::string fn = body(name);
+    INFO(fn);
+    CHECK_FALSE(suite::contains(fn, "lsr32"));
+  }
 }
 
 // narrow_byte_range makes a compare of `v5 & 127` a byte compare through

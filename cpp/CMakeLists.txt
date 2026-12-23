@@ -119,12 +119,24 @@ target_include_directories(c6502_tests PRIVATE
 target_compile_definitions(c6502_tests PRIVATE C6502_SOURCE_ROOT="${C6502_ROOT}")
 
 enable_testing()
-# The slow simulator cases are named "shard: <name>", and each runs as
-# a ctest entry of its own, so that `ctest -j` spreads them over the
-# cores. The names are
-# read from the test files when CMake runs, so a new shard needs CMake
-# run again.
-add_test(NAME c6502_tests COMMAND c6502_tests "-tce=shard: *")
+# `ctest -j` spreads the doctest cases over the cores. The slow cases are
+# named "shard: <name>", and each runs as a ctest entry of its own. The
+# names are read from the test files when CMake runs, so a new shard
+# needs CMake run again. The other cases run in blocks of
+# `cases_per_block`, by their place in doctest's order. The last block
+# has no end, so it runs every case past the others, and
+# `case_blocks` grows when that block becomes the slowest.
+set(cases_per_block 300)
+set(case_blocks 40)
+foreach(block RANGE 1 ${case_blocks})
+  math(EXPR first "(${block} - 1) * ${cases_per_block} + 1")
+  math(EXPR last "${block} * ${cases_per_block}")
+  if(block EQUAL case_blocks)
+    set(last 1000000)
+  endif()
+  add_test(NAME "c6502_tests_${block}"
+           COMMAND c6502_tests "-tce=shard: *" "--first=${first}" "--last=${last}")
+endforeach()
 foreach(test_source ${C6502_TEST_SOURCES})
   file(STRINGS "${test_source}" shard_lines REGEX "TEST_CASE\\(\"shard: [^\"]*\"")
   # A line with a semicolon comes back as several items of the list.
@@ -140,7 +152,10 @@ endforeach()
 # frozen captures.
 add_test(NAME check_golden COMMAND c6502cpp check-golden --root "${C6502_ROOT}" -j 12
          WORKING_DIRECTORY "${C6502_ROOT}")
-set_tests_properties(check_golden PROPERTIES FAIL_REGULAR_EXPRESSION " [1-9][0-9]* differ")
+# check_golden runs 12 processes, which `ctest -j` counts through
+# PROCESSORS, and COST starts it first, since it takes the longest.
+set_tests_properties(check_golden PROPERTIES FAIL_REGULAR_EXPRESSION " [1-9][0-9]* differ"
+                     PROCESSORS 12 COST 1000)
 add_test(NAME check_frozen COMMAND c6502cpp check-frozen "${C6502_ROOT}/cpp/tests/frozen"
          WORKING_DIRECTORY "${C6502_ROOT}")
 set_tests_properties(check_frozen PROPERTIES FAIL_REGULAR_EXPRESSION "MISMATCH|DIFFER")

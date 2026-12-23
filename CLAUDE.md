@@ -42,7 +42,7 @@ include/, and tests/.
 # first command.
 cmake -S cpp -B cpp/build -G "Visual Studio 17 2022" -A x64
 cmake --build cpp/build --config Release --parallel
-ctest --test-dir cpp/build -C Release --output-on-failure   # the C++ tests, check-golden, check-frozen, check_asdl
+ctest -j 14 --test-dir cpp/build -C Release --output-on-failure   # the C++ tests, check-golden, check-frozen, check_asdl
 cpp/build/bin/c6502_tests                        # the doctest cases
 cpp/build/bin/c6502_tests -tc="parser:*"         # the doctest cases of one module
 cpp/build/bin/c6502cpp check-golden -j 12      # the compiler against golden/

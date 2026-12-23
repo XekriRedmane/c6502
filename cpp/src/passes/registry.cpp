@@ -217,9 +217,12 @@ std::string run_dec_peephole(asm_ast::Program input, const AsmContext&,
   return asdl::dump(apply_dec_peephole(std::move(input)));
 }
 
-std::string run_sub1_test_zero(asm_ast::Program input, const AsmContext&,
-                               const json::Value&, const json::Value&) {
-  return asdl::dump(apply_sub1_test_zero_peephole(std::move(input)));
+std::string run_sub1_test_zero(asm_ast::Program input, const AsmContext& ctx,
+                               const json::Value&, const json::Value& kwargs) {
+  const auto slots =
+      capture_args::symbol_addrs(capture_args::kwarg(kwargs, "zp_slot_symbols"));
+  return asdl::dump(
+      apply_sub1_test_zero_peephole(std::move(input), ctx, slots ? &*slots : nullptr));
 }
 
 std::string run_dec_inc_branch_fold(asm_ast::Program input, const AsmContext&,

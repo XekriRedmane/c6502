@@ -537,7 +537,10 @@ OptimizedAsmFunction optimize_function(ir::Function fn, const StaticNames& stati
     ir::Program prog;
     prog.top_level.emplace_back(std::move(fn));
     pass_order::ran("sub1_test_zero_peephole");
-    prog = apply_sub1_test_zero_peephole(std::move(prog));
+    // An empty context gives the aliasing rules less to prove bytes
+    // apart with, so a store may be taken to reach M where it doesn't,
+    // which only costs a fold.
+    prog = apply_sub1_test_zero_peephole(std::move(prog), AsmContext{}, nullptr);
     fn = std::move(std::get<ir::Function>(prog.top_level[0]));
   }
   asm_dump::after("sub1_test_zero_peephole", fn);

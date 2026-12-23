@@ -12,6 +12,7 @@
 #include "passes/asm_effects.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
+#include "passes/cmp_through_tmp_fold.h"
 #include "passes/redundant_compare.h"
 #include "errors.h"
 
@@ -179,8 +180,18 @@ std::optional<Match> try_match(const Instructions& instrs, std::size_t i,
       return std::nullopt;
     }
   }
-  if (!is_comm_op_with_temp(instrs[k], temp) &&
-      !is_sub_of_temp(instrs[k], temp)) {
+  const bool commutes = is_comm_op_with_temp(instrs[k], temp);
+  if (!commutes && !is_sub_of_temp(instrs[k], temp)) {
+    return std::nullopt;
+  }
+  // A volatile byte stored to `temp` that `late_volatile_fold` reads in
+  // the operation in place of `temp` is left for it, since the fold
+  // drops the byte's load and the store, which this rewrite keeps. A
+  // commutative operation with an immediate `mem` is the exception,
+  // because the rewrite then leaves it a constant operand, as in
+  // `AND #0`, which later passes fold.
+  if (!load && !(commutes && isa<ir::Imm>(mem)) && i > 0 &&
+      late_fold_takes(instrs, i - 1, ctx)) {
     return std::nullopt;
   }
   std::size_t sta_mem_idx = k;

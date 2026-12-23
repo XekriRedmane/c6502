@@ -58,7 +58,11 @@ doesn't show.
   load across a compare. `join_sink`, `shared_tails`, and
   `outline_runs` move code whole, so each run still executes the
   instruction once and in the same order. A pass added after it
-  keeps to this, or the fold moves after the new pass.
+  keeps to this, or the fold moves after the new pass. The fold also
+  takes the `LDX src; STX tmp` that `copy_through_index` makes of a
+  volatile load, and `adc_commute` leaves a volatile load stored to a
+  temporary for it (`late_fold_takes`), since its rewrite keeps the
+  load and the store that the fold drops.
 - `bcd_in_place` runs after `copy_through_index` and before
   `apply_jump_table_returns`. It makes the only `DecimalArith` with an
   `IndexedData` operand, which the passes before it don't expect, and

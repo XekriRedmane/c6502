@@ -413,7 +413,75 @@ void rewrite_function(ir::Function& fn, const AsmContext& ctx,
   fn.instructions = std::move(out);
 }
 
+// Folds each `LDX src; STX tmp; [CLC|SEC]; OP tmp` with a volatile load
+// of `src`, or the same with Y, into `[CLC|SEC]; OP src`, where X (or
+// Y) and `tmp` are dead after `OP`. `OP` reads `src` where `STX tmp`
+// stood, and that store reaches no byte of `src` and doesn't change
+// which byte `src` names.
+void fold_index_copies(ir::Function& fn, const AsmContext& ctx,
+                       const SymbolAddrs* zp_slot_symbols) {
+  const Instrs instrs = fn.instructions;
+  const std::size_t n = instrs.size();
+  const LabelMap labels(instrs);
+  std::vector<ir::Type_instruction> out;
+  out.reserve(n);
+  bool changed = false;
+  std::size_t i = 0;
+  while (i < n) {
+    const auto* load = as<ir::Mov>(instrs[i]);
+    const auto* reg = load != nullptr ? as<ir::Reg>(load->dst) : nullptr;
+    const auto* store = i + 2 < n ? as<ir::Mov>(instrs[i + 1]) : nullptr;
+    std::size_t op = i + 2;
+    if (op < n && isa<ir::SetCarry, ir::ClearCarry>(instrs[op]) && op + 1 < n &&
+        isa<ir::Add, ir::Sub>(instrs[op + 1])) {
+      ++op;
+    }
+    const ir::Type_operand* read = op < n ? tmp_read(instrs[op]) : nullptr;
+    const bool fold =
+        reg != nullptr && store != nullptr && read != nullptr && isa<ir::X, ir::Y>(reg->reg) &&
+        volatile_foldable(*load) &&
+        (isa<ir::Compare>(instrs[op]) ? src_eligible(load->src) : alu_src_eligible(load->src)) &&
+        !store->is_volatile && store->src == load->dst && is_stable_mem(store->dst) &&
+        operands_equal(*read, store->dst) &&
+        !writes_memory(instrs[i + 1], load->src, ctx) &&
+        !moves_address(instrs[i + 1], load->src, ctx) &&
+        (isa<ir::X>(reg->reg) ? x_dead_at(instrs, labels, op + 1)
+                              : y_dead_at(instrs, labels, op + 1)) &&
+        asm_dead_store::mem_dead_after(instrs, labels, op, store->dst, ctx, fn.name,
+                                       zp_slot_symbols);
+    if (!fold) {
+      out.push_back(instrs[i]);
+      ++i;
+      continue;
+    }
+    for (std::size_t k = i + 2; k < op; ++k) {
+      out.push_back(instrs[k]);
+    }
+    out.push_back(with_src(instrs[op], load->src));
+    changed = true;
+    i = op + 1;
+  }
+  if (changed) {
+    fn.instructions = std::move(out);
+  }
+}
+
 }  // namespace
+
+bool late_fold_takes(const std::vector<asm_ast::Type_instruction>& instrs, std::size_t at,
+                     const AsmContext& ctx) {
+  if (at + 3 >= instrs.size()) {
+    return false;
+  }
+  std::size_t op = at + 3;
+  if (isa<ir::SetCarry, ir::ClearCarry>(instrs[op]) && op + 1 < instrs.size() &&
+      !isa<ir::Compare>(instrs[op + 1])) {
+    ++op;
+  }
+  return matches_pattern(instrs[at], instrs[at + 1], instrs[at + 2], instrs[op], Loads::kVolatile,
+                         ctx)
+      .has_value();
+}
 
 asm_ast::Program apply_cmp_through_tmp_fold(asm_ast::Program prog, const AsmContext& ctx,
                                             const SymbolAddrs* zp_slot_symbols) {
@@ -430,6 +498,7 @@ asm_ast::Program apply_late_volatile_fold(asm_ast::Program prog, const AsmContex
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
       rewrite_function(*fn, ctx, zp_slot_symbols, Loads::kVolatile);
+      fold_index_copies(*fn, ctx, zp_slot_symbols);
     }
   }
   return prog;

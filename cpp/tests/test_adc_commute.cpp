@@ -211,6 +211,39 @@ string register_copy(const string& between, const string& load = "Imm(17)") {
 
 }  // namespace
 
+TEST_CASE("adc_commute leaves a volatile byte stored to the temporary for late_volatile_fold") {
+  // `x + v` and `x - v` with a volatile `v`. late_volatile_fold reads `v`
+  // in the operation and drops the load and the store, which this
+  // rewrite would keep.
+  const string lda_v = "Mov(Data(\"v\" 0) Reg(A) true) ";
+  const string tmp = data("__local_f__0");
+  const string add = sta(data("x")) + lda_v + sta(tmp) + lda(data("x")) + kClc + adc(tmp) + kRtsA;
+  CHECK(run(add) == expect(add));
+  const string sub = sta(data("x")) + lda_v + sta(tmp) + lda(data("x")) + kSec + "Sub(" + tmp +
+                     " Reg(A)) " + kRtsA;
+  CHECK(run(sub) == expect(sub));
+  // A volatile byte the program owns stays a load, which the fold
+  // leaves, so the rewrite goes ahead.
+  const string own = sta(data("x")) + "Mov(Data(\"__local_f__v\" 0) Reg(A) true) " + sta(tmp) +
+                     lda(data("x")) + kClc + adc(tmp) + kRtsA;
+  CHECK(run(own) != expect(own));
+  // The fold doesn't move a volatile read past an `LDY` and a load
+  // through a pointer, as in `vb + gp[1]`, so the rewrite goes ahead.
+  const string ptr = sta(data("x")) + lda_v + sta(tmp) + ldy("Imm(1)") +
+                     lda("IndirectZpY(128)") + kClc + adc(tmp) + kRtsA;
+  CHECK(run(ptr) != expect(ptr));
+  // With an immediate in place of `x`, as in `v & 0` from `(long)255 &
+  // v` on the high byte, the rewrite leaves `AND #0`, which later passes
+  // fold, so the rewrite goes ahead.
+  const string imm = sta(data("x")) + lda_v + sta(tmp) + lda("Imm(0)") + and_(tmp) + kRtsA;
+  CHECK(run(imm) != expect(imm));
+  // `0 - v` is left for the fold, since the rewrite of a subtraction
+  // negates `v` with an `EOR #$FF` and takes more bytes than `SBC v`.
+  const string neg = sta(data("x")) + lda_v + sta(tmp) + lda("Imm(0)") + kSec + "Sub(" + tmp +
+                     " Reg(A)) " + kRtsA;
+  CHECK(run(neg) == expect(neg));
+}
+
 TEST_CASE("adc_commute reads X when X holds the byte added") {
   SUBCASE("a constant plus the stored X") {
     const string t = data("__local_f__t");

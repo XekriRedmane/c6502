@@ -14,6 +14,11 @@
 // object's size is known only for a scalar or an array of scalars of
 // known length, since a struct's layout isn't in the symbol table and
 // `extern uint8_t a[];` gives no length.
+//
+// The size is also why the second form holds for the read of a byte
+// of an integer at a variable shift (`narrow_widened_arith`). A byte
+// index at or past the integer's size stands for a shift by at least
+// its width, which C leaves undefined (C99 §6.5.7.3).
 #include "passes/optimization/index_offset.h"
 
 #include <functional>
@@ -129,13 +134,22 @@ std::optional<Fold> fold(const std::string& name, const ir::Type_val& index, Int
   };
   const value_range::Site site{.guards = &value_range::guards_of(env, ctx), .at = at};
   const auto r = value_range::range(s, def_of, ctx.symbols, ctx.ssa_dsts, &site);
+  const auto size = scalar_object_size(name, ctx);
+  const Symbol* sym = ctx.symbols->find(name);
+  if (sym != nullptr && std::holds_alternative<LocalAttr>(sym->attrs)) {
+    // An automatic object's offset stays inside it (tac.asdl), which
+    // only the first form keeps to.
+    if (r && r->lo >= 0 && r->hi + d <= 255 && size && offset + d < *size) {
+      return Fold{.index = s, .offset = offset + d};
+    }
+    return std::nullopt;
+  }
   if (r && r->lo >= 0 && r->hi + d <= 255) {
     return Fold{.index = s, .offset = offset + d};
   }
   if (r && r->lo >= 256 - d && r->hi <= 255) {
     return Fold{.index = s, .offset = offset + d - 256};
   }
-  const auto size = scalar_object_size(name, ctx);
   if (size && offset >= 0 && offset + d >= *size) {
     return Fold{.index = s, .offset = offset + d - 256};
   }

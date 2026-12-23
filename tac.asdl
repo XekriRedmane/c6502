@@ -57,8 +57,16 @@ module TAC {
         -- 2 to 8 bytes, `dst` is one byte, and `plane` is 0, as
         -- `passes/optimization/narrow_widened_arith.h` makes it for a
         -- few bits of the integer at a variable shift. The integer
-        -- then has to be in memory, and the read may be of any of its
-        -- bytes.
+        -- then has to be in memory, and `offset` is from 0 to the
+        -- integer's size less one, so that the access starts inside
+        -- the integer. tac_to_asm reads it through the address of
+        -- `name + offset`, and the asm passes take an indexed read of
+        -- an object to start at its offset. An index that takes the
+        -- read past the integer's end stands for a shift by its width
+        -- or more, which C leaves undefined. `ir_check` checks this
+        -- with C6502_CHECK_IR=1, and no pass makes an
+        -- `IndexedSymbolStore` to an automatic object at a variable
+        -- index.
         --
         -- The `is_volatile` bit on this and the other indexed /
         -- indirect-indexed variants carries the same meaning as on

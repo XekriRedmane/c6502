@@ -143,6 +143,34 @@ TEST_CASE("form_problems names each operand the chain can't take") {
                                  "DecimalArith writes ImmLabelLow"});
 }
 
+TEST_CASE("ir_check: a read of an automatic integer at a variable index starts inside it") {
+  namespace c99 = c6502::c99_ast;
+  using c6502::passes::LocalAttr;
+  using c6502::passes::Symbol;
+  c6502::passes::SymbolTable symbols;
+  symbols.insert_or_assign("x", Symbol{.type = c99::ULong{}, .attrs = LocalAttr{}});
+  symbols.insert_or_assign("i", Symbol{.type = c99::UChar{}, .attrs = LocalAttr{}});
+  symbols.insert_or_assign("d", Symbol{.type = c99::UChar{}, .attrs = LocalAttr{}});
+  symbols.insert_or_assign("w", Symbol{.type = c99::UInt{}, .attrs = LocalAttr{}});
+  const auto check = [&](const std::string& load) {
+    const auto fn = std::get<c6502::tac_ast::Function>(asdl::load<c6502::tac_ast::Type_top_level>(
+        "Function(\"f\" true [\"x\" \"i\"] [" + load + " Ret(Var(\"d\"))])"));
+    return message_of([&] { ir_check::check_tac(fn, "test", &symbols); });
+  };
+  const ir_check::Enabled on(true);
+  CHECK(check("IndexedLoad(\"x\" Var(\"i\") Var(\"d\") false 0 0)").empty());
+  CHECK(check("IndexedLoad(\"x\" Var(\"i\") Var(\"d\") false 3 0)").empty());
+  CHECK(check("IndexedLoad(\"x\" Constant(ConstUChar(0)) Var(\"w\") false -1 0)").empty());
+  const std::string bad =
+      "after test, function 'f': a read of the automatic object x at a variable index and offset ";
+  const std::string rest = " that isn't one byte of an integer of 2 to 8 bytes inside it";
+  CHECK(check("IndexedLoad(\"x\" Var(\"i\") Var(\"d\") false -1 0)") == bad + "-1" + rest);
+  CHECK(check("IndexedLoad(\"x\" Var(\"i\") Var(\"d\") false 4 0)") == bad + "4" + rest);
+  CHECK(check("IndexedLoad(\"x\" Var(\"i\") Var(\"w\") false 0 0)") == bad + "0" + rest);
+  CHECK(check("IndexedSymbolStore(\"x\" Var(\"i\") Var(\"d\") false 0)") ==
+        "after test, function 'f': a store to the automatic object x at a variable index");
+}
+
 TEST_CASE("ir_check: test_element_rmw.py::TestCheckIr::test_element_indexed_by_y_rejected") {
   // `INC tab,Y` has no 6502 addressing mode.
   const auto prog = asdl::load<c6502::asm_ast::Program>(

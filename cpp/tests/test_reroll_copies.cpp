@@ -182,15 +182,31 @@ TEST_CASE("reroll_copies leaves stores through a pointer that a pointer may reac
   ctx.user_zp = std::make_shared<const c6502::passes::UserZpGlobals>(user);
   const ir::Program out = apply_reroll_copies(program(in, {buf}), ctx);
   CHECK(std::get<ir::Function>(out.top_level[0]).instructions == in);
-  SUBCASE("a compiler slot, which no pointer reaches, rerolls") {
-    Instrs slot;
-    for (int k = 0; k < 4; ++k) {
-      slot.push_back(mov(data("buf", k), kA));
-      slot.push_back(mov(kA, ir::IndirectZp{.address = 0x80, .offset = k}));
-    }
-    slot = with_return(slot);
-    const ir::Program rolled = apply_reroll_copies(program(slot, {buf}), ctx);
-    CHECK(std::get<ir::Function>(rolled.top_level[0]).instructions != slot);
+  // `p` is a local in the compiler slot at $80, which the code sets
+  // before the copies through it.
+  Instrs slot = {mov(imm(0), kA), mov(kA, data("__local_f__p", 0)), mov(kA, data("__local_f__p", 1))};
+  for (int k = 0; k < 4; ++k) {
+    slot.push_back(mov(data("buf", k), kA));
+    slot.push_back(mov(kA, ir::IndirectZp{.address = 0x80, .offset = k}));
+  }
+  slot = with_return(slot);
+  const c6502::passes::SymbolAddrs slots = {{"__local_f__p", 0x80}, {"__local_f__q", 0x82}};
+  const auto rolled = [&](const Instrs& code, const c6502::passes::SymbolAddrs* symbols) {
+    const ir::Program out = apply_reroll_copies(program(code, {buf}), ctx, symbols);
+    return std::get<ir::Function>(out.top_level[0]).instructions != code;
+  };
+  SUBCASE("a compiler slot whose address isn't taken rerolls") {
+    CHECK(rolled(slot, &slots));
+  }
+  SUBCASE("a compiler slot whose address is taken may point at itself") {
+    // `p = (char *)&p;` would make the store to `p[0]` change `p`.
+    Instrs taken = slot;
+    taken.insert(taken.begin(), mov(ir::ImmLabelLow{.name = "__local_f__p", .offset = 0},
+                                    data("__local_f__q", 0)));
+    CHECK_FALSE(rolled(taken, &slots));
+  }
+  SUBCASE("without the slots' addresses, a pointer in zero page may point at itself") {
+    CHECK_FALSE(rolled(slot, nullptr));
   }
 }
 

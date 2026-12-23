@@ -48,8 +48,10 @@
 //     (asm_aliasing.h), and a pointer may reach any byte other than a
 //     name in the pointer proof (`unreachable_by_pointer`). A store
 //     can't write a byte of the pointer the run reads through, nor of
-//     the pointer it writes through, which a store through a user
-//     zero-page pointer may do.
+//     the pointer it writes through, which a store can do when the
+//     pointer's own bytes are where it may point. A user zero-page
+//     pointer may point there, and so may a local in a compiler slot
+//     whose address is taken.
 //   * A, the counter, and the register that carried the bytes are dead
 //     after the run, since the loop leaves the counter at $FF and A
 //     with the byte at the lowest address, and so are N and Z, which
@@ -226,14 +228,48 @@ bool writes_pointer(const Place& dst, const Place& src, const AsmContext& ctx) {
   return *dst.unit_addr == base || *dst.unit_addr == base + 1;
 }
 
-// Returns whether `dst` is written through a pointer in a user zero-page
-// object, which may point at its own bytes, so that a store through it
-// moves the stores after it. DPTR has no address in the program, so no
-// pointer reaches it. An address-taken local in a compiler slot can hold
-// a pointer to itself too, and this returns false for one.
-bool writes_own_pointer(const Place& dst, const AsmContext& ctx) {
+// Returns whether a pointer may hold the address of the zero-page byte
+// `addr`. The runtime's block has no address in the program, so no
+// pointer reaches it. A byte of a user zero-page object may be reached,
+// and so may a byte of a compiler slot unless the pointer proof names
+// its object. That object is the slot at the highest address at or
+// below `addr`, or each of the slots there when functions that never
+// run at once share the byte. Without `slots`, every other byte may be
+// reached.
+bool pointer_may_reach(Int addr, const AsmContext& ctx, const SymbolAddrs* slots) {
+  if (ctx.is_user_zp_byte(addr)) {
+    return true;
+  }
+  if (ctx.layout.bytes().count(addr) != 0) {
+    return false;
+  }
+  if (slots == nullptr) {
+    return true;
+  }
+  std::optional<Int> start;
+  for (const auto& [name, at] : *slots) {
+    if (at <= addr && (!start || at > *start)) {
+      start = at;
+    }
+  }
+  if (!start) {
+    return true;
+  }
+  for (const auto& [name, at] : *slots) {
+    if (at == *start && !ctx.in_pointer_proof(name)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Returns whether `dst` is written through a pointer that may point at
+// its own bytes, as a user zero-page pointer or an address-taken local
+// in a compiler slot may, so that a store through it moves the stores
+// after it.
+bool writes_own_pointer(const Place& dst, const AsmContext& ctx, const SymbolAddrs* slots) {
   return dst.space == Space::kPointer && dst.base >= 0 &&
-         (ctx.is_user_zp_byte(dst.base) || ctx.is_user_zp_byte(dst.base + 1));
+         (pointer_may_reach(dst.base, ctx, slots) || pointer_may_reach(dst.base + 1, ctx, slots));
 }
 
 bool in_zero_page(const Place& p) { return p.unit_addr && *p.unit_addr <= 0xFF; }
@@ -300,8 +336,9 @@ ir::Type_operand indexed(const std::vector<const Place*>& places, const ir::Type
 
 class Reroller {
  public:
-  Reroller(const std::string& function, const InstrVec& instrs, const AsmContext& ctx)
-      : function_(function), instrs_(instrs), ctx_(ctx), labels_(instrs) {}
+  Reroller(const std::string& function, const InstrVec& instrs, const AsmContext& ctx,
+           const SymbolAddrs* slots)
+      : function_(function), instrs_(instrs), ctx_(ctx), slots_(slots), labels_(instrs) {}
 
   InstrVec run() {
     InstrVec out;
@@ -361,7 +398,7 @@ class Reroller {
       return std::nullopt;
     }
     for (std::size_t a = 0; a < group.size(); ++a) {
-      if (writes_own_pointer(group[a].dst, ctx_)) {
+      if (writes_own_pointer(group[a].dst, ctx_, slots_)) {
         return std::nullopt;
       }
       for (std::size_t b = 0; b < group.size(); ++b) {
@@ -437,17 +474,19 @@ class Reroller {
   const std::string& function_;
   const InstrVec& instrs_;
   const AsmContext& ctx_;
+  const SymbolAddrs* slots_;
   LabelMap labels_;
   int next_label_ = 0;
 };
 
 }  // namespace
 
-asm_ast::Program apply_reroll_copies(asm_ast::Program prog, const AsmContext& ctx) {
+asm_ast::Program apply_reroll_copies(asm_ast::Program prog, const AsmContext& ctx,
+                                     const SymbolAddrs* slot_symbols) {
   const AsmContext proved = ctx.with_pointer_proof(unreachable_by_pointer(prog));
   for (auto& tl : prog.top_level) {
     if (auto* fn = as<ir::Function>(tl)) {
-      fn->instructions = Reroller(fn->name, fn->instructions, proved).run();
+      fn->instructions = Reroller(fn->name, fn->instructions, proved, slot_symbols).run();
     }
   }
   return prog;

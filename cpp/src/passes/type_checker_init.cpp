@@ -941,6 +941,10 @@ void TypeChecker::check_block_var(ir::Type_var_decl& vd) {
 }
 
 void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
+  // The object is in scope in its own initializer with the type it's
+  // declared with, which for `int a[] = {sizeof a};` is incomplete until
+  // the initializer ends (C99 §6.7.8p22), so `sizeof a` is an error.
+  const Type declared = vd.data_type;
   vd.data_type = size_from_initializer(vd.data_type, vd.init ? &*vd.init : nullptr,
                                        "array " + pyrepr::string(display_name(vd.name)));
   if (!is_declarable_object_type(vd.data_type)) {
@@ -989,7 +993,7 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
       // void *p = &p;`, so it's declared before the initializer is
       // checked. The declaration after the check replaces this one.
       symbols.insert_or_assign(
-          vd.name, Symbol{.type = vd.data_type, .attrs = StaticAttr{.initial_value = Tentative{}}});
+          vd.name, Symbol{.type = declared, .attrs = StaticAttr{.initial_value = Tentative{}}});
     }
     InitialValue initial;
     if (!vd.init) {
@@ -1053,9 +1057,10 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
   if (is_register) {
     check_register_object(vd.data_type, 1, "register local " + pyrepr::string(vd.name));
   }
-  symbols.insert_or_assign(vd.name,
-                           Symbol{.type = vd.data_type,
-                                  .attrs = LocalAttr{.register_ = is_register, .was_bool = false}});
+  const auto local = [&](const Type& t) {
+    return Symbol{.type = t, .attrs = LocalAttr{.register_ = is_register, .was_bool = false}};
+  };
+  symbols.insert_or_assign(vd.name, local(declared));
   if (!vd.init) {
     return;
   }
@@ -1067,16 +1072,18 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
     if (auto* s = std::get_if<ir::String>(&*vd.init);
         s != nullptr && is_char_element(*arr->element_type)) {
       check_string_array_init(*s, *arr, vd.name);
-      return;
+    } else {
+      auto* list = std::get_if<ir::InitList>(&*vd.init);
+      if (list == nullptr) {
+        fail("array " + pyrepr::string(vd.name) +
+             " requires a brace-enclosed initializer (`{...}`)");
+      }
+      check_array_init_list(*list, *arr, vd.name);
     }
-    auto* list = std::get_if<ir::InitList>(&*vd.init);
-    if (list == nullptr) {
-      fail("array " + pyrepr::string(vd.name) +
-           " requires a brace-enclosed initializer (`{...}`)");
-    }
-    check_array_init_list(*list, *arr, vd.name);
+    symbols.insert_or_assign(vd.name, local(vd.data_type));
     return;
   }
+  symbols.insert_or_assign(vd.name, local(vd.data_type));
   if (asdl::isa<ir::Structure, ir::Union>(data_type_uq)) {
     if (auto* list = std::get_if<ir::InitList>(&*vd.init)) {
       check_struct_init_list(*list, data_type_uq, vd.name);

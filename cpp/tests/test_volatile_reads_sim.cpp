@@ -149,6 +149,30 @@ TEST_CASE("volatile reads: a volatile local read by a compare in another arm") {
   CHECK(reads == 3);
 }
 
+// cpx_cpy folded both reads of v into `CPX v`, which carries no
+// volatile bit, and redundant_compare then dropped the second compare
+// as one that sets the flags the first one set. The device gives 1, 2,
+// 3, ... so each `i < v` holds, and each pass reads v twice.
+TEST_CASE("volatile reads: a loop counter compared twice with a volatile global") {
+  const std::string src = R"c(
+      unsigned char t[8], g;
+      extern volatile unsigned char v [[c6502::address(0xC800)]];
+      int main(void) {
+        for (unsigned char i = 0; i < 8; i++) {
+          t[i] = i;
+          if (i < v) {
+            if (i < v) g++;
+          }
+        }
+        return g;
+      }
+  )c";
+  for (const Pipeline pipeline : kBothPipelines) {
+    INFO(pipeline);
+    check_count(src, pipeline, 0xC800, 8, 16);
+  }
+}
+
 // volatile_void_read_cmp turns the unused read of `*p` into `CMP (p),Y`,
 // which carries no volatile bit, and rotate_loop_test entered the loop
 // at its body since x < 3 holds the first time, so the test's first

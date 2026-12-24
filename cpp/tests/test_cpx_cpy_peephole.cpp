@@ -72,21 +72,26 @@ TEST_CASE("cpx_cpy follows the liveness of A") {
 }
 
 TEST_CASE("cpx_cpy rewrites LDA M; STA t; CPX t as CPX M") {
-  const char* head = R"(Mov(Data("WNDWDTH" 0) Reg(A) true)
+  const char* head = R"(Mov(Data("WNDWDTH" 0) Reg(A) false)
                         Mov(Reg(A) Data("__local_f__0" 0) false)
                         Compare(Reg(X) Data("__local_f__0" 0)) Branch(CS ".l") )";
   const char* tail = R"(Label(".l") Return(false false false false))";
-  SUBCASE("a volatile M is still read once, by the compare") {
+  SUBCASE("an M that isn't volatile") {
     CHECK(run(std::string(head) + tail) ==
           expect(std::string(R"(Compare(Reg(X) Data("WNDWDTH" 0)) Branch(CS ".l") )") + tail));
   }
   SUBCASE("A is read after the compare") {
     check_kept(std::string(head) + R"(Mov(Reg(A) Data("q" 0) false) )" + tail);
   }
+  SUBCASE("a volatile M stays a load, which late_volatile_fold folds") {
+    // redundant_compare would drop a second `CPX v` after the first, and
+    // the read with it.
+    check_kept(R"(Mov(Data("WNDWDTH" 0) Reg(A) true)
+                  Mov(Reg(A) Data("__local_f__0" 0) false)
+                  Compare(Reg(X) Data("__local_f__0" 0)) Branch(CS ".l") )" +
+               std::string(tail));
+  }
   SUBCASE("a volatile local stays a load") {
-    // `CPX __local_f__v` would name the local with no volatile bit, and
-    // memory_value_propagation would then take each later read of it to
-    // give the value last stored.
     check_kept(R"(Mov(Data("__local_f__v" 0) Reg(A) true)
                   Mov(Reg(A) Data("__local_f__0" 0) false)
                   Compare(Reg(X) Data("__local_f__0" 0)) Branch(CS ".l") )" +

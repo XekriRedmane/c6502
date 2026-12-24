@@ -2910,3 +2910,24 @@ TEST_CASE("tokens: test_lexer.py::TestSampleProgram::test_full_snippet (call 1)"
       "4:1\011symbol\011}\n",
       false);
 }
+
+// `static_assert` and `_Static_assert` are keywords, and the tokens of
+// a static assertion list them as such.
+TEST_CASE("tokens: static_assert and its C11 spelling are keywords") {
+  c6502::testing::check_tokens(
+      "static_assert(1); _Static_assert(1, \"x\"); static_asserts",
+      "1:1\011keyword\011static_assert\n"
+      "1:14\011symbol\011(\n"
+      "1:15\011constant\011" "1\n"
+      "1:16\011symbol\011)\n"
+      "1:17\011symbol\011;\n"
+      "1:19\011keyword\011_Static_assert\n"
+      "1:33\011symbol\011(\n"
+      "1:34\011constant\011" "1\n"
+      "1:35\011symbol\011,\n"
+      "1:37\011string-literal\011\"x\"\n"
+      "1:40\011symbol\011)\n"
+      "1:41\011symbol\011;\n"
+      "1:43\011identifier\011static_asserts\n",
+      false);
+}

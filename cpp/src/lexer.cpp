@@ -13,7 +13,7 @@ namespace c6502::lexer {
 
 namespace {
 
-constexpr std::array<std::string_view, 47> kKeywords = {
+constexpr std::array<std::string_view, 49> kKeywords = {
     "auto", "break", "case", "char", "const", "continue", "default", "do",
     "double", "else", "enum", "extern", "float", "for", "goto", "if",
     "inline", "int", "long", "register", "restrict", "return", "short",
@@ -36,6 +36,8 @@ constexpr std::array<std::string_view, 47> kKeywords = {
     "thread_local", "_Thread_local",
     // C23's typeof operators (§6.7.3.6).
     "typeof", "typeof_unqual",
+    // C23's `static_assert` (§6.7.12) and C11's spelling of it.
+    "static_assert", "_Static_assert",
 };
 
 // The punctuators' terminals in the C grammar.
@@ -62,15 +64,13 @@ bool contains(const std::array<std::string_view, N>& a, std::string_view s) {
 
 // Each keyword has its own terminal in the C grammar, named for the
 // keyword uppercased with leading and trailing underscores stripped
-// (`_Complex` is `COMPLEX`). `_Bool` would then collide with `bool`, so
-// its terminal is `ALT_BOOL`, and `_Thread_local`'s is
-// `ALT_THREAD_LOCAL`.
+// (`_Complex` is `COMPLEX`). An alternative spelling that C23 §6.4.1p3
+// lists would then collide with its keyword's terminal, so `_Bool`'s
+// terminal is `ALT_BOOL`, and the others' are named the same way.
 std::string keyword_terminal(std::string_view kw) {
-  if (kw == "_Bool") {
-    return "ALT_BOOL";
-  }
-  if (kw == "_Thread_local") {
-    return "ALT_THREAD_LOCAL";
+  const bool alternative = kw == "_Bool" || kw == "_Thread_local" || kw == "_Static_assert";
+  if (alternative) {
+    return "ALT_" + keyword_terminal(kw.substr(1));
   }
   while (!kw.empty() && kw.front() == '_') {
     kw.remove_prefix(1);

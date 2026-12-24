@@ -2,6 +2,7 @@
 
 ## Codebase
 - [[codebase/asm-operand-side-effects]]
+- [[codebase/automatic-object-checks]]
 - [[codebase/claude-code-setup]]
 - [[codebase/comment-cleanup]]
 - [[codebase/compile-command]]

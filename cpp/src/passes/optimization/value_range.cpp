@@ -88,8 +88,7 @@ using Range = std::optional<Interval>;
 using BK = ir::Kind_binary_operator;
 
 constexpr int kMaxDepth = 12;
-// The number of SSA names whose definitions the walks have read
-// (`definition_walks`).
+// The count that `definition_walks` returns.
 std::atomic<std::uint64_t> walks{0};
 // How many extends and copies a guarded name's bound is carried back
 // through to their sources.
@@ -225,9 +224,10 @@ struct Walk {
   const NameSet& ssa;
   const Guards* guards;
   // The range of each SSA name walked so far, by name, block, and depth.
-  // A walk that reaches a name being visited gets a result that depends
-  // on the names visited on the way, and that result isn't kept, so a
-  // kept result is the one any walk with the same key would get.
+  // A walk that reaches a name being visited stops there, and its
+  // result, which may be wider for that, isn't kept. A kept result
+  // bounds the name in its block whatever names a later walk is
+  // visiting, so any walk may read it.
   mutable std::map<std::tuple<std::string, int, int>, Range> memo;
   mutable bool reached_visiting = false;
 

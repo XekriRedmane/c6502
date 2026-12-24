@@ -136,9 +136,10 @@ std::optional<Interval> countdown_range(const tac_ast::Type_val& val, const DefO
                                         const SymbolTable* symbols, const NameSet* ssa_dsts,
                                         const Site* site = nullptr);
 
-// Returns how many times the walks of `range`, `countdown_range`, and the
-// functions below have read an SSA name's definition since the process
-// started, so that a test can bound the work of a compile.
+// Returns how many times the walks of this file's queries have computed
+// an SSA name's range from its definition since the process started, so
+// that a test can bound the work of a compile. A range read from a
+// walk's memo isn't counted.
 std::uint64_t definition_walks();
 
 // Returns the largest value `val` can hold when `range` proves it is

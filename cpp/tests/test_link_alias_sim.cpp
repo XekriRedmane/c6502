@@ -86,4 +86,36 @@ uint16_t f4(uint8_t a, uint8_t *p) {
   CHECK(sim::build_linked_sim(read_file(exe)).run().return_int() == 769);
 }
 
+TEST_CASE("link alias: a pointer read through a callee's slot names the slot") {
+  // f4 reads p[1] through f0's p, which still holds p after the second
+  // call. outline_runs moves both stores into f0's p out to f4@run0, so
+  // f4's body no longer names the slot. The read still has to name it,
+  // since the linker relocates the operand by its symbol, and `($82),Y`
+  // would read whatever the linker puts at $82.
+  const std::string text = codegen(R"c(
+#include <stdint.h>
+extern volatile uint8_t vv;
+uint16_t f1(uint8_t a);
+uint8_t f0(uint8_t a, uint8_t *p) {
+    return (uint8_t)(a + p[1]);
+}
+uint16_t f4(uint8_t a, uint8_t *p) {
+    uint8_t w = f0(a, p);
+    uint16_t y = f1(vv);
+    uint8_t x = f0(a, p);
+    return (uint16_t)(w + x + y + p[1]);
+}
+)c",
+                                   true);
+  INFO(text);
+  REQUIRE(text.find("f4@run0:") != std::string::npos);
+  CHECK(text.find("($") == std::string::npos);
+  std::size_t count = 0;
+  for (std::size_t at = text.find("(__zpabi_f0__p_0),Y"); at != std::string::npos;
+       at = text.find("(__zpabi_f0__p_0),Y", at + 1)) {
+    ++count;
+  }
+  CHECK(count == 2);
+}
+
 }  // namespace c6502::suite

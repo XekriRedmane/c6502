@@ -978,6 +978,17 @@ metadata also records the calls that each value in the bytes is live
 across, a callee's own parameter included, and the linker repeats the
 check for the whole program.
 
+Each file decides which bytes its functions share, so the files of a
+program have to agree on them. A file that defines a function that
+other files can call may put the parameter bytes of a function it
+calls in the same share, when it passes its parameter on. So when a
+function in the shared bytes is one that other files can call, and it
+or the callee is defined in another file, a value stays there only
+across calls that pass no arguments to another such function. Two
+functions that one file defines are put in one share by another file
+only when a third function passes one value on to both, and the
+linker doesn't check that case.
+
 An assembly file without link metadata, such as a hand-written one,
 gives the linker no record of what its routines call. The linker takes
 a call of any routine the file defines for a call of every compiled

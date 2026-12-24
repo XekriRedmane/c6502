@@ -74,13 +74,24 @@
 // inc_sector_and_write(uint8_t *const buffer);`. The compiler takes that
 // as a promise that the function leaves its parameter's bytes alone, and
 // so does everything it calls, and rule 2 can't be checked for what it
-// calls here. So each share records what the linker needs to check it
-// for the whole program: for each function in it, the callees its value
-// or its own parameter is live across (`live`), the callers whose every
-// call to an owner passes their own value in the bytes (`forwards`), and
-// the holders that assign their variable (`writers`). The linker merges
-// the shares of all units and repeats rule 2 with the program's call
-// graph and each definition's record of the parameters it assigns.
+// calls here.
+//
+// A unit that defines one of two functions with external linkage may
+// put the parameter bytes of both in one share, when that function
+// passes its parameter on to the other. So when an owner here has
+// external linkage, and it or the callee is defined in another unit, a
+// value doesn't stay in the bytes across a call that passes arguments to
+// another function with external linkage. Two functions that this unit
+// defines can be put in one share only by a third unit that passes one
+// value on to both, which nothing checks.
+//
+// Each share records what the linker needs to check it for the whole
+// program: for each function in it, the callees its value or its own
+// parameter is live across (`live`), the callers whose every call to an
+// owner passes their own value in the bytes (`forwards`), and the
+// holders that assign their variable (`writers`). The linker merges the
+// shares of all units and repeats rule 2 with the program's call graph
+// and each definition's record of the parameters it assigns.
 //
 // The allocators (`allocate_zp_slots`, `allocate_function_locals`) keep
 // a share's bytes off every other byte of every function that can be on
@@ -1053,6 +1064,11 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
         }
       }
       const auto indexes = member_indexes(share, slots);
+      // Whether another unit can name the function `f`.
+      const auto visible = [&](const std::string& f) {
+        return !fns.contains(f) || fns.at(f)->is_global;
+      };
+      const bool visible_owner = std::any_of(owners.begin(), owners.end(), visible);
       // Whether a call from `fname` that leaves the unit may come back to
       // the bytes, through an entry that is a member's owner or that
       // reaches a writer other than `fname`. An entry that reaches
@@ -1103,6 +1119,14 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
                 return true;
               }
             }
+          }
+          // Another unit that defines an owner or the callee may put the
+          // callee's parameter bytes in the owner's, so the arguments of
+          // the call may overwrite the value.
+          if ((v_live || passed) && visible_owner && !owners.contains(call->name) &&
+              !call->args.empty() && visible(call->name) &&
+              (!extern_owners.empty() || !fns.contains(call->name))) {
+            return true;
           }
           if (!v_live) {
             continue;

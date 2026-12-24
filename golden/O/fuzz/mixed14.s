@@ -30,6 +30,7 @@ __local_mix__v_0	EQU	$8A
 ; item f1 section=.text local=false zero=false
 ; item mix section=.text local=false zero=false
 ; item main section=.text local=false zero=false
+; item main@run0 section=.text local=true zero=false
 ; item t section=.bss local=false zero=true
 ; item ptr section=.data local=false zero=false
 ; item acc section=.data local=false zero=false
@@ -186,16 +187,11 @@ main:
    LDX   w0+1
    LDA   w0
    JSR   mix
-   LDA   #$00
-   STA   __zpabi_f1__p1_0
-   STA   __zpabi_f1__p1_1
-   LDA   g0
+   JSR   main@run0
    JSR   f1
    LDX   #$00
    JSR   mix
-   LDA   #$00
-   STA   __zpabi_f1__p1_0
-   LDA   g0
+   JSR   main@run0
    JSR   f1
    LDX   #$00
    JSR   mix
@@ -253,6 +249,15 @@ main:
    AND   #$7F
    TAX
    LDA   acc
+   RTS
+
+main@run0:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   __zpabi_f1__p1_0
+   STA   __zpabi_f1__p1_1
+   LDA   g0
    RTS
 
 t:

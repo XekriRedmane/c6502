@@ -52,7 +52,9 @@ __local_ckd10__0	EQU	$98
 __local_ckd11__1	EQU	$98
 __local_ckd8__0	EQU	$98
 __local_ckd9__v5	EQU	$98
+__local_check__4	EQU	$99
 __local_ckd9__1	EQU	$99
+__local_check__5	EQU	$9A
 __local_check__6	EQU	$9B
 __local_check__7	EQU	$9C
 __local_check__8	EQU	$9D
@@ -62,7 +64,7 @@ __local_check__11	EQU	$A0
 __local_check__v1	EQU	$A1
 
 ; @zp-link-meta-begin
-; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v0_3,__zpabi_check__v0_4,__zpabi_check__v0_5,__zpabi_check__v0_6,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__10,__local_check__11,__local_check__v1 indirect=false in_cycle=false param_regs=,,,,,,,Y,,,,,,,, changes=__zpabi_check__v0_2,__zpabi_check__v0_3
+; def check params=__zpabi_check__v0_0,__zpabi_check__v0_1,__zpabi_check__v0_2,__zpabi_check__v0_3,__zpabi_check__v0_4,__zpabi_check__v0_5,__zpabi_check__v0_6,__zpabi_check__v1,__zpabi_check__v2,__zpabi_check__v3_0,__zpabi_check__v3_1,__zpabi_check__v3_2,__zpabi_check__v3_3,__zpabi_check__v4_0,__zpabi_check__v4_1,__zpabi_check__v5 locals=__local_check__fail_1,__local_check__fail_0,__local_check__0,__local_check__1,__local_check__2,__local_check__3,__local_check__4,__local_check__5,__local_check__6,__local_check__7,__local_check__8,__local_check__9,__local_check__10,__local_check__11,__local_check__v1 indirect=false in_cycle=false param_regs=,,,,,,,Y,,,,,,,,
 ; def ckd params=__zpabi_ckd__v0_0,__zpabi_ckd__v0_1,__zpabi_ckd__v0_2,__zpabi_ckd__v0_3,__zpabi_ckd__v0_4,__zpabi_ckd__v0_5,__zpabi_ckd__v0_6,__zpabi_ckd__v1,__zpabi_ckd__v2,__zpabi_ckd__v3_0,__zpabi_ckd__v3_1,__zpabi_ckd__v3_2,__zpabi_ckd__v3_3,__zpabi_ckd__v4_0,__zpabi_ckd__v4_1,__zpabi_ckd__v5 locals=__local_ckd__fail_1,__local_ckd__fail_0,__local_ckd__0,__local_ckd__1 indirect=false in_cycle=false param_regs=,,,,,,,Y,,,,,,,,
 ; def ckd10 params=__zpabi_ckd10__v4_0,__zpabi_ckd10__v4_1 locals=__local_ckd10__v4,__local_ckd10__0 indirect=false in_cycle=false param_regs=A,X
 ; def ckd11 params=__zpabi_ckd11__v3_0,__zpabi_ckd11__v3_1,__zpabi_ckd11__v3_2,__zpabi_ckd11__v3_3,__zpabi_ckd11__v5 locals=__local_ckd11__0,__local_ckd11__1,__local_ckd11__v5 indirect=false in_cycle=false param_regs=,,,,Y
@@ -540,6 +542,10 @@ check:
    STA   __local_check__7
    LDA   __zpabi_check__v0_1
    STA   __local_check__6
+   LDA   __zpabi_check__v0_2
+   STA   __local_check__5
+   LDA   __zpabi_check__v0_3
+   STA   __local_check__4
    LDA   __zpabi_check__v2
    BEQ   .and_false@21
    LDA   #$01
@@ -575,9 +581,9 @@ check:
    SBC   __local_check__3
    LDA   __local_check__6
    SBC   __local_check__2
-   LDA   __zpabi_check__v0_2
+   LDA   __local_check__5
    SBC   __local_check__1
-   LDA   __zpabi_check__v0_3
+   LDA   __local_check__4
    SBC   __local_check__0
    LDA   #$00
    ROL

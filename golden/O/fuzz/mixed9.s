@@ -168,13 +168,13 @@ mix:
 main:
    SUBROUTINE
 
-   JSR   main@run1
+   JSR   main@run2
    JSR   f3
    LDA   #$00
    ROL
    LDX   #$00
    JSR   mix
-   JSR   main@run1
+   JSR   main@run2
    JSR   f3
    LDA   #$00
    ROL
@@ -192,42 +192,19 @@ main:
    LDX   w0+1
    LDA   w0
    JSR   mix
-   JSR   main@run0
+   JSR   main@run1
+   JSR   f5
+   LDX   #$00
+   JSR   mix
+   JSR   main@run1
    JSR   f5
    LDX   #$00
    JSR   mix
    JSR   main@run0
-   JSR   f5
-   LDX   #$00
-   JSR   mix
-   JSR   main@run2
-   LDA   #$01
-   STA   __zpabi_f1__p1_2
-   STA   __zpabi_f1__p3_3
-   LDA   #$04
-   STA   __zpabi_f1__p3_0
-   LDA   #$03
-   STA   __zpabi_f1__p3_1
-   LDA   #$02
-   STA   __zpabi_f1__p3_2
-   LDA   g0
-   STA   __zpabi_f1__p4
-   LDA   #$07
-   STA   __zpabi_f1__p5
-   LDY   #$FF
-   LDA   #$03
    JSR   f1
    LDX   #$00
    JSR   mix
-   JSR   main@run2
-   LDA   #$03
-   STA   __zpabi_f1__p3_1
-   LDA   #$01
-   STA   __zpabi_f1__p1_2
-   LDA   #$07
-   STA   __zpabi_f1__p5
-   LDY   #$FF
-   LDA   #$03
+   JSR   main@run0
    JSR   f1
    LDX   #$00
    JSR   mix
@@ -272,21 +249,12 @@ main:
 main@run2:
    SUBROUTINE
 
-   LDA   #$00
-   STA   __zpabi_f1__p1_0
-   STA   __zpabi_f1__p1_1
-   STA   __zpabi_f1__p1_3
-   RTS
-
-main@run1:
-   SUBROUTINE
-
    LDA   w0
    LDX   w0+1
    LDY   #$03
    RTS
 
-main@run0:
+main@run1:
    SUBROUTINE
 
    LDA   g0
@@ -295,6 +263,30 @@ main@run0:
    STA   __zpabi_f5__p3
    LDX   #$00
    TAY
+   RTS
+
+main@run0:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   __zpabi_f1__p1_0
+   STA   __zpabi_f1__p1_1
+   STA   __zpabi_f1__p1_3
+   LDA   #$01
+   STA   __zpabi_f1__p1_2
+   STA   __zpabi_f1__p3_3
+   LDA   #$04
+   STA   __zpabi_f1__p3_0
+   LDA   #$03
+   STA   __zpabi_f1__p3_1
+   LDA   #$02
+   STA   __zpabi_f1__p3_2
+   LDA   g0
+   STA   __zpabi_f1__p4
+   LDA   #$07
+   STA   __zpabi_f1__p5
+   LDY   #$FF
+   LDA   #$03
    RTS
 
 t:

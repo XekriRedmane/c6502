@@ -30,17 +30,16 @@ __zpabi_f0__a2_0	EQU	$86
 __zpabi_f0__a2_1	EQU	$87
 __zpabi_f0__a2_2	EQU	$88
 __zpabi_f0__a2_3	EQU	$89
-__local_f0__0	EQU	$8A
 __local_f0__1	EQU	$8B
 __local_mix__4	EQU	$8B
 __local_f0__2	EQU	$8C
 __local_mix__5	EQU	$8C
 __local_mix__v_1	EQU	$8D
-__local_f0__a1	EQU	$8E
 __local_mix__v_0	EQU	$8E
+__local_f0__a1	EQU	$92
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__a0_0,__zpabi_f0__a0_1,__zpabi_f0__a0_2,__zpabi_f0__a0_3,__zpabi_f0__a0_4,__zpabi_f0__a0_5,__zpabi_f0__a1,__zpabi_f0__a2_0,__zpabi_f0__a2_1,__zpabi_f0__a2_2,__zpabi_f0__a2_3 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__a1 indirect=false in_cycle=false param_regs=,,,,,,Y,,,, changes=__zpabi_f0__a0_0,__zpabi_f0__a0_1,__zpabi_f0__a0_2,__zpabi_f0__a0_3,__zpabi_f0__a0_4,__zpabi_f0__a0_5
+; def f0 params=__zpabi_f0__a0_0,__zpabi_f0__a0_1,__zpabi_f0__a0_2,__zpabi_f0__a0_3,__zpabi_f0__a0_4,__zpabi_f0__a0_5,__zpabi_f0__a1,__zpabi_f0__a2_0,__zpabi_f0__a2_1,__zpabi_f0__a2_2,__zpabi_f0__a2_3 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3,__local_f0__compound_literal_3,__local_f0__compound_literal_2,__local_f0__compound_literal_1,__local_f0__compound_literal_0,__local_f0__a1 indirect=false in_cycle=false param_regs=,,,,,,Y,,,, changes=__zpabi_f0__a0_0,__zpabi_f0__a0_1,__zpabi_f0__a0_2,__zpabi_f0__a0_3,__zpabi_f0__a0_4,__zpabi_f0__a0_5
 ; def f1 params=__zpabi_f1__a0 locals=__local_f1__0,__local_f1__w3,__local_f1__a0,__local_f1__q2,__local_f1__1 indirect=false in_cycle=false param_regs=A preserves=X
 ; def f2 params= locals= indirect=false in_cycle=true
 ; def main params= locals= indirect=false in_cycle=false
@@ -101,8 +100,6 @@ f0:
    STA   zp
    LDA   #>__zpabi_f0__a0_0
    STA   zp+1
-   LDA   #$00
-   STA   mm+6
    LDA   gp
    CLC
    ADC   #$03
@@ -116,34 +113,39 @@ f0:
    TAY
    LDA   g0
    ORA   (__local_f0__1),Y
-   STA   mm+7
-   LDA   #$00
-   STA   mm+8
-   STA   mm+9
+   TAX
    TYA
    ASL
    ASL
    ASL
    ASL
-   STA   __local_f0__2
+   STA   __local_f0__1
    LDA   __local_f0__a1
    CLC
    ADC   #$01
    AND   #$01
    ASL
-   ORA   __local_f0__2
+   ORA   __local_f0__1
    CLC
    ADC   #<(nod+10)
-   STA   __local_f0__0
+   STA   __local_f0__1
    LDA   #>(nod+10)
    ADC   #$00
-   STA   __local_f0__1
+   STA   __local_f0__2
    LDY   #$00
-   LDA   (__local_f0__0),Y
-   STA   mm+10
+   LDA   (__local_f0__1),Y
+   PHA
    INY
-   LDA   (__local_f0__0),Y
+   LDA   (__local_f0__1),Y
    STA   mm+11
+   PLA
+   STA   mm+10
+   LDA   #$00
+   STA   mm+6
+   STA   mm+8
+   STA   mm+9
+   TXA
+   STA   mm+7
    LDA   __zpabi_f0__a0_0
    CLC
    ADC   __local_f0__a1

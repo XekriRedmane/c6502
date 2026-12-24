@@ -441,6 +441,7 @@ main:
    LDA   #$00
    STA   __zpabi_f0__a0_0
    STA   __zpabi_f0__a0_1
+   STA   __zpabi_f0__a0_2
    LDA   #$80
    STA   __zpabi_f0__a0_3
    LDA   tt,X

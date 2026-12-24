@@ -4,50 +4,50 @@ HARGS	EQU	$04
 DPTR	EQU	$24
 __zpabi_companion_update__player_col	EQU	$80
 __zpabi_companion_update__player_floor	EQU	$81
-__zpabi_drift_step__out_sprite_y_0	EQU	$82
-__zpabi_find_active_entity__out_row_0	EQU	$82
-__zpabi_smc_body_draw__frame_idx	EQU	$82
-__zpabi_drift_step__out_sprite_y_1	EQU	$83
-__zpabi_find_active_entity__out_row_1	EQU	$83
-__zpabi_smc_body_draw__state	EQU	$83
-__zpabi_companion_update__hit_max	EQU	$84
-__zpabi_entity_proximity__hit_max	EQU	$84
-__zpabi_companion_update__page_flag	EQU	$85
-__zpabi_smc_body_draw__page_flag	EQU	$85
+__zpabi_companion_update__page_flag	EQU	$82
+__zpabi_drift_step__out_sprite_y_0	EQU	$83
+__zpabi_find_active_entity__out_row_0	EQU	$83
+__zpabi_drift_step__out_sprite_y_1	EQU	$84
+__zpabi_find_active_entity__out_row_1	EQU	$84
+__zpabi_companion_update__hit_max	EQU	$85
+__zpabi_entity_proximity__hit_max	EQU	$85
 __local_active_neg_step__0	EQU	$86
 __local_active_pos_step__0	EQU	$86
-__zpabi_draw_sprite__sprite_y	EQU	$86
+__zpabi_smc_body_draw__frame_idx	EQU	$86
 __local_active_neg_step__1	EQU	$87
 __local_active_pos_step__1	EQU	$87
 __local_drift_step__pos_1	EQU	$87
 __local_player_catch__screen_x	EQU	$87
-__zpabi_draw_sprite__tile_src_0	EQU	$87
+__zpabi_smc_body_draw__state	EQU	$87
 __local_active_neg_step__player_floor	EQU	$88
 __local_active_pos_step__player_floor	EQU	$88
+__local_compute_screen_x__sprite_xref	EQU	$88
+__local_entity_proximity__screen_x	EQU	$88
 __local_player_catch__slot	EQU	$88
-__zpabi_draw_sprite__tile_src_1	EQU	$88
+__zpabi_smc_body_draw__page_flag	EQU	$88
 __local_active_neg_step__slot	EQU	$89
 __local_active_pos_step__slot	EQU	$89
-__zpabi_draw_sprite__page_flag	EQU	$89
-__local_companion_update__1	EQU	$8C
-__local_companion_update__2	EQU	$8D
-__local_companion_update__slot	EQU	$8E
-__local_companion_update__sprite_xref	EQU	$8F
-__local_companion_update__player_y	EQU	$90
-__local_companion_update__sprite_y	EQU	$91
-__local_smc_body_draw__hi	EQU	$92
-__local_smc_body_draw__lo	EQU	$93
-__local_compute_screen_x__sprite_xref	EQU	$94
-__local_entity_proximity__screen_x	EQU	$94
-__local_smc_body_draw__pose	EQU	$94
-__local_compute_screen_x__2	EQU	$95
-__local_entity_proximity__slot	EQU	$95
-__local_smc_body_draw__0	EQU	$95
-__local_compute_screen_x__slot	EQU	$96
-__local_entity_proximity__entity_row	EQU	$96
-__local_smc_body_draw__1	EQU	$96
-__local_smc_body_draw__sprite_y	EQU	$97
-__local_smc_body_draw__sprite_x	EQU	$98
+__local_compute_screen_x__2	EQU	$89
+__local_entity_proximity__slot	EQU	$89
+__zpabi_draw_sprite__sprite_y	EQU	$89
+__local_compute_screen_x__slot	EQU	$8A
+__local_entity_proximity__entity_row	EQU	$8A
+__zpabi_draw_sprite__tile_src_0	EQU	$8A
+__zpabi_draw_sprite__tile_src_1	EQU	$8B
+__zpabi_draw_sprite__page_flag	EQU	$8C
+__local_companion_update__1	EQU	$8F
+__local_companion_update__2	EQU	$90
+__local_companion_update__slot	EQU	$91
+__local_companion_update__sprite_xref	EQU	$92
+__local_companion_update__player_y	EQU	$93
+__local_companion_update__sprite_y	EQU	$94
+__local_smc_body_draw__hi	EQU	$95
+__local_smc_body_draw__lo	EQU	$96
+__local_smc_body_draw__pose	EQU	$97
+__local_smc_body_draw__0	EQU	$98
+__local_smc_body_draw__1	EQU	$99
+__local_smc_body_draw__sprite_y	EQU	$9A
+__local_smc_body_draw__sprite_x	EQU	$9B
 
 ; @zp-link-meta-begin
 ; def active_neg_step params=__zpabi_active_neg_step__slot,__zpabi_active_neg_step__player_floor locals=__local_active_neg_step__0,__local_active_neg_step__1,__local_active_neg_step__player_floor,__local_active_neg_step__slot indirect=false in_cycle=false param_regs=A,X
@@ -73,7 +73,6 @@ __local_smc_body_draw__sprite_x	EQU	$98
 ; call entity_proximity -> find_active_entity
 ; call smc_body_draw -> draw_sprite
 ; share member=companion_update:__zpabi_companion_update__hit_max member=entity_proximity:__zpabi_entity_proximity__hit_max live=companion_update:active_neg_step,active_pos_step,compute_screen_x,drift_step,entity_proximity,player_catch,smc_body_draw forward=companion_update>entity_proximity
-; share member=companion_update:__zpabi_companion_update__page_flag member=smc_body_draw:__zpabi_smc_body_draw__page_flag live=companion_update:active_neg_step,active_pos_step,compute_screen_x,drift_step,entity_proximity,player_catch,smc_body_draw forward=companion_update>smc_body_draw
 ; item compute_screen_x section=.text local=true zero=false
 ; item find_active_entity section=.text local=true zero=false
 ; item entity_proximity section=.text local=true zero=false
@@ -559,6 +558,8 @@ companion_update@run0:
    STA   __zpabi_smc_body_draw__frame_idx
    LDA   companion_state,X
    STA   __zpabi_smc_body_draw__state
+   LDA   __zpabi_companion_update__page_flag
+   STA   __zpabi_smc_body_draw__page_flag
    TYA
    TAX
    RTS

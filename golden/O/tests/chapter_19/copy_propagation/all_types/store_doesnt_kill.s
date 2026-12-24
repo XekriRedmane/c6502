@@ -2,22 +2,22 @@ SSP	EQU	$00
 FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
-__zpabi_callee__p2_0	EQU	$80
-__zpabi_check_pointers__b_0	EQU	$80
-__zpabi_callee__p2_1	EQU	$81
-__zpabi_check_pointers__b_1	EQU	$81
-__zpabi_check_pointers__ptr1_0	EQU	$82
-__local_callee__p1_0	EQU	$83
-__zpabi_check_pointers__ptr1_1	EQU	$83
-__zpabi_check_pointers__ptr2_0	EQU	$84
-__zpabi_target__ptr2_0	EQU	$84
-__zpabi_check_pointers__ptr2_1	EQU	$85
-__zpabi_target__ptr2_1	EQU	$85
-__local_main__x	EQU	$8A
-__local_main__y	EQU	$8C
-__local_target__ptr	EQU	$8E
-__local_target__0	EQU	$8F
-__local_check_pointers__a_0	EQU	$92
+__zpabi_target__ptr2_0	EQU	$80
+__zpabi_target__ptr2_1	EQU	$81
+__zpabi_callee__p2_0	EQU	$82
+__zpabi_check_pointers__b_0	EQU	$82
+__zpabi_callee__p2_1	EQU	$83
+__zpabi_check_pointers__b_1	EQU	$83
+__zpabi_check_pointers__ptr1_0	EQU	$84
+__local_callee__p1_0	EQU	$85
+__zpabi_check_pointers__ptr1_1	EQU	$85
+__zpabi_check_pointers__ptr2_0	EQU	$86
+__zpabi_check_pointers__ptr2_1	EQU	$87
+__local_main__x	EQU	$8C
+__local_main__y	EQU	$8E
+__local_target__ptr	EQU	$90
+__local_target__0	EQU	$91
+__local_check_pointers__a_0	EQU	$94
 
 ; @zp-link-meta-begin
 ; def callee params=__zpabi_callee__p1_0,__zpabi_callee__p1_1,__zpabi_callee__p2_0,__zpabi_callee__p2_1 locals=__local_callee__p1_1,__local_callee__p1_0 indirect=false in_cycle=false param_regs=A,X,,
@@ -30,7 +30,6 @@ __local_check_pointers__a_0	EQU	$92
 ; call main -> target
 ; call target -> callee
 ; call target -> check_pointers
-; share member=check_pointers:__zpabi_check_pointers__ptr2_0,__zpabi_check_pointers__ptr2_1 member=target:__zpabi_target__ptr2_0,__zpabi_target__ptr2_1 live=check_pointers:exit forward=target>check_pointers
 ; item check_pointers section=.text local=false zero=false
 ; item main section=.text local=false zero=false into=target
 ; item target section=.text local=false zero=false into=callee
@@ -112,6 +111,10 @@ target:
    LDA   __local_target__ptr
    STA   __zpabi_check_pointers__ptr1_0
    STX   __zpabi_check_pointers__ptr1_1
+   LDA   __zpabi_target__ptr2_0
+   STA   __zpabi_check_pointers__ptr2_0
+   LDA   __zpabi_target__ptr2_1
+   STA   __zpabi_check_pointers__ptr2_1
    LDX   #$00
    LDA   #$64
    JSR   check_pointers

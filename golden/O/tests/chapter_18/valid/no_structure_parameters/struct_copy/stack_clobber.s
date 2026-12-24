@@ -3,36 +3,36 @@ FP	EQU	$02
 HARGS	EQU	$04
 DPTR	EQU	$24
 ptr	EQU	$26
-__zpabi_validate_array__start_0	EQU	$80
-__zpabi_validate_array__start_1	EQU	$81
-__zpabi_validate_array__code_0	EQU	$82
-__zpabi_validate_static__code_0	EQU	$82
-__zpabi_validate_array__code_1	EQU	$83
-__zpabi_validate_static__code_1	EQU	$83
-__local_test_copy_to_offset__0	EQU	$84
-__local_test_store__0	EQU	$84
-__local_test_copy_to_offset__1	EQU	$85
-__local_test_store__1	EQU	$85
-__local_test_copy__a	EQU	$86
-__local_test_copy_to_offset__2	EQU	$86
-__local_test_store__2	EQU	$86
-__local_test_copy_to_offset__container	EQU	$87
-__local_test_store__struct_array	EQU	$87
-__local_test_copy__b	EQU	$89
-__local_test_copy__c	EQU	$8C
-__local_validate_array__1	EQU	$91
-__local_validate_array__i	EQU	$93
-__local_validate_array__char_array	EQU	$94
-__local_validate_array__3	EQU	$95
+__zpabi_validate_static__code_0	EQU	$80
+__zpabi_validate_static__code_1	EQU	$81
+__zpabi_validate_array__start_0	EQU	$82
+__zpabi_validate_array__start_1	EQU	$83
+__zpabi_validate_array__code_0	EQU	$84
+__zpabi_validate_array__code_1	EQU	$85
+__local_test_copy_to_offset__0	EQU	$86
+__local_test_store__0	EQU	$86
+__local_test_copy_to_offset__1	EQU	$87
+__local_test_store__1	EQU	$87
+__local_test_copy__a	EQU	$88
+__local_test_copy_to_offset__2	EQU	$88
+__local_test_store__2	EQU	$88
+__local_test_copy_to_offset__container	EQU	$89
+__local_test_store__struct_array	EQU	$89
+__local_test_copy__b	EQU	$8B
+__local_test_copy__c	EQU	$8E
+__local_validate_array__1	EQU	$94
+__local_validate_array__i	EQU	$96
+__local_validate_array__char_array	EQU	$97
+__local_validate_array__3	EQU	$98
 
 ; @zp-link-meta-begin
 ; def increment_y params= locals= indirect=false in_cycle=false
 ; def main params= locals= indirect=false in_cycle=false
 ; def test_copy params= locals=__local_test_copy__0,__local_test_copy__1,__local_test_copy__a,__local_test_copy__3,__local_test_copy__4,__local_test_copy__b,__local_test_copy__6,__local_test_copy__7,__local_test_copy__c,__local_test_copy__9,__local_test_copy__10 indirect=false in_cycle=false
 ; def test_copy_from_offset params= locals=__local_test_copy_from_offset__0,__local_test_copy_from_offset__1,__local_test_copy_from_offset__a_2,__local_test_copy_from_offset__a_1,__local_test_copy_from_offset__a_0 indirect=false in_cycle=false
-; def test_copy_to_offset params= locals=__local_test_copy_to_offset__0,__local_test_copy_to_offset__1,__local_test_copy_to_offset__2,__local_test_copy_to_offset__container,__local_test_copy_to_offset__4,__local_test_copy_to_offset__5,__local_test_copy_to_offset__6,__local_test_copy_to_offset__7,__local_test_copy_to_offset__8,__local_test_copy_to_offset__9 indirect=false in_cycle=false
+; def test_copy_to_offset params= locals=__local_test_copy_to_offset__0,__local_test_copy_to_offset__1,__local_test_copy_to_offset__2,__local_test_copy_to_offset__container,__local_test_copy_to_offset__4,__local_test_copy_to_offset__5,__local_test_copy_to_offset__6,__local_test_copy_to_offset__7,__local_test_copy_to_offset__8,__local_test_copy_to_offset__9,__local_test_copy_to_offset__10 indirect=false in_cycle=false
 ; def test_load params= locals=__local_test_load__a_2,__local_test_load__a_1,__local_test_load__a_0 indirect=false in_cycle=false
-; def test_store params= locals=__local_test_store__0,__local_test_store__1,__local_test_store__2,__local_test_store__struct_array,__local_test_store__4,__local_test_store__5,__local_test_store__6,__local_test_store__7,__local_test_store__8,__local_test_store__9,__local_test_store__10,__local_test_store__11 indirect=false in_cycle=false
+; def test_store params= locals=__local_test_store__0,__local_test_store__1,__local_test_store__2,__local_test_store__struct_array,__local_test_store__4,__local_test_store__5,__local_test_store__6,__local_test_store__7,__local_test_store__8,__local_test_store__9,__local_test_store__10,__local_test_store__11,__local_test_store__12 indirect=false in_cycle=false
 ; def validate_array params=__zpabi_validate_array__char_array_0,__zpabi_validate_array__char_array_1,__zpabi_validate_array__start_0,__zpabi_validate_array__start_1,__zpabi_validate_array__code_0,__zpabi_validate_array__code_1 locals=__local_validate_array__0,__local_validate_array__1,__local_validate_array__2,__local_validate_array__i,__local_validate_array__char_array,__local_validate_array__3 indirect=false in_cycle=false param_regs=A,X,,,,
 ; def validate_static params=__zpabi_validate_static__start_0,__zpabi_validate_static__start_1,__zpabi_validate_static__code_0,__zpabi_validate_static__code_1 locals=__local_validate_static__start_1 indirect=false in_cycle=false param_regs=A,X,,
 ; ext exit params=__zpabi_exit__status_0,__zpabi_exit__status_1 param_regs=A,X
@@ -50,7 +50,6 @@ __local_validate_array__3	EQU	$95
 ; call test_store -> validate_array
 ; call validate_array -> exit
 ; call validate_static -> validate_array
-; share member=validate_array:__zpabi_validate_array__code_0,__zpabi_validate_array__code_1 member=validate_static:__zpabi_validate_static__code_0,__zpabi_validate_static__code_1 live=validate_array:exit forward=validate_static>validate_array
 ; item increment_y section=.text local=false zero=false
 ; item test_copy section=.text local=false zero=false into=test_copy@tail0
 ; item test_copy@tail0 section=.text local=true zero=false
@@ -160,6 +159,10 @@ validate_static:
 
    STA   __zpabi_validate_array__start_0
    STX   __zpabi_validate_array__start_1
+   LDA   __zpabi_validate_static__code_0
+   STA   __zpabi_validate_array__code_0
+   LDA   __zpabi_validate_static__code_1
+   STA   __zpabi_validate_array__code_1
    LDX   #>to_validate
    LDA   #<to_validate
 

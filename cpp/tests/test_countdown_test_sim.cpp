@@ -112,6 +112,26 @@ std::vector<Form> forms() {
          r.after = i;
          return r;
        }},
+      // The forms that move_countdown_steps_down rewrites read nothing of
+      // the counter after the loop.
+      {"do { i--; } while (i != 0) from a nonzero start, i dead after",
+       "uint8_t i = START; if (i == 0) { after = 77; return; }"
+       " do { i--; passes++; sum += i; } while (i != 0); after = 5;",
+       [](std::uint8_t s, std::uint8_t) {
+         Result r;
+         std::uint8_t i = s;
+         if (i == 0) {
+           r.after = 77;
+           return r;
+         }
+         do {
+           i--;
+           r.passes++;
+           r.sum += i;
+         } while (i != 0);
+         r.after = 5;
+         return r;
+       }},
       {"signed do while (--i >= 0)",
        "int8_t i = (int8_t)START; do BODY while (--i >= 0); after = (uint8_t)i;",
        [](std::uint8_t s, std::uint8_t) {

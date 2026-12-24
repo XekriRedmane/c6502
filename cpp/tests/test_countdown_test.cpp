@@ -40,6 +40,32 @@ int8_t exit_s(void) {
     use(7);
     return s;
 }
+uint8_t m0, g0, g1, g2;
+uint8_t early_out(void) {
+    uint8_t i = 8;
+    do { i--; if (i == 0) return 9; buf[i] = 1; } while (i != 0);
+    buf[0] = 2;
+    return 3;
+}
+uint8_t skip_rest(void) {
+    uint8_t i = 8;
+    do { i--; if (i != 0) continue; buf[i] = 1; use(5); } while (i != 0);
+    return 3;
+}
+uint8_t copy_out(void) {
+    uint8_t t0 = g1, i3 = 0, i1 = 0;
+    uint8_t *p = &t0;
+    do {
+        uint8_t i2 = 9;
+        do { --i2; t0 = i2; } while (i2 != 0);
+    } while (i1 != 0);
+    if (t0 == 0x80) { do { } while (++i3 < 2); }
+    return buf[i3 & 31];
+}
+void once(void) {
+    uint8_t i = 1;
+    do { --i; if (g0 > 0) break; } while (i != 0);
+}
 )c";
 
 // Returns the text of the function `name` in `text`, up to the next
@@ -87,6 +113,43 @@ TEST_CASE("countdown_test: a counter read after its loop reads as -1") {
   const std::string s = function_text(text, "exit_s");
   INFO(s);
   CHECK(s.find("LDA   #$FF\n   RTS") != std::string::npos);
+}
+
+TEST_CASE("countdown_test: a step at the top stays where the body tests the counter for 0") {
+  const std::string text = codegen(kLoops, true);
+  // `if (i == 0) return` leaves the loop's own test always taken, and
+  // the asm passes drop it and the code after the loop.
+  const std::string early = function_text(text, "early_out");
+  INFO(early);
+  CHECK(early.find("BPL") == std::string::npos);
+  CHECK(early.find("#$03") == std::string::npos);
+  // `if (i != 0) continue` jumps straight back to the step.
+  const std::string skip = function_text(text, "skip_rest");
+  INFO(skip);
+  CHECK(skip.find("DEX\n   BNE   .loop") != std::string::npos);
+  CHECK(skip.find("BPL") == std::string::npos);
+}
+
+TEST_CASE("countdown_test: a step at the top stays where a copy of the counter is read after the loop") {
+  // `&t0` keeps t0 out of SSA, so `t0 = i2` stays a copy. The test
+  // `i2 != 0` on the way out shows t0 as 0 after the loop, and the code
+  // that reads t0 there folds away.
+  const std::string text = codegen(kLoops, true);
+  const std::string f = function_text(text, "copy_out");
+  INFO(f);
+  CHECK(f.find("BPL") == std::string::npos);
+  CHECK(f.find("#$80") == std::string::npos);
+}
+
+TEST_CASE("countdown_test: a step at the top stays in a loop that runs once") {
+  // The test of i after the step is never taken, and the asm passes drop
+  // it and the break that jumps past it, where a test of bit 7 after a
+  // step at the bottom stays.
+  const std::string text = codegen(kLoops, true);
+  const std::string f = function_text(text, "once");
+  INFO(f);
+  CHECK(f.find("g0") == std::string::npos);
+  CHECK(f.find("BPL") == std::string::npos);
 }
 
 }  // namespace c6502::suite

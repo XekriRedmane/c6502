@@ -4,6 +4,7 @@
 #include <map>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "bit_precise.h"
 #include "c99_ast.h"
@@ -320,16 +321,36 @@ std::optional<TopStep> match_top_step(const Instrs& instrs, std::size_t test,
   if (!stepped || m.entry_label.empty() || m.entry_label == back_label) {
     return std::nullopt;
   }
+  // After a jump in the body that tests q for 0, as `if (q == 0) return`
+  // and `if (q != 0) continue` do, the asm passes track Z on each of the
+  // jump's ways and send them past the test of q at the bottom, which
+  // they can't do with a test of bit 7.
+  for (std::size_t k = m.phi; k < test; ++k) {
+    const auto t = countdown_test::end_test(instrs[k], ctx);
+    if (t && t->is_zero && t->x->name == m.q) {
+      return std::nullopt;
+    }
+  }
   // After the loop the counter is 0, which the test `q != 0` on the way
   // out shows the passes after this one. Once the test is of `q - 1`,
   // that fact is gone, and `q` and `q - 1` are both live at the end of
-  // the loop, so a counter read after its loop keeps its test.
+  // the loop, so a counter read after its loop keeps its test. So does
+  // one whose copy, as `t = q` in the body makes, is read there.
+  std::vector<std::string_view> names{m.q};
+  for (std::size_t k = m.phi; k <= test; ++k) {
+    const auto* c = std::get_if<ir::Copy>(&instrs[k]);
+    const auto* src = c != nullptr ? std::get_if<ir::Var>(&c->src) : nullptr;
+    const auto* dst = c != nullptr ? std::get_if<ir::Var>(&c->dst) : nullptr;
+    if (src != nullptr && dst != nullptr && src->name == m.q) {
+      names.push_back(dst->name);
+    }
+  }
   for (std::size_t k = 0; k < instrs.size(); ++k) {
     if (k >= m.phi && k <= test) {
       continue;
     }
     for (const std::string_view u : uses_in(instrs[k])) {
-      if (u == m.q) {
+      if (std::find(names.begin(), names.end(), u) != names.end()) {
         return std::nullopt;
       }
     }
@@ -408,7 +429,11 @@ ir::Function move_countdown_steps_down(ir::Function fn, const PassContext& ctx) 
     const auto r =
         value_range::countdown_range(ir::Var{.name = m->q}, def_of, ctx.symbols, ctx.ssa_dsts, &site);
     const auto end = block_end(instrs, m->entry_label);
-    if (!r || r->lo < 0 || r->hi > 127 || !end) {
+    // A loop whose q is 0 in its first pass runs once, and the move saves
+    // nothing there. After the old test the register that held q holds
+    // 0, which the code after the loop often reads, and after the new
+    // one it holds 255.
+    if (!r || r->lo < 0 || r->hi < 1 || r->hi > 127 || !end) {
       continue;
     }
     const c99_ast::Type_data_type type = ctx.symbols->find(m->q)->type;

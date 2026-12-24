@@ -210,11 +210,11 @@ asdl::Int Descent::fold_integer_constant(const Exp& exp) {
 
 asdl::Int Descent::alignof_type(const Type& target, std::string_view keyword) {
   const std::string k(keyword);
-  const Type& t = unqualified(target);
-  if (std::holds_alternative<ir::FunType>(t)) {
+  const Type& bare = unqualified(target);
+  if (std::holds_alternative<ir::FunType>(bare)) {
     throw ParserError("`" + k + "` can't be applied to a function type (C23 §6.5.4.4p1)");
   }
-  const auto* array = std::get_if<ir::Array>(&t);
+  const auto* array = std::get_if<ir::Array>(&bare);
   // The parser gives an array of unknown size the size 0, which
   // `c_type` writes as `[0]`.
   std::string name = tc::c_type(target);
@@ -227,7 +227,7 @@ asdl::Int Descent::alignof_type(const Type& target, std::string_view keyword) {
     return ParserError("`" + k + "` can't be applied to an incomplete type, and `" + name +
                        "` is one (C23 §6.5.4.4p1)");
   };
-  if (std::holds_alternative<ir::Void>(t) || (array != nullptr && array->size == 0)) {
+  if (std::holds_alternative<ir::Void>(bare) || (array != nullptr && array->size == 0)) {
     throw incomplete();
   }
   tc::TypeChecker checker = checker_with_named_constants(ir::Constant{.const_ = ir::ConstInt{}});

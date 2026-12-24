@@ -132,6 +132,20 @@ std::vector<Form> forms() {
          r.after = 5;
          return r;
        }},
+      {"do { i--; } while (i != 0) from (n & 127) + 1, i dead after",
+       "uint8_t i = (uint8_t)((START & 127) + 1);"
+       " do { i--; passes++; sum += i; } while (i != 0); after = 5;",
+       [](std::uint8_t s, std::uint8_t) {
+         Result r;
+         std::uint8_t i = static_cast<std::uint8_t>((s & 127) + 1);
+         do {
+           i--;
+           r.passes++;
+           r.sum += i;
+         } while (i != 0);
+         r.after = 5;
+         return r;
+       }},
       {"signed do while (--i >= 0)",
        "int8_t i = (int8_t)START; do BODY while (--i >= 0); after = (uint8_t)i;",
        [](std::uint8_t s, std::uint8_t) {

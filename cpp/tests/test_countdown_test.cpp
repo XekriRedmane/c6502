@@ -52,6 +52,13 @@ uint8_t skip_rest(void) {
     do { i--; if (i != 0) continue; buf[i] = 1; use(5); } while (i != 0);
     return 3;
 }
+uint8_t plus_one(uint8_t a, uint8_t c) {
+    uint8_t t0 = 0;
+    uint8_t i = (uint8_t)((c & 7) + 1);
+    do { --i; g0 = buf[a & 31]; g1 = t0; t0 = g1; } while (i != 0);
+    buf[t0 & 7] = t0;
+    return 1;
+}
 uint8_t copy_out(void) {
     uint8_t t0 = g1, i3 = 0, i1 = 0;
     uint8_t *p = &t0;
@@ -150,6 +157,15 @@ TEST_CASE("countdown_test: a step at the top stays in a loop that runs once") {
   INFO(f);
   CHECK(f.find("g0") == std::string::npos);
   CHECK(f.find("BPL") == std::string::npos);
+}
+
+TEST_CASE("countdown_test: a loop that starts at x + 1 and steps at its top starts at x") {
+  const std::string text = codegen(kLoops, true);
+  const std::string f = function_text(text, "plus_one");
+  INFO(f);
+  for (const char* op : {"INX", "INY", "ADC", "SBC", "DEC"}) {
+    CHECK(f.find(op) == std::string::npos);
+  }
 }
 
 }  // namespace c6502::suite

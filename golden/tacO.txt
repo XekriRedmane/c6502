@@ -9018,7 +9018,7 @@ end
 job golden/fuzz/loops15.c
 run ["c6502", "golden/fuzz/loops15.c", "--tac", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 8346cca1f34b714ff384c031826a6d431d52d84272eff78002025ad30d179add 24643
+file out.txt sha256 3fb668f281b2b10f20969ee7fa8a0b209b77f0517574f8328395075b1ee674a4 24092
 end
 job golden/fuzz/loops16.c
 run ["c6502", "golden/fuzz/loops16.c", "--tac", "-O", "-o", "out.txt"]

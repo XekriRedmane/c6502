@@ -242,6 +242,30 @@ bool is_one(const ir::Type_val& v) {
   return c != nullptr && bit_precise::raw_value(c->const_) == 1;
 }
 
+// Returns `y` when `v` is an SSA byte defined as `y + 1`, where `y` is an
+// SSA byte of the same signedness, or null. A moved loop that starts at
+// `v - 1` then starts at `y`, as `(c & 7) + 1` in a loop's start makes
+// common.
+const ir::Var* one_less_than(const ir::Type_val& v, const Instrs& instrs,
+                             const std::map<std::string, std::size_t, std::less<>>& def_idx,
+                             const PassContext& ctx) {
+  const auto* var = std::get_if<ir::Var>(&v);
+  const auto it = var != nullptr ? def_idx.find(var->name) : def_idx.end();
+  const auto* add = it != def_idx.end() ? std::get_if<ir::Binary>(&instrs[it->second]) : nullptr;
+  if (add == nullptr || !std::holds_alternative<ir::Add>(add->op)) {
+    return nullptr;
+  }
+  const ir::Type_val& other = is_one(add->src2) ? add->src1 : add->src2;
+  const auto* y = std::get_if<ir::Var>(&other);
+  if (y == nullptr || (!is_one(add->src2) && !is_one(add->src1)) || !ctx.is_ssa(y->name) ||
+      !countdown_test::is_byte(*y, ctx)) {
+    return nullptr;
+  }
+  const bool y_unsigned = value_range::is_unsigned_type(ctx.symbols->find(y->name)->type);
+  const bool v_unsigned = value_range::is_unsigned_type(ctx.symbols->find(var->name)->type);
+  return y_unsigned == v_unsigned ? y : nullptr;
+}
+
 // A loop that steps its counter down at its top. `phi` is the index of
 // the header's Phi `h`, `step` that of the `q = h - 1` after it, and
 // `test` that of the `q != 0` that jumps back to the header, which is
@@ -450,6 +474,8 @@ ir::Function move_countdown_steps_down(ir::Function fn, const PassContext& ctx) 
       entry.source = ir::Constant{.const_ = ir::ConstUChar{.value = u->value - 1}};
     } else if (const auto* s = c != nullptr ? std::get_if<ir::ConstChar>(&c->const_) : nullptr) {
       entry.source = ir::Constant{.const_ = ir::ConstChar{.value = s->value - 1}};
+    } else if (const ir::Var* y = one_less_than(entry.source, instrs, def_idx, ctx)) {
+      entry.source = *y;
     } else {
       const std::string w = fresh(ctx, m->q, type);
       before_entry =

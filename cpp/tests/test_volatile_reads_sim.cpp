@@ -32,6 +32,17 @@ void check_reads(const std::string& src, Pipeline pipeline, const char* name, in
   CHECK(reads == 2);
 }
 
+// Runs `src`, with every read of the byte at `addr` counted and
+// answered by the IO hook, and checks the result and the count.
+void check_count(const std::string& src, Pipeline pipeline, std::uint16_t addr, int result,
+                 int count) {
+  sim::Simulation s = build_sim(src, pipeline);
+  int reads = 0;
+  s.cpu.set_io(addr, addr, [&](std::uint16_t) { return static_cast<std::uint8_t>(++reads); }, {});
+  CHECK(s.run().return_int() == result);
+  CHECK(reads == count);
+}
+
 }  // namespace
 
 TEST_CASE("volatile reads: a device register read twice in one expression") {
@@ -136,6 +147,29 @@ TEST_CASE("volatile reads: a volatile local read by a compare in another arm") {
   s.cpu.set_io(addr, addr, [&](std::uint16_t) { return static_cast<std::uint8_t>(++reads); }, {});
   CHECK(s.run().return_int() == 5 + 129 * 3);
   CHECK(reads == 3);
+}
+
+// volatile_void_read_cmp turns the unused read of `*p` into `CMP (p),Y`,
+// which carries no volatile bit, and rotate_loop_test entered the loop
+// at its body since x < 3 holds the first time, so the test's first
+// read of `*p` went with it.
+TEST_CASE("volatile reads: an unused read through a pointer in a loop's test") {
+  const std::string src = R"c(
+      volatile unsigned char *p = (volatile unsigned char *)0xC800;
+      unsigned char out;
+      int main(void) {
+        unsigned char x = 0;
+        while ((void)*p, x < 3) {
+          out += x;
+          ++x;
+        }
+        return out;
+      }
+  )c";
+  for (const Pipeline pipeline : kBothPipelines) {
+    INFO(pipeline);
+    check_count(src, pipeline, 0xC800, 3, 4);
+  }
 }
 
 }  // namespace c6502::suite

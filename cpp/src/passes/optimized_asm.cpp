@@ -278,8 +278,8 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   // Before `short_jumps`, whose branches on a flag that earlier code
   // sets fall through on no run, though the check's walk follows them,
   // and before `shared_tails` and `outline_runs`, which move the store
-  // of an argument out of the caller's body. The check counts a call
-  // only as a write.
+  // of an argument into a helper. The check takes a call to change the
+  // bytes it writes and never to store an argument for the caller.
   if (ir_check::enabled()) {
     check_call_args(prog, ctx, args.slot_symbols, noreturn);
   }

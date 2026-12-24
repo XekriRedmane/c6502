@@ -98,9 +98,12 @@
 // passes its parameter on to the other. So when an owner here has
 // external linkage, and it or the callee is defined in another unit, a
 // value doesn't stay in the bytes across a call that passes arguments to
-// another function with external linkage. Two functions that this unit
-// defines can be put in one share only by a third unit that passes one
-// value on to both, which nothing checks.
+// another function with external linkage. Two functions `G1` and `G2`
+// that this unit defines can meet in one share through other units, when
+// `G2` passes its parameter on to a function of another unit, which
+// passes it on to `G1`. A call `G2(w, v)`, with `v` kept in `G1`'s bytes
+// and `w` passed on, then stores `w` over `v` before it copies `v`, and
+// neither this pass nor the linker checks for it.
 //
 // Each share records what the linker needs to check it for the whole
 // program: for each function in it, the callees its value or its own
@@ -1087,10 +1090,7 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
       };
       const bool visible_owner = std::any_of(owners.begin(), owners.end(), visible);
       // Whether a call from `fname` that leaves the unit may come back to
-      // the bytes of this unit's functions, through an entry that is a
-      // member's owner or that reaches a writer other than `fname`. An
-      // entry that reaches `fname` can't be called while `fname` runs
-      // without a cycle, which the linker rejects.
+      // the bytes through an entry (rule 3).
       const auto entry_exposed = [&](const std::string& fname) {
         for (const std::string& e : entries) {
           const NameSet* r = reach.find(e);
@@ -1108,9 +1108,9 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
         }
         return false;
       };
-      // Whether a call that leaves the unit may come back to the bytes.
-      // A member's owner that another unit defines may be called by
-      // code outside the unit with any value.
+      // Whether a call from `fname` that leaves the unit may write the
+      // bytes. Code outside the unit may call a member's owner that
+      // another unit defines, with any value.
       const auto exposed = [&](const std::string& fname) {
         return !extern_owners.empty() || entry_exposed(fname);
       };
@@ -1213,8 +1213,8 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
       // bytes while it runs, and the code it reaches may call another
       // owner that another unit defines, or come back into this unit
       // through an entry that is an owner here or reaches a writer, and
-      // write the bytes. An entry that reaches the owner can't be called
-      // while the owner runs without a cycle, which the linker rejects.
+      // write the bytes. An entry that reaches the owner doesn't count, as
+      // in rule 3.
       if (extern_owners.contains(b.owner)) {
         bool comes_back = extern_owners.size() > 1;
         for (const std::string& e : entries) {

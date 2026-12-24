@@ -479,8 +479,8 @@ class Emitter {
 
   Lines function(const ir::Function& fn);
   Lines static_variable(const ir::StaticVariable& sv) const;
-  // Takes the functions that `shared_tails` and `outline_runs` made, by
-  // name, whose names hold `@`.
+  // Fills `helpers_` with the functions of `prog` whose names hold `@`,
+  // which every name that `shared_tails` and `outline_runs` make does.
   void set_helpers(const asm2_ast::Program& prog);
   Lines instruction(const ir::Type_instruction& instr) const;
 

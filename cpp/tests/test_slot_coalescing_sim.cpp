@@ -178,10 +178,10 @@ int main(void) {
 
 TEST_CASE("slot_coalescing: a local in a callee's slot keeps another callee's argument") {
   // The loop's call of mix passes v's high bytes as 0, which the call
-  // before the loop left in them, so a sweep drops their stores. main's
-  // local copy of *gp << 6 went into f's c, which the unit put at the
-  // bytes of mix's v, and its write at the loop's head changed the 0
-  // that the next call of mix reads (stmts seed 8500095).
+  // before the loop left in them, so a sweep drops their stores. The unit
+  // puts f's c at the bytes of mix's v. Were main's local copy of
+  // *gp << 6 to go into c, its write at the loop's head would change the
+  // 0 that the next call of mix reads (stmts seed 8500095).
   const char* src = R"c(unsigned int acc;
 unsigned int g = 255;
 unsigned int *gp = &g;
@@ -206,11 +206,11 @@ int main(void) {
 
 TEST_CASE("slot_coalescing: another unit's const declaration keeps a parameter's bytes") {
   // The second unit declares f0's a `const`, so it leaves v in a's
-  // bytes across both calls. The first unit's f0 never assigns a, but
-  // slot_coalescing gave the shift's high byte a's second byte, which
-  // the link stopped as a change of a `const` parameter (split seed
-  // 41003154). With a = 576, the calls return 0xFF and 0x1F, and r is
-  // 7 ^ 0xFF ^ 0x1F.
+  // bytes across both calls. The first unit's f0 never assigns a, so
+  // slot_coalescing can't give the shift's high byte a's second byte,
+  // which the link would reject as a change of a `const` parameter
+  // (split seed 41003154). With a = 576, the calls return 0xFF and 0x1F,
+  // and r is 7 ^ 0xFF ^ 0x1F.
   const std::string a = R"c(
 #include <stdint.h>
 uint8_t f0(uint32_t a, uint8_t n) {

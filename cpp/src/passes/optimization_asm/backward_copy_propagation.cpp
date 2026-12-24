@@ -118,7 +118,7 @@ bool is_memory_dst(const ir::Type_operand& op) { return isa<ir::Data, ir::Stack>
 // `Indirect` read between would change part of the pointer the read
 // goes through, giving it a mixed address. An `IndexedData` aliases
 // every byte of its object, and an access through a pointer aliases
-// every `Data` byte other than a zero-page slot or a runtime byte.
+// every `Data` byte that isn't an `is_zp_symbol`.
 bool operands_alias(const ir::Type_operand& a, const ir::Type_operand& b) {
   const auto name_offset = [](const ir::Type_operand& op)
       -> std::optional<std::pair<const std::string*, asdl::Int>> {
@@ -176,8 +176,9 @@ bool operands_alias(const ir::Type_operand& a, const ir::Type_operand& b) {
     return true;
   }
   // An access through a pointer may reach any object whose address the
-  // program takes. A zero-page slot, HARGS, and the other runtime bytes
-  // are out of a C pointer's reach.
+  // program takes. The slots named at this point of the pipeline are
+  // callees' parameter bytes, since a function's own locals are still
+  // Pseudos, and no valid pointer reaches those or the runtime's bytes.
   const auto through_pointer = [](const ir::Type_operand& p, const ir::Type_operand& m) {
     const auto* d = as<ir::Data>(m);
     return isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY>(p) && d != nullptr &&

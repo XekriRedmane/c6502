@@ -669,11 +669,11 @@ TEST_CASE("slot_sharing sim: two units put different functions' bytes in one sha
 }
 
 TEST_CASE("slot_sharing sim: a function other units call keeps its parameter out of a share it writes") {
-  // The first unit put f1's c in f0's a, since f1 passes c on as a,
-  // though f1 then passes 0x12345678 as a. The second unit declares c
-  // `const` and keeps d in c's bytes across its call of f1, so the link
-  // stopped with an error, since f1 writes those bytes (split seed
-  // 41002282). d is -3, so g32 ends 0x9BE02469.
+  // f1 passes c on as f0's a, and then passes 0x12345678 as a. The
+  // second unit declares c `const` and keeps d in c's bytes across its
+  // call of f1. If the first unit put c in a's bytes, f1 would write
+  // them, and the link would stop with an error (split seed 41002282).
+  // d is -3, so g32 ends 0x9BE02469.
   const std::string a = R"c(
     #include <stdint.h>
     uint8_t arr[8] = {1, 2, 3, 250, 128, 9, 77, 5};
@@ -711,11 +711,11 @@ TEST_CASE("slot_sharing sim: a function other units call keeps its parameter out
 }
 
 TEST_CASE("slot_sharing sim: another unit's const promise covers only its own function") {
-  // The second unit puts r in f2's q and f1's p, since f6 passes r on
-  // to both, and keeps r there across its call of f2 on the promise of
-  // q's `const`. f2 passes q on to f1, but the second unit can't see
-  // that, and f2 could as well pass f1 another value, which would write
-  // r's bytes. The link stopped with an error (split seed 41001840).
+  // f6 passes r on as f2's q and as f1's p, and q's `const` promises
+  // that f2 leaves q alone. f2 passes q on to f1, but the second unit
+  // can't see that, and f2 could as well pass f1 another value, which
+  // would write r's bytes if r were in both. The link would then stop
+  // with an error (split seed 41001840).
   const std::string a = R"c(
     #include <stdint.h>
     uint8_t arr[8] = {1, 2, 3, 250, 128, 9, 77, 5};

@@ -104,10 +104,10 @@ TEST_CASE("slot_sharing: a global forwarder is dropped before its share") {
   // `next_byte`, in another unit, which might call `peek`, which writes
   // the bytes (rule 3), so `store` can't keep it in `push`'s bytes.
   // `peek` can keep the value it pops there across `push(7, v)`, since
-  // `push` is static and calls nothing outside the unit. It had been
-  // dropped along with `store`, whose external linkage made the share's
-  // owners global. A call out of the unit in `push` would drop it too,
-  // since it could reach `store`, which then writes the bytes.
+  // `push` is static and calls nothing outside the unit, so dropping
+  // `store` has to leave `peek`'s binding alone. A call out of the unit
+  // in `push` would drop that binding too, since it could reach `store`,
+  // which then writes the bytes.
   const std::string asm_text = codegen(R"(
         #include <stdint.h>
         uint8_t next_byte(void);

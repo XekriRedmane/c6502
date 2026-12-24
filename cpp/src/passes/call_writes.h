@@ -113,8 +113,10 @@ void check_call_writes(const asm_ast::Program& prog, const CallWrites& promised)
 // store of an argument a byte still holds, such as redundant_store, rest
 // on the same rules, so a write that a later pass adds, such as a local
 // that slot_coalescing renames to a callee's slot, fails the check. A
-// call of an entry `<f>@in` isn't checked, since the entry stores the
-// arguments itself. It runs with the IR checks (`C6502_CHECK_IR=1`).
+// `JumpTable` goes to each of its targets, and a case comes back to its
+// `return_to`. A call of an entry `<f>@in` isn't checked, since the
+// entry stores the arguments itself. It runs with the IR checks
+// (`C6502_CHECK_IR=1`).
 void check_call_args(const asm_ast::Program& prog, const AsmContext& ctx,
                      const SymbolAddrs& slot_symbols, const NameSet& noreturn);
 

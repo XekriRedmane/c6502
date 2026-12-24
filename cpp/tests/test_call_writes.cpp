@@ -179,3 +179,26 @@ TEST_CASE("call_writes: each argument byte a call reads holds what the caller st
                                      ir::Call{.name = "mix"}, ir::Return{}});
   CHECK_NOTHROW(check_call_args(apart, ctx, slots, {}));
 }
+
+TEST_CASE("call_writes: an argument stored before a jump table reaches a case's call") {
+  // main stores mix's v and dispatches on X. The second case calls mix
+  // with v as main stored it, and comes back to `.end` through the
+  // `JMP mix`, after which main calls mix again.
+  const ir::Type_operand v = ir::Data{.name = "__zpabi_mix__v", .offset = 0};
+  const SymbolAddrs slots{{"__zpabi_mix__v", 0x80}};
+  const ir::Program prog{.top_level = {
+                             function_of("main", {store(v),
+                                                  ir::JumpTable{.table = ".t",
+                                                                .index = "X",
+                                                                .targets = {".c0", ".c1"},
+                                                                .return_to = ".end"},
+                                                  ir::Label{.name = ".c0"}, ir::Return{},
+                                                  ir::Label{.name = ".c1"},
+                                                  ir::Jump{.target = "mix"},
+                                                  ir::Label{.name = ".end"},
+                                                  ir::Call{.name = "mix"}, ir::Return{}}),
+                             function_of("mix", {ir::Return{}})}};
+  AsmContext ctx;
+  ctx.reaches = std::make_shared<const Reaches>(Reaches{{"main", {"mix"}}, {"mix", {}}});
+  CHECK_NOTHROW(check_call_args(prog, ctx, slots, {}));
+}

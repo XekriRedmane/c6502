@@ -313,9 +313,49 @@ void check_args_of(const ir::Function& fn, const AsmContext& ctx, const SymbolAd
       preds[s].push_back(k);
     }
   }
+  // A `JumpTable` goes to each of its targets, and a case comes back to
+  // the table's `return_to` through the `RTS` or the `JMP` to a function
+  // that ends it (`apply_jump_table_returns`), as a target that is a
+  // function does.
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    const auto* table = as<ir::JumpTable>(instrs[k]);
+    if (table == nullptr) {
+      continue;
+    }
+    const long back = table->return_to ? label_at.find(*table->return_to) : -1;
+    std::vector<std::size_t> work;
+    for (const std::string& t : table->targets) {
+      if (const long at = label_at.find(t); at >= 0) {
+        preds[static_cast<std::size_t>(at)].push_back(k);
+        work.push_back(static_cast<std::size_t>(at));
+      } else if (back >= 0) {
+        preds[static_cast<std::size_t>(back)].push_back(k);
+      }
+    }
+    if (back < 0) {
+      continue;
+    }
+    std::vector<bool> seen(instrs.size());
+    while (!work.empty()) {
+      const std::size_t j = work.back();
+      work.pop_back();
+      if (seen[j]) {
+        continue;
+      }
+      seen[j] = true;
+      const auto* jump = as<ir::Jump>(instrs[j]);
+      if (isa<ir::Return, ir::Ret>(instrs[j]) ||
+          (jump != nullptr && !label_at.contains(jump->target))) {
+        preds[static_cast<std::size_t>(back)].push_back(j);
+        continue;
+      }
+      for (const std::size_t s : slot_coalescing::successors(instrs, j, label_at)) {
+        work.push_back(s);
+      }
+    }
+  }
   // Which bytes hold what `fn` stored, before each instruction, on
-  // every path. An instruction that no path reaches, such as the target
-  // of a `JumpTable`, holds none.
+  // every path. An instruction that no path reaches holds none.
   std::vector<std::vector<bool>> before(instrs.size(), std::vector<bool>(n, true));
   for (std::size_t k = 0; k < instrs.size(); ++k) {
     if (k == 0 || preds[k].empty()) {

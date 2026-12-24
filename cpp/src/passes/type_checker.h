@@ -39,6 +39,16 @@ class TypeCheckError : public CompileError {
       : CompileError("TypeCheckError", message) {}
 };
 
+// The error for an array, struct, or union of more than SIZE_MAX bytes.
+// The parser's folds skip a struct body that fails their type check,
+// which leaves the struct incomplete, so they throw this one instead of
+// skipping it, and a fold of `sizeof` reports the size and not an
+// incomplete type.
+class TooLargeError : public TypeCheckError {
+ public:
+  using TypeCheckError::TypeCheckError;
+};
+
 std::string repr_or_none(const std::optional<Type>& t);
 std::string c_type_or_none(const std::optional<Type>& t);
 

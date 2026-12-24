@@ -250,6 +250,12 @@ TEST_CASE("alignas: a struct or union of more than 65535 bytes is an error") {
   rejects("union u { char c[32769]; alignas(32768) char d; };\n", "union u is 65536" + limit);
   // The members alone pass it.
   rejects("struct big { char a[40000]; char b[30000]; };\n", "struct big is 70000" + limit);
+  // The parser's fold of `sizeof` reports the size too.
+  rejects("struct big { char a[40000]; char b[30000]; };\n"
+          "static_assert(sizeof(struct big) == 70000l);\n",
+          "struct big is 70000" + limit);
+  rejects("struct a { char a[70000]; };\nenum { N = sizeof(struct a) };\n",
+          "member 'a' of struct/union 'a': the array type is 70000" + limit);
   compiles("struct m { char a; alignas(16384) char b; char c[32767]; };\n"
            "static_assert(sizeof(struct m) == 49152);\n");
 }

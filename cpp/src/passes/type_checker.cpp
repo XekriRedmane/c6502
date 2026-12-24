@@ -664,9 +664,9 @@ void check_well_formed_type(const Type& type, std::string_view where, const Type
     if (types != nullptr && a->size != 0) {
       const Int bytes = sizeof_type(*a->element_type, types) * a->size;
       if (bytes > Int(0xFFFF)) {
-        fail(w + ": the array type is " + asdl::int_to_string(bytes) +
-             " bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most "
-             "the 6502's address space holds");
+        throw TooLargeError(w + ": the array type is " + asdl::int_to_string(bytes) +
+                            " bytes, more than SIZE_MAX (65535), the most `sizeof` can give and "
+                            "the most the 6502's address space holds");
       }
     }
     return;

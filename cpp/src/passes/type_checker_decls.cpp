@@ -315,10 +315,10 @@ StructLayout TypeChecker::compute_layout(const ir::Type_struct_decl& sd) {
   // `sizeof` gives a `size_t`, whose largest value is 65535, as the
   // check of an array's size in `check_well_formed_type` says.
   if (total > Int(0xFFFF)) {
-    fail(std::string(sd.is_union ? "union " : "struct ") + display_name(sd.tag) + " is " +
-         asdl::int_to_string(total) +
-         " bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the "
-         "6502's address space holds");
+    throw TooLargeError(std::string(sd.is_union ? "union " : "struct ") + display_name(sd.tag) +
+                        " is " + asdl::int_to_string(total) +
+                        " bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the "
+                        "most the 6502's address space holds");
   }
   return StructLayout{.tag = sd.tag,
                       .is_union = sd.is_union,

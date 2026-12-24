@@ -137,6 +137,8 @@ tc::TypeChecker Descent::checker_with_named_constants(const Exp& exp) {
     ir::Type_struct_decl copy = *sd;
     try {
       checker.check_struct_decl(copy);
+    } catch (const tc::TooLargeError&) {
+      throw;
     } catch (const CompileError& e) {
       if (e.python_type() != "TypeCheckError" && e.python_type() != "NotImplementedError") {
         throw;

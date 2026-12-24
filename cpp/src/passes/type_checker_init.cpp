@@ -975,6 +975,16 @@ void TypeChecker::check_block_var(ir::Type_var_decl& vd) {
   }
 }
 
+void TypeChecker::declare_automatic(const ir::Type_var_decl& vd, const Type& t) {
+  const bool is_register = vd.storage_class && asdl::isa<ir::Register>(*vd.storage_class);
+  if (is_register) {
+    check_register_object(vd.data_type, 1, "register local " + pyrepr::string(vd.name));
+  }
+  symbols.insert_or_assign(
+      vd.name, Symbol{.type = t, .attrs = LocalAttr{.register_ = is_register, .was_bool = false}});
+  check_object_alignment(vd);
+}
+
 void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
   // The object is in scope in its own initializer with the type it's
   // declared with, which for `int a[] = {sizeof a};` is incomplete until
@@ -1006,6 +1016,7 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
     }
     add_or_merge_static_object(vd.name, vd.data_type, NoInitializer{}, is_global, vd.placement,
                                vd.section);
+    check_object_alignment(vd);
     return;
   }
   if (vd.placement && asdl::isa<ir::Absolute>(*vd.placement)) {
@@ -1086,16 +1097,10 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
     }
     attr.section = vd.section;
     symbols.insert_or_assign(vd.name, Symbol{.type = vd.data_type, .attrs = std::move(attr)});
+    check_object_alignment(vd);
     return;
   }
-  const bool is_register = vd.storage_class && asdl::isa<ir::Register>(*vd.storage_class);
-  if (is_register) {
-    check_register_object(vd.data_type, 1, "register local " + pyrepr::string(vd.name));
-  }
-  const auto local = [&](const Type& t) {
-    return Symbol{.type = t, .attrs = LocalAttr{.register_ = is_register, .was_bool = false}};
-  };
-  symbols.insert_or_assign(vd.name, local(declared));
+  declare_automatic(vd, declared);
   if (!vd.init) {
     return;
   }
@@ -1115,10 +1120,12 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
       }
       check_array_init_list(*list, *arr, vd.name);
     }
-    symbols.insert_or_assign(vd.name, local(vd.data_type));
+  }
+  // An array of unknown size has its initializer's size from here on.
+  symbols.find(vd.name)->type = vd.data_type;
+  if (asdl::isa<ir::Array>(data_type_uq)) {
     return;
   }
-  symbols.insert_or_assign(vd.name, local(vd.data_type));
   if (asdl::isa<ir::Structure, ir::Union>(data_type_uq)) {
     if (auto* list = std::get_if<ir::InitList>(&*vd.init)) {
       check_struct_init_list(*list, data_type_uq, vd.name);

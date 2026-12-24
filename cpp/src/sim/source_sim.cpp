@@ -1,6 +1,10 @@
 #include "sim/source_sim.h"
 
+#include <cstdint>
+#include <map>
+#include <string>
 #include <utility>
+#include <variant>
 #include <vector>
 
 #include "diagnostics.h"
@@ -32,7 +36,14 @@ Simulation build_source_sim(const std::string& source, const SourceOptions& opti
   codegen.inline_calls = options.inline_calls;
   codegen.emit = false;
   const passes::StageResult result = passes::codegen(tables, codegen);
-  return build_sim(result.emitted.asm_prog, result.harness_symbols, options.origin);
+  std::map<std::string, std::int64_t> alignments;
+  for (const auto& [name, sym] : tables.symbols) {
+    const auto* st = std::get_if<passes::StaticAttr>(&sym.attrs);
+    if (st != nullptr && st->align > 1) {
+      alignments[name] = static_cast<std::int64_t>(st->align);
+    }
+  }
+  return build_sim(result.emitted.asm_prog, result.harness_symbols, options.origin, alignments);
 }
 
 }  // namespace c6502::sim

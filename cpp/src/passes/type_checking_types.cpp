@@ -80,8 +80,15 @@ std::string c_type(const Type& t) {
     case K::Pointer:
       return c_type(*std::get<ir::Pointer>(t).referenced_type) + " *";
     case K::Array: {
-      const auto& a = std::get<ir::Array>(t);
-      return c_type(*a.element_type) + "[" + asdl::int_to_string(a.size) + "]";
+      // C writes the outermost dimension first, so an array of 3 arrays
+      // of 4 ints is `int[3][4]`.
+      std::string dims;
+      const Type* element = &t;
+      while (const auto* a = std::get_if<ir::Array>(element)) {
+        dims += "[" + asdl::int_to_string(a->size) + "]";
+        element = &*a->element_type;
+      }
+      return c_type(*element) + dims;
     }
     case K::Structure:
       return "struct " + display_name(std::get<ir::Structure>(t).tag);

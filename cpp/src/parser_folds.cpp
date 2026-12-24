@@ -137,6 +137,8 @@ tc::TypeChecker Descent::checker_with_named_constants(const Exp& exp) {
     ir::Type_struct_decl copy = *sd;
     try {
       checker.check_struct_decl(copy);
+    } catch (const tc::TooLargeError&) {
+      throw;
     } catch (const CompileError& e) {
       if (e.python_type() != "TypeCheckError" && e.python_type() != "NotImplementedError") {
         throw;
@@ -208,6 +210,39 @@ asdl::Int Descent::fold_integer_constant(const Exp& exp) {
   }
 }
 
+asdl::Int Descent::alignof_type(const Type& target, std::string_view keyword) {
+  const std::string k(keyword);
+  const Type& bare = unqualified(target);
+  if (std::holds_alternative<ir::FunType>(bare)) {
+    throw ParserError("`" + k + "` can't be applied to a function type (C23 §6.5.4.4p1)");
+  }
+  const auto* array = std::get_if<ir::Array>(&bare);
+  // The parser gives an array of unknown size the size 0, which
+  // `c_type` writes as `[0]`.
+  std::string name = tc::c_type(target);
+  if (array != nullptr && array->size == 0) {
+    if (const std::size_t at = name.find("[0]"); at != std::string::npos) {
+      name.replace(at, 3, "[]");
+    }
+  }
+  const auto incomplete = [&]() {
+    return ParserError("`" + k + "` can't be applied to an incomplete type, and `" + name +
+                       "` is one (C23 §6.5.4.4p1)");
+  };
+  if (std::holds_alternative<ir::Void>(bare) || (array != nullptr && array->size == 0)) {
+    throw incomplete();
+  }
+  tc::TypeChecker checker = checker_with_named_constants(ir::Constant{.const_ = ir::ConstInt{}});
+  try {
+    return tc::alignof_type(target, &checker.types);
+  } catch (const CompileError& e) {
+    if (!fold_error(e, false)) {
+      throw;
+    }
+    throw incomplete();
+  }
+}
+
 void Descent::check_typeof_tags(const Binding& binding, std::string_view keyword,
                                 std::string_view name) const {
   for (const auto& [tag, scope] : binding.tag_scopes) {
@@ -237,6 +272,10 @@ Type Descent::expression_type(const Exp& exp, std::string_view keyword,
   Exp copy = exp;
   name_literals(copy);
   tc::TypeChecker checker = checker_with_named_constants(copy);
+  // The operand of `typeof` isn't evaluated (C23 §6.7.3.6p4), and the
+  // initializer of an `auto` object is checked again with its
+  // declaration, so neither makes an object here.
+  checker.unevaluated = 1;
   for (const std::string& name : names_in(copy)) {
     const Binding* binding = ctx_.lookup(name);
     if (binding == nullptr || !binding->object_type) {

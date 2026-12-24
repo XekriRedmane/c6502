@@ -561,6 +561,10 @@ Type apply_qualifiers(const Type& data_type, const std::vector<int>& qualifiers)
   return out;
 }
 
+std::optional<asdl::Int> add_alignment(std::optional<asdl::Int> alignment, const Spec& spec) {
+  return std::max(alignment.value_or(0), spec.alignment);
+}
+
 SplitSpecs split_specifiers(const std::vector<Spec>& specs) {
   const Terminals& t = terminals();
   std::vector<Spec> type_specs;
@@ -587,6 +591,11 @@ SplitSpecs split_specifiers(const std::vector<Spec>& specs) {
       auto_ = true;
     } else if (spec.type == t.INLINE) {
       out.is_inline = true;
+    } else if (spec.kind == Spec::Kind::kAlign) {
+      if (!out.alignment) {
+        out.align_keyword = spec.text;
+      }
+      out.alignment = add_alignment(out.alignment, spec);
     } else {
       Storage s = Storage::kNone;
       if (spec.type == t.STATIC) {

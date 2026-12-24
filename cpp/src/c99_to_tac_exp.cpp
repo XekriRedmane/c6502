@@ -483,6 +483,7 @@ std::optional<Val> Translator::translate_call(bool hw, const std::optional<Type>
 }
 
 std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) {
+  const bool inherits = std::exchange(decay_inherits, false);
   std::optional<Exp> holder;
   const Exp* exp = &exp_in;
   if (const auto* cl = std::get_if<c99::CompoundLiteral>(exp)) {
@@ -806,12 +807,15 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
           return fast;
         }
       }
-      const Val ptr_val = translate_value(*d.exp, instrs);
+      const Val ptr_val = translate_base_pointer(*d.exp, instrs);
       return load_value(ptr_val, d.data_type, instrs);
     }
     case EK::AddressOf: {
       const auto& a = std::get<c99::AddressOf>(*exp);
       const Exp& inner = *a.exp;
+      // The program sees the address unless a subscript, `*`, or `->`
+      // uses it, and then only when it sees the address that one gives.
+      const FlagScope seen(address_seen, !inherits || address_seen);
       switch (c99::kind(inner)) {
         case EK::Var: {
           // `&x` is a `GetAddress` of the variable, for a local, a
@@ -825,7 +829,7 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
         case EK::Dereference:
           // `&*e` is `e` (C99 §6.5.3.2p3), and neither operator is
           // evaluated.
-          return translate_exp(*std::get<c99::Dereference>(inner).exp, instrs);
+          return translate_base_pointer(*std::get<c99::Dereference>(inner).exp, instrs);
         case EK::Subscript: {
           // `&a[i]` is `a + i` (C99 §6.5.3.2p3). This shape comes from the
           // type checker's decay of a subscript of a multi-dimensional

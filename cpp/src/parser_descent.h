@@ -70,8 +70,8 @@ class NotImplemented : public CompileError {
 // The terminals of the C grammar, which the descent compares token types
 // with, as `t.LPAREN`. `END` is Lark's `$END`, the end of the input.
 #define C6502_PARSER_TERMINALS(X)                                                              \
-  X(ALT_BOOL) X(ALT_STATIC_ASSERT) X(ALT_THREAD_LOCAL) X(AMP) X(AMP_ASSIGN) X(ANDAND) X(ARROW)    \
-  X(ASSIGN)                                                                                    \
+  X(ALIGNAS) X(ALIGNOF) X(ALT_ALIGNAS) X(ALT_ALIGNOF) X(ALT_BOOL) X(ALT_STATIC_ASSERT)          \
+  X(ALT_THREAD_LOCAL) X(AMP) X(AMP_ASSIGN) X(ANDAND) X(ARROW) X(ASSIGN)                        \
   X(ATTR_OPEN) X(AUTO) X(BANG) X(BITINT) X(BITINT_INTEGER) X(BOOL) X(BREAK) X(CARET)           \
   X(CARET_ASSIGN) X(CASE) X(CHAR) X(CHAR_CONSTANT) X(COLON) X(COLONCOLON) X(COMMA) X(COMPLEX)  \
   X(CONST) X(CONSTEXPR) X(CONTINUE) X(DEFAULT) X(DO) X(DOT) X(DOUBLE) X(DOUBLE_CONSTANT)       \
@@ -100,6 +100,15 @@ struct Terminals {
 
 // Returns the terminals of `lark_table::c99_table()`.
 const Terminals& terminals();
+
+// The alignment specifiers of a type name, which `parse_type_name`
+// returns to a caller that takes them: the strictest alignment they
+// give, or none for a type name without one, and the first one's
+// keyword, for messages.
+struct TypeNameAlign {
+  std::optional<asdl::Int> alignment;
+  std::string keyword;
+};
 
 // The argument of an attribute that means something to c6502: none, one
 // integer constant, whose value may be any size, or the text of one
@@ -294,8 +303,22 @@ class Descent {
   DeclList parse_var_decl(std::optional<Attributes> prefix);
 
   // `type_name`, with its action: the type a cast, `sizeof`, `typeof`,
-  // or a compound literal names.
-  Type parse_type_name();
+  // or a compound literal names. A type name may have an alignment
+  // specifier only as a compound literal's (C23 §6.7.6p2), so the
+  // action throws ParserError for one when `align` is null, and
+  // otherwise stores it in `*align` for the caller to check once it
+  // knows which the type name is.
+  Type parse_type_name(TypeNameAlign* align = nullptr);
+  // Throws ParserError when `align` holds an alignment specifier, which
+  // a type name has outside a compound literal.
+  static void no_type_name_alignment(const TypeNameAlign& align);
+  // Throws ParserError when a compound literal's alignment specifiers
+  // give an alignment above 1.
+  static void check_compound_literal_alignment(const TypeNameAlign& align);
+  // `alignof ( type-name )`'s value, the alignment of `target` (C23
+  // §6.5.4.4), which throws ParserError for a function type and an
+  // incomplete type.
+  asdl::Int alignof_type(const Type& target, std::string_view keyword);
 
   // Returns the storage class and whether the literal is `constexpr`,
   // for a compound literal with the storage-class specifiers `tokens`
@@ -370,8 +393,10 @@ class Descent {
   // An `atom` other than a parenthesized expression.
   Exp parse_atom();
   // The rest of a compound literal of type `target`, from its `{`, with
-  // the storage-class specifiers `storage` that came after its `(`.
-  Exp parse_compound_literal_rest(Type target, const std::vector<lark::Token>& storage);
+  // the storage-class specifiers `storage` that came after its `(` and
+  // the alignment specifiers `align` of its type name.
+  Exp parse_compound_literal_rest(Type target, const std::vector<lark::Token>& storage,
+                                  const TypeNameAlign& align);
   // The items of a braced list, from the `{` through the `}`.
   std::vector<Exp> parse_braced_items();
   // An `init_item`: an initializer, or a `designation`.

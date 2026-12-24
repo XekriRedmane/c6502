@@ -368,7 +368,8 @@ Exp Descent::parse_init_item() {
   return ir::Designation{.designators = std::move(designators), .init = std::move(init)};
 }
 
-Exp Descent::parse_compound_literal_rest(Type target, const std::vector<lark::Token>& storage) {
+Exp Descent::parse_compound_literal_rest(Type target, const std::vector<lark::Token>& storage,
+                                         const TypeNameAlign& align) {
   // A compound literal's braces hold what a declaration's `= {...}`
   // would, and its initializer takes the shape of a var_decl's, so the
   // passes after the parser treat it as one: an InitList for an array
@@ -384,6 +385,10 @@ Exp Descent::parse_compound_literal_rest(Type target, const std::vector<lark::To
     if (!storage.empty()) {
       std::tie(storage_class, is_constexpr) = literal_storage(storage);
     }
+    if (align.alignment && storage_class && std::holds_alternative<ir::Register>(*storage_class)) {
+      throw ParserError("`" + align.keyword + "` can't go with `register` (C23 §6.7.6p2)");
+    }
+    check_compound_literal_alignment(align);
     const Type& core = unqualified(target);
     if (std::holds_alternative<ir::FunType>(core) || std::holds_alternative<ir::Void>(core)) {
       throw ParserError("a compound literal's type must be an object type (C99 §6.5.2.5.1)");

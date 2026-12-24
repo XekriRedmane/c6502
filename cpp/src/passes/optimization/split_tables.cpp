@@ -209,12 +209,14 @@ std::optional<std::vector<ValueTree>> init_cells(const std::vector<ir::Type_stat
 }
 
 // Returns the element width and count of `sym` when it's a table the
-// pass may split: a static outside zero page, at no fixed address, that
-// is an array of 2 to 256 `const`, non-volatile scalars of at least 2
-// bytes.
+// pass may split: a static outside zero page, at no fixed address and of
+// no alignment above 1, that is an array of 2 to 256 `const`,
+// non-volatile scalars of at least 2 bytes. Splitting an aligned table
+// would give its byte planes no alignment, since each plane is a table
+// of its own that the linker places with an alignment of 1.
 std::optional<std::pair<int, int>> table_shape(const Symbol& sym) {
   const auto* attrs = std::get_if<StaticAttr>(&sym.attrs);
-  if (attrs == nullptr || attrs->zeropage || attrs->address) {
+  if (attrs == nullptr || attrs->zeropage || attrs->address || attrs->align > 1) {
     return std::nullopt;
   }
   const auto* arr = std::get_if<c99::Array>(&sym.type);

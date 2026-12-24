@@ -51,6 +51,15 @@
 
 namespace c6502::fuzz::aggregates {
 
+// The first seed whose programs also declare `struct A`, with members
+// under `alignas`, and aligned globals of it, of bytes, and of a word,
+// which a function writes through a pointer and copies, and which the
+// checksum folds in with the low bits of their addresses and every byte
+// of one that nothing writes, padding included. The alignments and the
+// values come from a stream of their own. `c6502cpp fuzz aggregates
+// --start 1000000000` reaches them.
+constexpr asdl::Int kAlignSeeds = 1'000'000'000;
+
 // Returns the program for `seed`, with no expected return.
 GeneratedProgram make_program(asdl::Int seed);
 

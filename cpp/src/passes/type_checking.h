@@ -85,6 +85,10 @@ struct StaticAttr {
   std::optional<std::vector<std::string>> planes;
   bool mergeable = false;
   bool was_bool = false;
+  // The object's alignment: the strictest its alignment specifiers give,
+  // or its type's when that's stricter or there is none (C23 §6.7.6p7).
+  // The object's address is a multiple of it.
+  asdl::Int align = 1;
   bool operator==(const StaticAttr&) const = default;
 };
 
@@ -140,6 +144,10 @@ struct StructLayout {
   std::vector<MemberInfo> members;
   asdl::Int size = 0;
   bool complete = false;
+  // The strictest alignment of a member, which is above 1 only when a
+  // member has an alignment specifier or a type of its own above 1. The
+  // size is then a multiple of it.
+  asdl::Int align = 1;
   bool operator==(const StructLayout&) const = default;
 };
 

@@ -39,6 +39,16 @@ class TypeCheckError : public CompileError {
       : CompileError("TypeCheckError", message) {}
 };
 
+// The error for an array, struct, or union of more than SIZE_MAX bytes.
+// The parser's folds skip a struct body that fails their type check,
+// which leaves the struct incomplete, so they throw this one instead of
+// skipping it, and a fold of `sizeof` reports the size and not an
+// incomplete type.
+class TooLargeError : public TypeCheckError {
+ public:
+  using TypeCheckError::TypeCheckError;
+};
+
 std::string repr_or_none(const std::optional<Type>& t);
 std::string c_type_or_none(const std::optional<Type>& t);
 
@@ -152,6 +162,10 @@ std::optional<Type> composite_pointer(const Type& tl, const Type& tr);
 // needs a complete layout in `types`, which may be null. Throws for
 // `void`, a function type, and an incomplete struct or union.
 Int sizeof_type(const Type& t, const TypeTable* types = nullptr);
+// Returns the alignment of the complete object type `t` (C23 §6.2.8),
+// which is 1 for every type but a struct or union with a member of a
+// stricter alignment, or an array of one. Throws as `sizeof_type` does.
+Int alignof_type(const Type& t, const TypeTable* types);
 
 // Throws unless a `register` object of type `t` fits in at most
 // `max_bytes` registers. `where` begins the message.
@@ -293,6 +307,42 @@ class TypeChecker {
   // The `__c6502_reset_stack()` that starts the body being checked, the
   // one place the builtin may be called, or null.
   const c99_ast::FunctionCall* reset_call = nullptr;
+  // What the declarations of each object with static storage so far say
+  // of its alignment specifiers, which C23 §6.7.6p8 makes agree: the
+  // alignment the first declaration with one gives, or 0, and whether a
+  // declaration with an initializer had none.
+  struct DeclaredAlignment {
+    Int specified = 0;
+    bool unaligned_definition = false;
+  };
+  std::map<std::string, DeclaredAlignment, std::less<>> declared_alignments;
+  // The depth of `sizeof` operands around the expression being checked,
+  // plus one when the parser checks the operand of a `typeof` or the
+  // initializer of an `auto` object for its type alone. The expression
+  // isn't evaluated there (C23 §6.5.4.4p2), so a compound literal or a
+  // call in it makes no object, and its alignment doesn't matter.
+  int unevaluated = 0;
+
+  // Records the alignment of the object `vd` declares, whose symbol is
+  // in the table, and throws for an alignment the declaration can't
+  // have: one weaker than its type's, one above 1 on an automatic
+  // object, one that disagrees with another declaration's, and one that
+  // its fixed address isn't a multiple of.
+  void check_object_alignment(const c99_ast::Type_var_decl& vd);
+  // Throws when the static object `name`, whose attributes are `attr`,
+  // has a fixed address that isn't a multiple of its alignment, or goes
+  // in zero page with an alignment above 1 and no address.
+  void check_placed_alignment(const std::string& name, const StaticAttr& attr) const;
+  // Gives each static object the alignment of its type, for an object
+  // whose struct or union type the unit completes after every
+  // declaration of the object, as in `extern struct z zz; struct z
+  // {...};`. An `extern` object's alignment goes in the link metadata,
+  // and the linker checks the definition against it.
+  void align_completed_objects();
+  // Throws when the type `t` of `what`, a parameter, an argument, or a
+  // return value, has an alignment above 1, which c6502 doesn't give the
+  // soft stack or the zero-page slots.
+  void no_automatic_alignment(const Type& t, std::string_view what) const;
 
   void push_tag_scope();
   void pop_tag_scope();
@@ -323,6 +373,10 @@ class TypeChecker {
   Exp normalize_init(Exp init, const Type& t, const std::optional<std::string>& name);
   void check_block_var(c99_ast::Type_var_decl& vd);
   void check_block_var_body(c99_ast::Type_var_decl& vd);
+  // Adds the automatic object `vd` declares to the scope with the type
+  // `t`, and checks the rules that every automatic object follows, in a
+  // block and in the first clause of a `for` alike.
+  void declare_automatic(const c99_ast::Type_var_decl& vd, const Type& t);
   // Returns the type and value of the named constant `exp`, a
   // `constexpr` object, a compound literal constant, or a `.` member of
   // one, or none. Throws ConstantExpressionError for a member of a union

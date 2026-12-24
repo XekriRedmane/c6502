@@ -84,6 +84,16 @@ or, when no number of bytes meets both, the fewest that keep the loops
 in their pages. An item the script fixes stays where it is, and `ld::relocate` rejects
 the jump if its pointer lands on $xxFF.
 
+An object with an alignment above 1 (`alignas`, the `align` of its
+`item` line, which the assembler makes its section's `sh_addralign`)
+gets the fewest zero bytes in front of it that put its run address at
+a multiple of the alignment. Its load address isn't aligned, since
+the program reads it only where it runs. An output section that
+continues from the one before it takes the padding at its start. An
+output section with an address of its own, and an item after an
+assignment, stay where the script puts them, so an aligned object
+there at an address that isn't a multiple is an error.
+
 A section that runs past the end of its region, or whose load bytes
 run past the end of its load region, is an error, and so is one whose
 run or load bytes lie outside the 6502's 64K of address space
@@ -316,9 +326,29 @@ const char* const kPageRule =
 // starts where the script fixes an address, at the start of output
 // section `section` or after an assignment, and `first` names its first
 // item. A pinned chain moves for neither rule.
+//
+// A chain of an object with an alignment above 1, `align`, which has no
+// `keep` loops and no `JMP (addr)` pointers, gets the fewest bytes that
+// put it at a multiple of `align`. `align_pinned` says the script fixes
+// the chain's address, which then has to be a multiple of `align`. It's
+// false for a chain that `pinned` holds only because it starts an output
+// section with no address of its own, which takes the padding.
 std::int64_t chain_padding(asdl::Int pc, const std::vector<ChainSpan>& spans,
-                           const std::set<std::int64_t>& jumps, bool pinned,
-                           const std::string& section, const std::string& first) {
+                           const std::set<std::int64_t>& jumps, std::int64_t align, bool pinned,
+                           bool align_pinned, const std::string& section,
+                           const std::string& first) {
+  if (align > 1) {
+    const std::int64_t base = to_i64((align - pc % align) % align);
+    if (base != 0 && align_pinned) {
+      layout_error("`" + first + "` has the alignment " + pyrepr::integer(align) +
+                   ", and the linker can't move it from " + address_text(pc) +
+                   ", where it starts output section " + section +
+                   " or follows an assignment, to a multiple of " + pyrepr::integer(align) +
+                   ". Give the section an aligned address, or put something else in front of "
+                   "it in the script");
+    }
+    return base;
+  }
   for (const ChainSpan& s : spans) {
     if (s.hi - s.lo >= kPage) {
       layout_error(named(s) + " takes " + pyrepr::integer(s.hi - s.lo) +
@@ -372,11 +402,13 @@ std::int64_t chain_padding(asdl::Int pc, const std::vector<ChainSpan>& spans,
 // is the input statement of the first entry, by its place in the output
 // section. `crossing` gives the weight of the branches that cross a
 // page, by the low byte of the address the chain starts at, and is
-// empty when `hot` is.
+// empty when `hot` is. `align` is the alignment of the first entry's
+// input section, which is above 1 only for an object.
 struct Chain {
   std::size_t first = 0;
   std::size_t last = 0;
   std::int64_t size = 0;
+  std::int64_t align = 1;
   std::vector<ChainSpan> spans;
   std::set<std::int64_t> jumps;
   std::vector<HotBranch> hot;
@@ -831,6 +863,9 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
 
     std::int64_t padding = 0;
     bool jump_padding = false;
+    bool loop_padding = false;
+    bool align_padding = false;
+    bool after_assignment = false;
     const auto flush = [&]() {
       const std::vector<std::pair<Entry, bool>> ordered = fall_through(run, sec.reorder);
       std::vector<Chain> chains;
@@ -858,6 +893,7 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
           }
           if (!ordered[k].first.function) c.code = false;
           if (ordered[k].first.fixed) c.fixed = true;
+          if (k == c.first) c.align = std::max<std::int64_t>(1, it_section->align);
           c.size += it_section->size() - (ordered[k].second ? 3 : 0);
         }
         i = c.last + 1;
@@ -886,12 +922,18 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
         for (const std::size_t n : order) {
           const Chain& c = chains[n];
           const std::int64_t pad =
-              c.spans.empty() && c.jumps.empty()
+              c.spans.empty() && c.jumps.empty() && c.align == 1
                   ? 0
-                  : chain_padding(pc, c.spans, c.jumps, n == 0, sec.name,
-                                  ordered[c.first].first.name);
+                  : chain_padding(pc, c.spans, c.jumps, c.align, n == 0,
+                                  n == 0 && (sec.address.has_value() || after_assignment),
+                                  sec.name, ordered[c.first].first.name);
           pc = bounded(pc + pad);
           padding += pad;
+          if (pad != 0 && c.align > 1) {
+            align_padding = true;
+          } else if (pad != 0) {
+            loop_padding = true;
+          }
           if (pad != 0 && !c.jumps.empty()) jump_padding = true;
           for (std::size_t e = c.first; e <= c.last; ++e) {
             const auto& [entry, dropped] = ordered[e];
@@ -910,16 +952,22 @@ Layout lay_out(const link_script::Script& script, const std::vector<Unit>& units
     // What the messages about the end of the section add when padding
     // moved it.
     const auto padded = [&]() {
-      return padding == 0 ? std::string()
-                          : ", with " + pyrepr::integer(padding) +
-                                " bytes of padding that keep `keep` loops in one page" +
-                                (jump_padding ? " or `JMP (addr)` pointers off $xxFF" : "");
+      if (padding == 0) return std::string();
+      const std::string aligned = "align objects";
+      if (!loop_padding) {
+        return ", with " + pyrepr::integer(padding) + " bytes of padding that " + aligned;
+      }
+      return ", with " + pyrepr::integer(padding) +
+             " bytes of padding that keep `keep` loops in one page" +
+             (jump_padding ? " or `JMP (addr)` pointers off $xxFF" : "") +
+             (align_padding ? " or " + aligned : "");
     };
 
     for (std::size_t input = 0; input < sec.contents.size(); ++input) {
       const link_script::Content& c = sec.contents[input];
       if (const auto* a = std::get_if<link_script::Assign>(&c)) {
         flush();
+        after_assignment = true;
         if (a->symbol == ".") {
           const asdl::Int target = ev(a->expr, pc);
           if (target < pc) {

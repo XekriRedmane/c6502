@@ -98,7 +98,7 @@ std::int64_t Simulation::symbol(std::string_view name) const {
 }
 
 Simulation build_sim(const asm_ast::Program& program, const passes::OrderedSymbolAddrs& symbols,
-                     std::int64_t origin) {
+                     std::int64_t origin, const std::map<std::string, std::int64_t>& alignments) {
   std::map<std::string, std::int64_t> slot_symbols;
   for (const auto& [name, addr] : symbols) slot_symbols[name] = static_cast<std::int64_t>(addr);
   Simulation sim;
@@ -106,7 +106,7 @@ Simulation build_sim(const asm_ast::Program& program, const passes::OrderedSymbo
   std::map<std::string, std::int64_t> extra = sim.runtime.symbols;
   extra["__ssp_init"] = kSspInit;
   for (const auto& [name, addr] : slot_symbols) extra[name] = addr;
-  AssembledProgram assembled = assemble(program, origin, extra);
+  AssembledProgram assembled = assemble(program, origin, extra, alignments);
   const auto main = assembled.symbols.find("main");
   if (main == assembled.symbols.end()) throw std::invalid_argument("program has no `main` function");
   // The soft stack grows down from `kSspInit`, so the first frame would

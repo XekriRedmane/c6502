@@ -138,7 +138,8 @@ struct Mark {
 
 class Generator {
  public:
-  explicit Generator(Int seed) : r_(seed) {}
+  explicit Generator(Int seed)
+      : r_(seed), with_align_(seed >= kAlignSeeds), align_r_(seed * 104723 + 7) {}
 
   std::string prog();
 
@@ -176,8 +177,13 @@ class Generator {
   void globs();
   std::string func(int k, const std::optional<std::pair<std::string, Strings>>& sig = std::nullopt);
   std::string z() { return p({"", "", "[[c6502::zeropage]] ", ""}); }
+  std::string aligned_part();
 
   py_random::Random r_;
+  // Whether the program has the aligned objects of `kAlignSeeds`, and
+  // the stream they draw from.
+  bool with_align_;
+  py_random::Random align_r_;
   int n_ = 0;
   std::vector<Fn> fns_;
   bool dead_ = false;
@@ -1055,6 +1061,58 @@ std::string strip_table_functions(const std::string& b) {
   return out;
 }
 
+// The aligned type, its objects, `touch_aligned`, which writes them,
+// and `sum_aligned`, which folds them into the checksum. An object of
+// `struct A` has no specifier or one stricter than the type's alignment,
+// which is its members' strictest, since a weaker one is an error.
+std::string Generator::aligned_part() {
+  const auto pick = [this](const std::vector<Int>& from) { return align_r_.choice(from); };
+  const auto value = [this](Int bound) { return decimal(align_r_.randrange(bound)); };
+  const Int k1 = pick({0, 1, 2, 4, 8});
+  const Int k2 = pick({1, 2, 4, 16});
+  const Int type_align = std::max<Int>({k1, k2, 1});
+  const Int g3 = pick({0, 0, type_align * 2});
+  const Int g1 = pick({2, 4, 8, 64, 256});
+  const Int g2 = pick({1, 2, 32});
+  const Int g4 = pick({1, 16, 256});
+  std::string o = "struct A { uint8_t a; alignas(" + decimal(k1) + ") uint16_t w; uint8_t b[3]; alignas(" +
+                  decimal(k2) + ") uint8_t c; };\n";
+  const std::string a_spec = g3 == 0 ? "" : "alignas(" + decimal(g3) + ") ";
+  const std::string v1 = value(256);
+  const std::string v2 = value(65536);
+  const std::string v3 = value(256);
+  o += a_spec + "struct A aa[2] = {{" + v1 + ", " + v2 + ", {3, 4}, " + v3 + "}, {.w = 600, .c = 7}};\n";
+  const std::string v4 = value(256);
+  const std::string v5 = value(256);
+  o += a_spec + "struct A ab = {" + v4 + ", 10, {11}, " + v5 + "};\n";
+  Strings bytes;
+  for (int k = 0; k < 8; ++k) bytes.push_back(value(256));
+  o += "alignas(" + decimal(g1) + ") uint8_t ga[8] = {" + join(bytes, ", ") + "};\n";
+  const std::string v6 = value(65536);
+  o += "alignas(" + decimal(g2) + ") static uint16_t gw = " + v6 + ";\n";
+  bytes.clear();
+  for (int k = 0; k < 8; ++k) bytes.push_back(value(256));
+  o += "alignas(" + decimal(g4) + ") static const uint8_t at[8] = {" + join(bytes, ", ") + "};\n";
+  o += "static void touch_aligned(uint8_t k) {\n"
+       "  struct A *p = &aa[k & 1];\n"
+       "  p->a += ga[k & 7]; p->w ^= gw; p->b[k % 3] = at[(k + 1) & 7]; p->c -= k;\n"
+       "  ga[(k + 3) & 7] = (uint8_t)(p->w >> 8);\n"
+       "  gw += p->c;\n"
+       "  aa[1 - (k & 1)] = *p;\n}\n";
+  o += "static void sum_aligned(void) {\n"
+       "  for (uint8_t k = 0; k < 2; k++) { mix(aa[k].a); mix(aa[k].w); mix(aa[k].b[0]); "
+       "mix(aa[k].b[2]); mix(aa[k].c); }\n"
+       "  for (uint8_t k = 0; k < 8; k++) mix(ga[k]);\n"
+       "  const uint8_t *q = (const uint8_t *)&ab;\n"
+       "  for (uint8_t k = 0; k < sizeof ab; k++) mix(q[k]);\n"
+       "  mix(gw); mix(sizeof(struct A)); mix(offsetof(struct A, c)); mix(alignof(struct A));\n"
+       "  mix((uint16_t)((uintptr_t)aa & (alignof(struct A) - 1)));\n"
+       "  mix((uint16_t)((uintptr_t)ga & " +
+       decimal(g1 - 1) + ")); mix((uint16_t)((uintptr_t)&gw & " + decimal(g2 - 1) +
+       ")); mix((uint16_t)((uintptr_t)at & " + decimal(g4 - 1) + "));\n}\n";
+  return o;
+}
+
 std::string Generator::prog() {
   std::string o = kHeader;
   {
@@ -1136,8 +1194,11 @@ std::string Generator::prog() {
        "  for (uint8_t k = 0; k < 40; k++) mix(by[k]);\n"
        "  for (uint8_t k = 0; k < 16; k++) { mix((uint8_t)buf[k]); mix((uint8_t)sb[k]); }\n"
        "  mix((uint16_t)(zp == by)); mix((uint16_t)(gp - nod));\n"
-       "  union U t; t.f = gf; mix(t.w[0]); mix(t.w[1]);\n}\n"
-       "int main(void) {\n";
+       "  union U t; t.f = gf; mix(t.w[0]); mix(t.w[1]);\n}\n";
+  if (with_align_) {
+    o += aligned_part();
+  }
+  o += "int main(void) {\n";
   Strings ks;
   for (int round = 0; round < 2; ++round) {
     for (std::size_t k = 0; k < fns_.size(); ++k) {
@@ -1150,6 +1211,9 @@ std::string Generator::prog() {
     o += "  for (uint8_t i = 0; i < 3; i++) {\n" + join(ks, "\n") + "\n  }\n";
   } else {
     o += "  uint8_t i = 1;\n" + join(ks, "\n") + "\n";
+  }
+  if (with_align_) {
+    o += "  for (uint8_t k = 0; k < 5; k++) touch_aligned(k);\n  sum_aligned();\n";
   }
   o += "  sum_scalars(); sum_rest();\n  return h & 0x7FFF;\n}\n";
   return o;

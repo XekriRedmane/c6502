@@ -173,6 +173,9 @@ class Reader {
   std::string read_string();
   // Reads `None` and returns true, or returns false and reads nothing.
   bool read_none();
+  // Returns whether the next character other than whitespace is the `)`
+  // that ends a constructor's fields, which reading leaves for `close`.
+  bool at_close();
   void begin_seq() { expect('['); }
   // Reads the `]` that ends a sequence and returns true, or returns
   // false when another element follows.

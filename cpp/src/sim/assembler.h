@@ -49,8 +49,10 @@ struct AssembledProgram {
 // frame, and DPTR operands, the prologues, and the epilogues use the
 // SSP, FP, and DPTR that result. Throws `AssemblerError` for a program
 // it can't assemble or an `origin` below $100, and `InternalError` for
-// an instruction no pass writes.
+// an instruction no pass writes. A static named in `alignments` starts
+// at a multiple of its alignment, after zero bytes.
 AssembledProgram assemble(const asm_ast::Program& program, std::int64_t origin = 0x0800,
-                          const std::map<std::string, std::int64_t>& extra_symbols = {});
+                          const std::map<std::string, std::int64_t>& extra_symbols = {},
+                          const std::map<std::string, std::int64_t>& alignments = {});
 
 }  // namespace c6502::sim

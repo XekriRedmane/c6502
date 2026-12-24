@@ -64,6 +64,19 @@ class Parser {
     std::vector<Field> attributes;
     if (eat_id("attributes")) {
       attributes = parse_fields();
+      for (const Constructor& c : constructors) {
+        for (const Field& f : c.fields) {
+          if (f.default_value) {
+            error("a field with a default value can't come before the type's attributes: '" +
+                  *f.name + "'");
+          }
+        }
+      }
+      for (const Field& f : attributes) {
+        if (f.default_value) {
+          error("an attribute can't have a default value: '" + *f.name + "'");
+        }
+      }
     }
     return Type{.name = name,
                 .is_product = false,
@@ -97,6 +110,12 @@ class Parser {
       }
     }
     eat(')');
+    for (std::size_t k = 1; k < fields.size(); ++k) {
+      if (fields[k - 1].default_value && !fields[k].default_value) {
+        error("a field with a default value must come after every field without one: '" +
+              *fields[k - 1].name + "'");
+      }
+    }
     return fields;
   }
 
@@ -112,6 +131,22 @@ class Parser {
       advance();
     }
     f.name = read_id();
+    skip_ws();
+    if (peek() == '=') {
+      if (f.type != "int" || f.optional || f.sequence || !f.name) {
+        error("only a named `int` field can have a default value");
+      }
+      advance();
+      skip_ws();
+      const std::size_t start = i_;
+      while (peek() >= '0' && peek() <= '9') {
+        advance();
+      }
+      if (i_ == start) {
+        error("expected the digits of a default value");
+      }
+      f.default_value = text_.substr(start, i_ - start);
+    }
     return f;
   }
 
@@ -429,7 +464,7 @@ Lines cpp_struct(const std::string& name, const std::vector<Field>& fields,
   for (const Field& f : fields) {
     std::string def;
     if (!f.optional && !f.sequence) {
-      if (f.type == "int") def = " = 0";
+      if (f.type == "int") def = " = " + f.default_value.value_or("0");
       if (f.type == "bool") def = " = false";
     }
     lines.push_back("  " + cpp_field_type(f, group) + " " + cpp_member(f) + def + ";");
@@ -640,7 +675,22 @@ Lines cpp_read_field(const Field& f, const std::string& local, const Group& grou
     return {"  " + ty + " " + local + ";", "  if (!r.read_none()) {",
             "    " + local + " = " + cpp_read_value(f, group) + ";", "  }"};
   }
+  if (f.default_value) {
+    return {"  " + ty + " " + local + " = " + *f.default_value + ";", "  if (!r.at_close()) {",
+            "    " + local + " = " + cpp_read_value(f, group) + ";", "  }"};
+  }
   return {"  " + ty + " " + local + " = " + cpp_read_value(f, group) + ";"};
+}
+
+// The condition under which the dump writes field `k` of `fields`, which
+// has a default value: that it or a later field differs from its
+// default, since the reader takes the fields by position.
+std::string written_condition(const std::vector<Field>& fields, std::size_t k) {
+  Lines terms;
+  for (std::size_t i = k; i < fields.size(); ++i) {
+    terms.push_back("v." + cpp_member(fields[i]) + " != " + *fields[i].default_value);
+  }
+  return join(terms, " || ");
 }
 
 // The writer of a constructor's (or product's) struct and the reader of
@@ -653,6 +703,13 @@ Lines cpp_body_functions(const std::string& name, const std::string& dump_name,
   if (!fields.empty()) {
     out.push_back("  w.open();");
     for (std::size_t i = 0; i < fields.size(); ++i) {
+      if (fields[i].default_value) {
+        out.push_back("  if (" + written_condition(fields, i) + ") {");
+        if (i) out.push_back("    w.space();");
+        out.push_back("    w.write_int(v." + cpp_member(fields[i]) + ");");
+        out.push_back("  }");
+        continue;
+      }
       if (i) out.push_back("  w.space();");
       extend(out, cpp_write_field(fields[i], "v." + cpp_member(fields[i]), group));
     }
@@ -727,8 +784,16 @@ Lines cpp_repr_function(const std::string& name, const std::vector<Field>& field
   out.push_back("  out += \"" + name + "(\";");
   for (std::size_t i = 0; i < fields.size(); ++i) {
     const std::string sep = i ? ", " : "";
+    const std::string member = "v." + cpp_member(fields[i]);
+    if (fields[i].default_value) {
+      out.push_back("  if (" + member + " != " + *fields[i].default_value + ") {");
+      out.push_back("    out += \"" + sep + field_name(fields[i]) + "=\";");
+      out.push_back("    out += " + kRt + "::int_to_string(" + member + ");");
+      out.push_back("  }");
+      continue;
+    }
     out.push_back("  out += \"" + sep + field_name(fields[i]) + "=\";");
-    extend(out, cpp_repr_field(fields[i], "v." + cpp_member(fields[i]), group));
+    extend(out, cpp_repr_field(fields[i], member, group));
   }
   out.push_back("  out += \")\";");
   out.push_back("}");
@@ -794,6 +859,16 @@ Lines cpp_pretty_function(const std::string& name, const std::vector<Field>& fie
   Lines out{"void pretty(std::string& out, const " + name + "& v, int depth) {"};
   out.push_back("  out += \"" + name + "(\";");
   for (const Field& f : fields) {
+    if (f.default_value) {
+      const std::string member = "v." + cpp_member(f);
+      out.push_back("  if (" + member + " != " + *f.default_value + ") {");
+      out.push_back("    newline(out, depth + 1);");
+      out.push_back("    out += \"" + field_name(f) + "=\";");
+      out.push_back("    out += " + kRt + "::int_to_string(" + member + ");");
+      out.push_back("    out += ',';");
+      out.push_back("  }");
+      continue;
+    }
     out.push_back("  newline(out, depth + 1);");
     out.push_back("  out += \"" + field_name(f) + "=\";");
     extend(out, cpp_pretty_field(f, "v." + cpp_member(f), group));

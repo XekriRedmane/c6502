@@ -4,6 +4,7 @@
 
 #include "passes/capture_args.h"
 #include "passes/registry_control_flow.h"
+#include "pyrepr.h"
 #include "tagged_json.h"
 
 namespace c6502::passes::emission_args {
@@ -104,6 +105,9 @@ SectionInfos section_infos(const Value& v) {
     }
     s.is_const = info.at(1).boolean;
     s.merge = info.at(2).boolean;
+    if (info.size() > 3) {
+      s.align = info.at(3).integer;
+    }
     out[kv.items.at(0).string] = std::move(s);
   }
   return out;
@@ -159,6 +163,7 @@ LinkMetadata link_metadata(const Value& v) {
         .zero = field(itf, "zero").boolean,
         .merge = field(itf, "merge").boolean,
         .into = into != nullptr ? std::optional(into->string) : std::nullopt,
+        .align = itf.get("align") != nullptr ? itf.get("align")->integer : asdl::Int(1),
     });
   }
   for (const auto& s : items_of(field(f, "shares"))) {
@@ -186,7 +191,8 @@ std::string items_json(const std::vector<ItemMeta>& items) {
            json_quote(it.name) + R"(, "section": )" + json_quote(it.section) +
            R"(, "local": )" + bool_json(it.local) + R"(, "zero": )" + bool_json(it.zero) +
            R"(, "merge": )" + bool_json(it.merge) +
-           (it.into ? R"(, "into": )" + json_quote(*it.into) : std::string()) + "}}";
+           (it.into ? R"(, "into": )" + json_quote(*it.into) : std::string()) +
+           (it.align > 1 ? R"(, "align": )" + pyrepr::integer(it.align) : std::string()) + "}}";
   }
   return out + "]";
 }

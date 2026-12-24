@@ -361,6 +361,11 @@ bool Reader::read_none() {
   return false;
 }
 
+bool Reader::at_close() {
+  skip_ws();
+  return i_ < s_.size() && s_[i_] == ')';
+}
+
 bool Reader::end_seq() {
   skip_ws();
   if (i_ < s_.size() && s_[i_] == ']') {

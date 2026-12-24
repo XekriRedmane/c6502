@@ -16,11 +16,13 @@ namespace c6502::passes {
 // that `[[c6502::section("name")]]` names, whether the object is
 // `const`, and whether the linker may keep one copy of it among the
 // units' identical ones, which is `StaticAttr.mergeable` for an object
-// and true for a stub of `apply_string_stubs`.
+// and true for a stub of `apply_string_stubs`, and an object's
+// `StaticAttr.align`.
 struct SectionInfo {
   std::optional<std::string> section;
   bool is_const = false;
   bool merge = false;
+  asdl::Int align = 1;
 };
 
 // The `SectionInfo` of each top-level name that has a symbol. A name

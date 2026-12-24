@@ -184,6 +184,7 @@ void TypeChecker::check_program(ir::Program& prog) {
       check_file_scope_declaration(d);
     }
   }
+  align_completed_objects();
   for (const std::string& name : library) {
     Symbol* sym = symbols.find(name);
     auto* f = sym != nullptr ? std::get_if<FunAttr>(&sym->attrs) : nullptr;
@@ -255,6 +256,8 @@ StructLayout TypeChecker::compute_layout(const ir::Type_struct_decl& sd) {
   std::vector<MemberInfo> members;
   std::set<std::string, std::less<>> seen;
   Int offset = 0;
+  Int align = 1;
+  const auto round_up = [](Int n, Int to) { return (n + to - 1) / to * to; };
   for (const auto& m : sd.members) {
     if (seen.count(m.name) != 0) {
       fail("duplicate member " + pyrepr::string(m.name) + " in struct/union " +
@@ -275,6 +278,21 @@ StructLayout TypeChecker::compute_layout(const ir::Type_struct_decl& sd) {
     }
     check_well_formed(mtype, where, true);
     const Int msize = sizeof_type(mtype, &types);
+    // A member's alignment is its type's, or the stricter one its
+    // alignment specifiers give, which may not be weaker than its
+    // type's (C23 §6.7.6p5). The member goes at the next multiple of
+    // it, and the struct's alignment is its members' strictest.
+    const Int type_align = alignof_type(mtype, &types);
+    if (m.alignment != 0 && m.alignment < type_align) {
+      fail(where + " has the alignment specifier " + asdl::int_to_string(m.alignment) +
+           ", which is weaker than the alignment " + asdl::int_to_string(type_align) +
+           " of its type (C23 §6.7.6p5)");
+    }
+    const Int malign = std::max(type_align, m.alignment);
+    align = std::max(align, malign);
+    if (!sd.is_union) {
+      offset = round_up(offset, malign);
+    }
     members.push_back(MemberInfo{.name = m.name, .type = mtype, .byte_offset = offset});
     if (!sd.is_union) {
       offset += msize;
@@ -291,11 +309,22 @@ StructLayout TypeChecker::compute_layout(const ir::Type_struct_decl& sd) {
   } else {
     total = offset;
   }
+  // The size is a multiple of the alignment, so that each element of
+  // an array of the type is aligned.
+  total = round_up(total, align);
+  // `sizeof` gives a `size_t`, whose largest value is 65535.
+  if (total > Int(0xFFFF)) {
+    throw TooLargeError(std::string(sd.is_union ? "union " : "struct ") + display_name(sd.tag) +
+                        " is " + asdl::int_to_string(total) +
+                        " bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the "
+                        "most the 6502's address space holds");
+  }
   return StructLayout{.tag = sd.tag,
                       .is_union = sd.is_union,
                       .members = std::move(members),
                       .size = total,
-                      .complete = true};
+                      .complete = true,
+                      .align = align};
 }
 
 bool TypeChecker::contains_self_struct(const Type& t, const std::string& tag) const {
@@ -447,6 +476,122 @@ void TypeChecker::check_file_scope_var_body(ir::Type_var_decl& vd) {
     }
   }
   add_or_merge_static_object(vd.name, vd.data_type, initial, is_global, vd.placement, vd.section);
+  check_object_alignment(vd);
+}
+
+void TypeChecker::no_automatic_alignment(const Type& t, std::string_view what) const {
+  Int align = 1;
+  try {
+    align = alignof_type(t, &types);
+  } catch (const TypeCheckError&) {
+    return;
+  }
+  if (align > 1) {
+    fail(std::string(what) + " has the type " + c_type(t) + ", whose alignment is " +
+         asdl::int_to_string(align) +
+         ", and c6502 doesn't align the soft stack or the zero-page slots, which hold "
+         "parameters, return values, and automatic objects, so it takes an alignment above 1 "
+         "only on an object with static storage duration; pass a pointer to a `static` object "
+         "instead");
+  }
+}
+
+void TypeChecker::check_object_alignment(const ir::Type_var_decl& vd) {
+  const std::string name = pyrepr::string(display_name(vd.name));
+  // An incomplete type, as an `extern` declaration may have, has no
+  // alignment of its own yet, and its definition gives the alignment.
+  Int type_align = 1;
+  try {
+    type_align = alignof_type(vd.data_type, &types);
+  } catch (const TypeCheckError&) {
+  }
+  const Int specified = vd.alignment;
+  if (specified != 0 && specified < type_align) {
+    fail(name + " has the alignment specifier " + asdl::int_to_string(specified) +
+         ", which is weaker than the alignment " + asdl::int_to_string(type_align) +
+         " of its type " + c_type(vd.data_type) + " (C23 §6.7.6p5)");
+  }
+  const Int align = std::max(type_align, specified);
+  Symbol* symbol = symbols.find(vd.name);
+  if (symbol == nullptr) {
+    return;
+  }
+  auto* attr = std::get_if<StaticAttr>(&symbol->attrs);
+  if (attr == nullptr) {
+    if (align > 1 && unevaluated == 0) {
+      fail(name + " is an automatic object of alignment " + asdl::int_to_string(align) +
+           ", and c6502 doesn't align the soft stack or the zero-page slots that hold automatic "
+           "objects, so it takes an alignment above 1 only on an object with static storage "
+           "duration; declare " +
+           name + " `static`");
+    }
+    return;
+  }
+  // C23 §6.7.6p8: a declaration with an alignment specifier gives the
+  // same alignment as every other one, and when the definition has
+  // none, no other declaration has one. c6502 takes `alignas(0)`, which
+  // has no effect, as no specifier.
+  const bool initialized = vd.init.has_value();
+  const bool is_extern = vd.storage_class && asdl::isa<ir::Extern>(*vd.storage_class);
+  const bool definition = initialized || !is_extern;
+  DeclaredAlignment& declared = declared_alignments[vd.name];
+  if (specified != 0) {
+    if (declared.specified != 0 && declared.specified != specified) {
+      fail("two declarations of " + name + " give it the alignments " +
+           asdl::int_to_string(declared.specified) + " and " + asdl::int_to_string(specified) +
+           ", and C23 §6.7.6p8 makes them give the same one");
+    }
+    if (declared.unaligned_definition) {
+      fail(name + " is defined without an alignment specifier, so no other declaration of it "
+                  "may have one (C23 §6.7.6p8)");
+    }
+    declared.specified = specified;
+  } else if (declared.specified != 0 && definition) {
+    fail("the definition of " + name + " has no alignment specifier, and another declaration "
+         "gives it the alignment " + asdl::int_to_string(declared.specified) +
+         ", which C23 §6.7.6p8 makes the definition give too");
+  }
+  if (initialized && specified == 0) {
+    declared.unaligned_definition = true;
+  }
+  attr->align = std::max(attr->align, align);
+  check_placed_alignment(name, *attr);
+}
+
+void TypeChecker::check_placed_alignment(const std::string& name, const StaticAttr& attr) const {
+  if (attr.align == 1) {
+    return;
+  }
+  const std::optional<Int> fixed = attr.address ? attr.address : attr.zp_address;
+  if (fixed && *fixed % attr.align != 0) {
+    fail(name + " has the alignment " + asdl::int_to_string(attr.align) + ", and its address $" +
+         pyrepr::hex(*fixed, *fixed < 0x100 ? 2 : 4) + " isn't a multiple of it");
+  }
+  if (attr.zeropage && !fixed) {
+    fail(name + " has the alignment " + asdl::int_to_string(attr.align) +
+         ", and c6502 doesn't align the zero-page objects the linker places, so give `" +
+         "[[c6502::zeropage(addr)]]` an address that's a multiple of " +
+         asdl::int_to_string(attr.align));
+  }
+}
+
+void TypeChecker::align_completed_objects() {
+  for (auto& [name, sym] : symbols) {
+    auto* attr = std::get_if<StaticAttr>(&sym.attrs);
+    if (attr == nullptr) {
+      continue;
+    }
+    Int align = 1;
+    try {
+      align = alignof_type(sym.type, &types);
+    } catch (const TypeCheckError&) {
+      continue;
+    }
+    if (align > attr->align) {
+      attr->align = align;
+      check_placed_alignment(pyrepr::string(display_name(name)), *attr);
+    }
+  }
 }
 
 void TypeChecker::check_function_decl(ir::Type_function_decl& fd) {
@@ -479,11 +624,15 @@ void TypeChecker::check_function_decl(ir::Type_function_decl& fd) {
     const bool require_complete = asdl::isa<ir::Array>(p_type) ||
                                   (defined && asdl::isa<ir::Structure, ir::Union>(p_type));
     check_well_formed(p_type, where_param, require_complete);
+    no_automatic_alignment(p_type, "a " + where_param);
   }
   const Type& ret_t = *ftype.ret;
   const bool require_ret_complete = defined && asdl::isa<ir::Structure, ir::Union>(ret_t);
   check_well_formed(ret_t, "return type of function " + pyrepr::string(fd.name),
                     require_ret_complete);
+  if (!is_void(ret_t)) {
+    no_automatic_alignment(ret_t, "the return value of function " + pyrepr::string(fd.name));
+  }
   // A caller sets the carry from the declaration it sees, so an
   // `in_carry` parameter is checked on every declaration.
   for (std::size_t i = 0; i < std::min(fd.param_registers.size(), ftype.params.size()); ++i) {
@@ -624,7 +773,8 @@ void TypeChecker::add_or_merge_static_object(const std::string& name, const Type
                                        .zeropage = zeropage,
                                        .zp_address = zp_address ? zp_address : prior_addr,
                                        .address = address,
-                                       .section = section}});
+                                       .section = section,
+                                       .align = prior->align}});
 }
 
 void TypeChecker::add_or_merge_function(const std::string& name, const ir::FunType& ftype,
@@ -711,6 +861,16 @@ Type TypeChecker::check_call_args(std::optional<Type>& call_type, std::string_vi
   if (args.size() != fn_type.params.size()) {
     fail("function " + l + " called with " + std::to_string(args.size()) + " argument" +
          (args.size() != 1 ? "s" : "") + ", expected " + std::to_string(fn_type.params.size()));
+  }
+  // A prototype seen while a struct was incomplete, or a pointer to a
+  // function, gives a type whose alignment `check_function_decl` didn't
+  // see, so the call checks it too.
+  for (std::size_t i = 0; i < fn_type.params.size() && unevaluated == 0; ++i) {
+    no_automatic_alignment(fn_type.params[i],
+                           "argument " + std::to_string(i + 1) + " of the call to " + l);
+  }
+  if (unevaluated == 0) {
+    no_automatic_alignment(*fn_type.ret, "the return value of the call to " + l);
   }
   if (asdl::isa<ir::Structure, ir::Union>(*fn_type.ret)) {
     const std::string& tag = tag_of(*fn_type.ret);
@@ -1307,12 +1467,7 @@ void TypeChecker::check_for_init(ir::Type_for_init& init) {
     }
     check_well_formed(vd.data_type, "for-init " + pyrepr::string(vd.name),
                       asdl::isa<ir::Structure, ir::Union, ir::Array>(vd.data_type));
-    const bool is_register = vd.storage_class && asdl::isa<ir::Register>(*vd.storage_class);
-    if (is_register) {
-      check_register_object(vd.data_type, 1, "register local " + pyrepr::string(vd.name));
-    }
-    symbols.insert_or_assign(
-        vd.name, Symbol{.type = vd.data_type, .attrs = LocalAttr{.register_ = is_register}});
+    declare_automatic(vd, vd.data_type);
     if (!vd.init) {
       continue;
     }

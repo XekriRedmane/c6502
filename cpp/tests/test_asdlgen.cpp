@@ -71,6 +71,33 @@ TEST_CASE("a product type is a struct") {
   CHECK(contains(files["t_ast.cpp"], "r.expect_name(\"member\");"));
 }
 
+// The dump writes a field with a default value while it or a later one
+// differs from its default, and the reader takes a `)` in its place for
+// the default. The `repr` and the pretty text name each such field, so
+// they leave out every one that holds its default.
+TEST_CASE("a field with a default value is left out of the texts while it holds it") {
+  auto files = generate("module T { m = (identifier name, int a = 0, int b = 4) }");
+  const std::string& h = files["t_ast.h"];
+  const std::string& cpp = files["t_ast.cpp"];
+  CHECK(contains(h, "::c6502::asdl::Int a = 0;"));
+  CHECK(contains(h, "::c6502::asdl::Int b = 4;"));
+  CHECK(contains(cpp, "  if (v.a != 0 || v.b != 4) {\n    w.space();\n    w.write_int(v.a);"));
+  CHECK(contains(cpp, "  if (v.b != 4) {\n    w.space();\n    w.write_int(v.b);"));
+  CHECK(contains(cpp, "  ::c6502::asdl::Int f2 = 4;\n  if (!r.at_close()) {"));
+  CHECK(contains(cpp, "  if (v.a != 0) {\n    out += \", a=\";"));
+  CHECK(contains(cpp, "  if (v.b != 4) {\n    newline(out, depth + 1);\n    out += \"b=\";"));
+  CHECK_THROWS_WITH_AS(asdlgen::parse("module T { m = (int a = 0, identifier name) }"),
+                       "1:44: a field with a default value must come after every field without "
+                       "one: 'a'",
+                       asdlgen::Error);
+  CHECK_THROWS_WITH_AS(asdlgen::parse("module T { m = (int? a = 0) }"),
+                       "1:24: only a named `int` field can have a default value", asdlgen::Error);
+  CHECK_THROWS_WITH_AS(
+      asdlgen::parse("module T { e = A(int a = 1) attributes (int line) }"),
+      "1:50: a field with a default value can't come before the type's attributes: 'a'",
+      asdlgen::Error);
+}
+
 // Each struct gets a `pretty`, and a constructor's fields come in the
 // order of `dataclasses.fields`, which puts the sum type's attributes,
 // on the base class, first.

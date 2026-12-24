@@ -206,6 +206,78 @@ constants. When it is 0, the compile fails with "static assertion
 failed" and the message as written in the source. An assertion
 leaves nothing in the program.
 
+## `alignas` and `alignof`
+
+Every type c6502 has is aligned to 1 byte, `max_align_t` included, so
+`alignof` gives 1 for every type that no alignment specifier changes,
+and every alignment above 1 is what C23 calls an extended alignment.
+C23 §6.2.8 leaves it to the implementation which extended alignments
+are valid, and for objects of which storage durations. In c6502 they
+are the powers of two from 2 to 32768, for objects with static storage
+duration and for members of structs and unions. No extended alignment
+is supported for an object with automatic storage duration, and c6502
+has no thread storage duration, since it rejects `thread_local`.
+
+`alignof(T)` is an integer constant of type `size_t`, and for an array
+type it gives the element's alignment. It rejects a function type and
+an incomplete type, as C23 specifies. It also rejects an expression as
+its operand, which is a GNU extension, and `alignof(typeof(e))` gives
+the alignment of an expression's type instead.
+
+`alignas(T)` and `alignas(n)` give an alignment to an object with
+static storage duration, which the linker then places at a multiple
+of it, or to a member of a struct or union. The constant n is 0, which
+has no effect, or a power of two up to 32768, the largest alignment
+that more than one address in the 6502's 64K meets. Of several
+specifiers on one declaration, the strictest counts, and a specifier
+weaker than the type's alignment is an error. A member's offset is a
+multiple of its alignment, a struct or union takes the strictest
+alignment of its members, and its size is rounded up to a multiple of
+that alignment. So this struct has the size 256 and the alignment 128.
+
+```c
+struct data { char x; alignas(128) char cacheline[128]; };
+```
+
+A static object of such a type is aligned to the type's alignment,
+and its padding reads as zero until something writes it. A struct has
+no padding when none of its members has an alignment above 1.
+
+The soft stack and the zero-page slots that hold automatic objects,
+parameters, and return values aren't aligned. So an alignment above 1
+is an error on an automatic object, which a compound literal in a
+function is unless it's `static`, and on a parameter or return value
+whose type has one. The operand of `sizeof` or `typeof` isn't
+evaluated, so a compound literal or a call in it can have such a type.
+A compound literal's own specifier can't be above 1 wherever the
+literal is, while a compound literal with static storage duration is
+aligned to its type's alignment. A pointer to a type with an alignment
+above 1 works everywhere, and so does a copy between static objects or
+through pointers. The value of `c ? g : h` is in a temporary, so when
+its type has an alignment above 1, `(c ? g : h).a[1]` reads an array
+member, and `char *q = (c ? g : h).a;`, which would point into the
+temporary, is an error.
+
+`alignas(0)` and `alignas(1)` are accepted wherever C23 allows a
+specifier, which leaves out a typedef, a function, a parameter, a
+`register` object, and any type name other than a compound literal's.
+
+Every declaration of an object that gives an alignment has to give the
+same one, and the definition has to give it when any declaration does
+(C23 §6.7.6p8). An `extern` declaration's alignment goes in the unit's
+link metadata, and the linker stops when the definition in another
+unit has a weaker alignment.
+
+`<stdalign.h>` is C23's, which defines nothing, since `alignas` and
+`alignof` are keywords. C11's spellings `_Alignas` and `_Alignof` work
+too. A struct or union definition can't go in the type name of
+`alignof`, `sizeof`, a cast, or `typeof`, so `alignof(struct {char c;
+int n;})` is an error.
+[linker_scripts.md](linker_scripts.md#aligned-objects) describes how
+the linker places an aligned object, and
+[attributes.md](attributes.md) how an alignment works with `address`,
+`zeropage`, and `section`.
+
 ## Storage classes on a compound literal
 
 C23's storage-class specifiers on a compound literal work. `(static

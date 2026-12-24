@@ -328,6 +328,56 @@ the end of its region, or past an address that a later `. = ...` in
 the section gives, fails the link with a message that gives the
 padding's size.
 
+## Aligned objects
+
+An object with an alignment above 1
+([language.md](language.md#alignas-and-alignof)) is an input section
+whose ELF alignment is the object's, which `objdump -h` shows for the
+object file. The linker puts zero bytes in front of the object, the
+fewest that bring its run address to a multiple of its alignment, and
+the bytes count in the output section's size, as the padding for
+`keep` loops does. The load address of a section with `AT` or `AT>`
+isn't aligned, since the program reads the object only where it runs.
+An output section that follows the previous section of its region, or
+the previous output section, starts where that one ends, so an aligned
+first item of the section gets the padding at the section's start.
+
+The linker doesn't move the first item of an output section whose
+address the script writes, nor the first item after an assignment
+inside a section, and an aligned object there that isn't at a multiple
+of its alignment fails the link. An assignment that only sets a symbol
+counts too, so a script that writes `start = .;` in front of an aligned
+object writes `. = ALIGN(n);` before that, which puts the symbol and
+the object at the same address.
+
+```
+c6502: link error: `tbl` has the alignment 256, and the linker can't move it from $3001, where it starts output section .data or follows an assignment, to a multiple of 256. Give the section an aligned address, or put something else in front of it in the script
+```
+
+Padding that runs a section past the end of its region, or past an
+address that a later `. = ...` in the section gives, fails the link as
+the padding for `keep` loops does. `(NOREORDER)` doesn't change any
+of this. A link without a script lays the sections down from `$0800`
+and aligns the objects the same way. An output section of the
+executable has the alignment 1 in `objdump -h`, since its address
+comes from the script or from the link's origin, and only the objects
+in it are aligned.
+
+A unit whose `extern` declaration gives an alignment records it in its
+link metadata, and the link fails when the definition in another unit
+has a weaker one. When the name is a label of a hand-written assembly
+file, a symbol of the script, or a `--defsym`, the link fails when its
+address isn't a multiple of the alignment.
+
+```
+c6502: link error: `table` is declared in user.o with the alignment 256, and its definition in weak.o has the alignment 1. Give the definition the declaration's alignment (C23 §6.7.6p8)
+```
+
+A `.s` file that `-S` writes holds the alignments in its link
+metadata, with or without `-O`, so assembling it keeps them. A
+hand-written assembly file has no link metadata, so its objects are
+aligned to 1.
+
 ## Loops kept off the ends of pages
 
 Any taken branch whose target is on another page than the instruction

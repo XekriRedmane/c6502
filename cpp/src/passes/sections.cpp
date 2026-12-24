@@ -50,7 +50,8 @@ std::vector<ItemMeta> section_items(const asm_ast::Program& prog, const SectionI
                            .section = std::move(section),
                            .local = !sv.is_global,
                            .zero = zero,
-                           .merge = sym != nullptr && sym->merge});
+                           .merge = sym != nullptr && sym->merge,
+                           .align = sym != nullptr ? sym->align : asdl::Int(1)});
   }
   return out;
 }

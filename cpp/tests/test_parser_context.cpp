@@ -116,7 +116,7 @@ TEST_CASE("a syntax error is Lark's, with the terminals sorted") {
     CHECK(e.expects("IDENTIFIER"));
   }
   CHECK(message.rfind("Unexpected token Token('SEMICOLON', ';') at line 1, column 25.\n"
-                      "Expected one of: \n\t* AMP\n",
+                      "Expected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n",
                       0) == 0);
 }
 

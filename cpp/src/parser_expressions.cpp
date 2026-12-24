@@ -554,12 +554,14 @@ Exp Descent::parse_unary_exp() {
     if (at(t.LPAREN)) {
       take();
       if (at_type_name()) {
-        Type target = parse_type_name();
+        TypeNameAlign align;
+        Type target = parse_type_name(&align);
         expect(t.RPAREN);
         if (!at(t.LBRACE)) {
+          no_type_name_alignment(align);
           return ir::SizeOfType{.target_type = std::move(target)};
         }
-        Exp literal = parse_compound_literal_rest(std::move(target), {});
+        Exp literal = parse_compound_literal_rest(std::move(target), {}, align);
         return ir::SizeOfExp{.exp = parse_postfix_ops(std::move(literal))};
       }
       if (at_compound_literal_storage()) {
@@ -567,9 +569,10 @@ Exp Descent::parse_unary_exp() {
         while (at_compound_literal_storage()) {
           storage.push_back(take());
         }
-        Type target = parse_type_name();
+        TypeNameAlign align;
+        Type target = parse_type_name(&align);
         expect(t.RPAREN);
-        Exp literal = parse_compound_literal_rest(std::move(target), storage);
+        Exp literal = parse_compound_literal_rest(std::move(target), storage, align);
         return ir::SizeOfExp{.exp = parse_postfix_ops(std::move(literal))};
       }
       Exp inner = parse_exp();
@@ -577,6 +580,38 @@ Exp Descent::parse_unary_exp() {
       return ir::SizeOfExp{.exp = parse_postfix_ops(std::move(inner))};
     }
     return ir::SizeOfExp{.exp = parse_unary_exp()};
+  }
+  if (k == t.ALIGNOF || k == t.ALT_ALIGNOF) {
+    // `alignof (T)` (C23 §6.5.4.4) is an integer constant of type
+    // size_t, which the parser folds here from the layouts it has seen.
+    // C23 takes only a type name, and `alignof e` is a GNU extension,
+    // which the grammar parses so that the action can say so.
+    const lark::Token keyword = take();
+    if (at(t.LPAREN)) {
+      take();
+      if (at_type_name()) {
+        Type type = parse_type_name();
+        expect(t.RPAREN);
+        if (!at(t.LBRACE)) {
+          return action("alignof_type", [&]() -> Exp {
+            const asdl::Int value = alignof_type(type, keyword.value);
+            return ir::Constant{.const_ = ir::ConstUInt{.value = value}};
+          });
+        }
+        parse_postfix_ops(parse_compound_literal_rest(std::move(type), {}, {}));
+      } else {
+        Exp inner = parse_exp();
+        expect(t.RPAREN);
+        parse_postfix_ops(std::move(inner));
+      }
+    } else {
+      parse_unary_exp();
+    }
+    return action("alignof_exp", [&]() -> Exp {
+      throw ParserError("`" + keyword.value + "` takes a type name in parentheses (C23 §6.5.4.4), "
+                        "and an expression as its operand is a GNU extension that c6502 doesn't "
+                        "take, so write `" + keyword.value + "(typeof(e))` for an expression e");
+    });
   }
   if (k == t.LPAREN) {
     return parse_parenthesized(false);
@@ -593,21 +628,24 @@ Exp Descent::parse_parenthesized(bool cast_allowed) {
     while (at_compound_literal_storage()) {
       storage.push_back(take());
     }
-    Type target = parse_type_name();
+    TypeNameAlign align;
+    Type target = parse_type_name(&align);
     expect(t.RPAREN);
-    return parse_postfix_ops(parse_compound_literal_rest(std::move(target), storage));
+    return parse_postfix_ops(parse_compound_literal_rest(std::move(target), storage, align));
   }
   if (at_type_name()) {
-    Type target = parse_type_name();
+    TypeNameAlign align;
+    Type target = parse_type_name(&align);
     expect(t.RPAREN);
     if (at(t.LBRACE) || !cast_allowed) {
-      return parse_postfix_ops(parse_compound_literal_rest(std::move(target), {}));
+      return parse_postfix_ops(parse_compound_literal_rest(std::move(target), {}, align));
     }
     Exp operand = parse_cast_exp();
     // The type has its role as a cast's target here, where C99
     // §6.5.4p2 forbids an array or a function type. `sizeof (T)` takes
     // both, so the check is the cast's.
     return action("cast", [&]() -> Exp {
+      no_type_name_alignment(align);
       if (std::holds_alternative<ir::Array>(target)) {
         throw ParserError(
             "cannot cast to an array type (C99 §6.5.4.2 — cast target must be scalar or void)");

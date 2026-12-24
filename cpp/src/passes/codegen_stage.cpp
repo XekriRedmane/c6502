@@ -234,11 +234,41 @@ SectionInfos section_info(const asm_ast::Program& prog, const SymbolTable& symbo
     } else if (const auto* st = std::get_if<StaticAttr>(&sym->attrs)) {
       info.section = st->section;
       info.merge = st->mergeable;
+      info.align = st->align;
     }
     info.is_const = is_const(sym->type);
     out[name] = std::move(info);
   }
   return out;
+}
+
+// The objects the unit declares `extern` with an alignment above 1 and
+// doesn't define, in the order of their names, for the linker to check
+// against their definitions.
+std::vector<ExternAlignMeta> extern_alignments(const SymbolTable& symbols) {
+  std::vector<ExternAlignMeta> out;
+  for (const auto& [name, sym] : symbols) {
+    const auto* st = std::get_if<StaticAttr>(&sym.attrs);
+    if (st != nullptr && st->align > 1 &&
+        std::holds_alternative<NoInitializer>(st->initial_value)) {
+      out.push_back(ExternAlignMeta{.name = name, .align = st->align});
+    }
+  }
+  std::sort(out.begin(), out.end(),
+            [](const ExternAlignMeta& a, const ExternAlignMeta& b) { return a.name < b.name; });
+  return out;
+}
+
+// Returns whether the unit declares an object with an alignment above
+// 1, which only the link metadata carries into an object.
+bool uses_alignment(const SymbolTable& symbols) {
+  for (const auto& [name, sym] : symbols) {
+    const auto* st = std::get_if<StaticAttr>(&sym.attrs);
+    if (st != nullptr && st->align > 1) {
+      return true;
+    }
+  }
+  return false;
 }
 
 NameSet carry_functions(const SymbolTable& symbols) {
@@ -435,6 +465,7 @@ StageResult optimized_with(const tac_ast::Program& unoptimized_tac, const tac_as
       }
     }
     args.meta->hargs_size = zp.layout.hargs_size;
+    args.meta->extern_aligns = extern_alignments(tables.symbols);
     args.zp = zp;
     args.footprints = tables.footprints;
     args.sections = region.sections;
@@ -479,7 +510,9 @@ StageResult unoptimized_stage(const tac_ast::Program& tac, StageTables& tables,
   StageResult out;
   if (emit) {
     EmitArgs args;
-    if (link_metadata) {
+    // The `-S` text of a unit with an aligned object carries the
+    // metadata too, so that assembling the text keeps the alignment.
+    if (link_metadata || uses_alignment(tables.symbols)) {
       std::vector<std::pair<std::string, const ZpLayout*>> sorted;
       for (const auto& [name, layout] : fixed) {
         sorted.emplace_back(name, &layout);
@@ -499,6 +532,7 @@ StageResult unoptimized_stage(const tac_ast::Program& tac, StageTables& tables,
       }
       meta.hargs_size = zp.layout.hargs_size;
       meta.unoptimized = true;
+      meta.extern_aligns = extern_alignments(tables.symbols);
       args.meta = std::move(meta);
     }
     args.zp = zp;

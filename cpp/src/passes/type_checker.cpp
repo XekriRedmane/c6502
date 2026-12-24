@@ -581,6 +581,25 @@ Int sizeof_type(const Type& type, const TypeTable* types) {
   }
 }
 
+Int alignof_type(const Type& type, const TypeTable* types) {
+  const Type& t = strip_quals(type);
+  if (const auto* a = std::get_if<ir::Array>(&t)) {
+    return alignof_type(*a->element_type, types);
+  }
+  if (asdl::isa<ir::Structure, ir::Union>(t)) {
+    const StructLayout* layout = types != nullptr ? types->find(tag_of(t)) : nullptr;
+    if (layout == nullptr || !layout->complete) {
+      fail("alignof of incomplete struct/union type '" + struct_keyword(t) + " " + tag_of(t) +
+           "' is illegal (C23 §6.5.4.4p1)");
+    }
+    return layout->align;
+  }
+  if (asdl::isa<ir::Void, ir::FunType>(t)) {
+    fail("cannot take alignof an incomplete or function type: " + asdl::py_repr(t));
+  }
+  return 1;
+}
+
 void check_register_object(const Type& t, int max_bytes, std::string_view where) {
   const std::string w(where);
   if (is_pointer_type(t)) {
@@ -645,9 +664,9 @@ void check_well_formed_type(const Type& type, std::string_view where, const Type
     if (types != nullptr && a->size != 0) {
       const Int bytes = sizeof_type(*a->element_type, types) * a->size;
       if (bytes > Int(0xFFFF)) {
-        fail(w + ": the array type is " + asdl::int_to_string(bytes) +
-             " bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most "
-             "the 6502's address space holds");
+        throw TooLargeError(w + ": the array type is " + asdl::int_to_string(bytes) +
+                            " bytes, more than SIZE_MAX (65535), the most `sizeof` can give and "
+                            "the most the 6502's address space holds");
       }
     }
     return;

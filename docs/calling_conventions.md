@@ -1001,12 +1001,20 @@ function it calls in the same share, when it passes its parameter on.
 So when a function in the shared bytes is one that other files can
 call, and it or the callee is defined in another file, a value stays
 there only across calls that pass no arguments to another such
-function. One case isn't checked, by the compiler or by the linker.
-Two functions `G1` and `G2` of one file share bytes when `G2` passes
-its parameter on to a function of another file and that function passes
-it on to `G1`. A function of the first file that keeps a value `v` in
-`G1`'s bytes and calls `G2(w, v)`, where `w` is the parameter passed
-on, then stores `w` over `v` before `G2` receives `v`.
+function.
+
+Two functions `G1` and `G2` of one file can also share bytes after the
+link, when the file puts `G2`'s parameter in the bytes of a function
+`X` of another file, and `X` passes it on to `G1`. A function of the
+first file that keeps a value `v` in `G1`'s bytes and calls `G2(w, v)`,
+where `w` goes to the parameter shared with `X`, would then store `w`
+over `v`, and the store of `w` may come before the copy of `v`. A file
+puts at most one function of another file in each set of shared bytes,
+so two of its sets meet after the link only when one of them holds a
+function of another file and the other a function that other files can
+call. So a value in one set of such a pair isn't kept across a call
+that passes another value to a parameter in the other set, and it isn't
+passed as an argument of such a call.
 
 An assembly file without link metadata, such as a hand-written one,
 gives the linker no record of what its routines call. The linker reads

@@ -107,6 +107,71 @@ int main(void) { return f1(7); }
 )c"}) == 1014);
 }
 
+TEST_CASE("link alias: two shares of a unit that meet through another unit") {
+  // The first unit puts G2's b in X's bytes, and the second unit puts X's
+  // p in G1's, so after the link F keeps v in the bytes that the call of
+  // G2 passes w in. Each order of G2's parameters stored w over v before
+  // the copy of v.
+  const std::string x = R"c(
+#include <stdint.h>
+uint32_t G1(const uint32_t a);
+extern volatile uint8_t vv;
+uint32_t X(uint32_t p) { uint32_t q = G1(p) + vv; return (q << 3) + p; }
+)c";
+  const std::string head = R"c(
+#include <stdint.h>
+volatile uint8_t vv = 9;
+uint32_t X(const uint32_t p);
+uint32_t G1(uint32_t a) { return a * 3u + vv; }
+)c";
+  const std::string tail = R"c(
+int main(void) { uint32_t r = F(1); r ^= F(2); return (int)((r ^ (r >> 16)) & 0x7FFF); }
+)c";
+  CHECK(run_units({head + R"c(
+uint32_t G2(uint32_t b, uint32_t c) { uint32_t t = X(b); return t ^ c; }
+uint32_t F(uint8_t k) {
+    uint32_t v = (uint32_t)vv * 1000u + k;
+    uint32_t r = G1(v);
+    r += G2((uint32_t)vv + 77777u, v);
+    return r;
+}
+)c" + tail,
+                   x}) == 0);
+  CHECK(run_units({head + R"c(
+uint32_t G2(uint32_t c, uint32_t b) { uint32_t t = X(b); return t ^ c; }
+uint32_t F(uint8_t k) {
+    uint32_t v = (uint32_t)vv * 1000u + k;
+    uint32_t r = G1(v);
+    r += G2(v, (uint32_t)vv + 77777u);
+    return r;
+}
+)c" + tail,
+                   x}) == 0);
+  // Here the share that holds v has the owner from the other unit, Y.
+  // The first unit puts the static C's b in J's bytes, and the second
+  // unit puts Y's p in J's, so C's b meets v after the link.
+  CHECK(run_units({R"c(
+#include <stdint.h>
+volatile uint8_t vv = 9;
+uint32_t Y(const uint32_t p);
+static uint32_t H(uint32_t p) { return Y(p) * 3u + vv; }
+static uint32_t C(uint32_t b, uint32_t c) { uint32_t t = b * 5u; t ^= c; return t + (t >> 7) + vv; }
+uint32_t J(uint32_t q) { return C(q, 7u) + vv; }
+uint32_t F(uint8_t k) {
+    uint32_t v = (uint32_t)vv * 1000u + k;
+    uint32_t r = H(v);
+    r += C((uint32_t)vv + 77777u, v);
+    return r;
+}
+)c" + tail,
+                   R"c(
+#include <stdint.h>
+uint32_t J(const uint32_t q);
+extern volatile uint8_t vv;
+uint32_t Y(uint32_t p) { return J(p) + vv; }
+)c"}) == 30);
+}
+
 TEST_CASE("link alias: a callee's argument bytes across a call of another function") {
   // main passes g16 to f as c twice, with a call of mix between. f and
   // mix never run at once, so the linker may give mix's v the bytes of

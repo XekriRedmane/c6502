@@ -98,12 +98,19 @@
 // passes its parameter on to the other. So when an owner here has
 // external linkage, and it or the callee is defined in another unit, a
 // value doesn't stay in the bytes across a call that passes arguments to
-// another function with external linkage. Two functions `G1` and `G2`
-// that this unit defines can meet in one share through other units, when
-// `G2` passes its parameter on to a function of another unit, which
-// passes it on to `G1`. A call `G2(w, v)`, with `v` kept in `G1`'s bytes
-// and `w` passed on, then stores `w` over `v` before it copies `v`, and
-// neither this pass nor the linker checks for it.
+// another function with external linkage.
+//
+// Two functions `G1` and `G2` that this unit defines can also meet in
+// one share through other units, when a share here puts `G2`'s
+// parameter with that of an owner `X` from another unit, and `X` passes
+// it on to `G1`. A call `G2(w, v)`, with `v` kept in `G1`'s bytes and `w`
+// passed on, would then store `w` over `v`, which may come before the
+// copy of `v`. Each share of a unit holds at most one owner from another
+// unit, so the bytes of two shares here meet after the link only when
+// one of them holds such an owner and the other an owner that another
+// unit can name. So a value doesn't stay in the bytes across, or go as
+// an argument of, a call that passes something else to a parameter in
+// another share here, when the two shares are such a pair.
 //
 // Each share records what the linker needs to check it for the whole
 // program: for each function in it, the callees its value or its own
@@ -1070,6 +1077,21 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
     }
     cands = std::move(kept);
     writers = writers_of(fns, cands, by_binding, shares, slots);
+    // The share of each member's parameter, by its function and index,
+    // and whether each share holds an owner that another unit defines
+    // (`foreign`) or one that another unit can name (`named`).
+    std::map<SlotKey, std::size_t> share_of_param;
+    std::vector<bool> foreign(shares.size());
+    std::vector<bool> named(shares.size());
+    for (std::size_t k = 0; k < shares.size(); ++k) {
+      for (const std::string& f : shares[k].owners()) {
+        foreign[k] = foreign[k] || !fns.contains(f);
+        named[k] = named[k] || !fns.contains(f) || fns.at(f)->is_global;
+      }
+      for (const auto& [f, js] : member_indexes(shares[k], slots)) {
+        for (const std::size_t j : js) share_of_param[SlotKey(f, j)] = k;
+      }
+    }
     std::set<std::size_t> bad;
     for (std::size_t bi = 0; bi < cands.size(); ++bi) {
       const Binding& b = cands[bi];
@@ -1156,10 +1178,30 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
           }
           // Another unit that defines an owner or the callee may put the
           // callee's parameter bytes in the owner's, so the arguments of
-          // the call may overwrite the value.
-          if ((v_live || passed) && visible_owner && !owners.contains(call->name) &&
-              !call->args.empty() && visible(call->name) &&
-              (!extern_owners.empty() || !fns.contains(call->name))) {
+          // the call may overwrite the value. The bytes of another share
+          // here that holds a parameter of the callee can meet these
+          // after the link too, when one of the two shares holds an owner
+          // from another unit and the other an owner that another unit
+          // can name. The value is then lost when the call passes that
+          // parameter something else, whether or not the value is dead
+          // after the call, since the store of the other argument can
+          // come before the copy of the value into its own.
+          const auto through_other_share = [&] {
+            for (std::size_t j = 0; j < call->args.size(); ++j) {
+              const auto it = share_of_param.find(SlotKey(call->name, j));
+              if (it == share_of_param.end() || it->second == k) continue;
+              const std::string* arg = var_name(call->args[j]);
+              if ((arg == nullptr || !group.contains(*arg)) &&
+                  ((visible_owner && foreign[it->second]) || (!extern_owners.empty() && named[it->second]))) {
+                return true;
+              }
+            }
+            return false;
+          };
+          if ((v_live || passed) && !owners.contains(call->name) && !call->args.empty() &&
+              ((visible_owner && visible(call->name) &&
+                (!extern_owners.empty() || !fns.contains(call->name))) ||
+               through_other_share())) {
             return true;
           }
           if (!v_live) {

@@ -177,7 +177,7 @@ each. The linker reorders by the weights of loop branches in compiled
 functions, and a helper has none. Forms left as a call because the read
 is larger are a static's bit (8 bytes more, about 420 cycles a test
 less, estimated) and a nibble of an array element or a member. Robert
-hasn't decided whether loops may spend those bytes.
+decided on 24 Dec 2026 that loops don't spend those bytes either.
 
 Then BITFIELD_ADDR (rank 8), as the pass `disjoint_add` with
 `possible_bits` in value_range, and `fuse_byte_shifts`: 0.70M cycles and
@@ -227,9 +227,6 @@ cycles, 5 of them on both. To resume, in this order:
    is invalid. The programs are in C:/w/u1loop/loopfaults6b.
 4. YARPGen seeds 200222, 200335, 87088, and 87108 take 300 to 400
    seconds to compile without `-O` (brain/codebase/compile-time.md).
-
-Robert hasn't decided whether loops may spend about 8 bytes to test a
-bit of a 32-bit static without the shift helper.
 
 A comment edit broke size_table.sh, and the merge script had neither
 ULTIMA1_DIR nor the fuzzers, so the merges f623c0f80 to 222d41475 went

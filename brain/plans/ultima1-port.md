@@ -164,13 +164,10 @@ The fixes and a `loops` generator for the fuzzer were merged on 22 Dec
 2026 with no measurable cost, and a second set of fixes with a `mixed`
 generator after it, for 1 byte. A third set, with an `aggregates`
 generator, fixed what that review left open and three passes that an
-audit found, and gave the byte back (23 Dec 2026). Its review left
-these open, with programs in C:/w/u1loop/loopfaults5: a volatile right
-operand costs 2 to 6 bytes more, `int a[] = {sizeof a};` is accepted, a
-declared name comes into scope too late in some declarations, and the
-fuzzer can count an endless loop as over the limit. YARPGen seeds
-200222 and 200335 take about 400 seconds to compile
-(brain/codebase/compile-time.md).
+audit found, and gave the byte back (23 Dec 2026). What its review
+left open, the scope of declared names and the size of volatile
+operands, was fixed the same day (7d2dc84fe), and then two faults of
+PageLoops (311e4736c).
 
 Then LSR32_NIBBLE (rank 7, 707104926): 1.54M cycles and 5 bytes saved.
 Units +0.1% in bytes and +1.1% in cycles, `engine_text` +9.1%, and the
@@ -189,8 +186,9 @@ Then BITFIELD_ADDR (rank 8), as the pass `disjoint_add` with
 What's left of `makeindata` is the loop's end (`DEC; LDA; CMP #$FF;
 BNE`), `(line >> 6) * 0x28` from the bits in place, and ARG_PARK. Its
 review found that slot_sharing misses an owner's own parameter when
-another unit calls back (C:/w/u1loop/bitfaults/h/a2.c and b2.c), which a
-follow-up branch has.
+another unit calls back, which 3196d2551 fixes with other faults of
+shared parameter bytes and a `split` fuzzer of linked units, for 10
+bytes and 266 cycles in `system_mlib`.
 
 Then DEC_TOP (rank 12, 24 Dec 2026), for counters that go down through
 0: 1,105 cycles and 10 bytes saved, where the ranking had 0.44M.
@@ -202,6 +200,36 @@ a jump threading (C:/w/u1loop/downfaults/sz/u5058.c), and a `keep` loop
 that a `goto` enters in the middle, which the two passes don't
 recognize.
 C:/w/u1loop/measure_cycles.sh OUTDIR prints the table.
+
+Paused on 24 Dec 2026 at 3196d2551, on Robert's word, with no branch in
+progress. Units +0.1% in bytes (48,627 of code and 37,455 of data) and
++1.0% in cycles (601,552,736). 28 units are over: 12 on bytes, 21 on
+cycles, 5 of them on both. To resume, in this order:
+
+1. Calls back from hand-written assembly into C, which the linker
+   doesn't see, so that a value in shared bytes can be overwritten with
+   no error. The work is on the local branch t3/hand-written-callbacks,
+   and brain/codebase/hand-written-callbacks.md has the rule to try.
+2. A new analysis of what makes the 28 units over, since round 9's
+   table is from before all of these changes. The most cycles over are
+   in `stuph_input` (10.7M) and `stuph_draw` (7.2M), which Robert
+   accepted as over because the original patches its operands, then
+   `makeindata_logo` (1.2M), `spa_draw` (0.7M), `makeindata` (0.6M), and
+   `spa_flight` (0.4M). Of round 9's ranks, ARG_PARK (9), PHI_IN_Y (10),
+   ZP_STATIC (11), SAVE_X (13), INDEX_FOLD (14), and PAGE_UNROLL (16)
+   aren't built.
+3. C that c6502 rejects, though it's valid: a declaration right after a
+   `case` or a label, a label named like a typedef right after a `for`
+   loop, `#line`, an unnamed parameter in a definition, a member of a
+   `constexpr` struct in a constant expression, `alignof` and `alignas`,
+   and a definition with a `volatile` parameter that another unit
+   declares `const`. It accepts `int f(enum { A = 3 } x, int A);`, which
+   is invalid. The programs are in C:/w/u1loop/loopfaults6b.
+4. YARPGen seeds 200222, 200335, 87088, and 87108 take 300 to 400
+   seconds to compile without `-O` (brain/codebase/compile-time.md).
+
+Robert hasn't decided whether loops may spend about 8 bytes to test a
+bit of a 32-bit static without the shift helper.
 
 A comment edit broke size_table.sh, and the merge script had neither
 ULTIMA1_DIR nor the fuzzers, so the merges f623c0f80 to 222d41475 went

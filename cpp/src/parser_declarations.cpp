@@ -17,6 +17,7 @@
 #include <variant>
 
 #include "bit_precise.h"
+#include "lexer.h"
 #include "parser_declarations.h"
 #include "passes/type_checker.h"
 #include "passes/type_checking_types.h"
@@ -1909,12 +1910,23 @@ Attributes Descent::parse_attribute_specifier_seq() {
       AttributeArg arg;
     };
     std::vector<Item> items;
+    // C23 §6.4.1p2 reserves the keywords everywhere but in an attribute
+    // token, so a keyword that names an attribute or its prefix, as in
+    // `[[foo::const]]`, is fed to the recognizer as an identifier.
+    const auto keyword_as_identifier = [&] {
+      lark::Token& next = stream().peek();
+      if (lexer::is_keyword(next.value)) {
+        next.type = t.IDENTIFIER;
+      }
+    };
     while (true) {
+      keyword_as_identifier();
       if (at(t.IDENTIFIER)) {
         const lark::Token first = take();
         std::optional<lark::Token> second;
         if (at(t.COLONCOLON)) {
           take();
+          keyword_as_identifier();
           second = expect(t.IDENTIFIER);
         }
         std::optional<std::vector<lark::Token>> args;

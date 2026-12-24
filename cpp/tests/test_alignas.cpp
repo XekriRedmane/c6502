@@ -149,6 +149,17 @@ int n = alignof(int) + _Alignof(char);
 )");
 }
 
+TEST_CASE("alignas: a keyword can name an attribute or its prefix") {
+  // C23 §6.4.1p2 reserves the keywords everywhere but in an attribute
+  // token, and c6502 ignores an attribute of a prefix other than its own.
+  compiles(R"([[foo::alignas]] char a;
+[[alignas::foo]] char b;
+[[foo::const, static_assert::_Alignof]] int c;
+[[int::int]] [[const]] int d;
+int main(void) { [[foo::return]] int e = 0; return e; }
+)");
+}
+
 TEST_CASE("alignas: the specifiers c6502 takes") {
   compiles("alignas(256) unsigned char table[256];\n");
   compiles("alignas(32768) char big;\n");

@@ -668,6 +668,48 @@ TEST_CASE("slot_sharing sim: two units put different functions' bytes in one sha
   }
 }
 
+TEST_CASE("slot_sharing sim: a function other units call keeps its parameter out of a share it writes") {
+  // The first unit put f1's c in f0's a, since f1 passes c on as a,
+  // though f1 then passes 0x12345678 as a. The second unit declares c
+  // `const` and keeps d in c's bytes across its call of f1, so the link
+  // stopped with an error, since f1 writes those bytes (split seed
+  // 41002282). d is -3, so g32 ends 0x9BE02469.
+  const std::string a = R"c(
+    #include <stdint.h>
+    uint8_t arr[8] = {1, 2, 3, 250, 128, 9, 77, 5};
+    uint32_t g32 = 0x89ABCDEFUL;
+    uint32_t f0(const uint32_t a, const uint16_t b);
+    void f1(uint32_t c, uint8_t *p) {
+        if ((uint16_t)c != p[3]) g32 ^= f0(c, p[2]);
+        g32 += f0(0x12345678UL, p[1]);
+    }
+    uint32_t f2(int8_t d [[c6502::in_a]]);
+    int main(void) {
+        uint32_t r = f2(-3);
+        return (uint16_t)(r ^ g32) & 0x7FFF;
+    }
+    )c";
+  const std::string b = R"c(
+    #include <stdint.h>
+    extern uint8_t arr[8];
+    void f1(const uint32_t c, uint8_t *p);
+    uint32_t f2(int8_t d [[c6502::in_a]]) {
+        f1((uint32_t)d, &arr[0]);
+        return (uint32_t)d;
+    }
+    )c";
+  const std::string c = R"c(
+    #include <stdint.h>
+    uint32_t f0(uint32_t a, uint16_t b) { return a + b + 1; }
+    )c";
+  for (const Inlining inlining : {Inlining::kOn, Inlining::kOff}) {
+    INFO("inlining=" << (inlining == Inlining::kOn));
+    const Linked l = link_units({a, b, c}, inlining);
+    REQUIRE_MESSAGE(l.status == 0, l.err);
+    CHECK(sim::build_linked_sim(l.exe).run().return_int() == 23444);
+  }
+}
+
 TEST_CASE("slot_sharing sim: another unit's const promise covers only its own function") {
   // The second unit puts r in f2's q and f1's p, since f6 passes r on
   // to both, and keeps r there across its call of f2 on the promise of

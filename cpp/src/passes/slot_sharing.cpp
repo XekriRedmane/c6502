@@ -83,6 +83,10 @@
 // that another unit defines, and no entry of this unit can write the
 // bytes (rule 3).
 //
+// Another unit may also keep a value in the bytes of a parameter of a
+// function with external linkage across a call of it, so such a
+// function passes a member's owner only its own value in the bytes.
+//
 // A unit that defines one of two functions with external linkage may
 // put the parameter bytes of both in one share, when that function
 // passes its parameter on to the other. So when an owner here has
@@ -1173,6 +1177,13 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
         return false;
       };
       if (breaks(b.fn, b.var, group)) {
+        bad.insert(bi);
+      }
+      // A caller in another unit may keep a value in the parameter's
+      // bytes across a call of a function with external linkage, on the
+      // promise of a `const` declaration, so the function can't pass
+      // another value to a member's owner while the two share the bytes.
+      if (b.alias && fns.at(b.fn)->is_global && writers[k].contains(b.fn)) {
         bad.insert(bi);
       }
       // The owner keeps its parameter in the bytes too, so the rules apply

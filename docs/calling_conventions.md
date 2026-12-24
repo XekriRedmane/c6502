@@ -983,10 +983,13 @@ program have to agree on them. A `const` declaration in another file
 covers only that function's own parameter, so a value stays across a
 call of a function defined in another file only when that function is
 the only one in the bytes that another file defines, and no function
-that other files can call reaches a function that writes the bytes. A
-file that defines a function that other files can call may put the
-parameter bytes of a function it calls in the same share, when it
-passes its parameter on. So when a function in the shared bytes is
+that other files can call reaches a function that writes the bytes.
+Another file may keep a value in a parameter's bytes across a call of
+a function that other files can call, so such a function doesn't
+share the parameter's bytes with a callee that it passes another
+value. A file that defines a function that other files can call may
+put the parameter bytes of a function it calls in the same share, when
+it passes its parameter on. So when a function in the shared bytes is
 one that other files can call, and it or the callee is defined in
 another file, a value stays there only across calls that pass no
 arguments to another such function. Two functions that one file

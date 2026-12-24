@@ -65,8 +65,11 @@ allows. */
 #include "passes/optimization/value_range.h"
 
 #include <algorithm>
+#include <atomic>
+#include <map>
 #include <set>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -85,6 +88,9 @@ using Range = std::optional<Interval>;
 using BK = ir::Kind_binary_operator;
 
 constexpr int kMaxDepth = 12;
+// The number of SSA names whose definitions the walks have read
+// (`definition_walks`).
+std::atomic<std::uint64_t> walks{0};
 // How many extends and copies a guarded name's bound is carried back
 // through to their sources.
 constexpr int kMaxFactDepth = 4;
@@ -218,6 +224,12 @@ struct Walk {
   const SymbolTable* symbols;
   const NameSet& ssa;
   const Guards* guards;
+  // The range of each SSA name walked so far, by name, block, and depth.
+  // A walk that reaches a name being visited gets a result that depends
+  // on the names visited on the way, and that result isn't kept, so a
+  // kept result is the one any walk with the same key would get.
+  mutable std::map<std::tuple<std::string, int, int>, Range> memo;
+  mutable bool reached_visiting = false;
 
   Range range(const ir::Type_val& val, int block, int depth,
               const std::set<std::string>& visiting) const {
@@ -233,32 +245,55 @@ struct Walk {
     if (!by_type || !ssa.contains(var.name)) {
       return by_type;
     }
-    Interval r = *by_type;
+    auto key = std::tuple{var.name, block, depth};
+    if (const auto it = memo.find(key); it != memo.end()) {
+      return it->second;
+    }
+    const bool outer = reached_visiting;
+    reached_visiting = false;
+    const Range r = ssa_range(var, *t, *by_type, block, depth, visiting);
+    if (!reached_visiting) {
+      memo.emplace(std::move(key), r);
+    }
+    reached_visiting = reached_visiting || outer;
+    return r;
+  }
+
+  // Returns the range of the SSA name `var`, of type `t`, whose type
+  // gives `by_type`.
+  Range ssa_range(const ir::Var& var, const c99::Type_data_type& t, const Interval& by_type,
+                  int block, int depth, const std::set<std::string>& visiting) const {
+    Interval r = by_type;
     if (guards != nullptr && block >= 0) {
       if (const auto f = guards->fact(var.name, block)) {
         r = meet(r, *f);
       }
     }
-    if (depth >= kMaxDepth || visiting.contains(var.name)) {
+    if (visiting.contains(var.name)) {
+      reached_visiting = true;
+      return r;
+    }
+    if (depth >= kMaxDepth) {
       return r;
     }
     const ir::Type_instruction* ins = def_of(var);
     if (ins == nullptr) {
       return r;
     }
+    walks.fetch_add(1, std::memory_order_relaxed);
     std::set<std::string> inner = visiting;
     inner.insert(var.name);
     // A definition's range is read at the Var's type, so one the type
     // can't hold comes from a rule that missed a wrap, and is left out
     // rather than cut to the type.
-    const Range by_def = of_def(*ins, *t, block, depth + 1, inner);
-    if (by_def && within(*by_def, *by_type)) {
+    const Range by_def = of_def(*ins, t, block, depth + 1, inner);
+    if (by_def && within(*by_def, by_type)) {
       r = meet(r, *by_def);
     }
     // A byte that counts down from at most 127 through 0 to 255 never
     // holds 128 to 254, so where the jumps show it at 128 or more, as
     // the test of bit 7 on its loop's way out does, it holds 255.
-    if (r.lo >= 128 && r.lo < r.hi && by_type->hi == 255) {
+    if (r.lo >= 128 && r.lo < r.hi && by_type.hi == 255) {
       const Range c = countdown_def(var, *ins, block, depth + 1, inner);
       if (c && c->lo == -1 && c->hi <= 127) {
         r = Interval{255, 255};
@@ -536,15 +571,28 @@ struct Walk {
       const std::string* pred;
       const std::string* name;
     };
+    // The steps are found first, since most Phis have none, and the walk
+    // of the other arguments is then wasted.
     std::vector<Step> steps;
-    Range entry;
+    std::vector<bool> is_step;
     for (const auto& a : phi.args) {
       const auto& arg = std::get<ir::PhiArg>(a);
       const auto* d = std::get_if<ir::Var>(&arg.source);
-      if (d != nullptr && ssa.contains(d->name) && steps_down(*d, p->name)) {
+      is_step.push_back(d != nullptr && ssa.contains(d->name) && steps_down(*d, p->name));
+      if (is_step.back()) {
         steps.push_back(Step{&arg.pred_label, &d->name});
+      }
+    }
+    if (steps.empty()) {
+      return std::nullopt;
+    }
+    Range entry;
+    for (std::size_t k = 0; k < phi.args.size(); ++k) {
+      if (is_step[k]) {
         continue;
       }
+      const auto& arg = std::get<ir::PhiArg>(phi.args[k]);
+      const auto* d = std::get_if<ir::Var>(&arg.source);
       // A value from outside the loop is bounded by the jumps on its
       // edge into the Phi, such as a test before the loop.
       Range r = range(arg.source, -1, depth, visiting);
@@ -561,7 +609,7 @@ struct Walk {
       }
       entry = entry ? Interval{std::min(entry->lo, r->lo), std::max(entry->hi, r->hi)} : *r;
     }
-    if (steps.empty() || !entry) {
+    if (!entry) {
       return std::nullopt;
     }
     std::vector<Int> lows{entry->lo};
@@ -617,8 +665,11 @@ struct Walk {
       return c;
     }
     const auto* var = std::get_if<ir::Var>(&val);
-    if (var == nullptr || !ssa.contains(var->name) || depth >= kMaxDepth ||
-        visiting.contains(var->name)) {
+    if (var == nullptr || !ssa.contains(var->name) || depth >= kMaxDepth) {
+      return std::nullopt;
+    }
+    if (visiting.contains(var->name)) {
+      reached_visiting = true;
       return std::nullopt;
     }
     const ir::Type_instruction* ins = def_of(*var);
@@ -1319,6 +1370,10 @@ std::optional<Interval> countdown_range(const ir::Type_val& val, const DefOf& de
                                         const SymbolTable* symbols, const NameSet* ssa_dsts,
                                         const Site* site) {
   return make_walk(def_of, symbols, ssa_dsts, site).countdown(val, site_block(site), 0, {});
+}
+
+std::uint64_t definition_walks() {
+  return walks.load(std::memory_order_relaxed);
 }
 
 std::optional<Int> max_value(const ir::Type_val& val, const DefOf& def_of,

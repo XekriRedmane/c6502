@@ -545,7 +545,11 @@ ir::Function fold_counter_exit_values(ir::Function fn, const PassContext& ctx) {
     const auto replaced = rewrite_uses_in(
         instrs[k], [&](const ir::Type_val& v) -> std::optional<ir::Type_val> {
           const auto* var = std::get_if<ir::Var>(&v);
-          if (var == nullptr || !ctx.is_ssa(var->name) || !guards.fact(var->name, block)) {
+          if (var == nullptr || !ctx.is_ssa(var->name)) {
+            return std::nullopt;
+          }
+          const auto fact = guards.fact(var->name, block);
+          if (!fact) {
             return std::nullopt;
           }
           const auto it = def_idx.find(var->name);
@@ -562,6 +566,13 @@ ir::Function fold_counter_exit_values(ir::Function fn, const PassContext& ctx) {
           }
           const Symbol* sym = ctx.symbols->find(var->name);
           if (sym == nullptr || value_range::int_width(sym->type) != 1) {
+            return std::nullopt;
+          }
+          // A counter's value after its loop is known from the jumps on
+          // the way out, which show the byte negative, or at 128 or more
+          // when it's unsigned. The walk below is skipped for every other
+          // use, since most uses have no such jump.
+          if (value_range::is_unsigned_type(sym->type) ? fact->lo < 128 : fact->hi > -1) {
             return std::nullopt;
           }
           // A counter ends at -1, which is 255 in an unsigned byte.

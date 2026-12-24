@@ -1,9 +1,11 @@
 // The code that `-O` gives the loops that count a byte down to their
 // end (countdown_test.h). test_countdown_test_sim.cpp runs them.
+#include <cstdint>
 #include <string>
 
 #include "compile_case.h"
 #include "doctest.h"
+#include "passes/optimization/value_range.h"
 
 namespace c6502::suite {
 
@@ -166,6 +168,26 @@ TEST_CASE("countdown_test: a loop that starts at x + 1 and steps at its top star
   for (const char* op : {"INX", "INY", "ADC", "SBC", "DEC"}) {
     CHECK(f.find(op) == std::string::npos);
   }
+}
+
+TEST_CASE("countdown_test: the range walks over a chain of joins stay linear") {
+  // Each join of the chain is a Phi of the byte before it and that byte
+  // less 1, so a walk without its memo reads each earlier Phi twice as
+  // often as the one after it, to the depth the walks stop at. The test
+  // `i >= 128` at the end makes the exit-value fold walk the chain from
+  // `return i`. The walks read 312 definitions with the memo and 2,098
+  // without it.
+  std::string src = "#include <stdint.h>\nuint8_t buf[256], g;\nuint8_t f(uint8_t a) {\n  uint8_t i = a;\n";
+  for (int k = 0; k < 60; ++k) {
+    src += "  if (buf[" + std::to_string(k) + "]) { if (i == 0) return " + std::to_string(k) +
+           "; i--; }\n";
+  }
+  src += "  if (i >= 128) return i;\n  return 0;\n}\n";
+  const std::uint64_t before = passes::value_range::definition_walks();
+  codegen(src, true);
+  const std::uint64_t walks = passes::value_range::definition_walks() - before;
+  MESSAGE("definition walks: " << walks);
+  CHECK(walks < 10 * 60);
 }
 
 }  // namespace c6502::suite

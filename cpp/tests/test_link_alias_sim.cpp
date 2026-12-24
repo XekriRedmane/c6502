@@ -30,6 +30,33 @@ std::int64_t run_units(const std::vector<std::string>& units) {
 
 }  // namespace
 
+TEST_CASE("link alias: an owner from another unit keeps its parameter in a share") {
+  // The first unit passes f3's a on to f0 and to f1, whose declaration
+  // makes b `const`, and puts the three in one set of bytes. f1, in the
+  // second unit, calls f0 with another value, which writes those bytes
+  // while f1's b is still to be read. f0 is a global function that f1
+  // doesn't reach, so f1 stays out of the share.
+  CHECK(run_units({R"c(
+#include <stdint.h>
+volatile uint8_t vv = 9;
+uint32_t f1(uint8_t a, const uint32_t b);
+uint32_t f0(uint32_t a) { return a + vv; }
+uint32_t f3(uint32_t a) {
+    uint32_t x = f0(a);
+    return x + f1(5, a);
+}
+int main(void) { return (int)(f3(100) & 0x7FFF); }
+)c",
+                   R"c(
+#include <stdint.h>
+uint32_t f0(uint32_t a);
+uint32_t f1(uint8_t a, uint32_t b) {
+    uint32_t r = f0((uint32_t)a * 3);
+    return r + b;
+}
+)c"}) == 233);
+}
+
 TEST_CASE("link alias: a global owner's parameter is live across each of its calls") {
   // The second unit passes f2's b on to f0 and puts the two in one set of
   // bytes. The first unit keeps l in f2's b across the call of f2, on the

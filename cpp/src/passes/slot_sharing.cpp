@@ -81,7 +81,11 @@
 // only this unit puts the two in one byte. So a value stays in the bytes
 // across a call of such an owner only when the share has no second owner
 // that another unit defines, and no entry of this unit can write the
-// bytes (rule 3).
+// bytes (rule 3). The owner also keeps its own parameter in the bytes
+// while it runs, and the code it reaches may come back into this unit.
+// So such an owner joins a share only when the share has no second owner
+// that another unit defines, and no entry of this unit that doesn't
+// reach the owner is an owner or reaches a writer.
 //
 // Another unit may also keep a value in the bytes of a parameter of a
 // function with external linkage across a call of it, so such a
@@ -1202,6 +1206,28 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
       if (live.contains(b.owner)) {
         const std::vector<std::string>& ps = params.at(b.owner);
         if (b.index < ps.size() && breaks(b.owner, ps[b.index], NameSet{ps[b.index]})) {
+          bad.insert(bi);
+        }
+      }
+      // An owner that another unit defines keeps its parameter in the
+      // bytes while it runs, and the code it reaches may call another
+      // owner that another unit defines, or come back into this unit
+      // through an entry that is an owner here or reaches a writer, and
+      // write the bytes. An entry that reaches the owner can't be called
+      // while the owner runs without a cycle, which the linker rejects.
+      if (extern_owners.contains(b.owner)) {
+        bool comes_back = extern_owners.size() > 1;
+        for (const std::string& e : entries) {
+          const NameSet* r = reach.find(e);
+          if (comes_back || (r != nullptr && r->contains(b.owner))) {
+            continue;
+          }
+          comes_back = owners.contains(e) || writers[k].contains(e) ||
+                       (r != nullptr && std::any_of(r->begin(), r->end(), [&](const std::string& c) {
+                          return writers[k].contains(c);
+                        }));
+        }
+        if (comes_back) {
           bad.insert(bi);
         }
       }

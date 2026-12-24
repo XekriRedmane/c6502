@@ -987,6 +987,10 @@ covers only that function's own parameter, so a value stays across a
 call of a function defined in another file only when that function is
 the only one in the bytes that another file defines, and no function
 that other files can call reaches a function that writes the bytes.
+That function keeps its own parameter in the bytes while it runs, so
+it goes in a share only when no function that other files can call,
+and that doesn't reach it, is in the bytes or reaches a function that
+writes them.
 Another file may keep a value in a parameter's bytes across a call of
 a function that other files can call, so such a function doesn't
 share the parameter's bytes with a callee that it passes another

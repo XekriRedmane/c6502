@@ -121,9 +121,11 @@ target_compile_definitions(c6502_tests PRIVATE C6502_SOURCE_ROOT="${C6502_ROOT}"
 enable_testing()
 # `ctest -j` spreads the doctest cases over the cores. The slow cases are
 # named "shard: <name>", and each runs as a ctest entry of its own. The
-# names are read from the test files when CMake runs, so a build after a
-# change to a test file runs CMake again. doctest passes when no case
-# matches its filter, so an entry that ran no case fails by its output.
+# names are read from the test files when CMake runs, so a full build
+# after a change to a test file runs CMake again. doctest passes when no
+# case matches its filter, so a shard's entry fails when doctest's summary
+# counts no cases. A block that starts past the last case still passes,
+# since the summary also counts the cases outside `--first` and `--last`.
 # The other cases run in blocks of `cases_per_block`, by their place in
 # doctest's order. The last block has no end, so it runs every case past
 # the others. Raise `case_blocks` when that block becomes the slowest.

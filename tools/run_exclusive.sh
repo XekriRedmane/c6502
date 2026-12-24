@@ -9,15 +9,19 @@
 #
 # The lock is a directory, since mkdir is atomic. Its `owner` file holds
 # the script's PID, its label, its start time, and the PID of the
-# command. A stopped task can leave its command running, so the lock
-# holds until both have ended. A lock whose script and command have both
-# ended, or that has had no owner file for a minute (a script killed
-# between its mkdir and its write), is removed. A dead PID that another
-# process has since been given counts as running until that process
-# ends. Two waiting scripts can find the same dead holder, and the
-# slower one would then remove the lock that the other had taken, so a
-# script removes a lock only while it holds a second one,
-# `$lock.takeover`, and only after it has read the holder again.
+# command, which is the script's own PID until the command has started.
+# A stopped task can leave its command running, so the lock stays until
+# both have ended. Processes that the command leaves running don't count.
+# A lock whose script and command have both ended, or that has had no
+# owner file for a minute (a script killed between its mkdir and its
+# write), is removed. A dead PID that another process has since been
+# given counts as running until that process ends.
+#
+# Two waiting scripts can find the same abandoned lock, and the slower
+# one would then remove the lock that the other had taken. A script
+# therefore removes a lock only while it holds a second one,
+# `$lock.takeover`, and only after it has read the owner again.
+#
 # RUN_EXCLUSIVE_LOCK names another lock directory, and
 # RUN_EXCLUSIVE_POLL the whole number of seconds between two tries, for
 # a test. The command's exit status is this script's.

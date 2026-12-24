@@ -133,13 +133,6 @@ bool is_compare(BK op) {
   }
 }
 
-// Returns whether `instr` computes its dst from its operands alone,
-// with no access to memory and no effect but the dst.
-bool pure(const ir::Type_instruction& instr) {
-  return asdl::isa<ir::ZeroExtend, ir::SignExtend, ir::Truncate, ir::Copy, ir::Unary, ir::Binary,
-                   ir::GetAddress>(instr);
-}
-
 // A value of the form `constant + sum(c * iv) + sum(c * term)`, where
 // each `iv` is a loop counter and each term is loop-invariant: an SSA
 // value defined outside the loop, keyed by its name, or an object's
@@ -329,6 +322,7 @@ class PageLoops {
       }
     }
   }
+  bool pure(const ir::Type_instruction& instr) const;
   std::optional<Counted> counted(int header, const PyIntSet& body) const;
   bool invariant(const ir::Type_val& v);
   std::optional<Form> form_of(const ir::Type_val& v);
@@ -382,6 +376,29 @@ class PageLoops {
   std::map<std::string, bool, std::less<>> invariant_;
   std::map<std::string, ir::Type_val, std::less<>> cloned_;
 };
+
+// Returns whether `instr` computes an SSA name from constants, SSA
+// names, and statics that never change, so that it can run fewer or more
+// times, or elsewhere in the loop, with the same result. A static or a
+// local whose address is taken isn't an SSA name, so `h++` in a loop's
+// test isn't pure.
+bool PageLoops::pure(const ir::Type_instruction& instr) const {
+  if (!asdl::isa<ir::ZeroExtend, ir::SignExtend, ir::Truncate, ir::Copy, ir::Unary, ir::Binary,
+                 ir::GetAddress>(instr)) {
+    return false;
+  }
+  const std::optional<std::string_view> dst = framework::dst_name(instr);
+  if (!dst || !ctx_.is_ssa(std::string(*dst))) {
+    return false;
+  }
+  if (std::holds_alternative<ir::GetAddress>(instr)) {
+    return true;
+  }
+  return std::ranges::all_of(uses_in(instr), [&](const std::string_view u) {
+    const std::string name(u);
+    return ctx_.is_ssa(name) || fixed_static(name);
+  });
+}
 
 std::optional<Counted> PageLoops::counted(int header, const PyIntSet& body) const {
   Counted c{.header = header};

@@ -614,4 +614,77 @@ int main(void) { return f0() + gc; }
   CHECK(r.optimized == 8);
 }
 
+TEST_CASE("page loops sim: a global read or written beside the counter") {
+  // Each program has an instruction on a global where the pass takes
+  // instructions that it may run a different number of times or in
+  // another order, and the global's value shows whether it did.
+  struct Case {
+    const char* source;
+    int expected;
+  };
+  const Case cases[] = {
+      // The test's side effect also runs on the pass that ends the loop.
+      {R"c(unsigned char h;
+int main(void) { for (unsigned m = 0; h++, m < 1; m++) { h = 0; } return h; }
+)c", 1},
+      {R"c(unsigned char h;
+int main(void) { unsigned m = 0; while (h++, m < 1) { h = 0; m++; } return h; }
+)c", 1},
+      {R"c(unsigned char h;
+static unsigned char f(void) { h++; return 1; }
+int main(void) { for (unsigned m = 0; f() && m < 3; m++) ; return h; }
+)c", 4},
+      // The value that the last test read is wanted after the loop.
+      {R"c(unsigned char h;
+int main(void) {
+  unsigned char t = 0;
+  for (unsigned m = 0; t = h, m < 300; m++) h++;
+  return t;
+}
+)c", 44},
+      // The outer loop of a nest over one array writes a global.
+      {R"c(#include <stdint.h>
+uint8_t a[4][8];
+uint8_t row, sum;
+int main(void) {
+  for (uint8_t y = 0; y < 4; y++) {
+    row = y;
+    for (uint8_t x = 0; x < 8; x++) a[y][x] = 1;
+  }
+  for (uint8_t y = 0; y < 4; y++)
+    for (uint8_t x = 0; x < 8; x++) sum += a[y][x];
+  return row * 100 + sum;
+}
+)c", 332},
+      // A loop that the next one continues writes a global.
+      {R"c(#include <stdint.h>
+uint8_t a[512];
+uint8_t last;
+int main(void) {
+  for (uint16_t i = 0; i < 256; i++) { a[i] = 1; last = (uint8_t)i; }
+  for (uint16_t i = 0; i < 256; i++) a[256 + i] = 1;
+  return last + a[0] + a[511];
+}
+)c", 257},
+      // Between two such loops, a global is written, or read after the
+      // first loop has stored into it.
+      {R"c(#include <stdint.h>
+uint8_t a[512];
+uint8_t g;
+int main(void) {
+  for (uint16_t i = 0; i < 256; i++) a[i] = 1;
+  g = 5;
+  for (uint16_t i = 0; i < 256; i++) a[256 + i] = 1;
+  return g + a[0] + a[511];
+}
+)c", 7},
+  };
+  for (const Case& c : cases) {
+    INFO(c.source);
+    const PipelineReturns r = finished_paths(c.source);
+    CHECK(r.unoptimized == c.expected);
+    CHECK(r.optimized == c.expected);
+  }
+}
+
 }  // namespace c6502::suite

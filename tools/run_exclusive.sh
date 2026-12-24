@@ -13,8 +13,8 @@
 # stays until both have ended. Processes that the command leaves running
 # don't count.
 # A lock whose script and command have both ended, or that has had no
-# owner file for a minute (a script killed between its mkdir and its
-# write), is removed. A dead PID that another process has since been
+# owner file, or an empty one, for a minute (a script killed between its
+# mkdir and its write), is removed. A dead PID that another process has since been
 # given counts as running until that process ends.
 #
 # Two waiting scripts can find the same abandoned lock, and the slower
@@ -41,7 +41,7 @@ abandoned() {
     ! kill -0 "${owner%% *}" 2>/dev/null && ! kill -0 "${owner##* }" 2>/dev/null &&
       [ "$(cat "$lock/owner" 2>/dev/null)" = "$owner" ]
   else
-    [ ! -e "$lock/owner" ] && [ -n "$(find "$lock" -maxdepth 0 -mmin +1 2>/dev/null)" ]
+    [ ! -s "$lock/owner" ] && [ -n "$(find "$lock" -maxdepth 0 -mmin +1 2>/dev/null)" ]
   fi
 }
 while ! mkdir "$lock" 2>/dev/null; do

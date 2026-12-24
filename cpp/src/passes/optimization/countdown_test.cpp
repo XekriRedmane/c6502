@@ -13,6 +13,7 @@
 #include "passes/optimization/cfg.h"
 #include "passes/optimization/value_range.h"
 #include "passes/optimization/var_visit.h"
+#include "py_int_set.h"
 
 namespace c6502::passes::countdown_test {
 
@@ -169,16 +170,51 @@ const ir::Var* one_less(const Instrs& instrs, std::size_t i, const ir::Var& x,
   return nullptr;
 }
 
-// Returns whether the jump at `instrs[i]`, whose target is `target`,
-// goes to a start or continue label of a `[[c6502::keep]]` loop, or
-// lies in a block that one starts.
-bool tests_keep_loop(const Instrs& instrs, std::size_t i, const std::string& target) {
-  if (keep_loops::anchor_loop(target)) {
+// Returns whether `ins` is a start or continue label of a
+// `[[c6502::keep]]` loop. The loop's break label lies after the loop,
+// and a loop around the keep loop holds it.
+bool keep_marked(const ir::Type_instruction& ins) {
+  const auto* label = std::get_if<ir::Label>(&ins);
+  return label != nullptr && keep_loops::anchor_loop(label->name).has_value();
+}
+
+// Returns whether `instrs[i]` lies in a `[[c6502::keep]]` loop, or in a
+// loop nested in one, so that a delay loop keeps its timing. A keep
+// loop is the innermost natural loop that holds its start or continue
+// label. A keep loop that the optimizer reduced to one pass holds no
+// cycle and is left out.
+bool in_keep_loop(const Instrs& instrs, std::size_t i) {
+  if (std::none_of(instrs.begin(), instrs.end(), keep_marked)) {
+    return false;
+  }
+  const tac_cfg::Cfg cfg = tac_cfg::build_cfg(ir::Function{.instructions = instrs});
+  // build_cfg puts every instruction in a block, in order.
+  int block = -1;
+  std::size_t start = 0;
+  for (const int id : cfg.block_order) {
+    const std::size_t n = cfg.blocks.at(id).instructions.size();
+    if (block < 0 && i < start + n) {
+      block = id;
+    }
+    start += n;
+  }
+  if (block < 0 || start != instrs.size()) {
     return true;
   }
-  for (std::size_t k = i; k-- > 0;) {
-    if (const auto* label = std::get_if<ir::Label>(&instrs[k])) {
-      return keep_loops::anchor_loop(label->name).has_value();
+  const auto loops = tac_cfg::natural_loops(cfg);
+  for (const int id : cfg.block_order) {
+    const auto& code = cfg.blocks.at(id).instructions;
+    if (std::none_of(code.begin(), code.end(), keep_marked)) {
+      continue;
+    }
+    const PyIntSet* innermost = nullptr;
+    for (const auto& [header, body] : loops) {
+      if (body.contains(id) && (innermost == nullptr || body.size() < innermost->size())) {
+        innermost = &body;
+      }
+    }
+    if (innermost != nullptr && innermost->contains(block)) {
+      return true;
     }
   }
   return false;
@@ -192,7 +228,7 @@ std::optional<Instrs> countdown_test_at(const Instrs& instrs, std::size_t i, Rul
     return std::nullopt;
   }
   const auto t = end_test(instrs[i], ctx);
-  if (!t || !ctx.ssa_dsts->contains(t->x->name) || tests_keep_loop(instrs, i, t->target)) {
+  if (!t || !ctx.ssa_dsts->contains(t->x->name) || in_keep_loop(instrs, i)) {
     return std::nullopt;
   }
   // `x == 0` is `x - 1 == 255`, so both come down to a byte from -1 to
@@ -299,7 +335,7 @@ std::optional<TopStep> match_top_step(const Instrs& instrs, std::size_t test,
     q = std::get_if<ir::Var>(&jt->condition);
     target = &jt->target;
   }
-  if (q == nullptr || !ctx.is_ssa(q->name) || keep_loops::anchor_loop(*target)) {
+  if (q == nullptr || !ctx.is_ssa(q->name) || countdown_test::in_keep_loop(instrs, test)) {
     return std::nullopt;
   }
   const Symbol* sym = ctx.symbols->find(q->name);

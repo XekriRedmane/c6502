@@ -113,6 +113,63 @@ TEST_CASE("countdown_test: a counter that may start above 128, and a keep loop, 
   CHECK(function_text(text, "keep").find("CPX   #$FF") != std::string::npos);
 }
 
+TEST_CASE("countdown_test: every loop in a keep loop keeps its tests and steps") {
+  // A pass that looked only at the jump's target and the block around
+  // the test would give each of these a BPL on its counter's bit 7. k7's
+  // test isn't in the block that the keep loop's start label begins, k8
+  // and k9 count down in a loop nested in a keep loop, and k17 tests its
+  // counter in two places.
+  const std::string text = codegen(R"c(
+#include <stdint.h>
+uint8_t buf[256], buf2[256], g, h;
+void k7(void) {
+    [[c6502::keep]] for (uint8_t i = 100;;) {
+        if (buf[i]) g = 0;
+        buf2[i] = 1;
+        if (i-- == 0) break;
+    }
+}
+void k8(void) {
+    [[c6502::keep]] for (uint8_t j = 5; j; j--) {
+        uint8_t i = 40;
+        do { i--; buf[i] = j; } while (i);
+    }
+}
+void k9(void) {
+    [[c6502::keep]] for (uint8_t j = 5; j != 0xFF; j--) {
+        for (uint8_t i = 40; i != 0xFF; i--) { if (buf[i] == 5) g++; buf[i] = j; }
+    }
+}
+void k17(uint8_t n) {
+    n &= 31;
+    [[c6502::keep]] for (;;) {
+        n--; buf[n] = 1;
+        if (g) h++;
+        if (n == 0) break;
+        if (h) g++;
+        if (n == 0xFF) break;
+    }
+}
+void k15(void) {
+    for (uint8_t j = 5; j != 0xFF; j--) {
+        [[c6502::keep]] for (uint8_t i = 40; i != 0xFF; i--) buf[i] = j;
+    }
+}
+)c",
+                                   true);
+  for (const char* fn : {"k7", "k8", "k9", "k17"}) {
+    const std::string f = function_text(text, fn);
+    INFO(f);
+    CHECK(f.find("BPL") == std::string::npos);
+  }
+  // A keep loop nested in another loop leaves the outer loop's test to
+  // the passes, which test the outer counter's bit 7.
+  const std::string outer = function_text(text, "k15");
+  INFO(outer);
+  CHECK(outer.find("#$FF") != std::string::npos);
+  CHECK(outer.find("BPL") != std::string::npos);
+}
+
 TEST_CASE("countdown_test: a counter read after its loop reads as -1") {
   // The call between the loop and the read leaves nothing that the asm
   // passes know about the counter, so each constant comes from the TAC.

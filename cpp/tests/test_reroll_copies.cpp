@@ -205,6 +205,17 @@ TEST_CASE("reroll_copies leaves stores through a pointer that a pointer may reac
                                     data("__local_f__q", 0)));
     CHECK_FALSE(rolled(taken, &slots));
   }
+  SUBCASE("a slot below p whose address is taken may extend over p") {
+    // The slots carry no size, so the 4-byte struct `s` of another
+    // function at $7E may hold the bytes $80 and $81, which `p` shares,
+    // and `&s.c[2]` is then the address of p.
+    const c6502::passes::SymbolAddrs below = {
+        {"__local_g__s", 0x7E}, {"__local_f__p", 0x80}, {"__local_f__q", 0x82}};
+    Instrs taken = slot;
+    taken.insert(taken.begin(), mov(ir::ImmLabelLow{.name = "__local_g__s", .offset = 0},
+                                    data("__local_f__q", 0)));
+    CHECK_FALSE(rolled(taken, &below));
+  }
   SUBCASE("without the slots' addresses, a pointer in zero page may point at itself") {
     CHECK_FALSE(rolled(slot, nullptr));
   }

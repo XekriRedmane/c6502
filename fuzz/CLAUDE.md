@@ -22,7 +22,9 @@ register allocator.
   `mixed::kPackSeeds` on, and `--start 2000000000` runs them. The
   loops that `loops` counts down through 0 are drawn from
   `loops::kCountdownSeeds` on, and `fuzz loops --start 1000000000`
-  runs them.
+  runs them. The aligned objects and members of `aggregates` are drawn
+  from `aggregates::kAlignSeeds` on, and `fuzz aggregates --start
+  1000000000` runs them.
 - `calls` puts `register` only on the functions that
   `soft_stack_functions` (cpp/src/fuzz/calls.cpp) leaves off the soft
   stack, which it computes from the compiler's zp_abi rules. If the

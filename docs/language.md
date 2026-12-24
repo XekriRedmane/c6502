@@ -19,7 +19,9 @@ braces, as in `int x = {5};`.
 A static object's initializer may convert the address of an object or
 a function to an integer of 16 bits, which holds the whole address,
 or of 8 bits, which holds its low byte, as in `unsigned char lo =
-(unsigned char)&x;`. Only the linker knows the address, so a
+(unsigned char)&x;`. The integer may be an element, a member of a
+struct or union, or a `_BitInt(16)` or `_BitInt(8)`. Only the linker
+knows the address, so a
 conversion of an address to any other integer or floating type there
 is an error.
 

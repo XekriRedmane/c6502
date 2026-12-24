@@ -832,6 +832,8 @@ asdl::Int static_init_byte_count(const tac::Type_static_init& it) {
       return 8;
     case SK::AddressInit:
       return 2;
+    case SK::AddressByteInit:
+      return 1;
     case SK::ZeroInit:
       return std::get<tac::ZeroInit>(it).bytes;
     case SK::StringInit:
@@ -1008,8 +1010,15 @@ void flat_static_init_raw(const Type& t_in, const passes::ValueTree& value, cons
     // The value at N bits, as an integer of the storage width. A
     // storage of 3, 5, 6, or 7 bytes has no init of its own, so it's
     // laid down a byte at a time, low byte first.
-    const asdl::Int v = bit_precise::wrap(py_int(value), static_cast<int>(b->width), b->is_signed);
     const Type storage = bit_precise::storage_type(*b);
+    if (value.kind == VK::kAddress || value.kind == VK::kTacInit) {
+      // The type checker's `converted_address` leaves an address only in
+      // a _BitInt(16), and the low byte of one only in a _BitInt(8),
+      // whose storage is the standard integer type of that width.
+      out.push_back(tac_static_init_for(storage, value));
+      return;
+    }
+    const asdl::Int v = bit_precise::wrap(py_int(value), static_cast<int>(b->width), b->is_signed);
     const asdl::Int n = bit_precise::storage_bytes(b->width);
     if (!std::holds_alternative<c99::BitInt>(storage)) {
       out.push_back(tac_static_init_for(storage, int_tree(v)));

@@ -169,9 +169,9 @@ const ir::Var* one_less(const Instrs& instrs, std::size_t i, const ir::Var& x,
   return nullptr;
 }
 
-// Returns whether the jump at `instrs[i]` is the test of a
-// `[[c6502::keep]]` loop, which goes to one of the loop's labels or
-// lies in a block that one of them starts. Such a loop keeps its timing.
+// Returns whether the jump at `instrs[i]`, whose target is `target`,
+// goes to a start or continue label of a `[[c6502::keep]]` loop, or
+// lies in a block that one starts.
 bool tests_keep_loop(const Instrs& instrs, std::size_t i, const std::string& target) {
   if (keep_loops::anchor_loop(target)) {
     return true;

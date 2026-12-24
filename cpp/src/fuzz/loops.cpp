@@ -52,9 +52,8 @@ class Generator {
   std::string function(const std::string& name);
 
   py_random::Random& r_;
-  // The draws of the countdown forms that seeds from `kCountdownSeeds`
-  // on make. They come from a stream apart from `r_`'s, so that such a
-  // seed's other choices are the ones `r_` alone would make.
+  // The draws that place the countdown forms in the programs of seeds
+  // from `kCountdownSeeds` on.
   py_random::Random down_;
   bool with_down_;
   // Whether the array is at a fixed address and each function steps the

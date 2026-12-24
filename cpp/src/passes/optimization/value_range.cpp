@@ -255,9 +255,9 @@ struct Walk {
     if (by_def && within(*by_def, *by_type)) {
       r = meet(r, *by_def);
     }
-    // A byte that counts down through 0 to 255 never holds 128 to 254,
-    // so where the jumps show it at 128 or more, as the test of bit 7 on
-    // its loop's way out does, it holds 255.
+    // A byte that counts down from at most 127 through 0 to 255 never
+    // holds 128 to 254, so where the jumps show it at 128 or more, as
+    // the test of bit 7 on its loop's way out does, it holds 255.
     if (r.lo >= 128 && r.lo < r.hi && by_type->hi == 255) {
       const Range c = countdown_def(var, *ins, block, depth + 1, inner);
       if (c && c->lo == -1 && c->hi <= 127) {
@@ -1113,8 +1113,9 @@ Guards::Guards(std::size_t count, const At& at, const SymbolTable* symbols,
     }
     add(add, var->name, *r, head, 0);
   };
-  // Adds what the jump that ends `pred` proves on its edge to a block
-  // whose only predecessor it is.
+  // Adds what the jump that ends `pred` proves on the edge it takes, or
+  // with `taken` false on the edge it falls through, to the list headed
+  // by `head`.
   const auto add_edge = [&](const Block& pred, bool taken, int& head) {
     const ir::Type_instruction* last = at(pred.last);
     if (last == nullptr) {

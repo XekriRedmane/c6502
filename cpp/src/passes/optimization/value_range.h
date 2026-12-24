@@ -59,8 +59,8 @@ class Guards {
   // Returns the range the jumps prove for `name` on the edge from the
   // block that starts with the label `pred` into `block`, which is what
   // they prove in `pred` together with what the jump that ends `pred`
-  // proves on the edge.
-  // Returns none when they prove nothing, and when no such edge exists.
+  // proves on the edge. Returns none when they prove nothing, and when
+  // no such edge exists.
   std::optional<Interval> edge_fact(std::string_view name, std::string_view pred, int block) const;
 
  private:

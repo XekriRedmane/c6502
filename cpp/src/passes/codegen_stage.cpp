@@ -9,6 +9,7 @@
 #include "errors.h"
 #include "passes/abi_selection.h"
 #include "passes/asm_dump.h"
+#include "passes/call_edges.h"
 #include "passes/inline_string.h"
 #include "passes/ir_check.h"
 #include "passes/optimization/split_tables.h"
@@ -16,6 +17,7 @@
 #include "passes/register_promises.h"
 #include "passes/replace_pseudoregisters.h"
 #include "passes/return_order.h"
+#include "passes/slot_prefix.h"
 #include "passes/slot_sharing.h"
 #include "passes/translate_for_codegen.h"
 #include "passes/zp_link_metadata.h"
@@ -61,6 +63,63 @@ OrderedSymbolAddrs extern_zp(const ZpGlobals& zp) {
   for (const auto& [name, addr] : zp.addrs) {
     if (zp.external.contains(name)) {
       out.emplace_back(name, addr);
+    }
+  }
+  return out;
+}
+
+// Returns the spelling that the slot symbols of the function `fn` give
+// it (asm_context.h).
+std::string spelling(std::string_view fn) {
+  const std::string prefix = zpabi_slot_prefix(fn);
+  return prefix.substr(8, prefix.size() - 10);
+}
+
+// Returns the functions each function of `tac` reaches by its calls,
+// keyed and named by their slot spelling. The edges are those that the
+// link metadata records, so the linker's graph holds every one of them.
+Reaches unit_reaches(const tac_ast::Program& tac) {
+  Reaches direct;
+  for (const auto& tl : tac.top_level) {
+    if (const auto* fn = asdl::as<tac_ast::Function>(tl)) {
+      NameSet& callees = direct[spelling(fn->name)];
+      for (const tac_ast::FunctionCall* call : graph_calls(*fn)) {
+        callees.insert(spelling(call->name));
+      }
+    }
+  }
+  Reaches out;
+  for (const auto& [name, callees] : direct) {
+    NameSet seen;
+    std::vector<std::string> stack(callees.begin(), callees.end());
+    while (!stack.empty()) {
+      std::string c = std::move(stack.back());
+      stack.pop_back();
+      if (!seen.insert(c).second) {
+        continue;
+      }
+      if (const auto it = direct.find(c); it != direct.end()) {
+        stack.insert(stack.end(), it->second.begin(), it->second.end());
+      }
+    }
+    out.emplace(name, std::move(seen));
+  }
+  return out;
+}
+
+// Returns the functions of each share of `shares` by their slot
+// spelling, for each slot symbol of the share.
+Reaches share_users(const std::vector<SlotShare>& shares) {
+  Reaches out;
+  for (const SlotShare& share : shares) {
+    NameSet users;
+    for (const std::string& f : share.functions()) {
+      users.insert(spelling(f));
+    }
+    for (const auto& member : share.members) {
+      for (const std::string& s : member.second) {
+        out[s].insert(users.begin(), users.end());
+      }
     }
   }
   return out;
@@ -299,10 +358,14 @@ StageResult optimized_with(const tac_ast::Program& unoptimized_tac, const tac_as
                            StageTables& tables, bool emit,
                            const tac_to_asm::ReturnOrders& return_orders) {
   const ZpGlobals zp = plan(unoptimized_tac, tac, tables, /*promote=*/true);
-  const AsmContext ctx = context_of(zp, tables.symbols);
+  AsmContext ctx = context_of(zp, tables.symbols);
+  // The text under -O carries link metadata, so the linker may place
+  // its slots anew.
+  ctx.reaches = std::make_shared<const Reaches>(unit_reaches(tac));
   OptimizedFront front = optimized_front(tac, tables.c99, tables.symbols, tables.types, zp,
                                          tables.statics, ctx, return_orders);
-  const AsmContext region_ctx = ctx.with_nz_returns(front.nz_returns);
+  AsmContext region_ctx = ctx.with_nz_returns(front.nz_returns);
+  region_ctx.share_users = std::make_shared<const Reaches>(share_users(front.shares));
   RegionArgs region;
   region.slot_symbols = map_of(front.slot_symbols);
   region.zp_addrs = map_of(zp.addrs);

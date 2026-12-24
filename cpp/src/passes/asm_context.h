@@ -20,6 +20,11 @@ using SymbolAddrs = std::map<std::string, asdl::Int, std::less<>>;
 
 using RegisterPromises = std::map<std::string, NameSet, std::less<>>;
 
+// The functions each function calls, directly or through others, by
+// the spelling its slot symbols give it (`zpabi_slot_prefix` without
+// `__zpabi_` and the closing `__`).
+using Reaches = std::map<std::string, NameSet, std::less<>>;
+
 class PointerProofs;
 
 // Where the runtime's zero-page block goes. The defaults are the
@@ -82,6 +87,17 @@ struct AsmContext {
   // `preserves_y` returns unchanged, by name, or null when there are
   // none (passes/register_promises.h).
   std::shared_ptr<const RegisterPromises> promises;
+  // The unit's call graph, closed over paths, or null when the slot
+  // addresses the unit gives are the ones the program runs with. The
+  // linker places every slot anew from the whole program's call graph,
+  // and puts the slots of two functions that never run at once in the
+  // same bytes, wherever the unit's own plan put them.
+  std::shared_ptr<const Reaches> reaches;
+  // For each slot symbol of a share (slot_sharing.h), the functions of
+  // the share by the same spelling, or null when there are none. The
+  // linker keeps a share's bytes apart from every function that can run
+  // while one of them does, as the unit's plan does.
+  std::shared_ptr<const Reaches> share_users;
   // The cache of pointer proofs that `with_pointer_proof_of` reads, or
   // null, in which case each call computes the proof.
   std::shared_ptr<PointerProofs> proofs;
@@ -109,6 +125,14 @@ struct AsmContext {
   // Returns whether `name` is declared to return `reg` ("X" or "Y")
   // unchanged.
   bool keeps_register(std::string_view name, std::string_view reg) const;
+  // Returns whether the linker may put the slot symbols `a` and `b` in
+  // one byte, whatever bytes the unit gives them. That is when no
+  // function that uses one of them, its slot's own or a function of its
+  // share, is or calls or is called by a function that uses the other,
+  // by `reaches`. A call from one to the other through another unit
+  // only keeps the bytes apart, so the unit's graph is enough to say
+  // they may meet.
+  bool may_share_after_link(std::string_view a, std::string_view b) const;
 
   // Returns a copy of this context with `names` installed as the
   // pointer proof.

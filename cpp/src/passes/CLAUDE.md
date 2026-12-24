@@ -35,7 +35,10 @@ doesn't show.
   and changes no value. A pass that counts the writes of a byte by its
   name maps each slot to its address through `zp_slot_symbols`, as
   licm does, since one function can name one byte by two slots, such
-  as the parameter slots of two callees that never run at once.
+  as the parameter slots of two callees that never run at once. Those
+  addresses are the unit's own, and the linker places the slots again
+  for the whole program, so such a pass also counts a write of a slot
+  that `AsmContext::may_share_after_link` pairs with the byte.
 - `apply_jump_tables` runs after the last `carry_known` and before
   `expand_long_branches`, so that no pass that follows control flow
   meets a `JumpTable`.

@@ -942,7 +942,11 @@ zero-page bytes of its own, as the last condition above says.
 Each source file is compiled on its own, and the parameter and local
 bytes it binds with `EQU` lines are only right for that file. So
 source files compiled with `-O` are linked by `c6502cpp compile`,
-which assigns the bytes for the whole program at once. A function declared `extern` and defined in another file gets
+which assigns the bytes for the whole program at once. The linker
+may give one byte to two functions that never run at once, whatever
+bytes the file gave them, so the optimizer takes the bytes of two
+functions of which neither reaches the other for bytes that may be
+the same. A function declared `extern` and defined in another file gets
 zp_abi on both sides by the same rules, and the linker checks that
 the files agree on the size of its parameters and the registers they
 arrive in. Each file names the parameter bytes after its own

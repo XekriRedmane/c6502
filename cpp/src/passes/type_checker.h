@@ -333,8 +333,10 @@ class TypeChecker {
   void end_constexpr(c99_ast::Type_var_decl& vd);
   // Returns whether the initializer of `vd` names `vd` itself, which C99
   // §6.2.1p7 allows, since the object's scope starts at the end of its
-  // declarator, as in `void *q = &q;`.
-  static bool init_names_itself(const c99_ast::Type_var_decl& vd);
+  // declarator, as in `void *q = &q;`. With `evaluated_only`, a name in
+  // the operand of `sizeof`, which isn't evaluated, doesn't count, as in
+  // `constexpr int x = sizeof x;`.
+  static bool init_names_itself(const c99_ast::Type_var_decl& vd, bool evaluated_only = false);
   static bool has_address(const ValueTree& value);
   std::optional<std::string> volatile_part(const Type& t, std::set<std::string>* seen = nullptr);
   void check_constexpr_init(const Exp& init, const Type& t, const std::string& name);

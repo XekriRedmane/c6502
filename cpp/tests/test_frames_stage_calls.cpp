@@ -1367,7 +1367,9 @@ TEST_CASE("lower_data_load_address: test_lower_data_load_address.TestSplitDataSr
 
 TEST_CASE("replace_pseudoregisters: a LoadAddress destination seen nowhere else") {
   // The first walk reads a `LoadAddress`'s `src` and not its `dst`, so a
-  // destination pseudo that no other instruction names has no slot.
+  // second walk over every operand gives a frame slot to a destination
+  // pseudo that no other instruction names, as `(void)&x;` makes without
+  // -O.
   check_frames_case(
       "replace_pseudoregisters",
       "{\"args\": [], \"kwargs\": {}}",
@@ -1376,8 +1378,12 @@ TEST_CASE("replace_pseudoregisters: a LoadAddress destination seen nowhere else"
       "    LoadAddress(Pseudo(\"@1.a\" 0) Pseudo(\"%2\" 0))\n"
       "  ])\n"
       "])\n",
-      "exception: ValueError: Pseudo('%2') is neither a static, a colored local, an ordinary "
-      "local, nor a declared parameter; check tac_to_asm output");
+      "Program([\n"
+      "  Function(\"f\" true [] [\n"
+      "    FunctionPrologue(0 2 [])\n"
+      "    LoadAddress(Frame(1) Frame(2))\n"
+      "  ])\n"
+      "])\n");
 }
 
 TEST_CASE("replace_pseudoregisters: a Phi left after SSA destruction") {

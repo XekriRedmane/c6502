@@ -116,23 +116,24 @@ struct SeedOutcome {
   std::vector<Mode> bad;
 };
 
-// Runs the seed's program on each path. The unoptimized build runs last,
-// and `partial`, when given, receives the outcome before it starts, with
-// `TIMEOUT` in its place, so that a worker stopped at the time limit
-// while the unoptimized build runs leaves the other two results behind.
+// Runs the seed's program on each path. `partial`, when given, receives
+// the outcome so far before the unoptimized build's compile and before
+// its run (`Runner::run_all`), so that a worker stopped at the time limit
+// in either step leaves the results it has behind.
 SeedOutcome check_seed(Generator g, Int seed, const Setup& setup,
                        const std::function<void(const SeedOutcome&)>& partial = nullptr) {
   GeneratedProgram p = make_program(g, seed, setup);
   SeedOutcome o;
   o.source = std::move(p.source);
-  o.results[Mode::kTac] = setup.runner.run_tac(o.source);
-  o.results[Mode::kOpt] = setup.runner.run_asm(o.source, true);
+  std::function<void(const Results&)> progress;
   if (partial) {
-    o.results[Mode::kUnopt] = std::string("TIMEOUT");
-    o.bad = disagreements(o.results, p.expected);
-    partial(o);
+    progress = [&](const Results& so_far) {
+      SeedOutcome part{.source = o.source, .results = so_far,
+                       .bad = disagreements(so_far, p.expected)};
+      partial(part);
+    };
   }
-  o.results[Mode::kUnopt] = setup.runner.run_asm(o.source, false);
+  o.results = setup.runner.run_all(o.source, progress);
   o.bad = disagreements(o.results, p.expected);
   return o;
 }
@@ -218,18 +219,6 @@ long process_id() {
 #endif
 }
 
-// The counts of a run's programs that weren't right.
-struct Tally {
-  int wrong = 0;
-  int rejected = 0;
-  int over_limit = 0;
-
-  std::string text(std::int64_t count) const {
-    return std::to_string(wrong) + " wrong, " + std::to_string(over_limit) + " over the limit, " +
-           std::to_string(rejected) + " rejected, of " + std::to_string(count) + " programs";
-  }
-};
-
 // Writes the seed's program to `dir` and returns the path.
 std::string save_program(const std::string& prog, std::int64_t seed, const std::string& source,
                          const fs::path& dir) {
@@ -241,13 +230,16 @@ std::string save_program(const std::string& prog, std::int64_t seed, const std::
 }
 
 // Reports the seed's outcome, counts it in `tally`, and writes a wrong
-// program to `dir`. `stopped` is the time limit in seconds when the
-// worker ran past it, after it left a partial record.
+// program to `dir`, and a program over the limit to `dir`/over_limit.
+// `stopped` is the time limit in seconds when the worker ran past it,
+// after it left a partial record.
 void report(const std::string& prog, std::int64_t seed, const SeedOutcome& o, const fs::path& dir,
             bool verbose, Tally& tally, std::optional<std::int64_t> stopped = std::nullopt) {
   const std::string head = "seed " + std::to_string(seed) + ": ";
+  const bool compiling = o.results[Mode::kUnopt] == Result(std::string(kCompileTimeout));
   const std::string why =
-      stopped ? ", the worker ran past " + std::to_string(*stopped) + " s in the unoptimized build"
+      stopped ? ", the worker ran past " + std::to_string(*stopped) + " s in the unoptimized " +
+                    (compiling ? "compile" : "run")
               : "";
   const bool only_limits =
       !o.bad.empty() && std::find(o.bad.begin(), o.bad.end(), Mode::kTac) == o.bad.end() &&
@@ -262,8 +254,15 @@ void report(const std::string& prog, std::int64_t seed, const SeedOutcome& o, co
     return;
   }
   if (over_limit(o.results, o.bad)) {
-    ++tally.over_limit;
-    out(head + "over the limit" + why + " " + format_result(o.results) + "\n");
+    // A program over the limit may hide a fault that no result here
+    // shows, such as an unoptimized build that loops forever, so it's
+    // kept for a run with more time.
+    const std::string limits = limits_reached(o.results, o.bad, stopped.has_value());
+    tally.add_over_limit(limits);
+    fs::create_directories(dir / "over_limit");
+    const std::string path = save_program(prog, seed, o.source, dir / "over_limit");
+    out(head + "over the limit, " + limits + " " + format_result(o.results) + " -> " +
+        argparse::path_str(path) + "\n");
     return;
   }
   ++tally.wrong;
@@ -305,7 +304,9 @@ int fuzz_main(Generator g, const std::string& prog, const std::vector<std::strin
   // it runs past the time limit, so that the run goes on past a compile
   // that never ends. A worker stopped in the unoptimized build has left
   // the other two results in its record (`check_seed`), which `report`
-  // judges as it judges any other. One stopped earlier counts as wrong.
+  // judges as it judges any other. The record of one stopped in the
+  // unoptimized compile gives that path `kCompileTimeout`, which counts
+  // as wrong. One stopped before the unoptimized build counts as wrong.
   const fs::path records = fs::temp_directory_path() / ("c6502-fuzz-" + std::to_string(process_id()));
   fs::create_directories(records);
   auto record_path = [&](std::int64_t seed) {

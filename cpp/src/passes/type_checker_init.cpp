@@ -102,6 +102,43 @@ Int floating_bits_to_int(Int bits, bool single, const Type& target) {
   throw InternalError("a floating value too large for a 128-bit integer");
 }
 
+// Returns `value`, an address (`kAddress`) or the low byte of one (an
+// `AddressByteInit`), converted to the scalar type `target`, which a
+// static initializer such as `unsigned char lo = (unsigned
+// char)(unsigned)&x;` makes. An address isn't null, so it converts to a
+// `bool` as 1 (C99 §6.3.1.2). A pointer or a 16-bit integer holds the
+// whole address, and an 8-bit integer its low byte, which the assembly
+// writes as `DC.B <(x)`. Any other conversion is an error, since only the
+// linker knows the address's value, and no `static_init` holds the
+// converted value.
+ValueTree converted_address(const ValueTree& value, const Type& target_type) {
+  const Type& target = strip_quals(target_type);
+  const bool whole = value.kind == ValueTree::Kind::kAddress;
+  const bool integer = is_integer_type(target) && !asdl::isa<ir::Bool>(target);
+  const Int bits = integer ? int_bits(target) : 0;
+  if (whole && asdl::isa<ir::Bool>(target)) {
+    return tree_int(1);
+  }
+  if (whole && (bits == 16 || !(is_integer_type(target) || is_floating_type(target)))) {
+    return value;
+  }
+  if (bits == 8 && !whole) {
+    return value;
+  }
+  if (bits == 8) {
+    ValueTree t;
+    t.kind = ValueTree::Kind::kTacInit;
+    t.tac_init = tac_ast::AddressByteInit{
+        .name = value.address.name, .offset = value.address.offset, .high = false};
+    return t;
+  }
+  fail(std::string("a static initializer converts ") +
+       (whole ? "an address" : "the low byte of an address") + " to " + c_type(target) +
+       ", and c6502 can write an address in a static initializer only as a pointer, a 16-bit "
+       "integer, or the low byte in an 8-bit integer, since the address is known only when the "
+       "program is linked");
+}
+
 ValueTree coerce_tree(const ValueTree& value, const Type& source_type, const Type& target_type) {
   if (value.kind == ValueTree::Kind::kInt) {
     return tree_int(coerce_init_value(value.integer, source_type, target_type));
@@ -110,6 +147,9 @@ ValueTree coerce_tree(const ValueTree& value, const Type& source_type, const Typ
   const Type& target = strip_quals(target_type);
   if (types_equal(source, target)) {
     return value;
+  }
+  if (value.kind == ValueTree::Kind::kAddress || value.kind == ValueTree::Kind::kTacInit) {
+    return converted_address(value, target);
   }
   if (asdl::isa<ir::Bool>(target)) {
     return tree_int(1);
@@ -595,13 +635,8 @@ ValueTree const_init_value(const Exp& exp, const Type& target_type, const std::s
   }
   const std::optional<Type>& t = data_type_of(exp);
   if (asdl::isa<ir::AddressOf, ir::Binary>(exp) && t && is_pointer_type(*t)) {
-    AddressInit address = address_constant(exp, name, symbols, types);
-    if (asdl::isa<ir::Bool>(strip_quals(target_type))) {
-      // The address of an object or function isn't null, so it converts
-      // to 1 (C99 §6.3.1.2).
-      return tree_int(1);
-    }
-    return tree_address(std::move(address));
+    return converted_address(tree_address(address_constant(exp, name, symbols, types)),
+                             target_type);
   }
   if (const auto* u = std::get_if<ir::Unary>(&exp)) {
     if (asdl::isa<ir::Plus>(u->op) && is_fp(t)) {
@@ -941,6 +976,10 @@ void TypeChecker::check_block_var(ir::Type_var_decl& vd) {
 }
 
 void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
+  // The object is in scope in its own initializer with the type it's
+  // declared with, which for `int a[] = {sizeof a};` is incomplete until
+  // the initializer ends (C99 §6.7.8p22), so `sizeof a` is an error.
+  const Type declared = vd.data_type;
   vd.data_type = size_from_initializer(vd.data_type, vd.init ? &*vd.init : nullptr,
                                        "array " + pyrepr::string(display_name(vd.name)));
   if (!is_declarable_object_type(vd.data_type)) {
@@ -989,7 +1028,7 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
       // void *p = &p;`, so it's declared before the initializer is
       // checked. The declaration after the check replaces this one.
       symbols.insert_or_assign(
-          vd.name, Symbol{.type = vd.data_type, .attrs = StaticAttr{.initial_value = Tentative{}}});
+          vd.name, Symbol{.type = declared, .attrs = StaticAttr{.initial_value = Tentative{}}});
     }
     InitialValue initial;
     if (!vd.init) {
@@ -1053,9 +1092,10 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
   if (is_register) {
     check_register_object(vd.data_type, 1, "register local " + pyrepr::string(vd.name));
   }
-  symbols.insert_or_assign(vd.name,
-                           Symbol{.type = vd.data_type,
-                                  .attrs = LocalAttr{.register_ = is_register, .was_bool = false}});
+  const auto local = [&](const Type& t) {
+    return Symbol{.type = t, .attrs = LocalAttr{.register_ = is_register, .was_bool = false}};
+  };
+  symbols.insert_or_assign(vd.name, local(declared));
   if (!vd.init) {
     return;
   }
@@ -1067,16 +1107,18 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
     if (auto* s = std::get_if<ir::String>(&*vd.init);
         s != nullptr && is_char_element(*arr->element_type)) {
       check_string_array_init(*s, *arr, vd.name);
-      return;
+    } else {
+      auto* list = std::get_if<ir::InitList>(&*vd.init);
+      if (list == nullptr) {
+        fail("array " + pyrepr::string(vd.name) +
+             " requires a brace-enclosed initializer (`{...}`)");
+      }
+      check_array_init_list(*list, *arr, vd.name);
     }
-    auto* list = std::get_if<ir::InitList>(&*vd.init);
-    if (list == nullptr) {
-      fail("array " + pyrepr::string(vd.name) +
-           " requires a brace-enclosed initializer (`{...}`)");
-    }
-    check_array_init_list(*list, *arr, vd.name);
+    symbols.insert_or_assign(vd.name, local(vd.data_type));
     return;
   }
+  symbols.insert_or_assign(vd.name, local(vd.data_type));
   if (asdl::isa<ir::Structure, ir::Union>(data_type_uq)) {
     if (auto* list = std::get_if<ir::InitList>(&*vd.init)) {
       check_struct_init_list(*list, data_type_uq, vd.name);
@@ -1163,21 +1205,26 @@ std::optional<ValueTree> TypeChecker::structure_constant_init(ir::Type_var_decl&
   return named->value;
 }
 
-bool TypeChecker::init_names_itself(const ir::Type_var_decl& vd) {
-  bool named = false;
-  if (vd.init) {
-    parser::walk_exp(*vd.init, [&](const Exp& e) {
-      if (const auto* v = std::get_if<ir::Var>(&e)) {
-        named = named || v->name == vd.name;
-      }
-    });
+bool TypeChecker::init_names_itself(const ir::Type_var_decl& vd, bool evaluated_only) {
+  if (!vd.init) {
+    return false;
   }
+  Exp init = *vd.init;
+  bool named = false;
+  parser::walk_exp(init, [&](Exp& e) {
+    if (auto* s = std::get_if<ir::SizeOfExp>(&e); s != nullptr && evaluated_only) {
+      // The operand of `sizeof` isn't evaluated, so the walk skips it.
+      *s->exp = ir::Constant{.const_ = ir::ConstInt{.value = 0}};
+    } else if (const auto* v = std::get_if<ir::Var>(&e)) {
+      named = named || v->name == vd.name;
+    }
+  });
   return named;
 }
 
 void TypeChecker::begin_constexpr(ir::Type_var_decl& vd) {
   const std::string name = display_name(vd.name);
-  if (init_names_itself(vd)) {
+  if (init_names_itself(vd, true)) {
     fail("the initializer of `constexpr` object " + pyrepr::string(name) + " names " +
          pyrepr::string(name) +
          ", whose value isn't known until the initializer ends, and c6502 takes no use of it "
@@ -1191,7 +1238,20 @@ void TypeChecker::begin_constexpr(ir::Type_var_decl& vd) {
   if (!vd.init) {
     throw InternalError("a constexpr object without an initializer");
   }
+  // An initializer that names the object only in `sizeof`, as in
+  // `constexpr int x = sizeof x;`, is checked with the object's type,
+  // and the declaration that `check_block_var_body` or
+  // `check_file_scope_var_body` makes comes after the check. No symbol
+  // of that name exists yet, since a constexpr object is the one
+  // declaration of its name, so one stands in for the check.
+  const bool named = init_names_itself(vd) && symbols.find(vd.name) == nullptr;
+  if (named) {
+    symbols.insert_or_assign(vd.name, Symbol{.type = vd.data_type, .attrs = LocalAttr{}});
+  }
   check_constexpr_init(*vd.init, vd.data_type, name);
+  if (named) {
+    symbols.erase(vd.name);
+  }
 }
 
 void TypeChecker::end_constexpr(ir::Type_var_decl& vd) {

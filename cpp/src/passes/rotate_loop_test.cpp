@@ -160,7 +160,13 @@ bool has_side_effect(const ir::Type_instruction& ins) {
           ir::Xor>(ins)) {
     return !isa<ir::Reg>(*dst_operand(ins));
   }
-  return !isa<ir::Compare, ir::BitTest, ir::SetCarry, ir::ClearCarry, ir::Branch>(ins);
+  // A compare carries no volatile bit, and `volatile_void_read_cmp`
+  // makes one of a volatile read through a pointer that the program
+  // doesn't use, such as the left side of `(void)*p, i < n`.
+  if (const auto* cmp = as<ir::Compare>(ins)) {
+    return isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY>(cmp->right);
+  }
+  return !isa<ir::BitTest, ir::SetCarry, ir::ClearCarry, ir::Branch>(ins);
 }
 
 // Returns the states in front of the test, on the way into `L` from the

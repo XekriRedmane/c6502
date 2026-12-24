@@ -133,13 +133,6 @@ bool is_compare(BK op) {
   }
 }
 
-// Returns whether `instr` computes its dst from its operands alone,
-// with no access to memory and no effect but the dst.
-bool pure(const ir::Type_instruction& instr) {
-  return asdl::isa<ir::ZeroExtend, ir::SignExtend, ir::Truncate, ir::Copy, ir::Unary, ir::Binary,
-                   ir::GetAddress>(instr);
-}
-
 // A value of the form `constant + sum(c * iv) + sum(c * term)`, where
 // each `iv` is a loop counter and each term is loop-invariant: an SSA
 // value defined outside the loop, keyed by its name, or an object's
@@ -209,7 +202,8 @@ struct Form {
 // A counted loop: a header whose one Phi is a counter `iv` that starts
 // at 0 and steps by 1 on each pass, and whose test, the header's last
 // instruction, leaves the loop for `exit` once the counter reaches the
-// trip count. The header's other instructions only compute the test.
+// trip count. The header's other instructions are pure
+// (`PageLoops::pure`).
 struct Counted {
   int header = 0;
   int pre = 0;
@@ -329,6 +323,7 @@ class PageLoops {
       }
     }
   }
+  bool pure(const ir::Type_instruction& instr) const;
   std::optional<Counted> counted(int header, const PyIntSet& body) const;
   bool invariant(const ir::Type_val& v);
   std::optional<Form> form_of(const ir::Type_val& v);
@@ -382,6 +377,30 @@ class PageLoops {
   std::map<std::string, bool, std::less<>> invariant_;
   std::map<std::string, ir::Type_val, std::less<>> cloned_;
 };
+
+// Returns whether `instr` computes an SSA name from constants, SSA
+// names, `const` statics (`fixed_static`), and objects' addresses. Its
+// result then depends on the values of its SSA operands alone, and its
+// one effect is to set its dst. A global, a `volatile` local, or a local
+// whose address is taken isn't an SSA name, so `h++` on one of them
+// isn't pure.
+bool PageLoops::pure(const ir::Type_instruction& instr) const {
+  if (!asdl::isa<ir::ZeroExtend, ir::SignExtend, ir::Truncate, ir::Copy, ir::Unary, ir::Binary,
+                 ir::GetAddress>(instr)) {
+    return false;
+  }
+  const std::optional<std::string_view> dst = framework::dst_name(instr);
+  if (!dst || !ctx_.is_ssa(std::string(*dst))) {
+    return false;
+  }
+  if (std::holds_alternative<ir::GetAddress>(instr)) {
+    return true;
+  }
+  return std::ranges::all_of(uses_in(instr), [&](const std::string_view u) {
+    const std::string name(u);
+    return ctx_.is_ssa(name) || fixed_static(name);
+  });
+}
 
 std::optional<Counted> PageLoops::counted(int header, const PyIntSet& body) const {
   Counted c{.header = header};
@@ -542,7 +561,11 @@ std::optional<Counted> PageLoops::counted(int header, const PyIntSet& body) cons
   // instruction read only by the test, or by others read only by the
   // test, belongs to the test. CSE can leave one that the body reads
   // too, such as the `ZeroExtend(y)` of a row's address, and that one is
-  // kept with the loop's code.
+  // kept with the loop's code. A value read after the loop is the one
+  // that the last test computes. The rewritten code may not compute it,
+  // because a page loop tests at its end and a guard may skip it, and
+  // because `merge_nest` and `fuse_next` change how many times a header
+  // runs.
   const std::size_t term_at = h.instructions.size() - 1;
   for (std::size_t i = term_at - 1; i >= 2; --i) {
     const auto& ins = h.instructions[i];
@@ -552,6 +575,9 @@ std::optional<Counted> PageLoops::counted(int header, const PyIntSet& body) cons
     }
     bool test_only = true;
     for (const auto& [ub, pos] : uses(*d)) {
+      if (!body.contains(ub)) {
+        return std::nullopt;
+      }
       test_only = test_only && ub == header && (pos == term_at || c.test.contains(pos));
     }
     if (test_only) {

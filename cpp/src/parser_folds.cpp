@@ -191,6 +191,19 @@ asdl::Int Descent::fold_integer_constant(const Exp& exp) {
     if (!fold_error(e, false)) {
       throw;
     }
+    // The checker holds an object that isn't a named constant only when
+    // `sizeof` names it, so it reports any other object as undeclared,
+    // and the message says instead that the name is an object's.
+    for (const std::string& name : names_in(copy)) {
+      const Binding* binding = ctx_.lookup(name);
+      if (e.what() == "undeclared identifier " + pyrepr::string(name) && binding != nullptr &&
+          binding->object_type && !std::holds_alternative<ir::FunType>(*binding->object_type)) {
+        throw ParserError(pyrepr::string(name) +
+                          " is an object, and c6502 takes an object in an integer constant "
+                          "expression only in the operand of `sizeof`, or as a `constexpr` object "
+                          "of arithmetic type");
+      }
+    }
     throw ParserError(e.what());
   }
 }

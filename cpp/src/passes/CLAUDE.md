@@ -61,7 +61,20 @@ doesn't show.
   load across a compare. `join_sink`, `shared_tails`, and
   `outline_runs` move code whole, so each run still executes the
   instruction once and in the same order. A pass added after it
-  keeps to this, or the fold moves after the new pass.
+  keeps to this, or the fold moves after the new pass. The fold also
+  takes the `LDX src; STX tmp` that `copy_through_index` makes of a
+  volatile load, and `adc_commute` leaves a volatile load stored to a
+  temporary for it (`late_fold_takes`), since its rewrite keeps the
+  load and the store that the fold drops. The fold also makes the `CPX`
+  or `CPY` of a volatile byte, which `cpx_cpy` leaves as a load, since
+  `redundant_compare` in the sweep takes the second of two `CPX v` to
+  set the flags the first one set, and drops it with its read of v.
+- A pass before `late_volatile_fold` folds no volatile load into an
+  instruction other than a `Mov`, except `volatile_void_read_cmp`,
+  which makes a `CMP` of a read through a pointer whose value is
+  unused. A pass that drops, repeats, or reorders a compare takes one
+  through a pointer to be a volatile read, as `carry_feed` and
+  `rotate_loop_test` do.
 - `bcd_in_place` runs after `copy_through_index` and before
   `apply_jump_table_returns`. It makes the only `DecimalArith` with an
   `IndexedData` operand, which the passes before it don't expect, and

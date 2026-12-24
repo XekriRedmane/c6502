@@ -147,7 +147,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   // track the byte each copy moves, and a loop's indexed accesses don't
   // name the bytes.
   pass_order::ran("reroll_copies");
-  prog = apply_reroll_copies(std::move(prog), ctx);
+  prog = apply_reroll_copies(std::move(prog), ctx, &args.slot_symbols);
   asm_dump::after("reroll_copies", prog);
   const NameSet nz = ctx.nz_returns != nullptr ? *ctx.nz_returns : NameSet{};
   NameSet keeps;

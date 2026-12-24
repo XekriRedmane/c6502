@@ -306,6 +306,34 @@ TEST_CASE("narrow_widened_arith sim: a few bits of a wide value at a variable sh
   }
 }
 
+TEST_CASE("narrow_widened_arith sim: a bit of a 3-byte value at a variable shift reads one byte") {
+  // With a call of `lsr32`, which needs x copied to HARGS and a 0 in
+  // HARGS+3, `bit` takes 26 bytes. With a read of one byte of x indexed
+  // by Y it takes 23. `bit` has external linkage and is called with a
+  // volatile input, so no constant reaches it.
+  const std::string src =
+      "#include <stdint.h>\n"
+      "volatile unsigned _BitInt(24) in = 0xA5C3E1;\n"
+      "uint8_t bit(unsigned _BitInt(24) x, uint8_t i) { return (x >> i) & 1; }\n"
+      "int main(void) {\n"
+      "    uint8_t s = 0;\n"
+      "    for (uint8_t i = 0; i < 24; i++) s += (uint8_t)(bit(in, i) << (i & 7));\n"
+      "    return s;\n"
+      "}\n";
+  Options options;
+  options.optimize = true;
+  options.inline_calls = false;
+  std::string body;
+  for (const std::string& line : function_body(codegen(src, options), "bit")) {
+    body += line + "\n";
+  }
+  INFO(body);
+  CHECK_FALSE(contains(body, "JSR lsr32"));
+  CHECK(contains(body, ",Y"));
+  // The three bytes, each rebuilt from its bits: 0xA5 + 0xC3 + 0xE1.
+  CHECK(both_paths(src) == PipelineReturns{(0xA5 + 0xC3 + 0xE1) & 0xFF, (0xA5 + 0xC3 + 0xE1) & 0xFF});
+}
+
 TEST_CASE("narrow_widened_arith sim: the TAC interpreter reads a byte of an automatic object") {
   // The optimized TAC reads `x`'s bytes with an IndexedLoad of the
   // parameter at a variable index.

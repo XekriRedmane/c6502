@@ -651,14 +651,18 @@ std::optional<ScaledByte> scaled_byte(const ir::Type_val& count, const DefUseEnv
 //
 // The copy to HARGS is 4 bytes a byte from zero page and 5 from an
 // absolute address, which `reroll_copies` makes a 10-byte loop for a
-// static. The load is counted as 3 bytes for an absolute address and 2
-// in zero page, although a zero-page load indexed by Y takes 3, since
-// `LDA` has no zp,Y form. A function that calls itself keeps x in a
-// soft-stack frame when x is a parameter or has its address taken. The
-// copy there is 5 bytes a byte (`LDA (FP),Y`, `STA`, `INY`), and the
-// load first puts the address of x in DPTR (15 bytes in all). The read
-// is also charged 3 bytes a byte there, which was determined
-// empirically, on a thousand generated programs that shift wide values.
+// static. The helpers shift 2, 4, or 8 bytes, so the copy of a 3-byte x
+// fills the fourth byte, and the copy of a 5- to 7-byte x the bytes up
+// to the eighth, with one `LDA #0` and a 2-byte store to each added
+// byte. A signed x takes 5 bytes more for its sign, which the estimate
+// leaves out. The load is indexed by Y, so it takes 3 bytes in zero page
+// as well as at an absolute address, since `LDA` has no zp,Y form. A
+// function that calls itself keeps x in a soft-stack frame when x is a
+// parameter or has its address taken. The copy there is 5 bytes a byte
+// (`LDA (FP),Y`, `STA`, `INY`), and the load first puts the address of x
+// in DPTR (15 bytes in all). The read is also charged 3 bytes a byte
+// there, which was determined empirically, on a thousand generated
+// programs that shift wide values.
 //
 // The read needs x in memory, where a parameter's first value, a
 // static, and a local that isn't in SSA form already are. An x that an
@@ -691,11 +695,10 @@ bool index_saves_bytes(const ir::Var& x, int width, int c, const DefUseEnv& env,
   }
   const Symbol* sym = run.ctx.symbols->find(x.name);
   const auto* st = sym != nullptr ? std::get_if<StaticAttr>(&sym->attrs) : nullptr;
-  int load = 2;
+  int load = 3;
   int copy = 4 * width;
   int extra = 0;
   if (st != nullptr) {
-    load = st->zeropage ? 2 : 3;
     copy = std::min(st->zeropage ? 4 * width : 5 * width, 10);
   } else {
     if (run.calls_itself) {
@@ -711,6 +714,10 @@ bool index_saves_bytes(const ir::Var& x, int width, int c, const DefUseEnv& env,
   // shift of x were rewritten.
   const bool shared =
       !run.dry && count_of(run.var_shifts, x.name) > count_of(run.indexable, x.name);
+  const int helper_width = width <= 2 ? 2 : width <= 4 ? 4 : 8;
+  if (helper_width > width) {
+    copy += 2 + 2 * (helper_width - width);
+  }
   const int read = (c < 3 ? 19 : c == 3 ? 2 : c) + load + extra;
   const int call = (c == 0 ? 2 : 4 + c) + 5;
   return read < call + (shared ? 0 : copy);

@@ -318,11 +318,11 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestCpxCpyCfg::test_branch_with_cl
       "])\n");
 }
 
-TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestThroughTemporary::test_folds_even_for_a_volatile_operand (call 1)") {
+TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestThroughTemporary::test_leaves_a_volatile_operand (call 1)") {
   c6502::testing::check_record(
       "c6502-capture 2\n"
       "pass cpx_cpy\n"
-      "source tests/test_cpx_cpy_peephole.py::TestThroughTemporary::test_folds_even_for_a_volatile_operand\n"
+      "source tests/test_cpx_cpy_peephole.py::TestThroughTemporary::test_leaves_a_volatile_operand\n"
       "args {\"args\": [], \"kwargs\": {}}\n"
       "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
       "input\n"
@@ -339,7 +339,9 @@ TEST_CASE("cpx_cpy: test_cpx_cpy_peephole.py::TestThroughTemporary::test_folds_e
       "output\n"
       "Program([\n"
       "  Function(\"f\" true [] [\n"
-      "    Compare(Reg(X) Data(\"WNDWDTH\" 0))\n"
+      "    Mov(Data(\"WNDWDTH\" 0) Reg(A) true)\n"
+      "    Mov(Reg(A) Data(\"__local_f__0\" 0) false)\n"
+      "    Compare(Reg(X) Data(\"__local_f__0\" 0))\n"
       "    Branch(CS \".l\")\n"
       "    Label(\".l\")\n"
       "    Return(false false false false)\n"

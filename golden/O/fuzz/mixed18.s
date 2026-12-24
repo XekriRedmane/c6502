@@ -165,8 +165,8 @@ f0:
    LDA   g0
    BEQ   .if_else@3
 .f0@jthread@0:
-   LDA   vg
-   AND   __local_f0__addr_@2.v0
+   LDA   __local_f0__addr_@2.v0
+   AND   vg
    STA   __local_f0__addr_@2.v0
    JMP   .if_end@2
 .if_else@3:
@@ -940,8 +940,8 @@ f3:
    CMP   #$04
    BNE   .f3@reach@3
 .case@22:
-   LDA   vg
-   AND   g2
+   LDA   g2
+   AND   vg
    STA   e0+6
    LDA   #$00
    STA   e0+7

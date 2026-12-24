@@ -218,8 +218,8 @@ Leave `golden/` as it is. Then:
    loop back to step 1.
 
 8. **Re-run the checks** to confirm no regressions:
-   `bash tools/run_exclusive.sh check ctest --test-dir cpp/build -C
-   Release --output-on-failure`, which runs c6502_tests, check-golden,
+   `bash tools/run_exclusive.sh check ctest -j 14 --test-dir cpp/build
+   -C Release --output-on-failure`, which runs c6502_tests, check-golden,
    check-frozen, and check_asdl. When the output changed on purpose,
    read each changed job and run `cpp/build/bin/c6502cpp check-golden
    -j 12 --update`. Then re-run the

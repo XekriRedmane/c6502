@@ -62,7 +62,8 @@ TEST_CASE("static_assert: the condition must be an integer constant expression")
   CHECK(e.type == "ParserError");
   CHECK(e.message ==
         "the condition of `static_assert` must be an integer constant expression (C23 §6.7.11p2): "
-        "undeclared identifier 'n'");
+        "'n' is an object, and c6502 takes an object in an integer constant expression only in "
+        "the operand of `sizeof`, or as a `constexpr` object of arithmetic type");
 }
 
 TEST_CASE("static_assert: the message must be a string literal") {

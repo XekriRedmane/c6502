@@ -98,6 +98,21 @@ TEST_CASE("sub1_test_zero compares the loaded and the compared operands whole") 
     unchanged(with(R"(Data("n" 0))", "IndirectZpY(128)", R"(Data("n" 0))"));
     unchanged(with(R"(Data("n" 0))", R"(IndexedData("tab" 0 X))", R"(Data("n" 0))"));
   }
+  SUBCASE("a store before the register allocation that may reach the compared pseudo") {
+    // A pointer may hold the address of the local behind `n`, and the
+    // pseudo of a static `n` becomes `Data("n" 0)`.
+    unchanged(with(R"(Pseudo("n" 0))", "Indirect(0)", R"(Pseudo("n" 0))"));
+    unchanged(with(R"(Pseudo("n" 0))", "IndirectZpY(128)", R"(Pseudo("n" 0))"));
+    unchanged(with(R"(Pseudo("n" 0))", R"(IndexedData("tab" 0 X))", R"(Pseudo("n" 0))"));
+    unchanged(with(R"(Pseudo("n" 0))", R"(Data("n" 0))", R"(Pseudo("n" 0))"));
+    unchanged(with(R"(Pseudo("n" 0))", R"(Pseudo("n" 0))", R"(Pseudo("n" 0))"));
+  }
+  SUBCASE("a store of the decrement to another pseudo byte folds") {
+    const std::string head =
+        R"(Mov(Pseudo("n" 0) Reg(A) false) SetCarry Sub(Imm(1) Reg(A)) Mov(Reg(A) Pseudo("n" 1) false) )";
+    CHECK(run(with(R"(Pseudo("n" 0))", R"(Pseudo("n" 1))", R"(Pseudo("n" 0))")) ==
+          expect(head + R"(Branch(CS ".l") )" + tail));
+  }
   SUBCASE("a branch to a label outside the function") {
     const std::string text =
         kHead + R"(Mov(Imm(0) Reg(A) false) Compare(Reg(A) Data("n" 0)) Branch(CC ".far") )" +

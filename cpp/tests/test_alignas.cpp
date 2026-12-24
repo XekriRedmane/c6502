@@ -238,6 +238,19 @@ TEST_CASE("alignas: a specifier where C23 forbids one is an error") {
   rejects("int x = alignof(alignas(2) int);\n", type_name);
 }
 
+TEST_CASE("alignas: a struct or union of more than 65535 bytes is an error") {
+  const std::string limit =
+      " bytes, more than SIZE_MAX (65535), the most `sizeof` can give and the most the 6502's "
+      "address space holds";
+  // The padding that rounds the size up to the alignment passes the limit.
+  rejects("struct m { char a; alignas(32768) char b; };\n", "struct m is 65536" + limit);
+  rejects("union u { char c[32769]; alignas(32768) char d; };\n", "union u is 65536" + limit);
+  // The members alone pass it.
+  rejects("struct big { char a[40000]; char b[30000]; };\n", "struct big is 70000" + limit);
+  compiles("struct m { char a; alignas(16384) char b; char c[32767]; };\n"
+           "static_assert(sizeof(struct m) == 49152);\n");
+}
+
 TEST_CASE("alignas: alignof of a type it can't measure is an error") {
   rejects("int x = alignof(void);\n",
           "`alignof` can't be applied to an incomplete type, and `void` is one (C23 §6.5.4.4p1)");

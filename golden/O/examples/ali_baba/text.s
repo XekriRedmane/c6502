@@ -526,8 +526,7 @@ num_to_decimal:
    INC   __local_num_to_decimal__0
 .loop@0_start:
    DEX
-   CPX   #$FF
-   BNE   .num_to_decimal@rot@0
+   BPL   .num_to_decimal@rot@0
    RTS
 
 text_renderer:

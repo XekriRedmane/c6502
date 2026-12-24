@@ -79,15 +79,14 @@ return_in_mem:
    JSR   return_in_mem@run0
    JSR   return_in_mem@run0
    STA   globl2+13
-   LDX   #$0E
+   LDX   #$0D
 .copy@0:
-   DEX
    TXA
    TAY
    LDA   globl2,X
    STA   (__local_return_in_mem__8),Y
-   TXA
-   BNE   .copy@0
+   DEX
+   BPL   .copy@0
    RTS
 
 return_in_mem@run0:

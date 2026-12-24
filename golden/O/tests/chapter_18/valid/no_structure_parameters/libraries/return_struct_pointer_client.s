@@ -142,12 +142,12 @@ test_get_struct_ptr:
 .test_get_struct_ptr@jthread@0:
    JMP   test_get_struct_ptr@tail0
 .if_end@2:
-   LDY   #$10
+   LDY   #$0F
    LDA   #$00
 .clear@3:
-   DEY
    STA   __local_test_get_struct_ptr__o,Y
-   BNE   .clear@3
+   DEY
+   BPL   .clear@3
    TAX
    LDA   #$14
    JSR   make_struct_outer

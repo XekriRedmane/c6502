@@ -119,13 +119,12 @@ test_auto@tail0:
 test_static:
    SUBROUTINE
 
-   LDX   #$09
+   LDX   #$08
 .copy@8:
-   DEX
    LDA   @5.x,X
    STA   @6.y,X
-   TXA
-   BNE   .copy@8
+   DEX
+   BPL   .copy@8
    LDA   #<str@1
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@1

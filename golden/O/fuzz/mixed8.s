@@ -189,10 +189,10 @@ f0:
 .case@9:
    LDA   e0
    STA   ae+8
-   LDX   #$09
+   LDX   #$08
 .copy@2:
    DEX
-   BNE   .copy@2
+   BPL   .copy@2
    RTS
 .default@10:
    LDA   #$10
@@ -390,15 +390,14 @@ f1:
    STA   e2+1
 .if_end@9:
 .if_end@7:
-   LDX   #$09
+   LDX   #$08
 .copy@11:
-   DEX
    TXA
    TAY
    LDA   (__zpabi_f1__p1_0),Y
    STA   e0,X
-   TXA
-   BNE   .copy@11
+   DEX
+   BPL   .copy@11
    LDA   __local_f1__i3_0
    CLC
    ADC   #$40
@@ -537,10 +536,10 @@ f2:
    LSR
    LSR
    BNE   .lb_skip@0
-   LDX   #$09
+   LDX   #$08
 .copy@15:
    DEX
-   BNE   .copy@15
+   BPL   .copy@15
    LDA   e0
    CMP   #$03
    BNE   .lb_skip@0
@@ -569,10 +568,10 @@ f2:
    PLA
    CMP   __local_f2__t4
    BCC   .if_else@18
-   LDX   #$09
+   LDX   #$08
 .copy@19:
    DEX
-   BNE   .copy@19
+   BPL   .copy@19
    LDA   g0
    AND   #$01
    JSR   f0@run0@run3
@@ -662,15 +661,14 @@ f2:
    LDA   #>ae
    ADC   #$00
    STA   __local_f2__compound_literal_6
-   LDX   #$09
+   LDX   #$08
 .copy@24:
-   DEX
    TXA
    TAY
    LDA   (__local_f2__compound_literal_7),Y
    STA   e0,X
-   TXA
-   BNE   .copy@24
+   DEX
+   BPL   .copy@24
    DEC   __local_f2__i6
    BNE   .loop@17_start
    CLC

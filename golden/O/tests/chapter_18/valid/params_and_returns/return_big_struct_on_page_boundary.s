@@ -31,15 +31,14 @@ return_struct:
    STA   on_page_boundary+8
    LDA   #$FD
    STA   on_page_boundary+7
-   LDX   #$12
+   LDX   #$11
 .copy@0:
-   DEX
    TXA
    TAY
    LDA   on_page_boundary,X
    STA   (__local_return_struct__1),Y
-   TXA
-   BNE   .copy@0
+   DEX
+   BPL   .copy@0
    RTS
 
 main:

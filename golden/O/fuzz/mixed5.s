@@ -123,15 +123,14 @@ f0:
    LDA   #>ae
    ADC   #$00
    STA   __local_f0__i3_0
-   LDX   #$09
+   LDX   #$08
 .copy@1:
-   DEX
    TXA
    TAY
    LDA   (__local_f0__i3_2),Y
    STA   e0,X
-   TXA
-   BNE   .copy@1
+   DEX
+   BPL   .copy@1
    LDA   s1
    LDX   s1+1
    RTS

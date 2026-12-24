@@ -144,15 +144,14 @@ fun4:
 
    STA   __local_fun4__1
    STX   __local_fun4__2
-   LDX   #$04
+   LDX   #$03
 .copy@0:
-   DEX
    TXA
    TAY
    LDA   globvar_4,X
    STA   (__local_fun4__1),Y
-   TXA
-   BNE   .copy@0
+   DEX
+   BPL   .copy@0
    RTS
 
 fun5:
@@ -160,15 +159,14 @@ fun5:
 
    STA   __local_fun5__1
    STX   __local_fun5__2
-   LDX   #$05
+   LDX   #$04
 .copy@1:
-   DEX
    TXA
    TAY
    LDA   globvar_5,X
    STA   (__local_fun5__1),Y
-   TXA
-   BNE   .copy@1
+   DEX
+   BPL   .copy@1
    RTS
 
 fun6:
@@ -176,15 +174,14 @@ fun6:
 
    STA   __local_fun6__1
    STX   __local_fun6__2
-   LDX   #$06
+   LDX   #$05
 .copy@2:
-   DEX
    TXA
    TAY
    LDA   globvar_6,X
    STA   (__local_fun6__1),Y
-   TXA
-   BNE   .copy@2
+   DEX
+   BPL   .copy@2
    RTS
 
 fun7:
@@ -192,15 +189,14 @@ fun7:
 
    STA   __local_fun7__1
    STX   __local_fun7__2
-   LDX   #$07
+   LDX   #$06
 .copy@3:
-   DEX
    TXA
    TAY
    LDA   globvar_7,X
    STA   (__local_fun7__1),Y
-   TXA
-   BNE   .copy@3
+   DEX
+   BPL   .copy@3
    RTS
 
 fun8:
@@ -208,15 +204,14 @@ fun8:
 
    STA   __local_fun8__1
    STX   __local_fun8__2
-   LDX   #$08
+   LDX   #$07
 .copy@4:
-   DEX
    TXA
    TAY
    LDA   globvar_8,X
    STA   (__local_fun8__1),Y
-   TXA
-   BNE   .copy@4
+   DEX
+   BPL   .copy@4
    RTS
 
 fun9:
@@ -224,15 +219,14 @@ fun9:
 
    STA   __local_fun9__1
    STX   __local_fun9__2
-   LDX   #$09
+   LDX   #$08
 .copy@5:
-   DEX
    TXA
    TAY
    LDA   globvar_9,X
    STA   (__local_fun9__1),Y
-   TXA
-   BNE   .copy@5
+   DEX
+   BPL   .copy@5
    RTS
 
 fun10:
@@ -240,15 +234,14 @@ fun10:
 
    STA   __local_fun10__1
    STX   __local_fun10__2
-   LDX   #$0A
+   LDX   #$09
 .copy@6:
-   DEX
    TXA
    TAY
    LDA   globvar_10,X
    STA   (__local_fun10__1),Y
-   TXA
-   BNE   .copy@6
+   DEX
+   BPL   .copy@6
    RTS
 
 fun11:
@@ -256,15 +249,14 @@ fun11:
 
    STA   __local_fun11__1
    STX   __local_fun11__2
-   LDX   #$0B
+   LDX   #$0A
 .copy@7:
-   DEX
    TXA
    TAY
    LDA   globvar_11,X
    STA   (__local_fun11__1),Y
-   TXA
-   BNE   .copy@7
+   DEX
+   BPL   .copy@7
    RTS
 
 fun12:
@@ -272,15 +264,14 @@ fun12:
 
    STA   __local_fun12__1
    STX   __local_fun12__2
-   LDX   #$0C
+   LDX   #$0B
 .copy@8:
-   DEX
    TXA
    TAY
    LDA   globvar_12,X
    STA   (__local_fun12__1),Y
-   TXA
-   BNE   .copy@8
+   DEX
+   BPL   .copy@8
    RTS
 
 fun13:
@@ -288,15 +279,14 @@ fun13:
 
    STA   __local_fun13__1
    STX   __local_fun13__2
-   LDX   #$0D
+   LDX   #$0C
 .copy@9:
-   DEX
    TXA
    TAY
    LDA   globvar_13,X
    STA   (__local_fun13__1),Y
-   TXA
-   BNE   .copy@9
+   DEX
+   BPL   .copy@9
    RTS
 
 fun14:
@@ -304,15 +294,14 @@ fun14:
 
    STA   __local_fun14__1
    STX   __local_fun14__2
-   LDX   #$0E
+   LDX   #$0D
 .copy@10:
-   DEX
    TXA
    TAY
    LDA   globvar_14,X
    STA   (__local_fun14__1),Y
-   TXA
-   BNE   .copy@10
+   DEX
+   BPL   .copy@10
    RTS
 
 fun15:
@@ -320,15 +309,14 @@ fun15:
 
    STA   __local_fun15__1
    STX   __local_fun15__2
-   LDX   #$0F
+   LDX   #$0E
 .copy@11:
-   DEX
    TXA
    TAY
    LDA   globvar_15,X
    STA   (__local_fun15__1),Y
-   TXA
-   BNE   .copy@11
+   DEX
+   BPL   .copy@11
    RTS
 
 fun16:
@@ -336,15 +324,14 @@ fun16:
 
    STA   __local_fun16__1
    STX   __local_fun16__2
-   LDX   #$10
+   LDX   #$0F
 .copy@12:
-   DEX
    TXA
    TAY
    LDA   globvar_16,X
    STA   (__local_fun16__1),Y
-   TXA
-   BNE   .copy@12
+   DEX
+   BPL   .copy@12
    RTS
 
 fun17:
@@ -352,15 +339,14 @@ fun17:
 
    STA   __local_fun17__1
    STX   __local_fun17__2
-   LDX   #$11
+   LDX   #$10
 .copy@13:
-   DEX
    TXA
    TAY
    LDA   globvar_17,X
    STA   (__local_fun17__1),Y
-   TXA
-   BNE   .copy@13
+   DEX
+   BPL   .copy@13
    RTS
 
 fun18:
@@ -368,15 +354,14 @@ fun18:
 
    STA   __local_fun18__1
    STX   __local_fun18__2
-   LDX   #$12
+   LDX   #$11
 .copy@14:
-   DEX
    TXA
    TAY
    LDA   globvar_18,X
    STA   (__local_fun18__1),Y
-   TXA
-   BNE   .copy@14
+   DEX
+   BPL   .copy@14
    RTS
 
 fun19:
@@ -384,15 +369,14 @@ fun19:
 
    STA   __local_fun19__1
    STX   __local_fun19__2
-   LDX   #$13
+   LDX   #$12
 .copy@15:
-   DEX
    TXA
    TAY
    LDA   globvar_19,X
    STA   (__local_fun19__1),Y
-   TXA
-   BNE   .copy@15
+   DEX
+   BPL   .copy@15
    RTS
 
 fun20:
@@ -400,15 +384,14 @@ fun20:
 
    STA   __local_fun20__1
    STX   __local_fun20__2
-   LDX   #$14
+   LDX   #$13
 .copy@16:
-   DEX
    TXA
    TAY
    LDA   globvar_20,X
    STA   (__local_fun20__1),Y
-   TXA
-   BNE   .copy@16
+   DEX
+   BPL   .copy@16
    RTS
 
 fun21:
@@ -416,15 +399,14 @@ fun21:
 
    STA   __local_fun21__1
    STX   __local_fun21__2
-   LDX   #$15
+   LDX   #$14
 .copy@17:
-   DEX
    TXA
    TAY
    LDA   globvar_21,X
    STA   (__local_fun21__1),Y
-   TXA
-   BNE   .copy@17
+   DEX
+   BPL   .copy@17
    RTS
 
 fun22:
@@ -432,15 +414,14 @@ fun22:
 
    STA   __local_fun22__1
    STX   __local_fun22__2
-   LDX   #$16
+   LDX   #$15
 .copy@18:
-   DEX
    TXA
    TAY
    LDA   globvar_22,X
    STA   (__local_fun22__1),Y
-   TXA
-   BNE   .copy@18
+   DEX
+   BPL   .copy@18
    RTS
 
 fun23:
@@ -448,15 +429,14 @@ fun23:
 
    STA   __local_fun23__1
    STX   __local_fun23__2
-   LDX   #$17
+   LDX   #$16
 .copy@19:
-   DEX
    TXA
    TAY
    LDA   globvar_23,X
    STA   (__local_fun23__1),Y
-   TXA
-   BNE   .copy@19
+   DEX
+   BPL   .copy@19
    RTS
 
 fun24:
@@ -464,13 +444,12 @@ fun24:
 
    STA   __local_fun24__1
    STX   __local_fun24__2
-   LDX   #$18
+   LDX   #$17
 .copy@20:
-   DEX
    TXA
    TAY
    LDA   globvar_24,X
    STA   (__local_fun24__1),Y
-   TXA
-   BNE   .copy@20
+   DEX
+   BPL   .copy@20
    RTS

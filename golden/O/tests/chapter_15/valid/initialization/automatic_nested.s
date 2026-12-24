@@ -207,10 +207,9 @@ test_partial:
    STA   __local_test_partial__first_half_only+2
    LDA   #$03
    STA   __local_test_partial__first_half_only+4
-   LDA   #$12
+   LDA   #$11
    STA   __local_test_partial__k_1
 .clear@1:
-   DEC   __local_test_partial__k_1
    LDA   __local_test_partial__k_1
    CLC
    ADC   #<__local_test_partial__first_half_only
@@ -221,21 +220,20 @@ test_partial:
    LDA   #$00
    LDY   #$06
    STA   (__local_test_partial__0),Y
-   LDA   __local_test_partial__k_1
-   BNE   .clear@1
+   DEC   __local_test_partial__k_1
+   BPL   .clear@1
    STA   __local_test_partial__first_half_only+25
+   STA   __local_test_partial__first_half_only+27
    LDA   #$04
    STA   __local_test_partial__first_half_only+24
    LDA   #$05
    STA   __local_test_partial__first_half_only+26
-   LDA   #$00
-   STA   __local_test_partial__first_half_only+27
-   STA   __local_test_partial__first_half_only+29
    STY   __local_test_partial__first_half_only+28
-   LDA   #$42
+   LDA   #$00
+   STA   __local_test_partial__first_half_only+29
+   LDA   #$41
    STA   __local_test_partial__k_1
 .clear@2:
-   DEC   __local_test_partial__k_1
    LDA   __local_test_partial__k_1
    CLC
    ADC   #<__local_test_partial__first_half_only
@@ -246,8 +244,8 @@ test_partial:
    LDA   #$00
    LDY   #$1E
    STA   (__local_test_partial__0),Y
-   LDA   __local_test_partial__k_1
-   BNE   .clear@2
+   DEC   __local_test_partial__k_1
+   BPL   .clear@2
    LDA   #$01
    STA   __local_test_partial__expected_0
    LDA   #$00
@@ -457,10 +455,9 @@ test_non_constant_and_type_conversion:
    STA   __local_test_non_constant_and_type_conversion__arr+18
    LDA   HARGS+7
    STA   __local_test_non_constant_and_type_conversion__arr+19
-   LDA   #$18
+   LDA   #$17
    STA   __local_test_non_constant_and_type_conversion__4
 .clear@11:
-   DEC   __local_test_non_constant_and_type_conversion__4
    LDA   __local_test_non_constant_and_type_conversion__4
    CLC
    ADC   #<__local_test_non_constant_and_type_conversion__arr
@@ -471,8 +468,8 @@ test_non_constant_and_type_conversion:
    LDA   #$00
    LDY   #$18
    STA   (__local_test_non_constant_and_type_conversion__0),Y
-   LDA   __local_test_non_constant_and_type_conversion__4
-   BNE   .clear@11
+   DEC   __local_test_non_constant_and_type_conversion__4
+   BPL   .clear@11
    LDA   __local_test_non_constant_and_type_conversion__arr+7
    CMP   #$40
    BNE   .test_non_constant_and_type_conversion@jthread@1

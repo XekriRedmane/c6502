@@ -163,10 +163,9 @@ test_partial_initialization:
    JSR   test_partial_initialization@run0
    STA   __local_test_partial_initialization__partial+5
    STX   __local_test_partial_initialization__partial+6
-   LDA   #$0A
+   LDA   #$09
    STA   __local_test_partial_initialization__4
 .clear@0:
-   DEC   __local_test_partial_initialization__4
    LDA   __local_test_partial_initialization__4
    CLC
    ADC   #<__local_test_partial_initialization__partial
@@ -177,8 +176,8 @@ test_partial_initialization:
    LDA   #$00
    LDY   #$07
    STA   (__local_test_partial_initialization__0),Y
-   LDA   __local_test_partial_initialization__4
-   BNE   .clear@0
+   DEC   __local_test_partial_initialization__4
+   BPL   .clear@0
    LDA   @12.msg
    STA   __zpabi_validate_partial_initialization__expected_msg_0
    LDA   @12.msg+1

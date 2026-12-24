@@ -206,11 +206,12 @@ TEST_CASE("empty_initializer: a large automatic struct is cleared by a loop") {
   CHECK(labels[0].rfind(".clear@", 0) == 0);
   CHECK(stores == 1);
   // Under -O the object is in the function's pool and the loop indexes it
-  // with Y: 40 bytes, counted down. The 0 is loaded before the loop, and
-  // the BNE reads the flags DEY sets (cpp/src/passes/loop_constant_a.h).
+  // with Y: 40 bytes, counted down from 39 to 0. The 0 is loaded before
+  // the loop (cpp/src/passes/loop_constant_a.h), and the BPL ends the
+  // loop when DEY takes Y below 0 (countdown_test.h).
   CHECK(suite::contains(compile_s(src, {"-O"}),
-                        "   LDY   #$28\n   LDA   #$00\n.clear@0:\n   DEY\n"
-                        "   STA   __local_f__v,Y\n   BNE   .clear@0\n"));
+                        "   LDY   #$27\n   LDA   #$00\n.clear@0:\n"
+                        "   STA   __local_f__v,Y\n   DEY\n   BPL   .clear@0\n"));
 }
 
 TEST_CASE("empty_initializer: the TAC interpreter finds every object zeroed") {

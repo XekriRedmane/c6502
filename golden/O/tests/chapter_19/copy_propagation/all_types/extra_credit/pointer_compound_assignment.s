@@ -21,10 +21,9 @@ main:
 target:
    SUBROUTINE
 
-   LDA   #$2A
+   LDA   #$29
    STA   __local_target__4
 .clear@0:
-   DEC   __local_target__4
    LDA   __local_target__4
    CLC
    ADC   #<__local_target__nested
@@ -37,12 +36,11 @@ target:
    LDA   #$00
    LDY   #$04
    STA   (DPTR),Y
-   LDA   __local_target__4
-   BNE   .clear@0
-   LDA   #$5A
+   DEC   __local_target__4
+   BPL   .clear@0
+   LDA   #$59
    STA   __local_target__4
 .clear@1:
-   DEC   __local_target__4
    LDA   __local_target__4
    CLC
    ADC   #<__local_target__nested
@@ -55,8 +53,8 @@ target:
    LDA   #$00
    LDY   #$30
    STA   (DPTR),Y
-   LDA   __local_target__4
-   BNE   .clear@1
+   DEC   __local_target__4
+   BPL   .clear@1
    LDX   __local_target__nested+93
    LDA   __local_target__nested+92
    RTS

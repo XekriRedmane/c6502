@@ -13,15 +13,15 @@ __local_main__i_1	EQU	$82
 __local_f0__a	EQU	$83
 __local_f2__0	EQU	$83
 __local_f0__c	EQU	$84
-__local_f2__i7	EQU	$84
+__local_f2__1	EQU	$84
 __local_mix__1	EQU	$84
 __local_f2__t0	EQU	$85
 __local_h0__1	EQU	$85
 __local_mix__2	EQU	$85
-__local_f2__1	EQU	$86
+__local_f2__2	EQU	$86
 __local_h0__2	EQU	$86
 __local_mix__3	EQU	$86
-__local_f2__2	EQU	$87
+__local_f2__3	EQU	$87
 __local_h0__i	EQU	$87
 __local_mix__v	EQU	$87
 __local_f2__r_0	EQU	$88
@@ -32,7 +32,7 @@ __local_h0__q	EQU	$89
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__a,__zpabi_f0__b,__zpabi_f0__c locals=__local_f0__a,__local_f0__c,__local_f0__0 indirect=false in_cycle=false param_regs=A,X,Y nz=true
 ; def f1 params=__zpabi_f1__a locals=__local_f1__a indirect=false in_cycle=false param_regs=A nz=true preserves=X,Y
-; def f2 params= locals=__local_f2__0,__local_f2__i7,__local_f2__t0,__local_f2__1,__local_f2__2,__local_f2__r_0,__local_f2__r_1 indirect=false in_cycle=false nz=true preserves=X,Y
+; def f2 params= locals=__local_f2__0,__local_f2__1,__local_f2__t0,__local_f2__2,__local_f2__3,__local_f2__r_0,__local_f2__r_1 indirect=false in_cycle=false nz=true preserves=X,Y
 ; def h0 params=__zpabi_h0__q locals=__local_h0__0,__local_h0__1,__local_h0__2,__local_h0__i,__local_h0__s,__local_h0__q indirect=false in_cycle=false param_regs=A nz=true
 ; def h1 params= locals=__local_h1__0 indirect=false in_cycle=false nz=true
 ; def main params= locals=__local_main__0,__local_main__i_0,__local_main__i_1 indirect=false in_cycle=false
@@ -263,15 +263,14 @@ f2:
 .if_end@13:
    STA   __local_f2__r_1
    LDY   #$30
-   STY   __local_f2__1
+   STY   __local_f2__2
    EOR   #$02
-   STA   __local_f2__2
+   STA   __local_f2__3
    LDY   #$05
-   LDA   #$09
-   STA   __local_f2__i7
+   LDA   #$08
+   STA   __local_f2__1
 .loop@15_start:
-   DEC   __local_f2__i7
-   LDA   __local_f2__i7
+   LDA   __local_f2__1
    AND   #$07
    TAX
    LDA   $5002,X
@@ -282,15 +281,16 @@ f2:
    LDY   #$00
    STA   (__local_f2__r_0),Y
    LDA   g1
-   STA   (__local_f2__1),Y
+   STA   (__local_f2__2),Y
 .if_end@20:
    LDA   __local_f2__t0
    LDY   #$00
    STA   (__local_f2__r_0),Y
    LDA   g1
-   STA   (__local_f2__1),Y
-   LDA   __local_f2__i7
-   BNE   .f2@asm_ssa_split@0
+   STA   (__local_f2__2),Y
+   DEC   __local_f2__1
+   BPL   .f2@asm_ssa_split@0
+   LDA   #$00
    JMP   f1@tail0
 .f2@asm_ssa_split@0:
    LDY   __local_f2__0

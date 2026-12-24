@@ -205,10 +205,10 @@ f0:
    TAX
    TYA
    STA   a0,X
-   LDX   #$09
+   LDX   #$08
 .copy@3:
    DEX
-   BNE   .copy@3
+   BPL   .copy@3
 .if_end@1:
 .if_end@0:
    LDY   #$00
@@ -418,13 +418,12 @@ f3:
    EOR   __local_f3__1
    CMP   #$07
    BCS   .if_end@11
-   LDX   #$09
+   LDX   #$08
 .copy@12:
-   DEX
    LDA   ae+9,X
    STA   e0,X
-   TXA
-   BNE   .copy@12
+   DEX
+   BPL   .copy@12
 .if_end@11:
    LDA   #$06
    STA   __local_f3__i13

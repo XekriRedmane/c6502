@@ -50,10 +50,9 @@ main:
    STA   __local_main__strings+12
    LDA   #$7A
    STA   __local_main__strings+13
-   LDA   #$0C
+   LDA   #$0B
    STA   __local_main__i
 .clear@0:
-   DEC   __local_main__i
    LDA   __local_main__i
    CLC
    ADC   #<__local_main__strings
@@ -64,8 +63,8 @@ main:
    LDA   #$00
    LDY   #$0E
    STA   (__local_main__0),Y
-   LDA   __local_main__i
-   BNE   .clear@0
+   DEC   __local_main__i
+   BPL   .clear@0
    LDA   #<str@0
    STA   __zpabi_strcmp__s2_0
    LDA   #>str@0

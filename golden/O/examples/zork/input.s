@@ -823,8 +823,7 @@ instr_sread:
    JMP   .i3_i1@end
 .i3_i1_if_end@22:
    DEX
-   CPX   #$FF
-   BNE   .i3_i1_loop@5_start
+   BPL   .i3_i1_loop@5_start
    LDA   #$00
 .i3_i1@end:
    BNE   .i3_if_end@33

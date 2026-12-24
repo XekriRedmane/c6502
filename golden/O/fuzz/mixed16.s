@@ -18,7 +18,7 @@ __zpabi_f2__p2_1	EQU	$82
 __zpabi_mixl__v_2	EQU	$82
 __local_f2__v0	EQU	$83
 __zpabi_mixl__v_3	EQU	$83
-__local_f2__i6	EQU	$84
+__local_f2__compound_literal_4	EQU	$84
 __local_dumpg__i	EQU	$85
 __local_f2__compound_literal_3	EQU	$85
 __local_dumpg__1	EQU	$86
@@ -28,23 +28,23 @@ __local_dumpg__4	EQU	$89
 __local_f2__0	EQU	$89
 __local_f2__1	EQU	$8A
 __local_mixw__v_1	EQU	$8A
-__local_f0__1	EQU	$8D
+__local_f0__1	EQU	$8C
+__local_f0__2	EQU	$8D
 __local_mix__1	EQU	$8D
-__local_f0__2	EQU	$8E
+__local_f0__i2_2	EQU	$8E
 __local_mix__2	EQU	$8E
-__local_f0__i2_2	EQU	$8F
+__local_f0__i2_1	EQU	$8F
 __local_mix__3	EQU	$8F
-__local_f0__i2_1	EQU	$90
+__local_f0__i2_0	EQU	$90
 __local_mix__v	EQU	$90
-__local_f0__i2_0	EQU	$91
-__local_f0__3	EQU	$92
-__local_f0__4	EQU	$93
+__local_f0__3	EQU	$91
+__local_f0__4	EQU	$92
 
 ; @zp-link-meta-begin
 ; def dumpg params= locals=__local_dumpg__0,__local_dumpg__i,__local_dumpg__1,__local_dumpg__2,__local_dumpg__3,__local_dumpg__4 indirect=false in_cycle=false
 ; def f0 params= locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__i2_2,__local_f0__i2_1,__local_f0__i2_0,__local_f0__3,__local_f0__4,__local_f0__v0 indirect=false in_cycle=false nz=true
 ; def f1 params= locals= indirect=false in_cycle=true
-; def f2 params=__zpabi_f2__0_0,__zpabi_f2__0_1,__zpabi_f2__p0,__zpabi_f2__p1,__zpabi_f2__p2_0,__zpabi_f2__p2_1 locals=__local_f2__v0,__local_f2__i6,__local_f2__compound_literal_3,__local_f2__compound_literal_2,__local_f2__compound_literal_1,__local_f2__compound_literal_0,__local_f2__0,__local_f2__1,__local_f2__2 indirect=false in_cycle=false param_regs=A,X,Y,,,
+; def f2 params=__zpabi_f2__0_0,__zpabi_f2__0_1,__zpabi_f2__p0,__zpabi_f2__p1,__zpabi_f2__p2_0,__zpabi_f2__p2_1 locals=__local_f2__v0,__local_f2__compound_literal_4,__local_f2__compound_literal_3,__local_f2__compound_literal_2,__local_f2__compound_literal_1,__local_f2__compound_literal_0,__local_f2__0,__local_f2__1 indirect=false in_cycle=false param_regs=A,X,Y,,,
 ; def main params= locals= indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3,__local_mix__v indirect=false in_cycle=false param_regs=A
 ; def mixl params=__zpabi_mixl__v_0,__zpabi_mixl__v_1,__zpabi_mixl__v_2,__zpabi_mixl__v_3 locals= indirect=false in_cycle=false
@@ -572,10 +572,8 @@ f2:
    LDA   vg
    LDA   s1
    STA   e1
-   LDA   #$04
-   STA   __local_f2__i6
+   LDX   #$04
 .f2@rot@0:
-   DEC   __local_f2__i6
    LDA   s0
    STA   __local_f2__v0
    STY   s0
@@ -583,25 +581,20 @@ f2:
    LDY   #$00
    STA   (__zpabi_f2__p2_0),Y
    LDY   __local_f2__v0
-   LDA   __local_f2__i6
-   CMP   #$FF
-   BNE   .f2@rot@0
+   DEX
+   BPL   .f2@rot@0
    JSR   f0
-   LDA   #$03
-   ASL
-   ASL
-   TAX
-   LDA   al,X
+   LDA   al+12
    SEC
    SBC   l0
    TAY
-   LDA   al+1,X
+   LDA   al+13
    SBC   l0+1
    PHA
-   LDA   al+2,X
+   LDA   al+14
    SBC   l0+2
    STA   __local_f2__compound_literal_2
-   LDA   al+3,X
+   LDA   al+15
    SBC   l0+3
    STA   __local_f2__compound_literal_3
    LDA   g1
@@ -611,7 +604,7 @@ f2:
    LDA   #$FF
    CLC
    ADC   aw,X
-   STA   __local_f2__i6
+   STA   __local_f2__compound_literal_4
    LDA   #$FF
    ADC   aw+1,X
    STA   __local_f2__v0
@@ -627,7 +620,7 @@ f2:
    LDA   __local_f2__compound_literal_3
    INY
    STA   (__local_f2__0),Y
-   LDA   __local_f2__i6
+   LDA   __local_f2__compound_literal_4
    INY
    STA   (__local_f2__0),Y
    LDA   __local_f2__v0

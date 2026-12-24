@@ -486,10 +486,10 @@ f3:
    BNE   .loop@30_start
    CMP   #$80
    BNE   .loop@30_start
-   LDX   #$09
+   LDX   #$08
 .copy@12:
    DEX
-   BNE   .copy@12
+   BPL   .copy@12
    RTS
 
 f4:

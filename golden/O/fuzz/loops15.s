@@ -154,12 +154,11 @@ f0:
    TYA
    AND   #$07
    TAX
-   INX
    LDA   g2
 .loop@1_start:
-   DEX
    STA   buf,X
-   BNE   .loop@1_start
+   DEX
+   BPL   .loop@1_start
    LDA   __local_f0__a
    AND   #$1F
    TAX

@@ -341,13 +341,14 @@ class TokenStream {
 
  private:
   void lex_next();
-  // Returns whether the typedef name `name`, just after `auto`, is the
-  // name that a declaration with an inferred type declares, as in
-  // `typedef long T; ... auto T = 1;`, which clang 20 takes in C23 mode.
-  // The `=` after the name tells it from `auto T x;`, where T is the
-  // type, and it's the next character of the text, since the lexer reads
-  // one token ahead of the parser and the decision is made as the name
-  // is lexed.
+  // Returns whether the typedef name `name`, after `auto` and any
+  // qualifiers and storage classes after it, is the name that a
+  // declaration with an inferred type declares, as in `typedef long T;
+  // ... auto const T = 1;`, which clang 20 takes in C23 mode. The `=`
+  // after the name, or after an attribute specifier sequence that
+  // follows it, tells it from `auto T x;`, where T is the type. The `=`
+  // is found in the text, since the lexer reads one token ahead of the
+  // parser and the decision is made as the name is lexed.
   bool declares_inferred(const lark::Token& name) const;
 
   const lark_table::Table& table_;
@@ -365,6 +366,12 @@ class TokenStream {
   bool retyped_at_lex_ = false;
   std::optional<lark::Token> last_real_;
   int identifier_, typedef_name_, lbrace_, rbrace_, for_, auto_;
+  // The qualifiers and storage classes that may come between `auto` and
+  // the name in `declares_inferred`.
+  std::vector<int> after_auto_kinds_;
+  // Whether the tokens lexed since the latest `auto` are all among
+  // `after_auto_kinds_`, so that an identifier lexed next follows `auto`.
+  bool after_auto_ = false;
 };
 
 // Returns the message for the syntax error `e` when it's `bool`,

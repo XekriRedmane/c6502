@@ -888,6 +888,20 @@ TEST_CASE("a declarator and its initializer see the names in scope at each point
   CHECK(both_paths("typedef long T;\n"
                    "int main(void) { auto T = 1; return T + sizeof T; }\n") ==
         PipelineReturns{3, 3});
+  // So does `auto` with a qualifier or a storage class after it, and a
+  // name with an attribute specifier sequence after it.
+  CHECK(both_paths("typedef long T;\n"
+                   "int main(void) { auto const T = 5; return T + sizeof T; }\n") ==
+        PipelineReturns{7, 7});
+  CHECK(both_paths("typedef long T;\n"
+                   "int main(void) { auto static T = 5; return T + sizeof T; }\n") ==
+        PipelineReturns{7, 7});
+  CHECK(both_paths("typedef long T;\n"
+                   "int main(void) { auto T [[maybe_unused]] = 5; return T + sizeof T; }\n") ==
+        PipelineReturns{7, 7});
+  CHECK(both_paths("typedef long T;\n"
+                   "int main(void) { auto const T [[maybe_unused, deprecated(\"]]\")]] = 5; "
+                   "return T; }\n") == PipelineReturns{5, 5});
 }
 
 TEST_CASE("a typedef name used as a value is an error") {

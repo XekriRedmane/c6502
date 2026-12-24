@@ -237,10 +237,13 @@ makes `p` a `double *`. The initializer's qualifiers go, an array or a
 function becomes a pointer, and the declaration's own qualifiers
 apply, as in `const auto k = 5;`. It works with `static`, `register`,
 and `constexpr`, at file scope and in a block. The name can't be used
-in its own initializer. c6502 takes one plain name per such
-declaration, and not `auto *p` or a function, which C23 leaves to the
-implementation. With a type specifier, `auto` is C99's storage class,
-as in `auto int x;`, in a block only.
+in its own initializer. The name may be one that a typedef in an
+outer scope declares, as in `auto const T = 5;` or `auto T
+[[maybe_unused]] = 5;`, and the declaration then declares an object
+named T. c6502 takes one plain name per such declaration, and not
+`auto *p` or a function, which C23 leaves to the implementation.
+With a type specifier, `auto` is C99's storage class, as in `auto int
+x;`, in a block only.
 
 ## Enumerations with a fixed type
 

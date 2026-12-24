@@ -205,6 +205,10 @@ TokenStream::TokenStream(std::string_view source, ParseContext& ctx, std::string
       rbrace_(terminal(table_, "RBRACE")),
       for_(terminal(table_, "FOR")),
       auto_(terminal(table_, "AUTO")) {
+  for (std::string_view name : {"CONST", "VOLATILE", "RESTRICT", "STATIC", "EXTERN", "REGISTER",
+                                "CONSTEXPR", "THREAD_LOCAL", "ALT_THREAD_LOCAL"}) {
+    after_auto_kinds_.push_back(terminal(table_, name));
+  }
   if (!hooks_.typedef_query) {
     hooks_.typedef_query = [this](const TokenStream&, std::string_view name, bool) {
       const Binding* b = ctx_.lookup(name);
@@ -215,13 +219,36 @@ TokenStream::TokenStream(std::string_view source, ParseContext& ctx, std::string
 }
 
 bool TokenStream::declares_inferred(const lark::Token& name) const {
-  if (ctx_.recent.second != auto_) {
+  if (!after_auto_) {
     return false;
   }
   std::size_t at = name.end_pos;
-  while (at < text_.size() && (text_[at] == U' ' || text_[at] == U'\t' || text_[at] == U'\n' ||
-                               text_[at] == U'\r' || text_[at] == U'\f' || text_[at] == U'\v')) {
-    ++at;
+  const auto skip_space = [&] {
+    while (at < text_.size() && (text_[at] == U' ' || text_[at] == U'\t' || text_[at] == U'\n' ||
+                                 text_[at] == U'\r' || text_[at] == U'\f' || text_[at] == U'\v')) {
+      ++at;
+    }
+  };
+  skip_space();
+  // An attribute specifier sequence after the name appertains to the
+  // object it declares (C23 §6.7.7.1p6), as in `auto T [[maybe_unused]]
+  // = 1;`. Its brackets are skipped as balanced, and a string literal in
+  // an attribute's arguments whole.
+  while (at + 1 < text_.size() && text_[at] == U'[' && text_[at + 1] == U'[') {
+    int depth = 0;
+    do {
+      if (text_[at] == U'"') {
+        for (++at; at < text_.size() && text_[at] != U'"'; ++at) {
+          at += text_[at] == U'\\' ? 1 : 0;
+        }
+      } else if (text_[at] == U'[') {
+        ++depth;
+      } else if (text_[at] == U']') {
+        --depth;
+      }
+      ++at;
+    } while (at < text_.size() && depth > 0);
+    skip_space();
   }
   return at < text_.size() && text_[at] == U'=' && (at + 1 >= text_.size() || text_[at + 1] != U'=');
 }
@@ -271,6 +298,9 @@ void TokenStream::lex_next() {
     ctx_.for_scopes.push_back(ctx_.push_scope());
   }
   ctx_.recent = {ctx_.recent.second, kind};
+  after_auto_ = kind == auto_ || (after_auto_ && std::find(after_auto_kinds_.begin(),
+                                                           after_auto_kinds_.end(),
+                                                           kind) != after_auto_kinds_.end());
   lookahead_ = std::move(*lt);
   last_real_ = lookahead_;
   ++lexed_;

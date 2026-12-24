@@ -361,6 +361,7 @@ void TypeChecker::check_file_scope_var_body(ir::Type_var_decl& vd) {
          " can't be declared `register` (C99 §6.7.1 — only block-scope objects and function "
          "parameters)");
   }
+  const Type declared = vd.data_type;
   vd.data_type = size_from_initializer(vd.data_type, vd.init ? &*vd.init : nullptr,
                                        "array " + pyrepr::string(display_name(vd.name)));
   if (!is_declarable_object_type(vd.data_type)) {
@@ -375,9 +376,11 @@ void TypeChecker::check_file_scope_var_body(ir::Type_var_decl& vd) {
   if (init_names_itself(vd) && symbols.find(vd.name) == nullptr) {
     // The object is in scope in its own initializer, as in `void *q =
     // &q;`, so it's declared before the initializer is checked, and the
-    // declaration after the check merges with this one.
+    // declaration after the check merges with this one. Its type is the
+    // declared one, which for `int a[] = {sizeof a};` is incomplete until
+    // the initializer ends (C99 §6.7.8p22), so `sizeof a` is an error.
     const bool is_static = vd.storage_class && asdl::isa<ir::Static>(*vd.storage_class);
-    add_or_merge_static_object(vd.name, vd.data_type, Tentative{}, !is_static, vd.placement,
+    add_or_merge_static_object(vd.name, declared, Tentative{}, !is_static, vd.placement,
                                vd.section);
   }
   InitialValue initial;

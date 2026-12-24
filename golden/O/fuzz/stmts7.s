@@ -253,8 +253,8 @@ f6:
    CLC
    ADC   ga4+1
    STA   ga4+1
-   LDA   g1
-   ORA   ga4+1
+   LDA   ga4+1
+   ORA   g1
    STA   g1
    LDA   #$7F
    STA   gs5+1

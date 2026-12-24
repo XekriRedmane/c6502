@@ -312,8 +312,7 @@ StructLayout TypeChecker::compute_layout(const ir::Type_struct_decl& sd) {
   // The size is a multiple of the alignment, so that each element of
   // an array of the type is aligned.
   total = round_up(total, align);
-  // `sizeof` gives a `size_t`, whose largest value is 65535, as the
-  // check of an array's size in `check_well_formed_type` says.
+  // `sizeof` gives a `size_t`, whose largest value is 65535.
   if (total > Int(0xFFFF)) {
     throw TooLargeError(std::string(sd.is_union ? "union " : "struct ") + display_name(sd.tag) +
                         " is " + asdl::int_to_string(total) +

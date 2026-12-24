@@ -247,11 +247,16 @@ The soft stack and the zero-page slots that hold automatic objects,
 parameters, and return values aren't aligned. So an alignment above 1
 is an error on an automatic object, which a compound literal in a
 function is unless it's `static`, and on a parameter or return value
-whose type has one. A compound literal's own specifier can't be above
-1 wherever the literal is, while a compound literal with static storage
-duration is aligned to its type's alignment. A pointer to a type with
-an alignment above 1 works everywhere, and so does a copy between
-static objects or through pointers.
+whose type has one. The operand of `sizeof` or `typeof` isn't
+evaluated, so a compound literal or a call in it can have such a type.
+A compound literal's own specifier can't be above 1 wherever the
+literal is, while a compound literal with static storage duration is
+aligned to its type's alignment. A pointer to a type with an alignment
+above 1 works everywhere, and so does a copy between static objects or
+through pointers. The value of `c ? g : h` is in a temporary, so when
+its type has an alignment above 1, `(c ? g : h).a[1]` reads an array
+member, and `char *q = (c ? g : h).a;`, which would point into the
+temporary, is an error.
 
 `alignas(0)` and `alignas(1)` are accepted wherever C23 allows a
 specifier, which leaves out a typedef, a function, a parameter, a

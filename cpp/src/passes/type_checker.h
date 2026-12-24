@@ -316,10 +316,11 @@ class TypeChecker {
     bool unaligned_definition = false;
   };
   std::map<std::string, DeclaredAlignment, std::less<>> declared_alignments;
-  // The depth of `sizeof` operands around the expression being checked.
-  // Such an operand isn't evaluated (C23 §6.5.4.4p2), so a compound
-  // literal or a call in it makes no object, and its alignment doesn't
-  // matter.
+  // The depth of `sizeof` operands around the expression being checked,
+  // plus one when the parser checks the operand of a `typeof` or the
+  // initializer of an `auto` object for its type alone. The expression
+  // isn't evaluated there (C23 §6.5.4.4p2), so a compound literal or a
+  // call in it makes no object, and its alignment doesn't matter.
   int unevaluated = 0;
 
   // Records the alignment of the object `vd` declares, whose symbol is

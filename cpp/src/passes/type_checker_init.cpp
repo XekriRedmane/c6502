@@ -1121,7 +1121,7 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
       check_array_init_list(*list, *arr, vd.name);
     }
   }
-  // The object's type is complete now that the initializer has ended.
+  // An array of unknown size has its initializer's size from here on.
   symbols.find(vd.name)->type = vd.data_type;
   if (asdl::isa<ir::Array>(data_type_uq)) {
     return;

@@ -9,8 +9,14 @@
 //     module Name { <type-definitions> }
 //     type = Constructor(field, ...) | Constructor | ...  [attributes (field, ...)]
 //     type = (field, ...)                                  -- product type
-//     field = type [? | *] [name]
+//     field = type [? | *] [name] | int name = digits
 //     comments start with --
+//
+// `int name = N` is c6502's own form, a field that holds N unless set.
+// The dump, the `repr`, and the pretty text leave such a field out
+// while it holds N, so that adding one to a type changes no existing
+// text. Such fields come after every other field of their constructor
+// or product, since the dump's fields are read by position.
 #pragma once
 
 #include <optional>
@@ -27,6 +33,8 @@ struct Field {
   std::optional<std::string> name;
   bool optional = false;
   bool sequence = false;
+  // The digits of N in `int name = N`, or none.
+  std::optional<std::string> default_value;
 };
 
 struct Constructor {

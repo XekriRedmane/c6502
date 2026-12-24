@@ -113,26 +113,27 @@ int main(void) { return f(-3); }
 
 TEST_CASE("strength_reduction sim: a byte times every byte constant") {
   // A byte times a constant of three signed powers of two is shifts and
-  // adds, where it had called `mul8`. Each constant from 0 to 255 times
-  // a few values is checked against the product computed by `check`,
-  // for the constants this rule takes and the others.
+  // adds. Each constant from 0 to 255 times a few values is checked
+  // against the product computed by `check`, for the constants this rule
+  // takes and the others. The constants are split over 8 programs, since
+  // the compile time of `main` grows faster than the number of its loops.
   const int values[] = {0, 1, 2, 3, 0x45, 0x80, 0xAB, 0xFF};
   std::string list;
   for (const int v : values) list += (list.empty() ? "" : ", ") + std::to_string(v);
-  std::string src = "#include <stdint.h>\nvolatile uint8_t v[8] = {" + list +
-                    "};\nuint16_t check(uint8_t c, uint8_t k);\nint main(void) {\n    uint16_t bad = 0;\n";
-  for (int c = 0; c < 256; ++c) {
-    const std::string cs = std::to_string(c);
-    src += "    for (uint8_t k = 0; k < 8; k++) if ((uint8_t)(v[k] * " + cs + ") != (uint8_t)check(" + cs +
-           ", k)) bad++;\n";
+  for (int first = 0; first < 256; first += 32) {
+    INFO(first);
+    std::string src = "#include <stdint.h>\nvolatile uint8_t v[8] = {" + list +
+                      "};\nuint16_t check(uint8_t c, uint8_t k);\nint main(void) {\n    uint16_t bad = 0;\n";
+    for (int c = first; c < first + 32; ++c) {
+      const std::string cs = std::to_string(c);
+      src += "    for (uint8_t k = 0; k < 8; k++) if ((uint8_t)(v[k] * " + cs + ") != (uint8_t)check(" + cs +
+             ", k)) bad++;\n";
+    }
+    src += "    return bad;\n}\nuint16_t check(uint8_t c, uint8_t k) { return (uint8_t)(c * v[k]); }\n";
+    const sim::SimResult r = build_sim(src, Pipeline::kOptimized).run(200'000'000);
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 0);
   }
-  src += "    return bad;\n}\nuint16_t check(uint8_t c, uint8_t k) { return (uint8_t)(c * v[k]); }\n";
-  // The size and CRC-32 of the program, which pin its source.
-  CHECK(src.size() == 24597);
-  CHECK(sim::cpu_run::crc32(src) == 0xcd41f0f2u);
-  const sim::SimResult r = build_sim(src, Pipeline::kOptimized).run(200'000'000);
-  CHECK_FALSE(r.timed_out);
-  CHECK(r.return_int() == 0);
 }
 
 TEST_CASE("strength_reduction sim: a byte remainder by 1 stores one byte of zero") {

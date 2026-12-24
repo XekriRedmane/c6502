@@ -356,7 +356,7 @@ std::vector<std::string> refuted(const Effects& e, const Proven& p) {
 
 }  // namespace
 
-TEST_CASE("effects: proven for every starting state of the emitted code") {
+TEST_CASE("shard: effects: proven for every starting state of the emitted code") {
   // The symbolic machine starts with decimal mode clear, as the code
   // the compiler writes runs, and with SP and memory unknown. The code of
   // a return is proven for the states with FP at $0800 or above.

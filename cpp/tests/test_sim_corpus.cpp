@@ -141,7 +141,7 @@ TEST_CASE("shard: sim asm 1") { check_returns(int_range_cases(), Pipeline::kUnop
 TEST_CASE("shard: sim asm 2") { check_returns(int_range_cases(), Pipeline::kUnoptimized, 2, kShards); }
 TEST_CASE("shard: sim asm 3") { check_returns(int_range_cases(), Pipeline::kUnoptimized, 3, kShards); }
 
-TEST_CASE("sim asm optimized: the programs of chapters 1 to 12 return their traced values under -O") {
+TEST_CASE("shard: sim asm optimized: the programs of chapters 1 to 12 return their traced values under -O") {
   check_returns(chapter_cases(1, 12), Pipeline::kOptimized, 0, 1);
 }
 

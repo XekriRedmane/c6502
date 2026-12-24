@@ -135,7 +135,7 @@ std::string program() {
   return src;
 }
 
-TEST_CASE("disjoint_add: fields of every byte give C's values in both pipelines") {
+TEST_CASE("shard: disjoint_add: fields of every byte give C's values in both pipelines") {
   const std::string src = program();
   const std::int64_t size = static_cast<std::int64_t>(fields().size()) * 512;
   for (const Pipeline pipeline : kBothPipelines) {

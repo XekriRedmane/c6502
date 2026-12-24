@@ -94,7 +94,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"int main(void) {\\n    return .a;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('DOT', '.') at line 2, column 12.\\nExpected one of: \\n\\t* AMP\\n\\t* BANG\\n\\t* BITINT_INTEGER\\n\\t* CHAR_CONSTANT\\n\\t* DOUBLE_CONSTANT\\n\\t* FALSE\\n\\t* FLOAT_CONSTANT\\n\\t* IDENTIFIER\\n\\t* INTEGER_CONSTANT\\n\\t* LONG_DOUBLE_CONSTANT\\n\\t* LONG_INTEGER\\n\\t* LPAREN\\n\\t* MINUS\\n\\t* MINUSMINUS\\n\\t* NULLPTR\\n\\t* PLUS\\n\\t* PLUSPLUS\\n\\t* SEMICOLON\\n\\t* SIZEOF\\n\\t* STAR\\n\\t* STRING_LITERAL\\n\\t* TILDE\\n\\t* TRUE\\n\\t* UBITINT_INTEGER\\n\\t* UINT_INTEGER\\n\\t* ULONG_INTEGER\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('DOT', '.') at line 2, column 12.\\nExpected one of: \\n\\t* ALIGNOF\\n\\t* ALT_ALIGNOF\\n\\t* AMP\\n\\t* BANG\\n\\t* BITINT_INTEGER\\n\\t* CHAR_CONSTANT\\n\\t* DOUBLE_CONSTANT\\n\\t* FALSE\\n\\t* FLOAT_CONSTANT\\n\\t* IDENTIFIER\\n\\t* INTEGER_CONSTANT\\n\\t* LONG_DOUBLE_CONSTANT\\n\\t* LONG_INTEGER\\n\\t* LPAREN\\n\\t* MINUS\\n\\t* MINUSMINUS\\n\\t* NULLPTR\\n\\t* PLUS\\n\\t* PLUSPLUS\\n\\t* SEMICOLON\\n\\t* SIZEOF\\n\\t* STAR\\n\\t* STRING_LITERAL\\n\\t* TILDE\\n\\t* TRUE\\n\\t* UBITINT_INTEGER\\n\\t* UINT_INTEGER\\n\\t* ULONG_INTEGER\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 4)") {
@@ -120,7 +120,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"\\n\\nint main(void) {\\n    switch (0) {\\n        case 0:\\n            struct s {\\n                int a;\\n            };\\n            return 0;\\n    }\\n    return 0;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('STRUCT', 'struct') at line 6, column 13.\\nExpected one of: \\n\\t* AMP\\n\\t* ATTR_OPEN\\n\\t* BANG\\n\\t* BITINT_INTEGER\\n\\t* BREAK\\n\\t* CASE\\n\\t* CHAR_CONSTANT\\n\\t* CONTINUE\\n\\t* DEFAULT\\n\\t* DO\\n\\t* DOUBLE_CONSTANT\\n\\t* FALSE\\n\\t* FLOAT_CONSTANT\\n\\t* FOR\\n\\t* GOTO\\n\\t* IDENTIFIER\\n\\t* IF\\n\\t* INTEGER_CONSTANT\\n\\t* LBRACE\\n\\t* LONG_DOUBLE_CONSTANT\\n\\t* LONG_INTEGER\\n\\t* LPAREN\\n\\t* MINUS\\n\\t* MINUSMINUS\\n\\t* NULLPTR\\n\\t* PLUS\\n\\t* PLUSPLUS\\n\\t* RETURN\\n\\t* SEMICOLON\\n\\t* SIZEOF\\n\\t* STAR\\n\\t* STRING_LITERAL\\n\\t* SWITCH\\n\\t* TILDE\\n\\t* TRUE\\n\\t* UBITINT_INTEGER\\n\\t* UINT_INTEGER\\n\\t* ULONG_INTEGER\\n\\t* WHILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('STRUCT', 'struct') at line 6, column 13.\\nExpected one of: \\n\\t* ALIGNOF\\n\\t* ALT_ALIGNOF\\n\\t* AMP\\n\\t* ATTR_OPEN\\n\\t* BANG\\n\\t* BITINT_INTEGER\\n\\t* BREAK\\n\\t* CASE\\n\\t* CHAR_CONSTANT\\n\\t* CONTINUE\\n\\t* DEFAULT\\n\\t* DO\\n\\t* DOUBLE_CONSTANT\\n\\t* FALSE\\n\\t* FLOAT_CONSTANT\\n\\t* FOR\\n\\t* GOTO\\n\\t* IDENTIFIER\\n\\t* IF\\n\\t* INTEGER_CONSTANT\\n\\t* LBRACE\\n\\t* LONG_DOUBLE_CONSTANT\\n\\t* LONG_INTEGER\\n\\t* LPAREN\\n\\t* MINUS\\n\\t* MINUSMINUS\\n\\t* NULLPTR\\n\\t* PLUS\\n\\t* PLUSPLUS\\n\\t* RETURN\\n\\t* SEMICOLON\\n\\t* SIZEOF\\n\\t* STAR\\n\\t* STRING_LITERAL\\n\\t* SWITCH\\n\\t* TILDE\\n\\t* TRUE\\n\\t* UBITINT_INTEGER\\n\\t* UINT_INTEGER\\n\\t* ULONG_INTEGER\\n\\t* WHILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 6)") {
@@ -133,7 +133,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"\\nstruct s {\\n    int default;\\n};\\n\\nint main(void) {\\n    return 0;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('DEFAULT', 'default') at line 3, column 9.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('DEFAULT', 'default') at line 3, column 9.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 7)") {
@@ -159,7 +159,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"\\n\\nstruct s {\\n    int i;\\n\\n\\n    foo : int j;\\n};\\n\\nint main(void) {\\n    return 0;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('IDENTIFIER', 'foo') at line 7, column 5.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RBRACE\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('IDENTIFIER', 'foo') at line 7, column 5.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RBRACE\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 9)") {
@@ -172,7 +172,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"\\n\\nint main(void) {\\nfoo:\\n    struct s {\\n        int a;\\n    };\\n    return 0;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('STRUCT', 'struct') at line 5, column 5.\\nExpected one of: \\n\\t* AMP\\n\\t* ATTR_OPEN\\n\\t* BANG\\n\\t* BITINT_INTEGER\\n\\t* BREAK\\n\\t* CASE\\n\\t* CHAR_CONSTANT\\n\\t* CONTINUE\\n\\t* DEFAULT\\n\\t* DO\\n\\t* DOUBLE_CONSTANT\\n\\t* FALSE\\n\\t* FLOAT_CONSTANT\\n\\t* FOR\\n\\t* GOTO\\n\\t* IDENTIFIER\\n\\t* IF\\n\\t* INTEGER_CONSTANT\\n\\t* LBRACE\\n\\t* LONG_DOUBLE_CONSTANT\\n\\t* LONG_INTEGER\\n\\t* LPAREN\\n\\t* MINUS\\n\\t* MINUSMINUS\\n\\t* NULLPTR\\n\\t* PLUS\\n\\t* PLUSPLUS\\n\\t* RETURN\\n\\t* SEMICOLON\\n\\t* SIZEOF\\n\\t* STAR\\n\\t* STRING_LITERAL\\n\\t* SWITCH\\n\\t* TILDE\\n\\t* TRUE\\n\\t* UBITINT_INTEGER\\n\\t* UINT_INTEGER\\n\\t* ULONG_INTEGER\\n\\t* WHILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('STRUCT', 'struct') at line 5, column 5.\\nExpected one of: \\n\\t* ALIGNOF\\n\\t* ALT_ALIGNOF\\n\\t* AMP\\n\\t* ATTR_OPEN\\n\\t* BANG\\n\\t* BITINT_INTEGER\\n\\t* BREAK\\n\\t* CASE\\n\\t* CHAR_CONSTANT\\n\\t* CONTINUE\\n\\t* DEFAULT\\n\\t* DO\\n\\t* DOUBLE_CONSTANT\\n\\t* FALSE\\n\\t* FLOAT_CONSTANT\\n\\t* FOR\\n\\t* GOTO\\n\\t* IDENTIFIER\\n\\t* IF\\n\\t* INTEGER_CONSTANT\\n\\t* LBRACE\\n\\t* LONG_DOUBLE_CONSTANT\\n\\t* LONG_INTEGER\\n\\t* LPAREN\\n\\t* MINUS\\n\\t* MINUSMINUS\\n\\t* NULLPTR\\n\\t* PLUS\\n\\t* PLUSPLUS\\n\\t* RETURN\\n\\t* SEMICOLON\\n\\t* SIZEOF\\n\\t* STAR\\n\\t* STRING_LITERAL\\n\\t* SWITCH\\n\\t* TILDE\\n\\t* TRUE\\n\\t* UBITINT_INTEGER\\n\\t* UINT_INTEGER\\n\\t* ULONG_INTEGER\\n\\t* WHILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 10)") {
@@ -237,7 +237,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"\\n\\nunion s {};\\n\\nint main(void) {\\n    return 0;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('RBRACE', '}') at line 3, column 10.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('RBRACE', '}') at line 3, column 10.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 15)") {
@@ -250,7 +250,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"\\nunion u {\\n    int a;\\n    ;\\n};\\n\\nint main(void) {\\n    return 0;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 4, column 5.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RBRACE\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 4, column 5.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RBRACE\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 16)") {
@@ -302,7 +302,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"union u {\\n    int;\\n\\n\\n\\n\\n\\n};\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 20)") {
@@ -315,7 +315,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"union u {\\n    a;\\n};\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 21)") {
@@ -328,7 +328,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"union y {\\n\\n    static int a;\\n};\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('STATIC', 'static') at line 3, column 5.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('STATIC', 'static') at line 3, column 5.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 22)") {
@@ -406,7 +406,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"struct s {\\n    int a;\\n    ;\\n};\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 3, column 5.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RBRACE\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 3, column 5.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RBRACE\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 28)") {
@@ -419,7 +419,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"\\n\\nstruct s {};\\n\\nint main(void) {\\n    return 0;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('RBRACE', '}') at line 3, column 11.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('RBRACE', '}') at line 3, column 11.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 29)") {
@@ -432,7 +432,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"struct s {\\n    ;\\n    int a;\\n};\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 2, column 5.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 2, column 5.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 30)") {
@@ -445,7 +445,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"\\ns struct x { int a; };\\n\\nint main(void) {\\n    return 0;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('IDENTIFIER', 's') at line 2, column 1.\\nExpected one of: \\n\\t* $END\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ALT_THREAD_LOCAL\\n\\t* ATTR_OPEN\\n\\t* AUTO\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* CONSTEXPR\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* EXTERN\\n\\t* FLOAT\\n\\t* INLINE\\n\\t* INT\\n\\t* LONG\\n\\t* REGISTER\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* THREAD_LOCAL\\n\\t* TYPEDEF\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('IDENTIFIER', 's') at line 2, column 1.\\nExpected one of: \\n\\t* $END\\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ALT_THREAD_LOCAL\\n\\t* ATTR_OPEN\\n\\t* AUTO\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* CONSTEXPR\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* EXTERN\\n\\t* FLOAT\\n\\t* INLINE\\n\\t* INT\\n\\t* LONG\\n\\t* REGISTER\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* THREAD_LOCAL\\n\\t* TYPEDEF\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 31)") {
@@ -523,7 +523,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"\\n\\nstruct s {\\n    int return;\\n}\\n\\nint main(void) {\\n    return 0;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('RETURN', 'return') at line 4, column 9.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('RETURN', 'return') at line 4, column 9.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 37)") {
@@ -536,7 +536,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"struct s {\\n    int;\\n\\n\\n\\n\\n\\n};\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 38)") {
@@ -562,7 +562,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"struct s {\\n    a;\\n};\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 40)") {
@@ -575,7 +575,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"struct y {\\n\\n    static int a;\\n};\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('STATIC', 'static') at line 3, column 5.\\nExpected one of: \\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('STATIC', 'static') at line 3, column 5.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* ALT_STATIC_ASSERT\\n\\t* ATTR_OPEN\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* INT\\n\\t* LONG\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STATIC_ASSERT\\n\\t* STRUCT\\n\\t* TYPEDEF_NAME\\n\\t* TYPEOF\\n\\t* TYPEOF_UNQUAL\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 41)") {

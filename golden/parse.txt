@@ -308,17 +308,17 @@ end
 job tests/chapter_1/invalid_parse/end_before_expr.c
 run ["c6502", "tests/chapter_1/invalid_parse/end_before_expr.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/end_before_expr.c: error: Unexpected token Token('$END', '') at line 2, column 5.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_1/invalid_parse/end_before_expr.c: error: Unexpected token Token('$END', '') at line 2, column 5.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_1/invalid_parse/extra_junk.c
 run ["c6502", "tests/chapter_1/invalid_parse/extra_junk.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/extra_junk.c: error: Unexpected token Token('IDENTIFIER', 'foo') at line 6, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/extra_junk.c: error: Unexpected token Token('IDENTIFIER', 'foo') at line 6, column 1.\nExpected one of: \n\t* $END\n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/invalid_parse/invalid_function_name.c
 run ["c6502", "tests/chapter_1/invalid_parse/invalid_function_name.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/invalid_function_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '3') at line 1, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/invalid_function_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '3') at line 1, column 5.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/invalid_parse/keyword_wrong_case.c
 run ["c6502", "tests/chapter_1/invalid_parse/keyword_wrong_case.c", "--parse", "-o", "out.txt"]
@@ -328,7 +328,7 @@ end
 job tests/chapter_1/invalid_parse/missing_type.c
 run ["c6502", "tests/chapter_1/invalid_parse/missing_type.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/missing_type.c: error: Unexpected token Token('IDENTIFIER', 'main') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/missing_type.c: error: Unexpected token Token('IDENTIFIER', 'main') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/invalid_parse/misspelled_keyword.c
 run ["c6502", "tests/chapter_1/invalid_parse/misspelled_keyword.c", "--parse", "-o", "out.txt"]
@@ -343,7 +343,7 @@ end
 job tests/chapter_1/invalid_parse/not_expression.c
 run ["c6502", "tests/chapter_1/invalid_parse/not_expression.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/not_expression.c: error: Unexpected token Token('INT', 'int') at line 2, column 12.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_1/invalid_parse/not_expression.c: error: Unexpected token Token('INT', 'int') at line 2, column 12.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_1/invalid_parse/space_in_keyword.c
 run ["c6502", "tests/chapter_1/invalid_parse/space_in_keyword.c", "--parse", "-o", "out.txt"]
@@ -358,12 +358,12 @@ end
 job tests/chapter_1/invalid_parse/unclosed_brace.c
 run ["c6502", "tests/chapter_1/invalid_parse/unclosed_brace.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/unclosed_brace.c: error: Unexpected token Token('$END', '') at line 2, column 13.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
+stderr "tests/chapter_1/invalid_parse/unclosed_brace.c: error: Unexpected token Token('$END', '') at line 2, column 13.\nExpected one of: \n\t* ALIGNAS\n\t* ALIGNOF\n\t* ALT_ALIGNAS\n\t* ALT_ALIGNOF\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
 end
 job tests/chapter_1/invalid_parse/unclosed_paren.c
 run ["c6502", "tests/chapter_1/invalid_parse/unclosed_paren.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_1/invalid_parse/unclosed_paren.c: error: Unexpected token Token('LBRACE', '{') at line 1, column 11.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_1/invalid_parse/unclosed_paren.c: error: Unexpected token Token('LBRACE', '{') at line 1, column 11.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_1/valid/multi_digit.c
 run ["c6502", "tests/chapter_1/valid/multi_digit.c", "--parse", "-o", "out.txt"]
@@ -453,7 +453,7 @@ end
 job tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c
 run ["c6502", "tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c: error: Unexpected token Token('IDENTIFIER', 'x') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_10/invalid_parse/extra_credit/file_scope_label.c: error: Unexpected token Token('IDENTIFIER', 'x') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_10/invalid_parse/extra_credit/static_label.c
 run ["c6502", "tests/chapter_10/invalid_parse/extra_credit/static_label.c", "--parse", "-o", "out.txt"]
@@ -713,7 +713,7 @@ end
 job tests/chapter_11/invalid_parse/empty_cast.c
 run ["c6502", "tests/chapter_11/invalid_parse/empty_cast.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_11/invalid_parse/empty_cast.c: error: Unexpected token Token('RPAREN', ')') at line 3, column 13.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STRING_LITERAL\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_11/invalid_parse/empty_cast.c: error: Unexpected token Token('RPAREN', ')') at line 3, column 13.\nExpected one of: \n\t* ALIGNAS\n\t* ALIGNOF\n\t* ALT_ALIGNAS\n\t* ALT_ALIGNOF\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STRING_LITERAL\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_11/invalid_parse/fun_name_long.c
 run ["c6502", "tests/chapter_11/invalid_parse/fun_name_long.c", "--parse", "-o", "out.txt"]
@@ -733,17 +733,17 @@ end
 job tests/chapter_11/invalid_parse/long_constant_as_var.c
 run ["c6502", "tests/chapter_11/invalid_parse/long_constant_as_var.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_11/invalid_parse/long_constant_as_var.c: error: Unexpected token Token('LONG_INTEGER', '10l') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_11/invalid_parse/long_constant_as_var.c: error: Unexpected token Token('LONG_INTEGER', '10l') at line 3, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_11/invalid_parse/missing_cast_parentheses.c
 run ["c6502", "tests/chapter_11/invalid_parse/missing_cast_parentheses.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_11/invalid_parse/missing_cast_parentheses.c: error: Unexpected token Token('LONG', 'long') at line 3, column 12.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_11/invalid_parse/missing_cast_parentheses.c: error: Unexpected token Token('LONG', 'long') at line 3, column 12.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_11/invalid_parse/var_name_long.c
 run ["c6502", "tests/chapter_11/invalid_parse/var_name_long.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_11/invalid_parse/var_name_long.c: error: Unexpected token Token('ASSIGN', '=') at line 3, column 14.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_11/invalid_parse/var_name_long.c: error: Unexpected token Token('ASSIGN', '=') at line 3, column 14.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_11/invalid_types/call_long_as_function.c
 run ["c6502", "tests/chapter_11/invalid_types/call_long_as_function.c", "--parse", "-o", "out.txt"]
@@ -1113,7 +1113,7 @@ end
 job tests/chapter_13/invalid_lex/missing_negative_exponent.c
 run ["c6502", "tests/chapter_13/invalid_lex/missing_negative_exponent.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_13/invalid_lex/missing_negative_exponent.c: error: Unexpected token Token('INVALID_NUMBER', '24e') at line 5, column 18.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_13/invalid_lex/missing_negative_exponent.c: error: Unexpected token Token('INVALID_NUMBER', '24e') at line 5, column 18.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_13/invalid_lex/yet_another_bad_constant.c
 run ["c6502", "tests/chapter_13/invalid_lex/yet_another_bad_constant.c", "--parse", "-o", "out.txt"]
@@ -1418,7 +1418,7 @@ end
 job tests/chapter_14/invalid_parse/malformed_function_declarator_2.c
 run ["c6502", "tests/chapter_14/invalid_parse/malformed_function_declarator_2.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_14/invalid_parse/malformed_function_declarator_2.c: error: Unexpected token Token('LPAREN', '(') at line 1, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_14/invalid_parse/malformed_function_declarator_2.c: error: Unexpected token Token('LPAREN', '(') at line 1, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* RPAREN\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_14/invalid_types/address_of_address.c
 run ["c6502", "tests/chapter_14/invalid_types/address_of_address.c", "--parse", "-o", "out.txt"]
@@ -2023,7 +2023,7 @@ end
 job tests/chapter_16/invalid_parse/string_literal_varname.c
 run ["c6502", "tests/chapter_16/invalid_parse/string_literal_varname.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_16/invalid_parse/string_literal_varname.c: error: Unexpected token Token('STRING_LITERAL', '\"x\"') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_16/invalid_parse/string_literal_varname.c: error: Unexpected token Token('STRING_LITERAL', '\"x\"') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_16/invalid_types/assign_to_string_literal.c
 run ["c6502", "tests/chapter_16/invalid_types/assign_to_string_literal.c", "--parse", "-o", "out.txt"]
@@ -2438,7 +2438,7 @@ end
 job tests/chapter_17/invalid_parse/sizeof_type_no_parens.c
 run ["c6502", "tests/chapter_17/invalid_parse/sizeof_type_no_parens.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_17/invalid_parse/sizeof_type_no_parens.c: error: Unexpected token Token('INT', 'int') at line 2, column 19.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_17/invalid_parse/sizeof_type_no_parens.c: error: Unexpected token Token('INT', 'int') at line 2, column 19.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_17/invalid_types/extra_credit/bitshift_void.c
 run ["c6502", "tests/chapter_17/invalid_types/extra_credit/bitshift_void.c", "--parse", "-o", "out.txt"]
@@ -2883,7 +2883,7 @@ end
 job tests/chapter_18/invalid_parse/dot_no_left_expr.c
 run ["c6502", "tests/chapter_18/invalid_parse/dot_no_left_expr.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/dot_no_left_expr.c: error: Unexpected token Token('DOT', '.') at line 2, column 12.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_18/invalid_parse/dot_no_left_expr.c: error: Unexpected token Token('DOT', '.') at line 2, column 12.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_18/invalid_parse/dot_operator_in_declarator.c
 run ["c6502", "tests/chapter_18/invalid_parse/dot_operator_in_declarator.c", "--parse", "-o", "out.txt"]
@@ -2898,12 +2898,12 @@ end
 job tests/chapter_18/invalid_parse/extra_credit/case_struct_decl.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/case_struct_decl.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/case_struct_decl.c: error: Unexpected token Token('STRUCT', 'struct') at line 4, column 13.\nExpected one of: \n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/case_struct_decl.c: error: Unexpected token Token('STRUCT', 'struct') at line 4, column 13.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c: error: Unexpected token Token('DEFAULT', 'default') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c: error: Unexpected token Token('DEFAULT', 'default') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/goto_kw_struct_tag.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/goto_kw_struct_tag.c", "--parse", "-o", "out.txt"]
@@ -2913,12 +2913,12 @@ end
 job tests/chapter_18/invalid_parse/extra_credit/label_inside_struct_decl.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/label_inside_struct_decl.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/label_inside_struct_decl.c: error: Unexpected token Token('IDENTIFIER', 'foo') at line 5, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/label_inside_struct_decl.c: error: Unexpected token Token('IDENTIFIER', 'foo') at line 5, column 5.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/labeled_struct_decl.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/labeled_struct_decl.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/labeled_struct_decl.c: error: Unexpected token Token('STRUCT', 'struct') at line 3, column 5.\nExpected one of: \n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/labeled_struct_decl.c: error: Unexpected token Token('STRUCT', 'struct') at line 3, column 5.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/struct_union.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/struct_union.c", "--parse", "-o", "out.txt"]
@@ -2943,12 +2943,12 @@ end
 job tests/chapter_18/invalid_parse/extra_credit/union_decl_empty_member_list.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/union_decl_empty_member_list.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/union_decl_empty_member_list.c: error: Unexpected token Token('RBRACE', '}') at line 1, column 10.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/union_decl_empty_member_list.c: error: Unexpected token Token('RBRACE', '}') at line 1, column 10.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_decl_extra_semicolon.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/union_decl_extra_semicolon.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/union_decl_extra_semicolon.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/union_decl_extra_semicolon.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 5.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_empty_initializer.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/union_empty_initializer.c", "--parse", "-o", "out.txt"]
@@ -2973,17 +2973,17 @@ end
 job tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\nExpected one of: \n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c: error: Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c: error: Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_member_storage_class.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/union_member_storage_class.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/union_member_storage_class.c: error: Unexpected token Token('STATIC', 'static') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/union_member_storage_class.c: error: Unexpected token Token('STATIC', 'static') at line 3, column 5.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_struct_tag.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/union_struct_tag.c", "--parse", "-o", "out.txt"]
@@ -3013,22 +3013,22 @@ end
 job tests/chapter_18/invalid_parse/struct_decl_double_semicolon.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_decl_double_semicolon.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_decl_double_semicolon.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_decl_double_semicolon.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 5.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RBRACE\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/struct_decl_empty_member_list.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_decl_empty_member_list.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_decl_empty_member_list.c: error: Unexpected token Token('RBRACE', '}') at line 1, column 11.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_decl_empty_member_list.c: error: Unexpected token Token('RBRACE', '}') at line 1, column 11.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/struct_decl_extra_semicolon.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_decl_extra_semicolon.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_decl_extra_semicolon.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_decl_extra_semicolon.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 5.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c: error: Unexpected token Token('IDENTIFIER', 's') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_decl_kw_wrong_order.c: error: Unexpected token Token('IDENTIFIER', 's') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/struct_decl_missing_end_semicolon.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_decl_missing_end_semicolon.c", "--parse", "-o", "out.txt"]
@@ -3058,12 +3058,12 @@ end
 job tests/chapter_18/invalid_parse/struct_member_name_kw.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_member_name_kw.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_member_name_kw.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_member_name_kw.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/struct_member_no_declarator.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_member_no_declarator.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_member_no_declarator.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\nExpected one of: \n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_member_no_declarator.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/struct_member_no_semicolon.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_member_no_semicolon.c", "--parse", "-o", "out.txt"]
@@ -3073,12 +3073,12 @@ end
 job tests/chapter_18/invalid_parse/struct_member_no_type.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_member_no_type.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_member_no_type.c: error: Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_member_no_type.c: error: Unexpected token Token('IDENTIFIER', 'a') at line 2, column 5.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/struct_member_storage_class.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_member_storage_class.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_member_storage_class.c: error: Unexpected token Token('STATIC', 'static') at line 3, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_member_storage_class.c: error: Unexpected token Token('STATIC', 'static') at line 3, column 5.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ATTR_OPEN\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* INT\n\t* LONG\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/var_decl_bad_tag_1.c
 run ["c6502", "tests/chapter_18/invalid_parse/var_decl_bad_tag_1.c", "--parse", "-o", "out.txt"]
@@ -5248,7 +5248,7 @@ end
 job tests/chapter_2/invalid_parse/missing_const.c
 run ["c6502", "tests/chapter_2/invalid_parse/missing_const.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_2/invalid_parse/missing_const.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 13.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_2/invalid_parse/missing_const.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 13.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_2/invalid_parse/missing_semicolon.c
 run ["c6502", "tests/chapter_2/invalid_parse/missing_semicolon.c", "--parse", "-o", "out.txt"]
@@ -5258,12 +5258,12 @@ end
 job tests/chapter_2/invalid_parse/nested_missing_const.c
 run ["c6502", "tests/chapter_2/invalid_parse/nested_missing_const.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_2/invalid_parse/nested_missing_const.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 14.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_2/invalid_parse/nested_missing_const.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 14.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_2/invalid_parse/parenthesize_operand.c
 run ["c6502", "tests/chapter_2/invalid_parse/parenthesize_operand.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_2/invalid_parse/parenthesize_operand.c: error: Unexpected token Token('RPAREN', ')') at line 2, column 14.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_2/invalid_parse/parenthesize_operand.c: error: Unexpected token Token('RPAREN', ')') at line 2, column 14.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_2/invalid_parse/unclosed_paren.c
 run ["c6502", "tests/chapter_2/invalid_parse/unclosed_paren.c", "--parse", "-o", "out.txt"]
@@ -5273,7 +5273,7 @@ end
 job tests/chapter_2/invalid_parse/wrong_order.c
 run ["c6502", "tests/chapter_2/invalid_parse/wrong_order.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_2/invalid_parse/wrong_order.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 14.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_2/invalid_parse/wrong_order.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 14.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_2/valid/bitwise.c
 run ["c6502", "tests/chapter_2/valid/bitwise.c", "--parse", "-o", "out.txt"]
@@ -5338,12 +5338,12 @@ end
 job tests/chapter_3/invalid_parse/double_operation.c
 run ["c6502", "tests/chapter_3/invalid_parse/double_operation.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_3/invalid_parse/double_operation.c: error: Unexpected token Token('SLASH', '/') at line 2, column 16.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_3/invalid_parse/double_operation.c: error: Unexpected token Token('SLASH', '/') at line 2, column 16.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_3/invalid_parse/extra_credit/bitwise_double_operator.c
 run ["c6502", "tests/chapter_3/invalid_parse/extra_credit/bitwise_double_operator.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_3/invalid_parse/extra_credit/bitwise_double_operator.c: error: Unexpected token Token('PIPE', '|') at line 4, column 16.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_3/invalid_parse/extra_credit/bitwise_double_operator.c: error: Unexpected token Token('PIPE', '|') at line 4, column 16.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_3/invalid_parse/imbalanced_paren.c
 run ["c6502", "tests/chapter_3/invalid_parse/imbalanced_paren.c", "--parse", "-o", "out.txt"]
@@ -5363,7 +5363,7 @@ end
 job tests/chapter_3/invalid_parse/missing_first_op.c
 run ["c6502", "tests/chapter_3/invalid_parse/missing_first_op.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_3/invalid_parse/missing_first_op.c: error: Unexpected token Token('SLASH', '/') at line 2, column 12.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_3/invalid_parse/missing_first_op.c: error: Unexpected token Token('SLASH', '/') at line 2, column 12.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_3/invalid_parse/missing_open_paren.c
 run ["c6502", "tests/chapter_3/invalid_parse/missing_open_paren.c", "--parse", "-o", "out.txt"]
@@ -5373,7 +5373,7 @@ end
 job tests/chapter_3/invalid_parse/missing_second_op.c
 run ["c6502", "tests/chapter_3/invalid_parse/missing_second_op.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_3/invalid_parse/missing_second_op.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 16.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_3/invalid_parse/missing_second_op.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 16.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_3/invalid_parse/no_semicolon.c
 run ["c6502", "tests/chapter_3/invalid_parse/no_semicolon.c", "--parse", "-o", "out.txt"]
@@ -5513,22 +5513,22 @@ end
 job tests/chapter_4/invalid_parse/missing_const.c
 run ["c6502", "tests/chapter_4/invalid_parse/missing_const.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_4/invalid_parse/missing_const.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 19.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_4/invalid_parse/missing_const.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 19.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_4/invalid_parse/missing_first_op.c
 run ["c6502", "tests/chapter_4/invalid_parse/missing_first_op.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_4/invalid_parse/missing_first_op.c: error: Unexpected token Token('LE', '<=') at line 2, column 12.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_4/invalid_parse/missing_first_op.c: error: Unexpected token Token('LE', '<=') at line 2, column 12.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_4/invalid_parse/missing_operand.c
 run ["c6502", "tests/chapter_4/invalid_parse/missing_operand.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_4/invalid_parse/missing_operand.c: error: Unexpected token Token('GT', '>') at line 2, column 16.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_4/invalid_parse/missing_operand.c: error: Unexpected token Token('GT', '>') at line 2, column 16.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_4/invalid_parse/missing_second_op.c
 run ["c6502", "tests/chapter_4/invalid_parse/missing_second_op.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_4/invalid_parse/missing_second_op.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 18.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_4/invalid_parse/missing_second_op.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 18.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_4/invalid_parse/missing_semicolon.c
 run ["c6502", "tests/chapter_4/invalid_parse/missing_semicolon.c", "--parse", "-o", "out.txt"]
@@ -5728,12 +5728,12 @@ end
 job tests/chapter_5/invalid_parse/compound_invalid_operator.c
 run ["c6502", "tests/chapter_5/invalid_parse/compound_invalid_operator.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_5/invalid_parse/compound_invalid_operator.c: error: Unexpected token Token('ASSIGN', '=') at line 3, column 9.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_5/invalid_parse/compound_invalid_operator.c: error: Unexpected token Token('ASSIGN', '=') at line 3, column 9.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_5/invalid_parse/declare_keyword_as_var.c
 run ["c6502", "tests/chapter_5/invalid_parse/declare_keyword_as_var.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_5/invalid_parse/declare_keyword_as_var.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_5/invalid_parse/declare_keyword_as_var.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_5/invalid_parse/extra_credit/binary_decrement.c
 run ["c6502", "tests/chapter_5/invalid_parse/extra_credit/binary_decrement.c", "--parse", "-o", "out.txt"]
@@ -5768,27 +5768,27 @@ end
 job tests/chapter_5/invalid_parse/invalid_variable_name.c
 run ["c6502", "tests/chapter_5/invalid_parse/invalid_variable_name.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_5/invalid_parse/invalid_variable_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_5/invalid_parse/invalid_variable_name.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_5/invalid_parse/malformed_compound_assignment.c
 run ["c6502", "tests/chapter_5/invalid_parse/malformed_compound_assignment.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_5/invalid_parse/malformed_compound_assignment.c: error: Unexpected token Token('SLASH', '/') at line 3, column 8.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_5/invalid_parse/malformed_compound_assignment.c: error: Unexpected token Token('SLASH', '/') at line 3, column 8.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_5/invalid_parse/malformed_decrement.c
 run ["c6502", "tests/chapter_5/invalid_parse/malformed_decrement.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_5/invalid_parse/malformed_decrement.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 10.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_5/invalid_parse/malformed_decrement.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 10.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_5/invalid_parse/malformed_increment.c
 run ["c6502", "tests/chapter_5/invalid_parse/malformed_increment.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_5/invalid_parse/malformed_increment.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 10.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_5/invalid_parse/malformed_increment.c: error: Unexpected token Token('SEMICOLON', ';') at line 3, column 10.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_5/invalid_parse/malformed_less_equal.c
 run ["c6502", "tests/chapter_5/invalid_parse/malformed_less_equal.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_5/invalid_parse/malformed_less_equal.c: error: Unexpected token Token('ASSIGN', '=') at line 6, column 16.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_5/invalid_parse/malformed_less_equal.c: error: Unexpected token Token('ASSIGN', '=') at line 6, column 16.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_5/invalid_parse/malformed_not_equal.c
 run ["c6502", "tests/chapter_5/invalid_parse/malformed_not_equal.c", "--parse", "-o", "out.txt"]
@@ -5803,7 +5803,7 @@ end
 job tests/chapter_5/invalid_parse/return_in_assignment.c
 run ["c6502", "tests/chapter_5/invalid_parse/return_in_assignment.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_5/invalid_parse/return_in_assignment.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_5/invalid_parse/return_in_assignment.c: error: Unexpected token Token('INTEGER_CONSTANT', '10') at line 3, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* IDENTIFIER\n\t* INLINE\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* REGISTER\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_5/invalid_semantics/declared_after_use.c
 run ["c6502", "tests/chapter_5/invalid_semantics/declared_after_use.c", "--parse", "-o", "out.txt"]
@@ -6143,12 +6143,12 @@ end
 job tests/chapter_6/invalid_parse/declaration_as_statement.c
 run ["c6502", "tests/chapter_6/invalid_parse/declaration_as_statement.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_6/invalid_parse/declaration_as_statement.c: error: Unexpected token Token('INT', 'int') at line 3, column 9.\nExpected one of: \n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
+stderr "tests/chapter_6/invalid_parse/declaration_as_statement.c: error: Unexpected token Token('INT', 'int') at line 3, column 9.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
 end
 job tests/chapter_6/invalid_parse/empty_if_body.c
 run ["c6502", "tests/chapter_6/invalid_parse/empty_if_body.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_6/invalid_parse/empty_if_body.c: error: Unexpected token Token('ELSE', 'else') at line 2, column 12.\nExpected one of: \n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
+stderr "tests/chapter_6/invalid_parse/empty_if_body.c: error: Unexpected token Token('ELSE', 'else') at line 2, column 12.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
 end
 job tests/chapter_6/invalid_parse/extra_credit/goto_without_label.c
 run ["c6502", "tests/chapter_6/invalid_parse/extra_credit/goto_without_label.c", "--parse", "-o", "out.txt"]
@@ -6158,12 +6158,12 @@ end
 job tests/chapter_6/invalid_parse/extra_credit/kw_label.c
 run ["c6502", "tests/chapter_6/invalid_parse/extra_credit/kw_label.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_6/invalid_parse/extra_credit/kw_label.c: error: Unexpected token Token('COLON', ':') at line 2, column 11.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_6/invalid_parse/extra_credit/kw_label.c: error: Unexpected token Token('COLON', ':') at line 2, column 11.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_6/invalid_parse/extra_credit/label_declaration.c
 run ["c6502", "tests/chapter_6/invalid_parse/extra_credit/label_declaration.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_6/invalid_parse/extra_credit/label_declaration.c: error: Unexpected token Token('INT', 'int') at line 4, column 5.\nExpected one of: \n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
+stderr "tests/chapter_6/invalid_parse/extra_credit/label_declaration.c: error: Unexpected token Token('INT', 'int') at line 4, column 5.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
 end
 job tests/chapter_6/invalid_parse/extra_credit/label_expression_clause.c
 run ["c6502", "tests/chapter_6/invalid_parse/extra_credit/label_expression_clause.c", "--parse", "-o", "out.txt"]
@@ -6173,12 +6173,12 @@ end
 job tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c
 run ["c6502", "tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c: error: Unexpected token Token('IDENTIFIER', 'label') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_6/invalid_parse/extra_credit/label_outside_function.c: error: Unexpected token Token('IDENTIFIER', 'label') at line 1, column 1.\nExpected one of: \n\t* $END\n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_6/invalid_parse/extra_credit/label_without_statement.c
 run ["c6502", "tests/chapter_6/invalid_parse/extra_credit/label_without_statement.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_6/invalid_parse/extra_credit/label_without_statement.c: error: Unexpected token Token('RBRACE', '}') at line 4, column 1.\nExpected one of: \n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
+stderr "tests/chapter_6/invalid_parse/extra_credit/label_without_statement.c: error: Unexpected token Token('RBRACE', '}') at line 4, column 1.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
 end
 job tests/chapter_6/invalid_parse/extra_credit/parenthesized_label.c
 run ["c6502", "tests/chapter_6/invalid_parse/extra_credit/parenthesized_label.c", "--parse", "-o", "out.txt"]
@@ -6188,7 +6188,7 @@ end
 job tests/chapter_6/invalid_parse/if_assignment.c
 run ["c6502", "tests/chapter_6/invalid_parse/if_assignment.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_6/invalid_parse/if_assignment.c: error: Unexpected token Token('IF', 'if') at line 3, column 13.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_6/invalid_parse/if_assignment.c: error: Unexpected token Token('IF', 'if') at line 3, column 13.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_6/invalid_parse/if_no_parens.c
 run ["c6502", "tests/chapter_6/invalid_parse/if_no_parens.c", "--parse", "-o", "out.txt"]
@@ -6213,7 +6213,7 @@ end
 job tests/chapter_6/invalid_parse/mismatched_nesting.c
 run ["c6502", "tests/chapter_6/invalid_parse/mismatched_nesting.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_6/invalid_parse/mismatched_nesting.c: error: Unexpected token Token('ELSE', 'else') at line 7, column 5.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
+stderr "tests/chapter_6/invalid_parse/mismatched_nesting.c: error: Unexpected token Token('ELSE', 'else') at line 7, column 5.\nExpected one of: \n\t* ALIGNAS\n\t* ALIGNOF\n\t* ALT_ALIGNAS\n\t* ALT_ALIGNOF\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
 end
 job tests/chapter_6/invalid_parse/wrong_ternary_delimiter.c
 run ["c6502", "tests/chapter_6/invalid_parse/wrong_ternary_delimiter.c", "--parse", "-o", "out.txt"]
@@ -6478,12 +6478,12 @@ end
 job tests/chapter_7/invalid_parse/extra_brace.c
 run ["c6502", "tests/chapter_7/invalid_parse/extra_brace.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_7/invalid_parse/extra_brace.c: error: Unexpected token Token('RETURN', 'return') at line 5, column 5.\nExpected one of: \n\t* $END\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_7/invalid_parse/extra_brace.c: error: Unexpected token Token('RETURN', 'return') at line 5, column 5.\nExpected one of: \n\t* $END\n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_7/invalid_parse/missing_brace.c
 run ["c6502", "tests/chapter_7/invalid_parse/missing_brace.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_7/invalid_parse/missing_brace.c: error: Unexpected token Token('$END', '') at line 5, column 1.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ELSE\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
+stderr "tests/chapter_7/invalid_parse/missing_brace.c: error: Unexpected token Token('$END', '') at line 5, column 1.\nExpected one of: \n\t* ALIGNAS\n\t* ALIGNOF\n\t* ALT_ALIGNAS\n\t* ALT_ALIGNOF\n\t* ALT_BOOL\n\t* ALT_STATIC_ASSERT\n\t* ALT_THREAD_LOCAL\n\t* AMP\n\t* ATTR_OPEN\n\t* AUTO\n\t* BANG\n\t* BITINT\n\t* BITINT_INTEGER\n\t* BOOL\n\t* BREAK\n\t* CASE\n\t* CHAR\n\t* CHAR_CONSTANT\n\t* CONST\n\t* CONSTEXPR\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE\n\t* DOUBLE_CONSTANT\n\t* ELSE\n\t* ENUM\n\t* EXTERN\n\t* FALSE\n\t* FLOAT\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INLINE\n\t* INT\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RBRACE\n\t* REGISTER\n\t* RESTRICT\n\t* RETURN\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* SIZEOF\n\t* STAR\n\t* STATIC\n\t* STATIC_ASSERT\n\t* STRING_LITERAL\n\t* STRUCT\n\t* SWITCH\n\t* THREAD_LOCAL\n\t* TILDE\n\t* TRUE\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\t* WHILE\n\n"
 end
 job tests/chapter_7/invalid_parse/missing_semicolon.c
 run ["c6502", "tests/chapter_7/invalid_parse/missing_semicolon.c", "--parse", "-o", "out.txt"]
@@ -6493,7 +6493,7 @@ end
 job tests/chapter_7/invalid_parse/ternary_blocks.c
 run ["c6502", "tests/chapter_7/invalid_parse/ternary_blocks.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_7/invalid_parse/ternary_blocks.c: error: Unexpected token Token('LBRACE', '{') at line 3, column 16.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_7/invalid_parse/ternary_blocks.c: error: Unexpected token Token('LBRACE', '{') at line 3, column 16.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_7/invalid_semantics/double_define.c
 run ["c6502", "tests/chapter_7/invalid_semantics/double_define.c", "--parse", "-o", "out.txt"]
@@ -6613,7 +6613,7 @@ end
 job tests/chapter_8/invalid_parse/decl_as_loop_body.c
 run ["c6502", "tests/chapter_8/invalid_parse/decl_as_loop_body.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_8/invalid_parse/decl_as_loop_body.c: error: Unexpected token Token('INT', 'int') at line 3, column 9.\nExpected one of: \n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
+stderr "tests/chapter_8/invalid_parse/decl_as_loop_body.c: error: Unexpected token Token('INT', 'int') at line 3, column 9.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
 end
 job tests/chapter_8/invalid_parse/do_extra_semicolon.c
 run ["c6502", "tests/chapter_8/invalid_parse/do_extra_semicolon.c", "--parse", "-o", "out.txt"]
@@ -6628,7 +6628,7 @@ end
 job tests/chapter_8/invalid_parse/do_while_empty_parens.c
 run ["c6502", "tests/chapter_8/invalid_parse/do_while_empty_parens.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_8/invalid_parse/do_while_empty_parens.c: error: Unexpected token Token('RPAREN', ')') at line 4, column 12.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_8/invalid_parse/do_while_empty_parens.c: error: Unexpected token Token('RPAREN', ')') at line 4, column 12.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_8/invalid_parse/extra_credit/compound_assignment_invalid_decl.c
 run ["c6502", "tests/chapter_8/invalid_parse/extra_credit/compound_assignment_invalid_decl.c", "--parse", "-o", "out.txt"]
@@ -6648,7 +6648,7 @@ end
 job tests/chapter_8/invalid_parse/extra_credit/switch_case_declaration.c
 run ["c6502", "tests/chapter_8/invalid_parse/extra_credit/switch_case_declaration.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_8/invalid_parse/extra_credit/switch_case_declaration.c: error: Unexpected token Token('INT', 'int') at line 8, column 13.\nExpected one of: \n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
+stderr "tests/chapter_8/invalid_parse/extra_credit/switch_case_declaration.c: error: Unexpected token Token('INT', 'int') at line 8, column 13.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* ATTR_OPEN\n\t* BANG\n\t* BITINT_INTEGER\n\t* BREAK\n\t* CASE\n\t* CHAR_CONSTANT\n\t* CONTINUE\n\t* DEFAULT\n\t* DO\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* FOR\n\t* GOTO\n\t* IDENTIFIER\n\t* IF\n\t* INTEGER_CONSTANT\n\t* LBRACE\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RETURN\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* SWITCH\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\t* WHILE\n\n"
 end
 job tests/chapter_8/invalid_parse/extra_credit/switch_goto_case.c
 run ["c6502", "tests/chapter_8/invalid_parse/extra_credit/switch_goto_case.c", "--parse", "-o", "out.txt"]
@@ -6658,7 +6658,7 @@ end
 job tests/chapter_8/invalid_parse/extra_credit/switch_missing_case_value.c
 run ["c6502", "tests/chapter_8/invalid_parse/extra_credit/switch_missing_case_value.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_8/invalid_parse/extra_credit/switch_missing_case_value.c: error: Unexpected token Token('COLON', ':') at line 3, column 13.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_8/invalid_parse/extra_credit/switch_missing_case_value.c: error: Unexpected token Token('COLON', ':') at line 3, column 13.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_8/invalid_parse/extra_credit/switch_missing_paren.c
 run ["c6502", "tests/chapter_8/invalid_parse/extra_credit/switch_missing_paren.c", "--parse", "-o", "out.txt"]
@@ -6678,12 +6678,12 @@ end
 job tests/chapter_8/invalid_parse/invalid_for_declaration.c
 run ["c6502", "tests/chapter_8/invalid_parse/invalid_for_declaration.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_8/invalid_parse/invalid_for_declaration.c: error: Unexpected token Token('INT', 'int') at line 2, column 12.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_8/invalid_parse/invalid_for_declaration.c: error: Unexpected token Token('INT', 'int') at line 2, column 12.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_8/invalid_parse/missing_for_header_clause.c
 run ["c6502", "tests/chapter_8/invalid_parse/missing_for_header_clause.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_8/invalid_parse/missing_for_header_clause.c: error: Unexpected token Token('RPAREN', ')') at line 2, column 20.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_8/invalid_parse/missing_for_header_clause.c: error: Unexpected token Token('RPAREN', ')') at line 2, column 20.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_8/invalid_parse/missing_for_header_clauses.c
 run ["c6502", "tests/chapter_8/invalid_parse/missing_for_header_clauses.c", "--parse", "-o", "out.txt"]
@@ -6698,12 +6698,12 @@ end
 job tests/chapter_8/invalid_parse/paren_mismatch.c
 run ["c6502", "tests/chapter_8/invalid_parse/paren_mismatch.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_8/invalid_parse/paren_mismatch.c: error: Unexpected token Token('RPAREN', ')') at line 2, column 21.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_8/invalid_parse/paren_mismatch.c: error: Unexpected token Token('RPAREN', ')') at line 2, column 21.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SEMICOLON\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_8/invalid_parse/statement_in_condition.c
 run ["c6502", "tests/chapter_8/invalid_parse/statement_in_condition.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_8/invalid_parse/statement_in_condition.c: error: Unexpected token Token('INT', 'int') at line 2, column 11.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_8/invalid_parse/statement_in_condition.c: error: Unexpected token Token('INT', 'int') at line 2, column 11.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_8/invalid_parse/while_missing_paren.c
 run ["c6502", "tests/chapter_8/invalid_parse/while_missing_paren.c", "--parse", "-o", "out.txt"]
@@ -7198,7 +7198,7 @@ end
 job tests/chapter_9/invalid_parse/function_call_declaration.c
 run ["c6502", "tests/chapter_9/invalid_parse/function_call_declaration.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_9/invalid_parse/function_call_declaration.c: error: Unexpected token Token('INT', 'int') at line 7, column 16.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RPAREN\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_9/invalid_parse/function_call_declaration.c: error: Unexpected token Token('INT', 'int') at line 7, column 16.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* RPAREN\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_9/invalid_parse/function_returning_function.c
 run ["c6502", "tests/chapter_9/invalid_parse/function_returning_function.c", "--parse", "-o", "out.txt"]
@@ -7213,12 +7213,12 @@ end
 job tests/chapter_9/invalid_parse/trailing_comma.c
 run ["c6502", "tests/chapter_9/invalid_parse/trailing_comma.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_9/invalid_parse/trailing_comma.c: error: Unexpected token Token('RPAREN', ')') at line 7, column 24.\nExpected one of: \n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
+stderr "tests/chapter_9/invalid_parse/trailing_comma.c: error: Unexpected token Token('RPAREN', ')') at line 7, column 24.\nExpected one of: \n\t* ALIGNOF\n\t* ALT_ALIGNOF\n\t* AMP\n\t* BANG\n\t* BITINT_INTEGER\n\t* CHAR_CONSTANT\n\t* DOUBLE_CONSTANT\n\t* FALSE\n\t* FLOAT_CONSTANT\n\t* IDENTIFIER\n\t* INTEGER_CONSTANT\n\t* LONG_DOUBLE_CONSTANT\n\t* LONG_INTEGER\n\t* LPAREN\n\t* MINUS\n\t* MINUSMINUS\n\t* NULLPTR\n\t* PLUS\n\t* PLUSPLUS\n\t* SIZEOF\n\t* STAR\n\t* STRING_LITERAL\n\t* TILDE\n\t* TRUE\n\t* UBITINT_INTEGER\n\t* UINT_INTEGER\n\t* ULONG_INTEGER\n\n"
 end
 job tests/chapter_9/invalid_parse/trailing_comma_decl.c
 run ["c6502", "tests/chapter_9/invalid_parse/trailing_comma_decl.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_9/invalid_parse/trailing_comma_decl.c: error: Unexpected token Token('RPAREN', ')') at line 1, column 15.\nExpected one of: \n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ELLIPSIS\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_9/invalid_parse/trailing_comma_decl.c: error: Unexpected token Token('RPAREN', ')') at line 1, column 15.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* ALT_THREAD_LOCAL\n\t* ATTR_OPEN\n\t* AUTO\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* CONSTEXPR\n\t* DOUBLE\n\t* ELLIPSIS\n\t* ENUM\n\t* EXTERN\n\t* FLOAT\n\t* INLINE\n\t* INT\n\t* LONG\n\t* REGISTER\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STATIC\n\t* STRUCT\n\t* THREAD_LOCAL\n\t* TYPEDEF\n\t* TYPEDEF_NAME\n\t* TYPEOF\n\t* TYPEOF_UNQUAL\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_9/invalid_parse/unclosed_paren_decl.c
 run ["c6502", "tests/chapter_9/invalid_parse/unclosed_paren_decl.c", "--parse", "-o", "out.txt"]

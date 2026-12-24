@@ -518,9 +518,9 @@ std::string hex_address(std::uint64_t v) {
 
 // --- Memory ---
 
-std::int64_t Memory::allocate(std::int64_t size) {
-  const std::int64_t addr = next_addr_;
-  next_addr_ += size;
+std::int64_t Memory::allocate(std::int64_t size, std::int64_t align) {
+  const std::int64_t addr = (next_addr_ + align - 1) / align * align;
+  next_addr_ = addr + size;
   return addr;
 }
 
@@ -673,7 +673,13 @@ Simulator::Simulator(const ir::Program& program, const passes::SymbolTable& symb
     if (const auto* sv = asdl::as<ir::StaticVariable>(t)) {
       std::int64_t size = 0;
       for (const auto& item : sv->init) size += init_size(item);
-      static_addr_[sv->name] = memory_.allocate(size);
+      std::int64_t align = 1;
+      if (const passes::Symbol* sym = symbols_.find(sv->name)) {
+        if (const auto* st = std::get_if<passes::StaticAttr>(&sym->attrs)) {
+          align = static_cast<std::int64_t>(st->align);
+        }
+      }
+      static_addr_[sv->name] = memory_.allocate(size, align);
     }
   }
   for (const auto& name : function_order) {

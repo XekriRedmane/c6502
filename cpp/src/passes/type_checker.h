@@ -152,6 +152,10 @@ std::optional<Type> composite_pointer(const Type& tl, const Type& tr);
 // needs a complete layout in `types`, which may be null. Throws for
 // `void`, a function type, and an incomplete struct or union.
 Int sizeof_type(const Type& t, const TypeTable* types = nullptr);
+// Returns the alignment of the complete object type `t` (C23 §6.2.8),
+// which is 1 for every type but a struct or union with a member of a
+// stricter alignment, or an array of one. Throws as `sizeof_type` does.
+Int alignof_type(const Type& t, const TypeTable* types);
 
 // Throws unless a `register` object of type `t` fits in at most
 // `max_bytes` registers. `where` begins the message.
@@ -293,6 +297,26 @@ class TypeChecker {
   // The `__c6502_reset_stack()` that starts the body being checked, the
   // one place the builtin may be called, or null.
   const c99_ast::FunctionCall* reset_call = nullptr;
+  // What the declarations of each object with static storage so far say
+  // of its alignment specifiers, which C23 §6.7.6p8 makes agree: the
+  // alignment the first declaration with one gives, or 0, and whether a
+  // declaration with an initializer had none.
+  struct DeclaredAlignment {
+    Int specified = 0;
+    bool unaligned_definition = false;
+  };
+  std::map<std::string, DeclaredAlignment, std::less<>> declared_alignments;
+
+  // Records the alignment of the object `vd` declares, whose symbol is
+  // in the table, and throws for an alignment the declaration can't
+  // have: one weaker than its type's, one above 1 on an automatic
+  // object, one that disagrees with another declaration's, and one that
+  // its fixed address isn't a multiple of.
+  void check_object_alignment(const c99_ast::Type_var_decl& vd);
+  // Throws when an object, a parameter, a return value, or a compound
+  // literal on the soft stack, `what`, has the type `t` of an alignment
+  // above 1, which c6502 doesn't give the soft stack.
+  void no_automatic_alignment(const Type& t, std::string_view what) const;
 
   void push_tag_scope();
   void pop_tag_scope();

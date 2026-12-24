@@ -159,8 +159,9 @@ std::vector<ir::Type_declaration> drain_inline_struct_bodies(ParseContext& ctx,
       continue;
     }
     ir::Type_struct_decl sd{.tag = s.tag, .is_union = s.is_union};
-    for (const auto& [name, type] : *s.body) {
-      sd.members.push_back(ir::Type_member_decl{.name = name, .data_type = type});
+    for (const MemberSpec& m : *s.body) {
+      sd.members.push_back(
+          ir::Type_member_decl{.name = m.name, .data_type = m.type, .alignment = m.alignment});
     }
     out.push_back(ir::StructDecl{.struct_decl = sd});
     ctx.struct_bodies.emplace_back(ctx.tag_scope(s.tag), sd);
@@ -255,20 +256,24 @@ bool is_enum_underlying_type(const Type& t) {
   }
 }
 
-// The type specifiers and the qualifier tokens of a specifier-qualifier
-// list, which `type_name` and `struct_declaration` split apart.
-std::pair<std::vector<Spec>, std::vector<int>> split_specifier_qualifiers(
-    const std::vector<Spec>& leaves) {
-  std::vector<Spec> type_specs;
-  std::vector<int> qualifiers;
+// The type specifiers, the qualifier tokens, and the alignment of a
+// specifier-qualifier list, which `type_name` and `struct_declaration`
+// split apart.
+SplitSpecQuals split_specifier_qualifiers(const std::vector<Spec>& leaves) {
+  SplitSpecQuals out;
   for (const Spec& s : leaves) {
-    if (s.kind != Spec::Kind::kToken || is_type_specifier_type(s.type)) {
-      type_specs.push_back(s);
+    if (s.kind == Spec::Kind::kAlign) {
+      if (!out.alignment) {
+        out.align_keyword = s.text;
+      }
+      out.alignment = add_alignment(out.alignment, s);
+    } else if (s.kind != Spec::Kind::kToken || is_type_specifier_type(s.type)) {
+      out.type_specs.push_back(s);
     } else if (is_type_qualifier_type(s.type)) {
-      qualifiers.push_back(s.type);
+      out.qualifiers.push_back(s.type);
     }
   }
-  return {type_specs, qualifiers};
+  return out;
 }
 
 class Declarations {
@@ -277,7 +282,7 @@ class Declarations {
 
   DeclList declaration(std::optional<Attributes> prefix);
   DeclList var_decl(std::optional<Attributes> prefix);
-  Type type_name();
+  Type type_name(TypeNameAlign* align);
 
  private:
   // --- Specifiers ---
@@ -288,11 +293,12 @@ class Declarations {
   Spec typedef_name();
   Spec typeof_specifier();
   Spec bitint_specifier();
+  Spec alignment_specifier();
   Spec struct_or_union_specifier();
   std::optional<Spec> enum_specifier(bool allow_tag_decl);
   Type enum_type_specifier();
   void enumerator_list();
-  std::vector<std::pair<std::string, Type>> struct_declaration();
+  std::vector<MemberSpec> struct_declaration();
   void static_assert_decl();
 
   // --- Declarators ---
@@ -339,6 +345,8 @@ std::vector<Spec> Declarations::specifier_list(bool storage, std::optional<Spec>
       specs.push_back(token_spec(p_.take()));
     } else if (k == t_.BITINT) {
       specs.push_back(bitint_specifier());
+    } else if (k == t_.ALIGNAS || k == t_.ALT_ALIGNAS) {
+      specs.push_back(alignment_specifier());
     } else if (k == t_.STRUCT || k == t_.UNION) {
       specs.push_back(struct_or_union_specifier());
     } else if (k == t_.ENUM) {
@@ -408,7 +416,7 @@ Spec Declarations::typeof_specifier() {
   std::optional<Type> type_operand;
   std::optional<Exp> exp_operand;
   if (p_.at_type_name()) {
-    type_operand = type_name();
+    type_operand = type_name(nullptr);
   } else {
     exp_operand = p_.parse_exp();
   }
@@ -466,6 +474,58 @@ Spec Declarations::bitint_specifier() {
   });
 }
 
+Spec Declarations::alignment_specifier() {
+  const lark::Token keyword = p_.take();
+  p_.expect(t_.LPAREN);
+  std::optional<Type> type_operand;
+  std::optional<Exp> exp_operand;
+  if (p_.at_type_name()) {
+    type_operand = type_name(nullptr);
+  } else {
+    exp_operand = p_.parse_constant_exp();
+  }
+  p_.expect(t_.RPAREN);
+  return p_.action("alignment_specifier", [&] {
+    // `alignas(T)` is `alignas(alignof(T))` (C23 §6.7.6p6). The constant
+    // form's value is 0, which has no effect, or a power of two (C23
+    // §6.2.8p4), and c6502's extended alignments go up to 32768, the
+    // largest that more than one 6502 address meets.
+    Spec s;
+    s.kind = Spec::Kind::kAlign;
+    s.type = keyword.type;
+    s.text = keyword.value;
+    if (type_operand) {
+      s.alignment = p_.alignof_type(*type_operand, keyword.value);
+      return s;
+    }
+    asdl::Int value = 0;
+    try {
+      value = p_.fold_integer_constant(*exp_operand);
+    } catch (const ParserError& e) {
+      throw ParserError("the operand of `" + keyword.value +
+                        "` must be a type name or an integer constant expression (C23 "
+                        "§6.7.6p3): " +
+                        e.what());
+    }
+    const std::string given =
+        "`" + keyword.value + "(" + pyrepr::integer(value) + ")` gives the alignment " +
+        pyrepr::integer(value);
+    if (value < 0 || (value & (value - 1)) != 0) {
+      throw ParserError(given +
+                        ", and an alignment is 0, which has no effect, or a power of two (C23 "
+                        "§6.2.8p4, §6.7.6p3)");
+    }
+    if (value > 32768) {
+      throw ParserError(given +
+                        ", and c6502 takes alignments up to 32768, the largest that more than "
+                        "one address in the 6502's 64K meets (C23 §6.2.8p3 leaves the extended "
+                        "alignments to the implementation)");
+    }
+    s.alignment = value;
+    return s;
+  });
+}
+
 Spec Declarations::struct_or_union_specifier() {
   const lark::Token kw = p_.take();
   const bool is_union = kw.type == t_.UNION;
@@ -477,7 +537,7 @@ Spec Declarations::struct_or_union_specifier() {
   if (p_.at(t_.IDENTIFIER)) {
     tag_token = p_.take();
   }
-  std::optional<std::vector<std::vector<std::pair<std::string, Type>>>> members;
+  std::optional<std::vector<std::vector<MemberSpec>>> members;
   if (p_.at(t_.LBRACE)) {
     p_.take();
     members.emplace();
@@ -519,15 +579,15 @@ Spec Declarations::struct_or_union_specifier() {
     // A body declares the tag in this scope, hiding any outer
     // declaration of it.
     ctx_.scopes.back()->tags.insert(tag);
-    std::vector<std::pair<std::string, Type>> body;
+    std::vector<MemberSpec> body;
     std::set<std::string> seen;
     for (const auto& decl : *members) {
-      for (const auto& [mname, mtype] : decl) {
-        if (seen.contains(mname)) {
-          throw ParserError("duplicate member " + repr(mname) + " in struct/union " + repr(tag));
+      for (const MemberSpec& m : decl) {
+        if (seen.contains(m.name)) {
+          throw ParserError("duplicate member " + repr(m.name) + " in struct/union " + repr(tag));
         }
-        seen.insert(mname);
-        body.emplace_back(mname, mtype);
+        seen.insert(m.name);
+        body.push_back(m);
       }
     }
     if (body.empty()) {
@@ -539,7 +599,7 @@ Spec Declarations::struct_or_union_specifier() {
   });
 }
 
-std::vector<std::pair<std::string, Type>> Declarations::struct_declaration() {
+std::vector<MemberSpec> Declarations::struct_declaration() {
   std::optional<Attributes> attrs;
   if (p_.at(t_.ATTR_OPEN)) {
     attrs = p_.parse_attribute_specifier_seq();
@@ -563,7 +623,8 @@ std::vector<std::pair<std::string, Type>> Declarations::struct_declaration() {
       no_c6502_attributes(merge_attributes(attrs, declarator_attributes(d)), "member",
                           "member " + repr(declarator_name(d)));
     }
-    const auto [type_specs, qualifiers] = split_specifier_qualifiers(leaves);
+    const auto [type_specs, qualifiers, alignment, align_keyword] =
+        split_specifier_qualifiers(leaves);
     // A struct or union defined inside a member's type is legal C99 but
     // rarely used, and the inner StructDecl would have nowhere to go in
     // the outer one's members.
@@ -577,13 +638,14 @@ std::vector<std::pair<std::string, Type>> Declarations::struct_declaration() {
     const Type base = apply_qualifiers(resolve_data_type(type_specs), qualifiers);
     // A member's type has to be a complete object type (C99
     // §6.7.2.1p2), which the type checker checks.
-    std::vector<std::pair<std::string, Type>> out;
+    std::vector<MemberSpec> out;
     for (const Declarator& d : decls) {
       Applied a = apply_declarator(p_, d, base);
       if (std::holds_alternative<ir::FunType>(a.type)) {
         throw ParserError("struct/union member " + repr(a.name) + " cannot have function type");
       }
-      out.emplace_back(a.name, std::move(a.type));
+      out.push_back(
+          MemberSpec{.name = a.name, .type = std::move(a.type), .alignment = alignment.value_or(0)});
     }
     return out;
   });
@@ -986,6 +1048,11 @@ Param Declarations::parameter_declaration(std::optional<lark::Token> first) {
                         ", since a function specifier goes only on the declaration of a "
                         "function (C23 §6.7.5p2)");
     }
+    if (split.alignment) {
+      throw ParserError("`" + split.align_keyword + "` can't go on " + where +
+                        ", since a parameter declaration isn't a declaration that an alignment "
+                        "specifier goes in (C23 §6.7.6p2)");
+    }
     const bool is_register = split.storage == Storage::kRegister;
     if (split.storage != Storage::kNone && !is_register) {
       throw ParserError("storage class " + repr(storage_name(split.storage)) +
@@ -1272,6 +1339,13 @@ DeclList Declarations::tag_only_decl(const std::optional<Attributes>& prefix) {
     if (has_constexpr(specs)) {
       throw ParserError("a `constexpr` declaration must declare an object");
     }
+    for (const Spec& s : specs) {
+      if (s.kind == Spec::Kind::kAlign) {
+        throw ParserError("`" + s.text +
+                          "` aligns the object or member a declaration declares, and this "
+                          "declaration declares neither");
+      }
+    }
     const auto is_static_extern = [&](const Spec& s) {
       return s.type == t_.STATIC || s.type == t_.EXTERN;
     };
@@ -1333,6 +1407,11 @@ DeclList Declarations::function_decl(const std::optional<Attributes>& prefix,
     }
     Applied a = apply_declarator(p_, d, *split.type);
     const std::string where = "function definition " + repr(a.name);
+    if (split.alignment) {
+      throw ParserError("`" + split.align_keyword + "` can't go on " + where +
+                        ", since an alignment specifier doesn't go in the declaration of a "
+                        "function (C23 §6.7.6p2)");
+    }
     if (has_constexpr(specs)) {
       throw ParserError("`constexpr` declares a named constant, which is an object, and " + where +
                         " declares a function");
@@ -1556,6 +1635,11 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
     // `[[c6502::save_hardware_stack]]` before a declaration in a block
     // marks the calls in its initializers.
     const bool hw_stack_save = take_hw_stack_save(prefix);
+    if (split.alignment && (split.storage == Storage::kTypedef ||
+                            split.storage == Storage::kRegister)) {
+      throw ParserError("`" + split.align_keyword + "` can't go with `" +
+                        storage_name(split.storage) + "` (C23 §6.7.6p2)");
+    }
     if (split.storage == Storage::kTypedef) {
       if (split.is_inline) {
         throw ParserError("`inline` can't go on a typedef declaration, since a function "
@@ -1654,6 +1738,11 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
           throw ParserError("storage class 'register' isn't permitted on function declaration " +
                             repr(name));
         }
+        if (split.alignment) {
+          throw ParserError("`" + split.align_keyword + "` can't go on " + where +
+                            ", since an alignment specifier doesn't go in the declaration of a "
+                            "function (C23 §6.7.6p2)");
+        }
         note_function(ctx_, name, split, false);
         // A function declared through a typedef of a function type
         // (`F f;`) has no parameter names.
@@ -1701,6 +1790,7 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
         vd.data_type = composed;
         vd.storage_class = storage_class(split.storage);
         vd.is_constexpr = is_constexpr;
+        vd.alignment = split.alignment.value_or(0);
         vd.placement = extract_object_placement(attr_specs, name);
         vd.section = extract_section(attr_specs, "`" + name + "`");
         out.decls.push_back(ir::VarDecl{.var_decl = std::move(vd)});
@@ -1711,7 +1801,7 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
   });
 }
 
-Type Declarations::type_name() {
+Type Declarations::type_name(TypeNameAlign* align) {
   const std::vector<Spec> leaves = specifier_list(false, std::nullopt, std::nullopt);
   std::optional<Declarator> adecl;
   if (p_.at(t_.STAR) || p_.at(t_.LPAREN) || p_.at(t_.LBRACKET)) {
@@ -1723,10 +1813,20 @@ Type Declarations::type_name() {
     // obscure, since the tag escapes to the scope around it, and a cast
     // or `sizeof` has no place to put the StructDecl, so c6502 rejects
     // it.
-    const auto [type_specs, qualifiers] = split_specifier_qualifiers(leaves);
+    const auto [type_specs, qualifiers, alignment, align_keyword] =
+        split_specifier_qualifiers(leaves);
+    const TypeNameAlign found{.alignment = alignment, .keyword = align_keyword};
+    if (align == nullptr) {
+      Descent::no_type_name_alignment(found);
+    } else {
+      *align = found;
+    }
     for (const Spec& s : type_specs) {
       if (s.kind == Spec::Kind::kTag && s.body) {
-        throw ParserError("struct/union definition isn't permitted inside a type-name (cast / sizeof)");
+        throw ParserError(
+            "a struct or union definition can't go in a type name, such as that of a cast, "
+            "`sizeof`, `alignof`, or `typeof`, because c6502 can't place a definition inside an "
+            "expression, so define the type in a declaration of its own first");
       }
     }
     const Type base = apply_qualifiers(resolve_data_type(type_specs), qualifiers);
@@ -1955,6 +2055,26 @@ DeclList Descent::parse_var_decl(std::optional<Attributes> prefix) {
   return Declarations(*this).var_decl(std::move(prefix));
 }
 
-Type Descent::parse_type_name() { return Declarations(*this).type_name(); }
+Type Descent::parse_type_name(TypeNameAlign* align) {
+  return Declarations(*this).type_name(align);
+}
+
+void Descent::no_type_name_alignment(const TypeNameAlign& align) {
+  if (align.alignment) {
+    throw ParserError("`" + align.keyword +
+                      "` goes only in a declaration, a member declaration, or a compound "
+                      "literal's type name (C23 §6.7.6p2), and this type name is none of them");
+  }
+}
+
+void Descent::check_compound_literal_alignment(const TypeNameAlign& align) {
+  if (align.alignment.value_or(0) > 1) {
+    throw ParserError("`" + align.keyword + "` gives this compound literal the alignment " +
+                      pyrepr::integer(*align.alignment) +
+                      ", and c6502 takes an alignment above 1 only on a declaration of an "
+                      "object with static storage duration or a struct or union member, so "
+                      "declare a `static` object with the alignment and use it instead");
+  }
+}
 
 }  // namespace c6502::parser

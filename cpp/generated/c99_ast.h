@@ -518,6 +518,7 @@ struct Type_var_decl {
   std::optional<Type_placement> placement;
   std::optional<std::string> section;
   bool is_constexpr = false;
+  ::c6502::asdl::Int alignment = 0;
   bool operator==(const Type_var_decl& other) const;
 };
 
@@ -547,6 +548,7 @@ struct Type_member_decl;
 struct Type_member_decl {
   std::string name;
   Type_data_type data_type;
+  ::c6502::asdl::Int alignment = 0;
   bool operator==(const Type_member_decl& other) const;
 };
 
@@ -1260,7 +1262,8 @@ inline bool Type_var_decl::operator==(const Type_var_decl& other) const {
       && abi_annotation == other.abi_annotation
       && placement == other.placement
       && section == other.section
-      && is_constexpr == other.is_constexpr;
+      && is_constexpr == other.is_constexpr
+      && alignment == other.alignment;
 }
 inline bool InitDecl::operator==(const InitDecl& other) const {
   return var_decls == other.var_decls;
@@ -1274,7 +1277,8 @@ inline bool Type_switch_case::operator==(const Type_switch_case& other) const {
 }
 inline bool Type_member_decl::operator==(const Type_member_decl& other) const {
   return name == other.name
-      && data_type == other.data_type;
+      && data_type == other.data_type
+      && alignment == other.alignment;
 }
 inline bool Type_struct_decl::operator==(const Type_struct_decl& other) const {
   return tag == other.tag

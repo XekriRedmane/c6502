@@ -79,8 +79,8 @@ class Memory {
  public:
   explicit Memory(std::int64_t base = 0x1000) : next_addr_(base) {}
 
-  // Returns the address of `size` new bytes.
-  std::int64_t allocate(std::int64_t size);
+  // Returns the address of `size` new bytes, a multiple of `align`.
+  std::int64_t allocate(std::int64_t size, std::int64_t align = 1);
   // Keeps every byte allocated so far from `release_to`.
   void keep() { kept_ = next_addr_; }
   // Frees the bytes allocated since `next_addr()` returned `mark`, except

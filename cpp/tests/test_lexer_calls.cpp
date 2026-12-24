@@ -2931,3 +2931,14 @@ TEST_CASE("tokens: static_assert and its C11 spelling are keywords") {
       "1:43\011identifier\011static_asserts\n",
       false);
 }
+
+TEST_CASE("tokens: alignas, alignof, and their C11 spellings are keywords") {
+  c6502::testing::check_tokens(
+      "alignas _Alignas alignof _Alignof alignass",
+      "1:1\011keyword\011alignas\n"
+      "1:9\011keyword\011_Alignas\n"
+      "1:18\011keyword\011alignof\n"
+      "1:26\011keyword\011_Alignof\n"
+      "1:35\011identifier\011alignass\n",
+      false);
+}

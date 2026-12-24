@@ -162,7 +162,7 @@ bool Descent::at_type_name() const {
          k == t.SHORT || k == t.SIGNED || k == t.UNSIGNED || k == t.FLOAT || k == t.DOUBLE ||
          k == t.CHAR || k == t.BOOL || k == t.ALT_BOOL || k == t.VOID || k == t.BITINT ||
          k == t.STRUCT || k == t.UNION || k == t.ENUM || k == t.TYPEDEF_NAME || k == t.TYPEOF ||
-         k == t.TYPEOF_UNQUAL;
+         k == t.TYPEOF_UNQUAL || k == t.ALIGNAS || k == t.ALT_ALIGNAS;
 }
 
 bool Descent::at_declaration_specifier() const {

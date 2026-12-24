@@ -1006,6 +1006,7 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
     }
     add_or_merge_static_object(vd.name, vd.data_type, NoInitializer{}, is_global, vd.placement,
                                vd.section);
+    check_object_alignment(vd);
     return;
   }
   if (vd.placement && asdl::isa<ir::Absolute>(*vd.placement)) {
@@ -1086,6 +1087,7 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
     }
     attr.section = vd.section;
     symbols.insert_or_assign(vd.name, Symbol{.type = vd.data_type, .attrs = std::move(attr)});
+    check_object_alignment(vd);
     return;
   }
   const bool is_register = vd.storage_class && asdl::isa<ir::Register>(*vd.storage_class);
@@ -1096,6 +1098,7 @@ void TypeChecker::check_block_var_body(ir::Type_var_decl& vd) {
     return Symbol{.type = t, .attrs = LocalAttr{.register_ = is_register, .was_bool = false}};
   };
   symbols.insert_or_assign(vd.name, local(declared));
+  check_object_alignment(vd);
   if (!vd.init) {
     return;
   }

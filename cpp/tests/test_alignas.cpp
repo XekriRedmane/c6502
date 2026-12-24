@@ -1,0 +1,281 @@
+// Tests of C23's `alignas` (§6.7.6) and `alignof` (§6.5.4.4) that run
+// no simulator: the values `alignof` gives, the layouts of structs and
+// unions with aligned members against clang's, the rules for where an
+// alignment specifier goes and what it may give, and each message.
+#include <string>
+#include <vector>
+
+#include "compile_case.h"
+#include "doctest.h"
+
+namespace {
+
+namespace suite = c6502::suite;
+
+// Returns the message of the error that rejects `source` in the
+// pipeline `pipeline`.
+std::string message(const std::string& source, suite::Pipeline pipeline) {
+  suite::Options options;
+  options.optimize = suite::optimized(pipeline);
+  return suite::compile_error(suite::Stage::kCodegen, source, options).message;
+}
+
+// Checks that `source` compiles in both pipelines.
+void compiles(const std::string& source) {
+  for (const suite::Pipeline pipeline : suite::kBothPipelines) {
+    INFO(pipeline);
+    suite::Options options;
+    options.optimize = suite::optimized(pipeline);
+    const suite::Compiled c = suite::compile(suite::Stage::kCodegen, source, options);
+    CHECK_MESSAGE(!c.error.has_value(), (c.error ? c.error->message : ""));
+  }
+}
+
+// Checks that `source` fails in both pipelines with `expected`.
+void rejects(const std::string& source, const std::string& expected) {
+  for (const suite::Pipeline pipeline : suite::kBothPipelines) {
+    INFO(pipeline);
+    CHECK(message(source, pipeline) == expected);
+  }
+}
+
+// The message for an automatic object `name` of alignment `align`.
+std::string automatic(const std::string& name, int align) {
+  return "'" + name + "' is an automatic object of alignment " + std::to_string(align) +
+         ", and c6502 doesn't align the soft stack or the zero-page slots that hold automatic "
+         "objects, so it takes an alignment above 1 only on an object with static storage "
+         "duration; declare '" +
+         name + "' `static`";
+}
+
+}  // namespace
+
+TEST_CASE("alignas: alignof gives 1 for every type without a specifier") {
+  // cppreference's _Alignof example, with its printf calls made checks
+  // and the 6502's values. Every type c6502 has is aligned to 1 byte,
+  // max_align_t included.
+  const auto value = suite::run_program(R"(#include <stdalign.h>
+#include <stddef.h>
+static_assert(alignof(char) == 1);
+static_assert(alignof(max_align_t) == 1);
+static_assert(alignof(float[10]) == 1);
+static_assert(_Alignof(long long) == 1 && alignof(double) == 1 && alignof(int *) == 1);
+static_assert(alignof(_BitInt(24)) == 1 && alignof(const volatile int) == 1);
+struct plain { char c; int n; };
+static_assert(alignof(struct plain) == 1 && sizeof(struct plain) == 3);
+static_assert(alignof(char) - 2 > 0);
+int main(void) {
+    return (int)alignof(int (*)[3]) - 1;
+}
+)");
+  REQUIRE(value.has_value());
+  CHECK(static_cast<long long>(*value) == 0);
+}
+
+TEST_CASE("alignas: aligned members lay out as clang lays them out") {
+  // The sizes, alignments, and offsets are those clang -std=c23 gives
+  // the same types on x86-64, where char is also aligned to 1 byte.
+  const auto value = suite::run_program(R"(#include <stddef.h>
+struct a1 { char x; alignas(4) char y; };
+struct a2 { char x; alignas(2) char y[3]; char z; };
+struct a3 { alignas(8) char x; char y; };
+struct a4 { char x; struct a1 inner; char z; };
+struct a5 { char x[5]; alignas(16) char y; alignas(4) char z; };
+struct a6 { char x; alignas(2) alignas(8) char y; };
+struct a7 { struct a3 m[2]; char t; };
+struct a8 { char c; alignas(128) char cacheline[128]; };
+struct a9 { alignas(16) unsigned char sse_data[16]; };
+struct a10 { char x; alignas(0) char y; alignas(1) char z; };
+union u1 { char c; alignas(8) char d; };
+union u2 { char c[9]; alignas(4) char d; };
+struct a11 { char x; union u1 u; char y; };
+struct a12 { char x; alignas(32) char y[33]; };
+struct a13 { char x; alignas(struct a1) char y; };
+#define ROW(T, M, S, A, O) \
+    static_assert(sizeof(T) == S && alignof(T) == A && offsetof(T, M) == O)
+ROW(struct a1, y, 8, 4, 4);
+ROW(struct a2, y, 6, 2, 2);
+ROW(struct a2, z, 6, 2, 5);
+ROW(struct a3, y, 8, 8, 1);
+ROW(struct a4, inner, 16, 4, 4);
+ROW(struct a4, z, 16, 4, 12);
+ROW(struct a5, y, 32, 16, 16);
+ROW(struct a5, z, 32, 16, 20);
+ROW(struct a6, y, 16, 8, 8);
+ROW(struct a7, t, 24, 8, 16);
+ROW(struct a8, cacheline, 256, 128, 128);
+ROW(struct a9, sse_data, 16, 16, 0);
+ROW(struct a10, z, 3, 1, 2);
+ROW(union u1, d, 8, 8, 0);
+ROW(union u2, d, 12, 4, 0);
+ROW(struct a11, u, 24, 8, 8);
+ROW(struct a11, y, 24, 8, 16);
+ROW(struct a12, y, 96, 32, 32);
+ROW(struct a13, y, 8, 4, 4);
+int main(void) { return 0; }
+)");
+  REQUIRE(value.has_value());
+  CHECK(static_cast<long long>(*value) == 0);
+}
+
+TEST_CASE("alignas: cppreference's _Alignas example") {
+  // With its printf calls made checks. `d` is static, since c6502
+  // aligns only objects with static storage duration.
+  const auto value = suite::run_program(R"(#include <stdalign.h>
+struct sse_t { alignas(16) float sse_data[4]; };
+struct data { char x; alignas(128) char cacheline[128]; };
+int main(void) {
+    if (sizeof(struct data) != 256) return 1;
+    if (alignof(struct sse_t) != 16) return 2;
+    static alignas(2048) struct data d;
+    (void)d;
+    return 0;
+}
+)");
+  REQUIRE(value.has_value());
+  CHECK(static_cast<long long>(*value) == 0);
+}
+
+TEST_CASE("alignas: <stdalign.h> defines nothing") {
+  // C23 §7.15 gives the header no content, and C11's macros
+  // `__alignas_is_defined` and `__alignof_is_defined` are gone.
+  compiles(R"(#include <stdalign.h>
+#if defined(alignas) || defined(alignof) || defined(__alignas_is_defined) || defined(__alignof_is_defined)
+#error
+#endif
+alignas(4) char a;
+_Alignas(2) char b;
+int n = alignof(int) + _Alignof(char);
+)");
+}
+
+TEST_CASE("alignas: the specifiers c6502 takes") {
+  compiles("alignas(256) unsigned char table[256];\n");
+  compiles("alignas(32768) char big;\n");
+  compiles("alignas(0) char a;\n");
+  compiles("alignas(int) char a;\n");
+  compiles("alignas(2) alignas(8) alignas(4) char a;\nstatic_assert(1);\n");
+  compiles("static alignas(16) int s = 3;\n");
+  compiles("int f(void) { static alignas(16) int s = 3; return s; }\n");
+  compiles("int f(void) { alignas(1) char c = 1; alignas(0) char d = 2; return c + d; }\n");
+  compiles("int f(void) { extern alignas(4) char e; return e; }\n");
+  compiles("struct w { alignas(4) char c; };\nalignas(8) struct w g;\n");
+  compiles("struct w { alignas(4) char c; };\nstruct w *p(struct w *q) { return q; }\n");
+  compiles("int f(void) { char *p = (alignas(1) char[2]){1, 2}; return p[0]; }\n");
+  compiles("[[c6502::zeropage(0x80)]] alignas(16) char z;\n");
+  compiles("[[c6502::address(0x2000)]] extern alignas(256) char screen[256];\n");
+  compiles("[[c6502::section(\".page\")]] alignas(256) char page[256];\n");
+}
+
+TEST_CASE("alignas: a declaration of the same object gives the same alignment") {
+  // As clang -std=c23 takes them. The definition's alignment counts,
+  // and another declaration may leave its specifier out (§6.7.6p8).
+  compiles("int b;\nalignas(4) int b;\n");
+  compiles("alignas(4) int c;\nextern int c;\n");
+  compiles("alignas(4) int m = 3;\nextern int m;\n");
+  compiles("extern alignas(4) int k;\nalignas(4) int k = 3;\n");
+  rejects("alignas(4) char a;\nchar a;\n",
+          "the definition of 'a' has no alignment specifier, and another declaration gives it "
+          "the alignment 4, which C23 §6.7.6p8 makes the definition give too");
+  rejects("extern alignas(4) char a;\nchar a = 1;\n",
+          "the definition of 'a' has no alignment specifier, and another declaration gives it "
+          "the alignment 4, which C23 §6.7.6p8 makes the definition give too");
+  rejects("alignas(4) char a = 1;\nextern alignas(2) char a;\n",
+          "two declarations of 'a' give it the alignments 4 and 2, and C23 §6.7.6p8 makes "
+          "them give the same one");
+  rejects("extern alignas(4) char a;\nextern alignas(8) char a;\n",
+          "two declarations of 'a' give it the alignments 4 and 8, and C23 §6.7.6p8 makes "
+          "them give the same one");
+}
+
+TEST_CASE("alignas: an alignment that isn't valid is an error") {
+  rejects("alignas(3) char a;\n",
+          "`alignas(3)` gives the alignment 3, and an alignment is 0, which has no effect, or a "
+          "power of two (C23 §6.2.8p4, §6.7.6p3)");
+  rejects("_Alignas(65536) char a;\n",
+          "`_Alignas(65536)` gives the alignment 65536, and c6502 takes alignments up to 32768, "
+          "the largest that more than one address in the 6502's 64K meets (C23 §6.2.8p3 leaves "
+          "the extended alignments to the implementation)");
+  rejects("int n;\nalignas(n) char a;\n",
+          "the operand of `alignas` must be a type name or an integer constant expression (C23 "
+          "§6.7.6p3): 'n' is an object, and c6502 takes an object in an integer constant "
+          "expression only in the operand of `sizeof`, or as a `constexpr` object of "
+          "arithmetic type");
+  rejects("struct w { alignas(4) char c; };\nalignas(2) struct w g;\n",
+          "'g' has the alignment specifier 2, which is weaker than the alignment 4 of its type "
+          "struct w (C23 §6.7.6p5)");
+}
+
+TEST_CASE("alignas: a specifier where C23 forbids one is an error") {
+  rejects("alignas(1) int f(void);\n",
+          "`alignas` can't go on function declaration 'f', since an alignment specifier doesn't "
+          "go in the declaration of a function (C23 §6.7.6p2)");
+  rejects("void f(alignas(2) char c);\n",
+          "`alignas` can't go on parameter 'c', since a parameter declaration isn't a "
+          "declaration that an alignment specifier goes in (C23 §6.7.6p2)");
+  rejects("typedef alignas(2) char T;\n", "`alignas` can't go with `typedef` (C23 §6.7.6p2)");
+  rejects("int f(void) { register alignas(1) char a = 0; return a; }\n",
+          "`alignas` can't go with `register` (C23 §6.7.6p2)");
+  rejects("alignas(2);\n",
+          "`alignas` aligns the object or member a declaration declares, and this declaration "
+          "declares neither");
+  const std::string type_name =
+      "`alignas` goes only in a declaration, a member declaration, or a compound literal's type "
+      "name (C23 §6.7.6p2), and this type name is none of them";
+  rejects("int x = sizeof(alignas(2) int);\n", type_name);
+  rejects("int x = (alignas(2) int)3;\n", type_name);
+  rejects("int x = alignof(alignas(2) int);\n", type_name);
+}
+
+TEST_CASE("alignas: alignof of a type it can't measure is an error") {
+  rejects("int x = alignof(void);\n",
+          "`alignof` can't be applied to an incomplete type, and `void` is one (C23 §6.5.4.4p1)");
+  rejects("int x = alignof(int[]);\n",
+          "`alignof` can't be applied to an incomplete type, and `int[]` is one (C23 §6.5.4.4p1)");
+  rejects("int x = alignof(struct u);\n",
+          "`alignof` can't be applied to an incomplete type, and `struct u` is one (C23 "
+          "§6.5.4.4p1)");
+  rejects("int x = alignof(void(void));\n",
+          "`alignof` can't be applied to a function type (C23 §6.5.4.4p1)");
+  rejects("int y;\nint x = alignof(y);\n",
+          "`alignof` takes a type name in parentheses (C23 §6.5.4.4), and an expression as its "
+          "operand is a GNU extension that c6502 doesn't take, so write `alignof(typeof(e))` "
+          "for an expression e");
+  // cppreference's _Alignof example ends with this line.
+  rejects("int x = alignof(struct {char c; int n;});\n",
+          "a struct or union definition can't go in a type name, such as that of a cast, "
+          "`sizeof`, `alignof`, or `typeof`, because c6502 can't place a definition inside an "
+          "expression, so define the type in a declaration of its own first");
+}
+
+TEST_CASE("alignas: an object c6502 can't align is an error") {
+  rejects("int main(void) { alignas(2) char a = 0; return a; }\n", automatic("a", 2));
+  rejects(
+      "struct s { alignas(2) char c; };\n"
+      "int main(void) { struct s l; l.c = 1; return l.c; }\n",
+      automatic("l", 2));
+  const std::string slots =
+      ", whose alignment is 2, and c6502 doesn't align the soft stack or the zero-page slots, "
+      "which hold parameters, return values, and automatic objects, so it takes an alignment "
+      "above 1 only on an object with static storage duration; pass a pointer to a `static` "
+      "object instead";
+  rejects("struct s { alignas(2) char c; };\nvoid f(struct s p);\n",
+          "a parameter of function 'f' has the type struct s" + slots);
+  rejects("struct s { alignas(2) char c; };\nstruct s f(void);\n",
+          "the return value of function 'f' has the type struct s" + slots);
+  rejects("int main(void) { char *p = (alignas(2) char[2]){1, 2}; return p[0]; }\n",
+          "`alignas` gives this compound literal the alignment 2, and c6502 takes an alignment "
+          "above 1 only on a declaration of an object with static storage duration or a struct "
+          "or union member, so declare a `static` object with the alignment and use it instead");
+  rejects("[[c6502::zeropage]] alignas(4) char a;\n",
+          "'a' has the alignment 4, and c6502 doesn't align the zero-page objects the linker "
+          "places, so give `[[c6502::zeropage(addr)]]` an address that's a multiple of 4");
+  rejects("[[c6502::zeropage(0x81)]] alignas(2) char a;\n",
+          "'a' has the alignment 2, and its address $81 isn't a multiple of it");
+  rejects("[[c6502::address(0x2001)]] extern alignas(4) char a;\nint main(void) { return a; }\n",
+          "'a' has the alignment 4, and its address $2001 isn't a multiple of it");
+  rejects(
+      "struct w { alignas(4) char c; };\n[[c6502::address(0x2002)]] extern struct w a;\n"
+      "int main(void) { return a.c; }\n",
+      "'a' has the alignment 4, and its address $2002 isn't a multiple of it");
+}

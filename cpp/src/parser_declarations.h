@@ -18,26 +18,36 @@
 
 namespace c6502::parser {
 
+// One member a struct declaration declares: its name, its type, and the
+// alignment its alignment specifiers give, or 0 for none.
+struct MemberSpec {
+  std::string name;
+  Type type;
+  asdl::Int alignment = 0;
+};
+
 // One leaf of a specifier list: a keyword token, a tag specifier (a
 // struct or union specifier, with its body when it has one), a typedef
 // name (with a copy of its type), a typeof or an enum specifier (whole
-// types of their own, as a typedef name is), or a `_BitInt(N)`. `type`
-// is the terminal of each: the token's own, STRUCT or UNION for a tag,
-// TYPEDEF_NAME for a typedef name or a typeof, ENUM for an enum, and
-// BITINT for `_BitInt(N)`. A `_Bool` token is a BOOL token that keeps
+// types of their own, as a typedef name is), a `_BitInt(N)`, or an
+// alignment specifier. `type` is the terminal of each: the token's own,
+// STRUCT or UNION for a tag, TYPEDEF_NAME for a typedef name or a
+// typeof, ENUM for an enum, BITINT for `_BitInt(N)`, and the keyword's
+// for an alignment specifier. A `_Bool` token is a BOOL token that keeps
 // its spelling, as `type_specifier` makes it.
 struct Spec {
-  enum class Kind { kToken, kTag, kTypedef, kTypeof, kEnum, kBitInt };
+  enum class Kind { kToken, kTag, kTypedef, kTypeof, kEnum, kBitInt, kAlign };
   Kind kind = Kind::kToken;
   int type = -1;
-  // A token's spelling, `str(token)`.
+  // A token's spelling, `str(token)`, and an alignment specifier's
+  // keyword.
   std::string text;
-  // A tag specifier's tag, and its body as (member, type) pairs, which
+  // A tag specifier's tag, and its body, which
   // `drain_inline_struct_bodies` empties once it has made the body's
   // StructDecl.
   std::string tag;
   bool is_union = false;
-  std::optional<std::vector<std::pair<std::string, Type>>> body;
+  std::optional<std::vector<MemberSpec>> body;
   // A typedef name, typeof, or enum specifier: the name messages give
   // it, its type, whether that type is an enumerated type, and for an
   // enum, whether it has its list of constants.
@@ -47,6 +57,8 @@ struct Spec {
   bool defines = false;
   // A `_BitInt(N)` specifier's N.
   asdl::Int width = 0;
+  // An alignment specifier's alignment, 0 for `alignas(0)`.
+  asdl::Int alignment = 0;
 
   // Whether the leaf is a typedef name, a typeof, or an enum specifier,
   // each of which gives a whole type.
@@ -78,7 +90,27 @@ struct SplitSpecs {
   // The function specifier `inline` (C23 §6.7.5), which may appear more
   // than once.
   bool is_inline = false;
+  // The strictest alignment the alignment specifiers give, which is 0
+  // when each is `alignas(0)`, or none when there is no alignment
+  // specifier. `align_keyword` is the first one's keyword, for messages.
+  std::optional<asdl::Int> alignment;
+  std::string align_keyword;
 };
+
+// What `split_specifier_qualifiers` returns for a specifier-qualifier
+// list: the type specifiers, the qualifier terminals, and the alignment
+// as in SplitSpecs.
+struct SplitSpecQuals {
+  std::vector<Spec> type_specs;
+  std::vector<int> qualifiers;
+  std::optional<asdl::Int> alignment;
+  std::string align_keyword;
+};
+
+// Returns the alignment that `spec`, an alignment specifier, adds to
+// `alignment`: the stricter of the two (C23 §6.7.6p7), where none and 0
+// mean no alignment.
+std::optional<asdl::Int> add_alignment(std::optional<asdl::Int> alignment, const Spec& spec);
 
 // One parameter of a function suffix, as `parameter_declaration`
 // returns it: its name, or none for an unnamed one, its adjusted type,

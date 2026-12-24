@@ -303,9 +303,17 @@ passes::IdAttr decode_attr(const Value& v) {
                              .was_bool = BoolC::decode(at(f, 1))};
   }
   if (cls == tc("StaticAttr")) {
-    const Value& f = object_fields(v, cls,
-                                   {"initial_value", "is_global", "zeropage", "zp_address",
-                                    "address", "section", "planes", "mergeable", "was_bool"});
+    // `align` is written only when it's above 1 (`encode_attr`).
+    const Value* fields = v.get("fields");
+    const bool aligned =
+        fields != nullptr && fields->kind == Kind::kObject && fields->keys.size() == 10;
+    const Value& f =
+        aligned ? object_fields(v, cls,
+                                {"initial_value", "is_global", "zeropage", "zp_address", "address",
+                                 "section", "planes", "mergeable", "was_bool", "align"})
+                : object_fields(v, cls,
+                                {"initial_value", "is_global", "zeropage", "zp_address", "address",
+                                 "section", "planes", "mergeable", "was_bool"});
     return passes::StaticAttr{
         .initial_value = decode_initial(at(f, 0)),
         .is_global = BoolC::decode(at(f, 1)),
@@ -316,6 +324,7 @@ passes::IdAttr decode_attr(const Value& v) {
         .planes = Optional<TupleOf<Str>>::decode(at(f, 6)),
         .mergeable = BoolC::decode(at(f, 7)),
         .was_bool = BoolC::decode(at(f, 8)),
+        .align = aligned ? IntC::decode(at(f, 9)) : asdl::Int(1),
     };
   }
   // `reset_stack` is written only when it's set (`encode_attr`).
@@ -361,6 +370,9 @@ void encode_attr(std::string& out, const passes::IdAttr& attr) {
     Optional<TupleOf<Str>>::encode(w.field("planes"), a->planes);
     BoolC::encode(w.field("mergeable"), a->mergeable);
     BoolC::encode(w.field("was_bool"), a->was_bool);
+    if (a->align > 1) {
+      IntC::encode(w.field("align"), a->align);
+    }
     return;
   }
   const auto& a = std::get<passes::FunAttr>(attr);
@@ -425,13 +437,19 @@ struct MemberInfoC {
 }  // namespace
 
 StructLayoutC::type StructLayoutC::decode(const Value& v) {
+  // `align` is written only when it's above 1 (`encode`).
+  const Value* fields = v.get("fields");
+  const bool aligned = fields != nullptr && fields->kind == Kind::kObject && fields->keys.size() == 6;
   const Value& f =
-      object_fields(v, tc("StructLayout"), {"tag", "is_union", "members", "size", "complete"});
+      aligned ? object_fields(v, tc("StructLayout"),
+                              {"tag", "is_union", "members", "size", "complete", "align"})
+              : object_fields(v, tc("StructLayout"), {"tag", "is_union", "members", "size", "complete"});
   return passes::StructLayout{.tag = Str::decode(at(f, 0)),
                               .is_union = BoolC::decode(at(f, 1)),
                               .members = ListOf<MemberInfoC>::decode(at(f, 2)),
                               .size = IntC::decode(at(f, 3)),
-                              .complete = BoolC::decode(at(f, 4))};
+                              .complete = BoolC::decode(at(f, 4)),
+                              .align = aligned ? IntC::decode(at(f, 5)) : asdl::Int(1)};
 }
 void StructLayoutC::encode(std::string& out, const type& x) {
   ObjectWriter w(out, tc("StructLayout"));
@@ -440,6 +458,9 @@ void StructLayoutC::encode(std::string& out, const type& x) {
   ListOf<MemberInfoC>::encode(w.field("members"), x.members);
   IntC::encode(w.field("size"), x.size);
   BoolC::encode(w.field("complete"), x.complete);
+  if (x.align > 1) {
+    IntC::encode(w.field("align"), x.align);
+  }
 }
 
 TypeTableC::type TypeTableC::decode(const Value& v) {

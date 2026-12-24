@@ -5193,6 +5193,10 @@ void write(::c6502::asdl::Writer& w, const Type_var_decl& v) {
   }
   w.space();
   w.write_bool(v.is_constexpr);
+  if (v.alignment != 0) {
+    w.space();
+    w.write_int(v.alignment);
+  }
   w.close();
 }
 
@@ -5221,8 +5225,12 @@ static Type_var_decl read_body_Type_var_decl(::c6502::asdl::Reader& r) {
     f6 = r.read_string();
   }
   bool f7 = r.read_bool();
+  ::c6502::asdl::Int f8 = 0;
+  if (!r.at_close()) {
+    f8 = r.read_int();
+  }
   r.close();
-  return Type_var_decl{std::move(f0), std::move(f1), std::move(f2), std::move(f3), std::move(f4), std::move(f5), std::move(f6), std::move(f7)};
+  return Type_var_decl{std::move(f0), std::move(f1), std::move(f2), std::move(f3), std::move(f4), std::move(f5), std::move(f6), std::move(f7), std::move(f8)};
 }
 
 void repr(std::string& out, const Type_var_decl& v) {
@@ -5263,6 +5271,10 @@ void repr(std::string& out, const Type_var_decl& v) {
   }
   out += ", is_constexpr=";
   out += v.is_constexpr ? "True" : "False";
+  if (v.alignment != 0) {
+    out += ", alignment=";
+    out += ::c6502::asdl::int_to_string(v.alignment);
+  }
   out += ")";
 }
 
@@ -5320,6 +5332,12 @@ void pretty(std::string& out, const Type_var_decl& v, int depth) {
   out += "is_constexpr=";
   out += v.is_constexpr ? "True" : "False";
   out += ',';
+  if (v.alignment != 0) {
+    newline(out, depth + 1);
+    out += "alignment=";
+    out += ::c6502::asdl::int_to_string(v.alignment);
+    out += ',';
+  }
   newline(out, depth);
   out += ')';
 }
@@ -5546,6 +5564,10 @@ void write(::c6502::asdl::Writer& w, const Type_member_decl& v) {
   w.write_string(v.name);
   w.space();
   write(w, v.data_type);
+  if (v.alignment != 0) {
+    w.space();
+    w.write_int(v.alignment);
+  }
   w.close();
 }
 
@@ -5553,8 +5575,12 @@ static Type_member_decl read_body_Type_member_decl(::c6502::asdl::Reader& r) {
   r.open();
   std::string f0 = r.read_string();
   Type_data_type f1 = read(r, ::c6502::asdl::Tag<Type_data_type>{});
+  ::c6502::asdl::Int f2 = 0;
+  if (!r.at_close()) {
+    f2 = r.read_int();
+  }
   r.close();
-  return Type_member_decl{std::move(f0), std::move(f1)};
+  return Type_member_decl{std::move(f0), std::move(f1), std::move(f2)};
 }
 
 void repr(std::string& out, const Type_member_decl& v) {
@@ -5563,6 +5589,10 @@ void repr(std::string& out, const Type_member_decl& v) {
   out += ::c6502::pyrepr::string(v.name);
   out += ", data_type=";
   repr(out, v.data_type);
+  if (v.alignment != 0) {
+    out += ", alignment=";
+    out += ::c6502::asdl::int_to_string(v.alignment);
+  }
   out += ")";
 }
 
@@ -5576,6 +5606,12 @@ void pretty(std::string& out, const Type_member_decl& v, int depth) {
   out += "data_type=";
   pretty(out, v.data_type, depth + 1);
   out += ',';
+  if (v.alignment != 0) {
+    newline(out, depth + 1);
+    out += "alignment=";
+    out += ::c6502::asdl::int_to_string(v.alignment);
+    out += ',';
+  }
   newline(out, depth);
   out += ')';
 }

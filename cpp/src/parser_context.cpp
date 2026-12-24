@@ -387,7 +387,7 @@ namespace {
 // names, by their terminals in the C grammar.
 constexpr std::string_view kC23KeywordTerminals[] = {
     "BOOL", "TRUE", "FALSE", "NULLPTR", "CONSTEXPR", "THREAD_LOCAL", "TYPEOF", "TYPEOF_UNQUAL",
-    "STATIC_ASSERT",
+    "STATIC_ASSERT", "ALIGNAS", "ALIGNOF",
 };
 
 // Returns the message for the syntax error `e` when it's on a static

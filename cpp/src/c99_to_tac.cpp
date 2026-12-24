@@ -984,25 +984,31 @@ void flat_static_init_raw(const Type& t_in, const passes::ValueTree& value, cons
       wrapped = tuple_tree({value.items.at(0)});
       v = &wrapped;
     }
-    const std::size_t start = out.size();
+    // A member with an alignment specifier, or with a type of an
+    // alignment above 1, may start after the end of the one before it,
+    // and the bytes between them are zeros. So are the bytes after the
+    // last member: those that pad a struct to a multiple of its
+    // alignment, and those of a union whose first member is smaller, as
+    // in `union u { char a; int b; } x = {1};`.
+    asdl::Int laid_down = 0;
     for (std::size_t i = 0; i < members.size(); ++i) {
+      if (members[i]->byte_offset > laid_down) {
+        out.push_back(tac::ZeroInit{.bytes = members[i]->byte_offset - laid_down});
+        laid_down = members[i]->byte_offset;
+      }
+      const std::size_t start = out.size();
       if (v->kind == VK::kTuple && i < v->items.size()) {
         flat_static_init_raw(members[i]->type, v->items[i], types, out);
       } else {
         flat_static_init_raw(members[i]->type, zero_init_value(members[i]->type, types), types,
                              out);
       }
+      for (std::size_t k = start; k < out.size(); ++k) {
+        laid_down += static_init_byte_count(out[k]);
+      }
     }
-    // A union's storage is padded out to its full size when its first
-    // member is smaller, as in `union u { char a; int b; } x = {1};`.
-    if (is_union && layout->size > 0) {
-      asdl::Int laid_down = 0;
-      for (std::size_t i = start; i < out.size(); ++i) {
-        laid_down += static_init_byte_count(out[i]);
-      }
-      if (laid_down < layout->size) {
-        out.push_back(tac::ZeroInit{.bytes = layout->size - laid_down});
-      }
+    if (laid_down < layout->size) {
+      out.push_back(tac::ZeroInit{.bytes = layout->size - laid_down});
     }
     return;
   }

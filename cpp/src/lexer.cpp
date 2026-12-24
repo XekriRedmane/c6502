@@ -13,7 +13,7 @@ namespace c6502::lexer {
 
 namespace {
 
-constexpr std::array<std::string_view, 49> kKeywords = {
+constexpr std::array<std::string_view, 53> kKeywords = {
     "auto", "break", "case", "char", "const", "continue", "default", "do",
     "double", "else", "enum", "extern", "float", "for", "goto", "if",
     "inline", "int", "long", "register", "restrict", "return", "short",
@@ -38,6 +38,9 @@ constexpr std::array<std::string_view, 49> kKeywords = {
     "typeof", "typeof_unqual",
     // C23's `static_assert` (§6.7.12) and C11's spelling of it.
     "static_assert", "_Static_assert",
+    // C23's `alignas` (§6.7.6) and `alignof` (§6.5.4.4), and C11's spellings
+    // of them.
+    "alignas", "_Alignas", "alignof", "_Alignof",
 };
 
 // The punctuators' terminals in the C grammar.
@@ -68,7 +71,8 @@ bool contains(const std::array<std::string_view, N>& a, std::string_view s) {
 // lists would then collide with its keyword's terminal, so `_Bool`'s
 // terminal is `ALT_BOOL`, and the others' are named the same way.
 std::string keyword_terminal(std::string_view kw) {
-  const bool alternative = kw == "_Bool" || kw == "_Thread_local" || kw == "_Static_assert";
+  const bool alternative = kw == "_Bool" || kw == "_Thread_local" || kw == "_Static_assert" ||
+                           kw == "_Alignas" || kw == "_Alignof";
   if (alternative) {
     return "ALT_" + keyword_terminal(kw.substr(1));
   }

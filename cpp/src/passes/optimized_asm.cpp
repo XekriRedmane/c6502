@@ -31,6 +31,7 @@
 #include "passes/indirect_jump.h"
 #include "passes/inline_args.h"
 #include "passes/inline_string.h"
+#include "passes/ir_check.h"
 #include "passes/join_sink.h"
 #include "passes/jump_table.h"
 #include "passes/long_branches.h"
@@ -291,6 +292,12 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("indirect_jumps");
   prog = apply_indirect_jumps(std::move(prog), ctx);
   asm_dump::after("indirect_jumps", prog);
+  // Before `shared_tails` and `outline_runs`, which move code whole, so
+  // that a store of an argument is still in the caller's body. The
+  // check counts a call only as a write.
+  if (ir_check::enabled()) {
+    check_call_args(prog, ctx, args.slot_symbols, noreturn);
+  }
   pass_order::ran("shared_tails");
   prog = apply_shared_tails(std::move(prog), &args.zp_names, args.slot_addrs,
                             &out.new_functions, &sections);

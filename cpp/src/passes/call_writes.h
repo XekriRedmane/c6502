@@ -100,4 +100,21 @@ void narrow_promises(CallWrites& promised, const CallWrites& summaries);
 // absent, which breaks the last convention at the top of this file.
 void check_call_writes(const asm_ast::Program& prog, const CallWrites& promised);
 
+// Throws `InternalError` when a call or tail call of a function `g`
+// may find a byte of one of `g`'s parameter slots changed since the
+// caller stored it. The check covers each byte of `g` that the caller
+// stores anywhere in its body, other than a byte of a slot share
+// (`ctx.share_users`). On every path to the call, the byte must
+// have been stored after the last instruction that may write it, by
+// `may_alias` with `slot_symbols` and the summaries of `prog`'s
+// functions. That counts a store into another function's slot that
+// `ctx.may_share_after_link` lets the linker put in the same byte, and
+// a call whose summary writes such a slot. The passes that drop the
+// store of an argument a byte still holds, such as redundant_store, rest
+// on the same rules, so a write that a later pass adds, such as a local
+// that slot_coalescing renames to a callee's slot, fails the check. It
+// runs with the IR checks (`C6502_CHECK_IR=1`).
+void check_call_args(const asm_ast::Program& prog, const AsmContext& ctx,
+                     const SymbolAddrs& slot_symbols, const NameSet& noreturn);
+
 }  // namespace c6502::passes

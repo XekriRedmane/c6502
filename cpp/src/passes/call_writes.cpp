@@ -3,12 +3,17 @@
 #include <algorithm>
 #include <optional>
 #include <set>
+#include <string>
 #include <utility>
+#include <vector>
 
 #include "errors.h"
+#include "passes/asm_aliasing.h"
+#include "passes/asm_dead_store.h"
 #include "passes/asm_liveness.h"
 #include "passes/asm_operands.h"
 #include "passes/slot_coalescing.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -246,6 +251,138 @@ void check_call_writes(const ir::Program& prog, const CallWrites& promised) {
                               "rewritten (" + text + ")");
         }
       }
+    }
+  }
+}
+
+namespace {
+
+// Throws when a call or tail call in `fn` may find one of the callee's
+// parameter bytes that `fn` stores changed since the store
+// (`check_call_args`).
+void check_args_of(const ir::Function& fn, const AsmContext& ctx, const SymbolAddrs& slot_symbols,
+                   const CallWrites& summaries) {
+  const Instrs instrs(fn.instructions);
+  const std::string own = zpabi_slot_prefix(fn.name);
+  // The other functions' parameter bytes that `fn` stores, other than
+  // the bytes of a share, whose holder keeps a value across a call by
+  // the rules in slot_sharing.cpp, which the linker checks again.
+  const auto in_share = [&](const std::string& name) {
+    return ctx.share_users != nullptr && ctx.share_users->contains(name);
+  };
+  std::vector<std::string> bytes;
+  for (const auto& ins : instrs) {
+    for (const MemLoc& w : memory_effects(ins).writes) {
+      const auto* d = w.kind == MemLoc::Kind::kOperand ? as<ir::Data>(w.op) : nullptr;
+      if (d != nullptr && d->offset == 0 && d->name.starts_with("__zpabi_") &&
+          !d->name.starts_with(own) && !in_share(d->name) &&
+          std::find(bytes.begin(), bytes.end(), d->name) == bytes.end()) {
+        bytes.push_back(d->name);
+      }
+    }
+  }
+  if (bytes.empty()) {
+    return;
+  }
+  const std::size_t n = bytes.size();
+  const NameSet taken = asm_dead_store::collect_address_taken_names(instrs);
+  const std::string local_prefix = local_slot_prefix(fn.name);
+  const MayAliasOptions options{.zp_slot_symbols = &slot_symbols,
+                                .local_prefix = local_prefix,
+                                .address_taken = &taken,
+                                .call_writes = &summaries};
+  // What each instruction stores and what it may change, by byte.
+  std::vector<std::vector<bool>> stores(instrs.size(), std::vector<bool>(n));
+  std::vector<std::vector<bool>> changes(instrs.size(), std::vector<bool>(n));
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    for (const MemLoc& w : memory_effects(instrs[k]).writes) {
+      const auto* d = w.kind == MemLoc::Kind::kOperand ? as<ir::Data>(w.op) : nullptr;
+      for (std::size_t b = 0; b < n; ++b) {
+        if (d != nullptr && d->offset == 0 && d->name == bytes[b]) {
+          stores[k][b] = true;
+        } else if (may_alias(w, ir::Data{.name = bytes[b], .offset = 0}, ctx, options)) {
+          changes[k][b] = true;
+        }
+      }
+    }
+  }
+  const LabelMap label_at(instrs);
+  std::vector<std::vector<std::size_t>> preds(instrs.size());
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    for (const std::size_t s : slot_coalescing::successors(instrs, k, label_at)) {
+      preds[s].push_back(k);
+    }
+  }
+  // Which bytes hold what `fn` stored, before each instruction, on
+  // every path. An instruction that no path reaches, such as the target
+  // of a `JumpTable`, holds none.
+  std::vector<std::vector<bool>> before(instrs.size(), std::vector<bool>(n, true));
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    if (k == 0 || preds[k].empty()) {
+      before[k].assign(n, false);
+    }
+  }
+  const auto after = [&](std::size_t k) {
+    std::vector<bool> out = before[k];
+    for (std::size_t b = 0; b < n; ++b) {
+      out[b] = stores[k][b] || (out[b] && !changes[k][b]);
+    }
+    return out;
+  };
+  bool changed = true;
+  while (changed) {
+    changed = false;
+    for (std::size_t k = 1; k < instrs.size(); ++k) {
+      if (preds[k].empty()) {
+        continue;
+      }
+      std::vector<bool> in(n, true);
+      for (const std::size_t p : preds[k]) {
+        const std::vector<bool> out = after(p);
+        for (std::size_t b = 0; b < n; ++b) {
+          in[b] = in[b] && out[b];
+        }
+      }
+      if (in != before[k]) {
+        before[k] = std::move(in);
+        changed = true;
+      }
+    }
+  }
+  for (std::size_t k = 0; k < instrs.size(); ++k) {
+    const std::string* callee = nullptr;
+    if (const auto* call = as<ir::Call>(instrs[k])) {
+      callee = &call->name;
+    } else if (const auto* jump = as<ir::Jump>(instrs[k]);
+               jump != nullptr && !label_at.contains(jump->target)) {
+      callee = &jump->target;
+    }
+    if (callee == nullptr) {
+      continue;
+    }
+    const std::string prefix = zpabi_slot_prefix(*callee);
+    for (std::size_t b = 0; b < n; ++b) {
+      if (bytes[b].starts_with(prefix) && !before[k][b]) {
+        throw InternalError("function '" + fn.name + "' calls '" + *callee +
+                            "' where an instruction since the last store into the parameter "
+                            "byte '" + bytes[b] + "' may have changed it, on some path to "
+                            "the call at instruction " + std::to_string(k));
+      }
+    }
+  }
+}
+
+}  // namespace
+
+void check_call_args(const ir::Program& prog, const AsmContext& ctx,
+                     const SymbolAddrs& slot_symbols, const NameSet& noreturn) {
+  const CallWrites summaries = call_writes(prog, noreturn);
+  // A store through a pointer reaches no slot whose address the unit
+  // never takes.
+  const AsmContext proven = ctx.with_pointer_proof_of(prog);
+  for (const auto& tl : prog.top_level) {
+    if (const auto* fn = as<ir::Function>(tl)) {
+      check_args_of(*fn, proven, slot_symbols, summaries);
     }
   }
 }

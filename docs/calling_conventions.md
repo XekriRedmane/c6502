@@ -1009,14 +1009,24 @@ it on to `G1`. A function of the first file that keeps a value `v` in
 on, then stores `w` over `v` before `G2` receives `v`.
 
 An assembly file without link metadata, such as a hand-written one,
-gives the linker no record of what its routines call. The linker takes
-a call of any routine the file defines for a call of every compiled
-function the file refers to, directly or through another such file. A
-compiled function that calls a routine that calls back into C then
-keeps its zero-page bytes apart from those of the function called
-back. A routine that runs without a call from C, such as an interrupt
-handler, isn't covered, and a compiled function it calls may be given
-the bytes of the function it interrupts.
+gives the linker no record of what its routines call. The linker reads
+it from the relocations instead. A routine runs from its function
+symbol (a label with `SUBROUTINE`) to the next one, and a call of it
+counts as a call of every compiled function that its relocations refer
+to. It also counts as a call of what the routines and data its
+relocations refer to reach in turn, in its own file or in another such
+file, and of what the next routine of the file reaches, since a routine
+may run on into the next. Code before a file's first function symbol
+counts for every routine of the file, and a file with no function
+symbols counts as one routine. A compiled function that calls a routine
+that calls back into C then keeps its zero-page bytes apart from those
+of the function called back. A file that holds both a routine that
+calls C, such as the start of a program, and a routine that C calls
+makes a cycle of calls only when the routine that C calls can reach
+the other one. A routine that runs without a call from C, such
+as an interrupt handler named only by a table of vectors, isn't
+covered, and a compiled function it calls may be given the bytes of
+the function it interrupts.
 
 Every unit of a program has to be compiled with `-O`, or every one
 without it, because a unit compiled without `-O` passes every call's

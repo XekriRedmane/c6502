@@ -148,58 +148,134 @@ void check_one_convention(const ld::Objects& inputs, const std::vector<LinkMetad
 // metadata, so without this the call graph would show a compiled
 // function `f` that calls an assembled `cb`, which calls the compiled
 // `g` back, as never running at the same time as `g`, and the linker
-// would give `g` the bytes that `f` keeps its values in. The graph
-// doesn't follow the routines inside an assembled file, so a call of
-// any routine the file defines counts as a call of every compiled
-// function the file refers to, and of everything that another
-// assembled file it refers to reaches the same way. `compiled[k]` is
+// would give `g` the bytes that `f` keeps its values in.
+//
+// The graph is made of the pieces of the assembled files. A routine,
+// one piece, runs from its function symbol to the next one in its
+// section, and a relocation belongs to the routine that holds it. Each
+// data section of a file is a piece too. A piece reaches the compiled
+// functions its relocations refer to, and every piece that a relocation
+// of it refers to, in its own file or, by a global name, in another
+// assembled file, which covers a `JSR`, a `JMP`, a branch, and a table
+// of addresses. A routine also reaches the next routine of its file,
+// since the linker keeps the two together (link_layout's `fixed`) and
+// the first may run on into the second. Code before the first function
+// symbol of its section is one piece that every routine of the file
+// reaches. A file with no function symbols at all is one piece, so a
+// call of any of its labels reaches everything it refers to. A data
+// section is reached only through a relocation in an assembled piece,
+// so a table of interrupt vectors, which no code refers to, leaves the
+// handlers it names as uncovered as any interrupt. `compiled[k]` is
 // whether `objects[k]` was compiled.
 void add_hand_written_calls(const ld::Objects& objects, const std::vector<bool>& compiled,
                             LinkMetadata& merged) {
   NameSet defs;
   for (const FunctionMeta& d : merged.defs) defs.insert(d.name);
-  struct Assembled {
-    NameSet defines;
-    NameSet refers;
+  // `to[p]` is the pieces that piece p reaches directly, and `refers[p]`
+  // the names its relocations refer to that no section of its file
+  // defines.
+  std::vector<std::vector<std::size_t>> to;
+  std::vector<NameSet> refers;
+  std::unordered_map<std::string, std::size_t> piece_of_global;
+  const auto add_piece = [&] {
+    to.emplace_back();
+    refers.emplace_back();
+    return to.size() - 1;
   };
-  std::vector<Assembled> files;
   for (std::size_t k = 0; k < objects.size() && k < compiled.size(); ++k) {
     if (compiled[k]) continue;
-    Assembled a;
-    for (const elf::SymbolPtr& s : objects[k].second.symbols) {
-      if (s->is_global() && s->section != nullptr) a.defines.insert(s->name);
-    }
-    for (const elf::SectionPtr& sec : objects[k].second.sections) {
-      for (const elf::Reloc& r : sec->relocs) {
-        if (!r.symbol->defined()) a.refers.insert(r.symbol->name);
+    const elf::ElfFile& file = objects[k].second;
+    const std::size_t loose = add_piece();
+    // The routines of each code section by their start, and the piece of
+    // each data section.
+    std::unordered_map<const elf::Section*, std::vector<std::pair<std::int64_t, std::size_t>>> routines;
+    std::unordered_map<const elf::Section*, std::size_t> data;
+    std::vector<std::size_t> in_order;
+    const bool any_routine = std::any_of(file.symbols.begin(), file.symbols.end(), [](const elf::SymbolPtr& s) {
+      return s->section != nullptr && s->type == elf::STT_FUNC;
+    });
+    for (const elf::SectionPtr& sec : file.sections) {
+      if (!any_routine) break;
+      if ((sec->flags & elf::SHF_EXECINSTR) != 0) {
+        std::vector<std::int64_t> starts;
+        for (const elf::SymbolPtr& s : file.symbols) {
+          if (s->section == sec && s->type == elf::STT_FUNC) starts.push_back(s->value);
+        }
+        std::sort(starts.begin(), starts.end());
+        starts.erase(std::unique(starts.begin(), starts.end()), starts.end());
+        for (const std::int64_t at : starts) {
+          routines[sec.get()].emplace_back(at, add_piece());
+          in_order.push_back(routines[sec.get()].back().second);
+        }
+      } else if ((sec->flags & elf::SHF_ALLOC) != 0) {
+        data[sec.get()] = add_piece();
       }
     }
-    files.push_back(std::move(a));
-  }
-  // `reaches[i]` is the compiled functions that a call into `files[i]`
-  // can run, grown until no file adds one.
-  std::vector<NameSet> reaches(files.size());
-  for (bool grew = true; grew;) {
-    grew = false;
-    for (std::size_t i = 0; i < files.size(); ++i) {
-      for (const std::string& name : files[i].refers) {
-        if (defs.contains(name)) grew = reaches[i].insert(name).second || grew;
-        for (std::size_t j = 0; j < files.size(); ++j) {
-          if (j == i || !files[j].defines.contains(name)) continue;
-          for (const std::string& g : reaches[j]) grew = reaches[i].insert(g).second || grew;
+    const auto piece_at = [&](const elf::Section* sec, std::int64_t offset) {
+      if (const auto d = data.find(sec); d != data.end()) return d->second;
+      std::size_t p = loose;
+      if (const auto r = routines.find(sec); r != routines.end()) {
+        for (const auto& [at, piece] : r->second) {
+          if (at <= offset) p = piece;
+        }
+      }
+      return p;
+    };
+    for (std::size_t i = 0; i < in_order.size(); ++i) {
+      to[in_order[i]].push_back(loose);
+      if (i + 1 < in_order.size()) to[in_order[i]].push_back(in_order[i + 1]);
+    }
+    for (const elf::SymbolPtr& s : file.symbols) {
+      if (s->is_global() && s->section != nullptr) {
+        piece_of_global[s->name] = piece_at(s->section.get(), s->value);
+      }
+    }
+    for (const elf::SectionPtr& sec : file.sections) {
+      for (const elf::Reloc& r : sec->relocs) {
+        const std::size_t from = piece_at(sec.get(), r.offset);
+        if (r.symbol->section != nullptr) {
+          to[from].push_back(piece_at(r.symbol->section.get(), r.symbol->value));
+        } else if (!r.symbol->defined()) {
+          refers[from].insert(r.symbol->name);
         }
       }
     }
   }
+  for (std::size_t p = 0; p < to.size(); ++p) {
+    for (const std::string& name : refers[p]) {
+      if (const auto g = piece_of_global.find(name); g != piece_of_global.end()) to[p].push_back(g->second);
+    }
+  }
+  // Returns the compiled functions that a call of the routine at piece
+  // `start` can run before it returns.
+  const auto reaches = [&](std::size_t start) {
+    std::vector<bool> seen(to.size());
+    std::vector<std::size_t> work{start};
+    seen[start] = true;
+    std::set<std::string> out;
+    while (!work.empty()) {
+      const std::size_t p = work.back();
+      work.pop_back();
+      for (const std::string& name : refers[p]) {
+        if (defs.contains(name)) out.insert(name);
+      }
+      for (const std::size_t q : to[p]) {
+        if (!seen[q]) {
+          seen[q] = true;
+          work.push_back(q);
+        }
+      }
+    }
+    return out;
+  };
   std::set<std::pair<std::string, std::string>> have(merged.calls.begin(), merged.calls.end());
   const std::vector<std::pair<std::string, std::string>> calls = merged.calls;
   for (const auto& [caller, callee] : calls) {
     if (defs.contains(callee)) continue;
-    for (std::size_t i = 0; i < files.size(); ++i) {
-      if (!files[i].defines.contains(callee)) continue;
-      for (const std::string& g : reaches[i]) {
-        if (have.insert({caller, g}).second) merged.calls.emplace_back(caller, g);
-      }
+    const auto piece = piece_of_global.find(callee);
+    if (piece == piece_of_global.end()) continue;
+    for (const std::string& g : reaches(piece->second)) {
+      if (have.insert({caller, g}).second) merged.calls.emplace_back(caller, g);
     }
   }
 }

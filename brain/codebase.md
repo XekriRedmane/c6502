@@ -13,6 +13,7 @@
 - [[codebase/git-bash-on-windows]]
 - [[codebase/golden-and-frozen-checks]]
 - [[codebase/grammar-changes]]
+- [[codebase/hand-written-callbacks]]
 - [[codebase/hwreg-pinning]]
 - [[codebase/inliner-cost-model]]
 - [[codebase/long-runs-and-scratch-scripts]]

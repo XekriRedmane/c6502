@@ -1,0 +1,12 @@
+# Calls back into C from hand-written assembly
+
+- The linker's call graph has no edge from an assembled file's routines into C, since such a file has no link metadata. A C function that keeps a value across a call of an assembly routine that calls C back can then share bytes with the function called back. docs/calling_conventions.md states this under Limits. main has the same graph.
+- A graph of the routines of assembled files was built on 24 Dec 2026 and taken off t3/fix-multi-unit-slot-sharing before its merge. It is on the local branch t3/hand-written-callbacks at 9dc69abd4 (`HandWrittenGraph` in cpp/src/passes/linker.cpp, the tests in cpp/tests/test_link_callbacks_sim.cpp). It counted every relocation other than the operand of a `JSR`, a `JMP`, or a branch as a taken address, and gave every routine of the program an edge to the taken addresses. Ordinary programs that main links then failed with a cycle of calls between units. The review's nine programs are in C:/w/u1loop/splitfaults3/lib.py: a vector table naming an irq routine that calls a C tick which calls beep, an assembly table of C commands one of which calls an assembly routine, and a start that calls a C setup. The reviewer's 29 programs in C:/w/u1loop/splitfaults2/asm (asmtest.py) are the cases the graph has to get right.
+- The review suggested this narrower rule for resuming the work.
+  - A routine gets the edge to the taken addresses only when it can jump to an address outside its relocations. That is a routine with a `JMP (ind)`, a `JSR` or `JMP` to a plain number, a `PHA` before an `RTS` or `RTI`, an operand that another relocation patches (`STA cb+1`), or a decoding that doesn't end exactly at the routine's end.
+  - An `R_MOS_PCREL_8` relocation carries an addend of -1, so 1 goes back on a branch's addend before the target piece is looked up. The graph at 9dc69abd4 missed a branch's callback because of it.
+  - At an address with an addend, both the piece at that place and the piece of the symbol count.
+  - A local label such as `.x:` at a routine's end runs on into the next routine.
+- The rules that keep a value in shared bytes (rule 3 in cpp/src/passes/slot_sharing.cpp), the argument check's reasoning about pointers (`check_args_of` in cpp/src/passes/call_writes.cpp), and ret_slot_coalescing all take every cycle to be one the linker rejects. A cycle through assembly isn't in the graph, so a graph that sees callbacks makes those rules sound for such programs too.
+
+Related: [[codebase/placement-of-statics]], [[codebase/fuzzers]]

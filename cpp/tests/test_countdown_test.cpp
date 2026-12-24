@@ -170,6 +170,29 @@ void k15(void) {
   CHECK(outer.find("BPL") != std::string::npos);
 }
 
+TEST_CASE("countdown_test: a test that the counter's range decides is left to the passes that fold it") {
+  // s is 1 to 127 in the loop, so `s - 1 < 255` always holds. Testing
+  // the bit 7 of `s - 1` in its place would cost a subtract and a branch
+  // on every pass.
+  const std::string text = codegen(R"c(
+#include <stdint.h>
+uint8_t sub_test(int8_t s) {
+    uint8_t t = 0;
+    if (s > 0) {
+        do {
+            if (s - 1 < 255 && s < 5) t += 3;
+            s--;
+        } while (s > 0);
+    }
+    return t;
+}
+)c",
+                                   true);
+  const std::string f = function_text(text, "sub_test");
+  INFO(f);
+  CHECK(f.find("SBC") == std::string::npos);
+}
+
 TEST_CASE("countdown_test: a counter read after its loop reads as -1") {
   // The call between the loop and the read leaves nothing that the asm
   // passes know about the counter, so each constant comes from the TAC.

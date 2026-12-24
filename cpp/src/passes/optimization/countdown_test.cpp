@@ -242,7 +242,10 @@ std::optional<Instrs> countdown_test_at(const Instrs& instrs, std::size_t i, Rul
   };
   const value_range::Site site{.guards = &value_range::guards_of(env, ctx), .at = i};
   const auto r = value_range::countdown_range(*tested, def_of, ctx.symbols, ctx.ssa_dsts, &site);
-  if (!r || r->lo < -1 || r->hi > 127) {
+  // A range that leaves out -1, or holds only -1, decides the test, and
+  // the passes that fold a decided test drop it. A test of bit 7 would
+  // hide the outcome from them.
+  if (!r || r->lo != -1 || r->hi < 0 || r->hi > 127) {
     return std::nullopt;
   }
   return Instrs{ir::JumpIfMasked{

@@ -686,4 +686,50 @@ int main(void) {
   }
 }
 
+TEST_CASE("page loops sim: a value that the loop's test computes is read after the loop") {
+  // The value after the loop is the one of the test that ends it, one
+  // step past the last pass. Where the trip count is a variable, that
+  // test is also the only one when the count is 0.
+  struct Case {
+    const char* source;
+    int expected;
+  };
+  const Case cases[] = {
+      {R"c(#include <stdint.h>
+uint8_t a[300], g;
+int main(void){ unsigned t=0; for (unsigned m=0; t=m+5, m<100; m++) { a[m]=1; g++; } return t; }
+)c", 105},
+      {R"c(#include <stdint.h>
+uint8_t a[300]; uint8_t g;
+int main(void){ unsigned t=0; for (unsigned m=0; t=m*3, m<200; m++) { a[m]=1; g=(uint8_t)t; } return t+g; }
+)c", 685},
+      {R"c(#include <stdint.h>
+uint8_t a[700]; volatile unsigned vn=0, vk=7;
+int main(void){ unsigned n=vn,k=vk,t=0; for (unsigned m=0; t=k*3+1, m<n; m++) a[m]=1; return t+a[0]; }
+)c", 22},
+      {R"c(#include <stdint.h>
+uint8_t a[700]; volatile unsigned vn=600, vk=7;
+int main(void){ unsigned n=vn,k=vk,t=0; for (unsigned m=0; t=k*3+1, m!=n; m++) a[m]=1; return t+a[599]; }
+)c", 23},
+      {R"c(#include <stdint.h>
+uint8_t a[700];
+int main(void){ uint8_t*p=a; for (unsigned m=0; p=a+m, m<250; m++) a[m]=1; *p=9; return a[250]*10+a[249]; }
+)c", 91},
+      {R"c(#include <stdint.h>
+uint8_t a[20][32];
+int main(void){ unsigned t=0; for (unsigned y=0; t=y*32, y<20; y++) for (unsigned x=0;x<32;x++) a[y][x]=1; return t+a[19][31]; }
+)c", 641},
+      {R"c(#include <stdint.h>
+uint8_t g; [[gnu::noinline]] void s(void){g++;}
+int main(void){ unsigned t; for (unsigned m=0; t=m*5+3, m<40; m++) s(); return t+g; }
+)c", 243},
+  };
+  for (const Case& c : cases) {
+    INFO(c.source);
+    const PipelineReturns r = finished_paths(c.source);
+    CHECK(r.unoptimized == c.expected);
+    CHECK(r.optimized == c.expected);
+  }
+}
+
 }  // namespace c6502::suite

@@ -561,7 +561,9 @@ std::optional<Counted> PageLoops::counted(int header, const PyIntSet& body) cons
   // instruction read only by the test, or by others read only by the
   // test, belongs to the test. CSE can leave one that the body reads
   // too, such as the `ZeroExtend(y)` of a row's address, and that one is
-  // kept with the loop's code.
+  // kept with the loop's code. A value read after the loop is the one
+  // that the last test computes, which the rewritten loop doesn't, since
+  // it tests at its end and may be skipped by a guard.
   const std::size_t term_at = h.instructions.size() - 1;
   for (std::size_t i = term_at - 1; i >= 2; --i) {
     const auto& ins = h.instructions[i];
@@ -571,6 +573,9 @@ std::optional<Counted> PageLoops::counted(int header, const PyIntSet& body) cons
     }
     bool test_only = true;
     for (const auto& [ub, pos] : uses(*d)) {
+      if (!body.contains(ub)) {
+        return std::nullopt;
+      }
       test_only = test_only && ub == header && (pos == term_at || c.test.contains(pos));
     }
     if (test_only) {

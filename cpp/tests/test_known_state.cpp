@@ -1428,7 +1428,7 @@ std::vector<KnownState> memory_family(const StateNames& symbols, int random_coun
 
 }  // namespace
 
-TEST_CASE("known_state: the facts about memory are proven on the emitted code of every form") {
+TEST_CASE("shard: known_state: the facts about memory are proven on the emitted code of every form") {
   StateNames symbols = symbol_table();
   const std::vector<KnownState> inputs = memory_family(symbols, 250);
   const std::vector<ir::Type_instruction> forms = instructions();
@@ -1559,7 +1559,7 @@ std::vector<std::string> prove_memory_join(const Join& fn, const std::vector<std
 
 }  // namespace
 
-TEST_CASE("known_state: the branch refinement and the join are proven with facts about memory") {
+TEST_CASE("shard: known_state: the branch refinement and the join are proven with facts about memory") {
   StateNames symbols = symbol_table();
   const std::vector<std::string> refine_failures = prove_memory_refine(
       [&](const KnownState& s, const ir::Type_condition& cond, bool taken) { return refine(s, cond, taken, symbols); },
@@ -1572,7 +1572,7 @@ TEST_CASE("known_state: the branch refinement and the join are proven with facts
   CHECK(join_failures.empty());
 }
 
-TEST_CASE("known_state: the proof refutes wrong facts about memory") {
+TEST_CASE("shard: known_state: the proof refutes wrong facts about memory") {
   StateNames table = symbol_table();
   const std::vector<KnownState> inputs = memory_family(table, 60);
   const ir::Type_operand m1 = ir::Data{.name = "m", .offset = 1};

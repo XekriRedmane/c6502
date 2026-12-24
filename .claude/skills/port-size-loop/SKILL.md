@@ -164,7 +164,7 @@ golden program that shows the new output), and for each:
 - Build and test under the machine-wide lock, with Visual Studio's
   cmake on the PATH (brain/codebase/git-bash-on-windows.md):
   `tools/run_exclusive.sh build cmake --build cpp/build --config Release --parallel`
-  and `tools/run_exclusive.sh ctest ctest --test-dir cpp/build -C Release --output-on-failure`.
+  and `tools/run_exclusive.sh ctest ctest -j 14 --test-dir cpp/build -C Release --output-on-failure`.
 - Take the intended changes to golden/ with `check-golden --update`
   and read the diff of golden/ as the review of the change.
 - Run the fuzzers for a pass that changed (`c6502cpp fuzz exprs`,

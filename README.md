@@ -360,7 +360,7 @@ The comments in the source describe the rest.
 ### Running the tests
 
 ```sh
-ctest --test-dir cpp/build -C Release --output-on-failure   # everything below
+ctest -j 14 --test-dir cpp/build -C Release --output-on-failure   # everything below
 cpp/build/bin/c6502_tests                          # the doctest cases
 cpp/build/bin/c6502_tests -tc="parser:*"           # the cases of one module
 cpp/build/bin/c6502cpp check-golden -j 12          # the corpus against golden/

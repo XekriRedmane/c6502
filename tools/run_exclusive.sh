@@ -9,9 +9,9 @@
 #
 # The lock is a directory, since mkdir is atomic. Its `owner` file holds
 # the script's PID, its label, its start time, and the PID of the
-# command, which is the script's own PID until the command has started.
-# A stopped task can leave its command running, so the lock stays until
-# both have ended. Processes that the command leaves running don't count.
+# command. A stopped task can leave its command running, so the lock
+# stays until both have ended. Processes that the command leaves running
+# don't count.
 # A lock whose script and command have both ended, or that has had no
 # owner file for a minute (a script killed between its mkdir and its
 # write), is removed. A dead PID that another process has since been
@@ -41,7 +41,7 @@ abandoned() {
     ! kill -0 "${owner%% *}" 2>/dev/null && ! kill -0 "${owner##* }" 2>/dev/null &&
       [ "$(cat "$lock/owner" 2>/dev/null)" = "$owner" ]
   else
-    [ -n "$(find "$lock" -maxdepth 0 -mmin +1 2>/dev/null)" ]
+    [ ! -e "$lock/owner" ] && [ -n "$(find "$lock" -maxdepth 0 -mmin +1 2>/dev/null)" ]
   fi
 }
 while ! mkdir "$lock" 2>/dev/null; do
@@ -53,25 +53,23 @@ while ! mkdir "$lock" 2>/dev/null; do
     rmdir "$lock.takeover"
     continue
   fi
+  [ "$waited" = 0 ] && echo "run_exclusive: $label waits for $(cat "$lock/owner" 2>/dev/null)"
   # A script killed during a takeover leaves `$lock.takeover` behind. Five
   # minutes is far longer than a takeover takes.
   find "$lock.takeover" -maxdepth 0 -mmin +5 -exec rmdir {} \; 2>/dev/null
   sleep "${RUN_EXCLUSIVE_POLL:-15}"
   waited=$((waited + ${RUN_EXCLUSIVE_POLL:-15}))
 done
-child=
 # A signal ends the script while its command runs on, and the lock is
 # then left for the next script to remove after the command ends.
 release() {
-  [ -n "$child" ] && kill -0 "$child" 2>/dev/null && return
-  [ "$(cut -d' ' -f1 "$lock/owner" 2>/dev/null)" = "$$" ] && rm -rf "$lock"
+  local owner
+  owner=$(cat "$lock/owner" 2>/dev/null)
+  [ "${owner%% *}" = "$$" ] && ! kill -0 "${owner##* }" 2>/dev/null && rm -rf "$lock"
 }
 trap release EXIT
-started=$(date +%H:%M:%S)
-echo "$$ $label $started $$" > "$lock/owner"
 echo "run_exclusive: $label got the lock after ${waited}s of waiting"
-"$@" <&0 &
-child=$!
-# The rename keeps a waiting script from reading a half-written file.
-echo "$$ $label $started $child" > "$lock/owner.new" && mv "$lock/owner.new" "$lock/owner"
-wait "$child"
+# The process writes its own PID and then becomes the command, so no
+# command runs that the owner file doesn't name.
+(echo "$$ $label $(date +%H:%M:%S) $BASHPID" > "$lock/owner" && exec "$@") <&0 &
+wait "$!"

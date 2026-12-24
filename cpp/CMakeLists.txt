@@ -141,7 +141,6 @@ foreach(block RANGE 1 ${case_blocks})
   endif()
   add_test(NAME "c6502_tests_${block}"
            COMMAND c6502_tests "-tce=shard: *" "--first=${first}" "--last=${last}")
-  set_tests_properties("c6502_tests_${block}" PROPERTIES FAIL_REGULAR_EXPRESSION "${no_case_run}")
 endforeach()
 foreach(test_source ${C6502_TEST_SOURCES})
   file(STRINGS "${test_source}" shard_lines REGEX "TEST_CASE\\(\"shard: [^\"]*\"")

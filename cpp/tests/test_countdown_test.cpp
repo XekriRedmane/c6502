@@ -104,7 +104,9 @@ TEST_CASE("countdown_test: a counter from at most 128 ends its loop with a branc
   CHECK(top.find("TYA") == std::string::npos);
 }
 
-TEST_CASE("countdown_test: a counter with no known range, and a keep loop, keep their tests") {
+TEST_CASE("countdown_test: a counter that may start above 128, and a keep loop, keep their tests") {
+  // do_call_191's counter starts at 191, and dec_top_ext's at a value
+  // read from memory.
   const std::string text = codegen(kLoops, true);
   CHECK(function_text(text, "do_call_191").find("CMP   #$FF") != std::string::npos);
   CHECK(function_text(text, "dec_top_ext").find("TYA") != std::string::npos);

@@ -1024,17 +1024,32 @@ counts as a call of every compiled function that its relocations refer
 to. It also counts as a call of what the routines and data its
 relocations refer to reach in turn, in its own file or in another such
 file, and of what the next routine of the file reaches, since a routine
-may run on into the next. Code before a file's first function symbol
-counts for every routine of the file, and a file with no function
-symbols counts as one routine. A compiled function that calls a routine
-that calls back into C then keeps its zero-page bytes apart from those
-of the function called back. A file that holds both a routine that
-calls C, such as the start of a program, and a routine that C calls
-makes a cycle of calls only when the routine that C calls can reach
-the other one. A routine that runs without a call from C, such
-as an interrupt handler named only by a table of vectors, isn't
-covered, and a compiled function it calls may be given the bytes of
-the function it interrupts.
+may run on into the next. A label without `SUBROUTINE` counts as data,
+unless the file has no `SUBROUTINE` at all, when the whole file counts
+as one routine. A compiled function that calls a routine that calls back
+into C this way keeps its zero-page bytes apart from those of the
+function called back.
+
+A file may hold both a routine that calls C, such as the start of a
+program, and a routine that C calls. They make a cycle of calls, which
+the linker rejects, only when the routine that C calls reaches the other
+one by the rules above. The next routine counts even after an `RTS`, so
+the program's start has to come before the routines that C calls, or go
+in a file of its own.
+
+Some calls back into C aren't in the relocations of the routine that
+makes them, and a compiled function that such a call runs may be given
+the bytes of a function that is still running.
+
+- A routine that runs without a call from C, such as an interrupt
+  handler named only by a table of vectors, isn't covered.
+- When one routine stores the address of a function in a vector or in the
+  operand of an instruction, and another routine jumps through it, only
+  the routine that stored the address counts as calling the function.
+- A jump to an address before a label, such as `JMP r-3`, counts as a
+  jump to `r`.
+- In a file with a `SUBROUTINE`, a label without one that runs on into
+  the next label doesn't count as reaching it.
 
 Every unit of a program has to be compiled with `-O`, or every one
 without it, because a unit compiled without `-O` passes every call's

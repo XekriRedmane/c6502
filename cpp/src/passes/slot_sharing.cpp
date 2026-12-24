@@ -110,7 +110,10 @@
 // one of them holds such an owner and the other an owner that another
 // unit can name. So a value doesn't stay in the bytes across, or go as
 // an argument of, a call that passes something else to a parameter in
-// another share here, when the two shares are such a pair.
+// another share here, when the two shares are such a pair. A call of an
+// owner of the value's own share is left out, since that owner would
+// then have two parameters in the merged bytes, and `merge_shares` stops
+// the link for that.
 //
 // Each share records what the linker needs to check it for the whole
 // program: for each function in it, the callees its value or its own
@@ -1179,13 +1182,10 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
           // Another unit that defines an owner or the callee may put the
           // callee's parameter bytes in the owner's, so the arguments of
           // the call may overwrite the value. The bytes of another share
-          // here that holds a parameter of the callee can meet these
-          // after the link too, when one of the two shares holds an owner
-          // from another unit and the other an owner that another unit
-          // can name. The value is then lost when the call passes that
-          // parameter something else, whether or not the value is dead
-          // after the call, since the store of the other argument can
-          // come before the copy of the value into its own.
+          // here can meet these after the link too ("Across units" says
+          // when). A value that the call passes counts even when it's dead
+          // after the call, since the store of the other argument can come
+          // before the copy of the value.
           const auto through_other_share = [&] {
             for (std::size_t j = 0; j < call->args.size(); ++j) {
               const auto it = share_of_param.find(SlotKey(call->name, j));

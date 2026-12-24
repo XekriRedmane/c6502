@@ -66,8 +66,9 @@ std::int64_t run_with_hand(const std::string& source, const std::string& hand) {
 
 TEST_CASE("link callbacks: a routine that C calls reaches only what its own code calls") {
   // The file holds the start, which calls main, and beep, which f
-  // calls. A call of beep counted as a call of main made a cycle of
-  // calls, and the link stopped. vv is 2, so main returns 98 + 0.
+  // calls. If a call of beep counted as a call of main, the calls would
+  // make a cycle, and the link would stop. vv is 2, so the two calls of
+  // f return 602 and 8, and 602 is 90 as a uint8_t.
   const std::string source = R"c(
 #include <stdint.h>
 void beep(void);

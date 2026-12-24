@@ -109,9 +109,10 @@ int main(void) { return f1(7); }
 
 TEST_CASE("link alias: two shares of a unit that meet through another unit") {
   // The first unit puts G2's b in X's bytes, and the second unit puts X's
-  // p in G1's, so after the link F keeps v in the bytes that the call of
-  // G2 passes w in. Each order of G2's parameters stored w over v before
-  // the copy of v.
+  // p in G1's, so after the link G2's b and G1's a are in the same bytes.
+  // If F kept v in G1's a, the call of G2 would store b's argument over v.
+  // The two programs differ in the order of G2's parameters, which
+  // decides whether that store comes before the copy of v.
   const std::string x = R"c(
 #include <stdint.h>
 uint32_t G1(const uint32_t a);
@@ -149,7 +150,7 @@ uint32_t F(uint8_t k) {
                    x}) == 0);
   // Here the share that holds v has the owner from the other unit, Y.
   // The first unit puts the static C's b in J's bytes, and the second
-  // unit puts Y's p in J's, so C's b meets v after the link.
+  // unit puts Y's p in J's, so C's b would meet v after the link.
   CHECK(run_units({R"c(
 #include <stdint.h>
 volatile uint8_t vv = 9;

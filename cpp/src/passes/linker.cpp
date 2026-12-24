@@ -159,21 +159,32 @@ void check_one_convention(const ld::Objects& inputs, const std::vector<LinkMetad
 // assembled file, which covers a `JSR`, a `JMP`, a branch, and a table
 // of addresses. A routine also reaches the next routine of its file,
 // since the linker keeps the two together (link_layout's `fixed`) and
-// the first may run on into the second. Code before the first function
-// symbol of its section is one piece that every routine of the file
-// reaches. A file with no function symbols at all is one piece, so a
-// call of any of its labels reaches everything it refers to. A data
-// section is reached only through a relocation in an assembled piece,
-// so a table of interrupt vectors, which no code refers to, leaves the
-// handlers it names as uncovered as any interrupt. `compiled[k]` is
-// whether `objects[k]` was compiled.
+// the first may run on into the second. The edge is there even when the
+// first ends in an `RTS`, so a routine that C calls and that comes just
+// before the program's start in its file makes a cycle through `main`.
+// Code before the first function symbol of its section is one piece
+// that every routine of the file reaches. c6502's assembler writes no
+// such code, since it gives each label a section of its own, and a data
+// section to a label without `SUBROUTINE`. A file with no function
+// symbols at all is one piece, so a call of any of its labels reaches
+// everything it refers to.
+//
+// The graph misses some calls. A data section is reached only
+// through a relocation in an assembled piece, so the handlers in a table
+// of interrupt vectors, which no code refers to, aren't covered. A
+// routine that jumps through an address that another routine stored
+// doesn't reach the function at that address, since only the routine
+// that stored it has the relocation. A relocation counts for the piece
+// of its symbol whatever its addend, so `JMP r-3` doesn't reach the
+// routine before `r`, where the jump goes. A label without `SUBROUTINE`
+// has no edge to the next one either, in a file that has a function
+// symbol. `compiled[k]` is whether `objects[k]` was compiled.
 void add_hand_written_calls(const ld::Objects& objects, const std::vector<bool>& compiled,
                             LinkMetadata& merged) {
   NameSet defs;
   for (const FunctionMeta& d : merged.defs) defs.insert(d.name);
   // `to[p]` is the pieces that piece p reaches directly, and `refers[p]`
-  // the names its relocations refer to that no section of its file
-  // defines.
+  // the names its relocations refer to that its file doesn't define.
   std::vector<std::vector<std::size_t>> to;
   std::vector<NameSet> refers;
   std::unordered_map<std::string, std::size_t> piece_of_global;
@@ -246,8 +257,8 @@ void add_hand_written_calls(const ld::Objects& objects, const std::vector<bool>&
       if (const auto g = piece_of_global.find(name); g != piece_of_global.end()) to[p].push_back(g->second);
     }
   }
-  // Returns the compiled functions that a call of the routine at piece
-  // `start` can run before it returns.
+  // Returns the compiled functions that the piece `start` reaches, those
+  // that another piece refers to included.
   const auto reaches = [&](std::size_t start) {
     std::vector<bool> seen(to.size());
     std::vector<std::size_t> work{start};

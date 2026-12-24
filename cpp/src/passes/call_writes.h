@@ -112,8 +112,9 @@ void check_call_writes(const asm_ast::Program& prog, const CallWrites& promised)
 // a call whose summary writes such a slot. The passes that drop the
 // store of an argument a byte still holds, such as redundant_store, rest
 // on the same rules, so a write that a later pass adds, such as a local
-// that slot_coalescing renames to a callee's slot, fails the check. It
-// runs with the IR checks (`C6502_CHECK_IR=1`).
+// that slot_coalescing renames to a callee's slot, fails the check. A
+// call of an entry `<f>@in` isn't checked, since the entry stores the
+// arguments itself. It runs with the IR checks (`C6502_CHECK_IR=1`).
 void check_call_args(const asm_ast::Program& prog, const AsmContext& ctx,
                      const SymbolAddrs& slot_symbols, const NameSet& noreturn);
 

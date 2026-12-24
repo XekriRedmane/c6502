@@ -352,6 +352,12 @@ void check_args_of(const ir::Function& fn, const AsmContext& ctx, const SymbolAd
   for (std::size_t k = 0; k < instrs.size(); ++k) {
     const std::string* callee = nullptr;
     if (const auto* call = as<ir::Call>(instrs[k])) {
+      // A call of the entry `<f>@in` stores the value arguments from the
+      // bytes after the `JSR`, and the callee's other parameters arrive
+      // in registers (inline_args.h).
+      if (call->inline_args && call->inline_args->entry) {
+        continue;
+      }
       callee = &call->name;
     } else if (const auto* jump = as<ir::Jump>(instrs[k]);
                jump != nullptr && !label_at.contains(jump->target)) {

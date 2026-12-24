@@ -531,8 +531,8 @@ std::optional<DefUseRewrite> rewrite_access(const Access& m, const DefUseEnv& en
   if (chain) {
     return finish(m, ctx, chain->base, chain->idx_var, chain->drop_defs(), {}, env);
   }
-  if (const auto shared = shared_extend_add_chain(addr, env, ctx, uses)) {
-    return finish(m, ctx, shared->base, shared->idx_var, {}, {}, env);
+  if (const auto common = shared_extend_add_chain(addr, env, ctx, uses)) {
+    return finish(m, ctx, common->base, common->idx_var, {}, {}, env);
   }
   if (auto moved = offset_from_extend_chain(m, env, ctx, uses)) {
     const std::string base = std::get<ir::Var>(moved->ptr).name;

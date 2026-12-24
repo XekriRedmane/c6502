@@ -228,7 +228,12 @@ bool may_alias(const ir::Type_operand& a, const ir::Type_operand& b,
     }
     // The zero-page plan gives the slots of two functions that never run
     // at once the same bytes, and `slot_coalescing` gives a temporary a
-    // byte of another slot, so two names may share a byte.
+    // byte of another slot, so two names may share a byte. The linker
+    // makes a plan of its own, so the unit's addresses keep two such
+    // functions' slots apart only in the unit's own text.
+    if (ctx.may_share_after_link(da->name, db->name)) {
+      return true;
+    }
     if (options.zp_slot_symbols != nullptr && is_zp_symbol(da->name) && is_zp_symbol(db->name)) {
       const std::optional<asdl::Int> addr_a = zp_address(*da, ctx, options.zp_slot_symbols);
       const std::optional<asdl::Int> addr_b = addr_a ? zp_address(*db, ctx, options.zp_slot_symbols)

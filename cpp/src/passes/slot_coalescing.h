@@ -31,11 +31,12 @@ using WrittenSlots = std::vector<std::pair<std::string, std::vector<std::string>
 // gives each slot symbol's address. `promised`, which may be null, gives
 // the call summaries that callers were rewritten under, and a function
 // with an entry there gets a local renamed only to the parameter bytes
-// that its entry counts as written.
+// that its entry counts as written. `kept`, which may be null, gives
+// parameter bytes that no local is renamed to.
 std::pair<asm_ast::Program, WrittenSlots> apply_slot_coalescing(
     asm_ast::Program prog, const AbiLayouts& abi,
     const std::vector<SlotShare>& shares, const SymbolAddrs& slot_symbols,
-    const CallWrites* promised = nullptr);
+    const CallWrites* promised = nullptr, const NameSet* kept = nullptr);
 
 // The helpers that ret_slot_coalescing shares.
 namespace slot_coalescing {

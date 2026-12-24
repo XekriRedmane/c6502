@@ -956,8 +956,11 @@ std::optional<std::int64_t> Simulator::static_address(const std::string& name) {
   // time the program uses it, which every frame then shares. An object
   // at a fixed address (`[[c6502::address(addr)]]`) is an I/O register
   // or the memory of a program the interpreter doesn't run, so it gets
-  // none, and a use of it raises as before, where a loop that polls a
-  // zeroed register would never end.
+  // none here. An access through its address, `IndexedStore`,
+  // `IndexedSymbolStore`, and `IndexedConstLoad` reach that address of
+  // the memory (`fixed_address`). A read of it by name or by
+  // `IndexedLoad` raises, where a loop that polls a zeroed register would
+  // never end.
   const SymInfo& info = sym_info(name);
   if (info.sym == nullptr || !info.is_static ||
       std::get<passes::StaticAttr>(info.sym->attrs).address) {
@@ -967,6 +970,14 @@ std::optional<std::int64_t> Simulator::static_address(const std::string& name) {
   memory_.keep();
   static_addr_[name] = addr;
   return addr;
+}
+
+std::optional<std::int64_t> Simulator::fixed_address(const std::string& name) const {
+  const SymInfo& info = sym_info(name);
+  if (info.sym == nullptr || !info.is_static) return std::nullopt;
+  const auto& fixed = std::get<passes::StaticAttr>(info.sym->attrs).address;
+  if (!fixed) return std::nullopt;
+  return static_cast<std::int64_t>(*fixed);
 }
 
 void Simulator::jump(Frame& frame, const std::string& target) {
@@ -1031,12 +1042,9 @@ std::int64_t Simulator::address_of_var(Frame& frame, const std::string& name) {
   const SymInfo& info = sym_info(name);
   if (info.sym == nullptr) fail("unknown var: " + pyrepr::string(name));
   // An object at a fixed address is at that address of the memory, where
-  // `IndexedStore` and `IndexedConstLoad` reach it too.
-  if (info.is_static) {
-    if (const auto& fixed = std::get<passes::StaticAttr>(info.sym->attrs).address) {
-      return static_cast<std::int64_t>(*fixed);
-    }
-  }
+  // `IndexedStore`, `IndexedConstLoad`, and `IndexedSymbolStore` reach
+  // it too.
+  if (const auto fixed = fixed_address(name)) return *fixed;
   const std::int64_t size = size_of(info.sym->type);
   const std::int64_t addr = memory_.allocate(size);
   frame.local_addr[name] = addr;
@@ -1406,6 +1414,7 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
       const auto& s = std::get<ir::IndexedSymbolStore>(ins);
       std::optional<std::int64_t> base;
       base = static_address(s.name);
+      if (!base) base = fixed_address(s.name);
       if (!base && is_local_aggregate(s.name)) base = address_of_var(frame, s.name);
       if (!base && is_local_access(s.name, s.index)) {
         const Read v = read(frame, s.src);

@@ -549,6 +549,13 @@ TEST_CASE("tac_sim: an object that another unit defines") {
             "static unsigned char f(unsigned i) { return *(T + i); }\n"
             "int main(void) { unsigned char *p = T + 0x123; *p = 77; return f(0x123); }") ==
         Int(77));
+  // A store into an element of such an array reaches the array's
+  // address. A read of `FW[1]` is an `IndexedLoad`, which raises like a
+  // read by name, so this one goes through a pointer.
+  CHECK(run("extern unsigned int FW [[c6502::address(0x9E00)]][4];\n"
+            "int main(void) { FW[1] = 5; unsigned int *p = (unsigned int *)0x9E02; "
+            "return *p; }") ==
+        Int(5));
   const std::string src =
       "struct s { char a[3]; };\n"
       "extern struct s ext;\n"

@@ -113,7 +113,9 @@
 #include "asm_emit.h"
 
 #include <algorithm>
+#include <map>
 #include <optional>
+#include <set>
 #include <string_view>
 
 #include "errors.h"
@@ -477,6 +479,9 @@ class Emitter {
 
   Lines function(const ir::Function& fn);
   Lines static_variable(const ir::StaticVariable& sv) const;
+  // Fills `helpers_` with the functions of `prog` whose names hold `@`,
+  // which every name that `shared_tails` and `outline_runs` make does.
+  void set_helpers(const asm2_ast::Program& prog);
   Lines instruction(const ir::Type_instruction& instr) const;
 
  private:
@@ -498,9 +503,12 @@ class Emitter {
   std::map<asdl::Int, std::vector<std::string>> addr_to_syms_;
   const std::map<std::string, passes::NameSet, std::less<>>& preferred_;
   // The function whose body is being written, and the names of the
-  // `Data` and `IndexedData` operands in it.
+  // `Data` and `IndexedData` operands in it and in the helpers it calls
+  // or jumps to.
   std::optional<std::string> current_;
   passes::NameSet function_names_;
+  // The helpers that `shared_tails` and `outline_runs` made, by name.
+  std::map<std::string, const ir::Function*, std::less<>> helpers_;
 };
 
 // Whether `name` is one of the compiler's zero-page slots, which the
@@ -518,9 +526,12 @@ bool is_slot_symbol(std::string_view name) {
 // here, so the symbol must be the one whose bytes the function keeps the
 // pointer in. That is, in order, one of the function's own slots
 // (`__zpabi_<fn>__*`, `__local_<fn>__*`), one of its preferred symbols,
-// a slot it names itself elsewhere in its body (a callee's parameter
-// slot it stores the pointer in), or a name that isn't a slot (`DPTR`, a
-// zero-page object). Another function's slot is never the answer. A
+// a slot it names itself elsewhere in its body or in a helper it calls
+// (a callee's parameter slot it stores the pointer in), or a name that
+// isn't a slot (`DPTR`, a zero-page object). Any other function's slot
+// is never the answer. A slot the function names is the right one only
+// when no other slot it names shares the address, which
+// `memory_value_propagation.names_base` makes sure of. A
 // function without a pool of its own uses the caller-saved bytes at
 // fixed addresses, which the address names.
 std::optional<std::string> Emitter::pick_symbol(asdl::Int address) const {
@@ -1293,6 +1304,15 @@ passes::NameSet operand_names(const std::vector<ir::Type_instruction>& instrs) {
   return names;
 }
 
+void Emitter::set_helpers(const asm2_ast::Program& prog) {
+  for (const auto& tl : prog.top_level) {
+    if (const auto* fn = asdl::as<ir::Function>(tl);
+        fn != nullptr && fn->name.find('@') != std::string::npos) {
+      helpers_[fn->name] = fn;
+    }
+  }
+}
+
 // Returns a function's lines: its label in column 1, `SUBROUTINE` at the
 // opcode column, a blank line, and its instructions. A run of blank
 // lines is written once, since the prologue's last line and the
@@ -1300,6 +1320,32 @@ passes::NameSet operand_names(const std::vector<ir::Type_instruction>& instrs) {
 Lines Emitter::function(const ir::Function& fn) {
   current_ = fn.name;
   function_names_ = operand_names(fn.instructions);
+  // `outline_runs` may have moved the store that names a callee's slot
+  // into a helper, such as `f@run1`, and `pick_symbol` takes that name
+  // from the helper.
+  std::vector<const ir::Function*> work{&fn};
+  std::set<std::string, std::less<>> seen{fn.name};
+  while (!work.empty()) {
+    const ir::Function* f = work.back();
+    work.pop_back();
+    for (const auto& instr : f->instructions) {
+      const std::string* target = nullptr;
+      if (const auto* call = asdl::as<ir::Call>(instr)) {
+        target = &call->name;
+      } else if (const auto* jump = asdl::as<ir::Jump>(instr)) {
+        target = &jump->target;
+      }
+      if (target == nullptr || seen.contains(*target)) {
+        continue;
+      }
+      if (const auto it = helpers_.find(*target); it != helpers_.end()) {
+        seen.insert(*target);
+        work.push_back(it->second);
+        const passes::NameSet more = operand_names(it->second->instructions);
+        function_names_.insert(more.begin(), more.end());
+      }
+    }
+  }
   Lines lines{fn.name + ":", instr_line("SUBROUTINE")};
   if (!fn.instructions.empty()) {
     lines.emplace_back();
@@ -1513,6 +1559,7 @@ std::string emit_program(const asm2_ast::Program& prog, const passes::RuntimeLay
     addr_to_syms[addr].push_back(name);
   }
   Emitter emitter(std::move(addr_to_syms), options.preferred_symbols);
+  emitter.set_helpers(prog);
   Lines joined;
   if (!options.zp_slot_symbols.empty()) {
     joined = equ_block(options.zp_slot_symbols);

@@ -64,5 +64,28 @@ TEST_CASE("redundant_load: runs") {
 
 }  // namespace rows_of_two_tables_sim
 
+namespace load_after_index_load {
+// After `p[1] = 1`, Y holds 1 and so does the byte `(p),Y` reads. The
+// read of p[3] that follows loads Y with 3 first, so it can't be moved
+// ahead of that load to become `TYA`. l is 0xEF, and f returns
+// 250 + 3 + 0xEF.
+TEST_CASE("redundant_load sim: a pointer load after the index it reads by") {
+  const sim::SimResult result = build_sim(R"c(
+#include <stdint.h>
+uint8_t arr[8] = {1, 2, 3, 250, 128, 9, 77, 5};
+uint32_t g32 = 0x89ABCDEFUL;
+uint16_t f(uint8_t *const p, uint8_t q) {
+    uint8_t l = (uint8_t)((uint8_t)g32 | (uint8_t)(p[1] + q));
+    p[1] = 1;
+    p[1] = (l != 255) ? p[3] : p[0];
+    return (uint16_t)(p[1] + q + l);
+}
+int main(void) { return f(arr, 3); }
+)c", Pipeline::kOptimized).run(200'000);
+  CHECK_FALSE(result.timed_out);
+  CHECK(result.return_int() == 492);
+}
+}  // namespace load_after_index_load
+
 }  // namespace
 }  // namespace c6502::suite

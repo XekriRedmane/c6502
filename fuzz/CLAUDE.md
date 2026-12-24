@@ -8,9 +8,9 @@ register allocator.
 - A seed must keep naming the same program, since the tests, brain/,
   and docs/ cite seeds as reproductions of their bugs.
   cpp/tests/test_fuzz_generators.cpp checks only seeds 0 to 99 of
-  `exprs`, `calls`, and `stmts`, and 0 to 19 of `loops`, `mixed`, and
-  `aggregates`, against golden/fuzz/. A new random choice in a
-  generator therefore draws from a random stream of its own, as
+  `exprs`, `calls`, and `stmts`, and 0 to 19 of `loops`, `mixed`,
+  `aggregates`, and `split`, against golden/fuzz/. A new random choice
+  in a generator therefore draws from a random stream of its own, as
   `choose_bit_precise`, `crng`, `arng`, and `stmts`'s `volatile` RNG
   do, so that the older draws stay where they were.
 - A new shape that adds to an existing program, even from a stream of
@@ -34,6 +34,16 @@ register allocator.
   observer, and some caches in globals, so the seeds can't share a
   process's threads, and a worker that runs past `--time-limit` can be
   stopped without stopping the run.
+
+## Programs of several units
+
+A `split` program is one text with a `// c6502-unit` line before each
+unit (`units_of` in cpp/src/fuzz/runner.h). The TAC interpreter runs
+the whole text as one unit, and the two asm paths compile each unit
+with `-c` and link them, so a static name that two units both define
+makes the interpreter's run fail. `fuzz run` on the text links its
+units the same way, and a failing program is also reproduced by
+cutting it at those lines into files and compiling and linking them.
 
 ## Triaging a failure
 

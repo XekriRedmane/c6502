@@ -8,6 +8,7 @@
 
 #include "compile_case.h"
 #include "doctest.h"
+#include "sim/harness.h"
 #include "sim_case.h"
 #include "sim_helpers.h"
 
@@ -173,6 +174,72 @@ int main(void) {
     CHECK_FALSE(r.timed_out);
     CHECK(r.return_int() == 0);
   }
+}
+
+TEST_CASE("slot_coalescing: a local in a callee's slot keeps another callee's argument") {
+  // The loop's call of mix passes v's high bytes as 0, which the call
+  // before the loop left in them, so a sweep drops their stores. The unit
+  // puts f's c at the bytes of mix's v. Were main's local copy of
+  // *gp << 6 to go into c, its write at the loop's head would change the
+  // 0 that the next call of mix reads (stmts seed 8500095).
+  const char* src = R"c(unsigned int acc;
+unsigned int g = 255;
+unsigned int *gp = &g;
+void mix(unsigned long v) { acc = acc * 3 + (unsigned int)v + (unsigned int)(v >> 16); }
+unsigned int f(int a, int b, long c) { return 0; }
+int main(void) {
+    unsigned char w = 0;
+    mix(f(3, 0, *gp << 6));
+    do {
+        mix((*gp)++);
+    } while (++w < 2);
+    return (int)(acc & 0x7FFF);
+}
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    auto r = build_sim(src, optimize).run();
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 1021);
+  }
+}
+
+TEST_CASE("slot_coalescing: another unit's const declaration keeps a parameter's bytes") {
+  // The second unit declares f0's a `const`, so it leaves v in a's
+  // bytes across both calls. The first unit's f0 never assigns a, so
+  // slot_coalescing can't give the shift's high byte a's second byte,
+  // which the link would reject as a change of a `const` parameter
+  // (split seed 41003154). With a = 576, the calls return 0xFF and 0x1F,
+  // and r is 7 ^ 0xFF ^ 0x1F.
+  const std::string a = R"c(
+#include <stdint.h>
+uint8_t f0(uint32_t a, uint8_t n) {
+    uint16_t s = (uint16_t)((uint16_t)a >> (n & 15u)) ^ 255u;
+    return (uint8_t)((uint16_t)a + s);
+}
+uint8_t f1(void);
+int main(void) { return f1(); }
+)c";
+  const std::string b = R"c(
+#include <stdint.h>
+volatile uint8_t vv = 9;
+uint8_t f0(const uint32_t a, uint8_t n);
+uint8_t f1(void) {
+    uint32_t v = (uint32_t)vv << 6;
+    uint8_t r = 7;
+    for (uint8_t i = 0; i < 2; i++) r = (uint8_t)(r ^ f0(v, i));
+    return r;
+}
+)c";
+  TempDir tmp;
+  const std::string oa = tmp.file("a.o");
+  const std::string ob = tmp.file("b.o");
+  REQUIRE(compile_object(a, oa) == 0);
+  REQUIRE(compile_object(b, ob) == 0);
+  const std::string exe = tmp.file("x");
+  const compile_command::Outcome o = link({oa, ob}, exe);
+  REQUIRE_MESSAGE(o.status.value_or(1) == 0, o.err());
+  CHECK(sim::build_linked_sim(read_file(exe)).run().return_int() == 231);
 }
 
 }  // namespace

@@ -84,6 +84,16 @@ std::string attr_class_name(const IdAttr& attrs) {
   }
 }
 
+// Returns `t` with each parameter's own qualifiers dropped, since they
+// aren't part of the function's type (C23 6.7.7.4). `void f(const int
+// x);` and `void f(int x) {...}` declare one function. A qualifier
+// deeper in a parameter's type, as in `const int *`, stays.
+Type unqualified_params(const Type& t) {
+  ir::FunType out = std::get<ir::FunType>(t);
+  for (Type& p : out.params) p = strip_quals(p);
+  return out;
+}
+
 std::string hex_prefixed(Int v) {
   if (v == 0) {
     return "0x0";
@@ -645,7 +655,7 @@ void TypeChecker::add_or_merge_function(const std::string& name, const ir::FunTy
     fail(pyrepr::string(name) + " previously declared as a " + attr_class_name(existing->attrs) +
          ", now redeclared as a function");
   }
-  if (!types_equal(existing->type, fun_type)) {
+  if (!types_equal(unqualified_params(existing->type), unqualified_params(fun_type))) {
     fail("incompatible redeclaration of " + pyrepr::string(name) + ": previous " +
          asdl::py_repr(existing->type) + ", new " + asdl::py_repr(fun_type));
   }

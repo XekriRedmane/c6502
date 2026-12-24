@@ -1,3 +1,4 @@
+#include <cstdint>
 #include <filesystem>
 #include <optional>
 #include <string>
@@ -11,6 +12,7 @@
 #include "fuzz/mixed.h"
 #include "fuzz/reduce.h"
 #include "fuzz/runner.h"
+#include "fuzz/split.h"
 #include "fuzz/yarpgen.h"
 
 namespace {
@@ -61,6 +63,48 @@ TEST_CASE("fuzz: seeds 0, 1, and 4 of mixed agree on every path") {
     INFO("seed " << seed);
     check_agree(fuzz::mixed::make_program(seed));
   }
+}
+
+TEST_CASE("fuzz: seeds 0 to 2 of split agree on every path") {
+  for (int seed = 0; seed < 3; ++seed) {
+    INFO("seed " << seed);
+    const fuzz::GeneratedProgram p = fuzz::split::make_program(seed);
+    CHECK(fuzz::units_of(p.source).size() >= 2);
+    check_agree(p);
+  }
+}
+
+TEST_CASE("fuzz: a program of units links them on the asm paths") {
+  // Each unit defines its own static `k`, so the whole text is no
+  // program, and only the TAC path fails. The asm paths compile the
+  // units apart, and main returns 3 + 4.
+  const std::string src =
+      "// c6502-unit\n"
+      "static int k(void) { return 3; }\n"
+      "int g(void);\n"
+      "int main(void) { return k() + g(); }\n"
+      "// c6502-unit\n"
+      "static int k(void) { return 4; }\n"
+      "int g(void) { return k(); }\n";
+  CHECK(fuzz::units_of(src).size() == 2);
+  CHECK(fuzz::units_of("int main(void) { return 0; }\n").size() == 1);
+  const fuzz::Results res = runner().run_all(src);
+  CHECK(fuzz::is_error(res[fuzz::Mode::kTac]));
+  CHECK(res[fuzz::Mode::kUnopt] == fuzz::Result(std::int64_t{7}));
+  CHECK(res[fuzz::Mode::kOpt] == fuzz::Result(std::int64_t{7}));
+  // A link error is the path's result.
+  const fuzz::Results missing = runner().run_all(
+      "// c6502-unit\nint g(void);\nint main(void) { return g(); }\n// c6502-unit\n");
+  CHECK(fuzz::format_result(missing).find("opt=ERR LinkError") != std::string::npos);
+  // A unit whose frame without -O is over the limit fails that path
+  // alone, and the program counts as over the limit, with the -O path
+  // compared with the interpreter.
+  const fuzz::Results big = runner().run_all(
+      "// c6502-unit\nint g(int i);\nint main(void) { return g(1); }\n"
+      "// c6502-unit\nint g(int i) { volatile long a[70]; a[i] = 7; return (int)a[i]; }\n");
+  INFO(fuzz::format_result(big));
+  CHECK(fuzz::is_backend_limit(big[fuzz::Mode::kUnopt]));
+  CHECK(fuzz::over_limit(big, fuzz::disagreements(big, std::nullopt)));
 }
 
 TEST_CASE("fuzz: falls_off_end tells whether a run reaches the end of a function") {

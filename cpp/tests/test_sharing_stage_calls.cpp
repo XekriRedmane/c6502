@@ -10012,7 +10012,7 @@ TEST_CASE("find_shares: test_slot_sharing.TestAcrossUnits.test_something_it_call
       "  StaticVariable(\"total\" true UInt [ZeroInit(2)])\n"
       "  StaticVariable(\"zeros\" true Pointer [ZeroInit(256)])\n"
       "])\n",
-      "{\"tuple\": [[{\"object\": \"passes.slot_sharing.SlotShare\", \"fields\": {\"members\": {\"tuple\": [{\"tuple\": [\"add_page\", {\"tuple\": [\"__zpabi_add_page__p_0\", \"__zpabi_add_page__p_1\"]}]}, {\"tuple\": [\"scan\", {\"tuple\": [\"__zpabi_scan__p_0\", \"__zpabi_scan__p_1\"]}]}]}, \"holders\": {\"tuple\": []}, \"live\": {\"tuple\": []}, \"forwards\": {\"tuple\": [{\"tuple\": [\"add_page\", \"scan\"]}]}, \"writers\": {\"tuple\": []}}}], {\"dict\": [[\"add_page\", {\"dict\": [[\"@3.p\", {\"tuple\": [\"__zpabi_scan__p_0\", \"__zpabi_scan__p_1\"]}]]}]]}]}\n");
+      "{\"tuple\": [[], {\"dict\": []}]}\n");
 }
 
 TEST_CASE("find_shares: test_slot_sharing.TestPassedToTwoCallees.test_one_share (call 1)") {
@@ -10232,7 +10232,7 @@ TEST_CASE("find_shares: test_slot_sharing.TestShares.test_global_forwarder_dropp
       "  StaticVariable(\"stack\" true Pointer [ZeroInit(16)])\n"
       "  StaticVariable(\"sp\" true UInt [ZeroInit(1)])\n"
       "])\n",
-      "{\"tuple\": [[{\"object\": \"passes.slot_sharing.SlotShare\", \"fields\": {\"members\": {\"tuple\": [{\"tuple\": [\"push\", {\"tuple\": [\"__zpabi_push__value_0\", \"__zpabi_push__value_1\"]}]}]}, \"holders\": {\"tuple\": [\"peek\"]}, \"live\": {\"tuple\": [{\"tuple\": [\"peek\", {\"tuple\": [\"push\"]}]}]}, \"forwards\": {\"tuple\": [{\"tuple\": [\"peek\", \"push\"]}]}, \"writers\": {\"tuple\": [\"peek\"]}}}], {\"dict\": [[\"peek\", {\"dict\": [[\"%16.1\", {\"tuple\": [\"__zpabi_push__value_0\", \"__zpabi_push__value_1\"]}]]}]]}]}\n");
+      "{\"tuple\": [[], {\"dict\": []}]}\n");
 }
 
 TEST_CASE("find_shares: test_slot_sharing.TestShares.test_held_across_a_sibling_with_locals (call 1)") {

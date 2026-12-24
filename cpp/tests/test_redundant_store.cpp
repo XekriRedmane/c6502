@@ -1,8 +1,15 @@
 // Calls of `redundant_store`, each with the program given to the pass,
 // the call's arguments, the compile's context, and the program the pass
 // returns.
+#include <memory>
+#include <utility>
+#include <vector>
+
+#include "asm_ast.h"
 #include "doctest.h"
 #include "pass_case.h"
+#include "passes/asm_context.h"
+#include "passes/redundant_store.h"
 
 using c6502::testing::check_pass_case;
 
@@ -485,4 +492,71 @@ TEST_CASE("redundant_store: a store to a zero-page byte at a slot's address inva
       "redundant_store",
       "{\"args\": [], \"kwargs\": {\"zp_slot_symbols\": {\"dict\": [[\"__local_f__x\", 144]]}}}",
       "{\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}", program, program);
+}
+
+namespace slot_case {
+
+namespace ir = c6502::asm_ast;
+using c6502::passes::AsmContext;
+using c6502::passes::Reaches;
+using c6502::passes::SymbolAddrs;
+
+ir::Type_operand a() { return ir::Reg{.reg = ir::A{}}; }
+
+ir::Type_operand byte(const char* name) { return ir::Data{.name = name, .offset = 0}; }
+
+ir::Type_instruction load(ir::Type_operand src) { return ir::Mov{.src = std::move(src), .dst = a()}; }
+
+ir::Type_instruction store(ir::Type_operand dst) { return ir::Mov{.src = a(), .dst = std::move(dst)}; }
+
+ir::Type_instruction call(const char* name) {
+  ir::Call c;
+  c.name = name;
+  return c;
+}
+
+ir::Program program_of(std::vector<ir::Type_instruction> body) {
+  ir::Function f;
+  f.name = "f";
+  f.is_global = true;
+  f.instructions = std::move(body);
+  ir::Program p;
+  p.top_level.push_back(std::move(f));
+  return p;
+}
+
+// Returns whether the pass leaves `in` as it is.
+bool kept(const ir::Program& in, const SymbolAddrs& slots, const AsmContext& ctx) {
+  return c6502::passes::apply_redundant_store_elimination(in, ctx, &slots) == in;
+}
+
+}  // namespace slot_case
+
+TEST_CASE("redundant_store: a store into one callee's slot is no store into another's") {
+  using namespace slot_case;
+  const ir::Type_operand m = byte("m");
+  const ir::Type_operand q = byte("__zpabi_g__q");
+  const ir::Type_operand r = byte("__zpabi_h__r");
+  // f copies m into q, stores 5 into r, copies m into q again, and calls
+  // g and h, which never run at once.
+  const ir::Program twice = program_of({load(m), store(q), load(ir::Imm{.value = 5}), store(r),
+                                        load(m), store(q), call("g"), call("h"), ir::Return{}});
+  AsmContext ctx;
+  ctx.reaches = std::make_shared<const Reaches>(Reaches{{"f", {"g", "h"}}, {"g", {}}, {"h", {}}});
+  // The unit puts q and r at different bytes, and the linker may put them
+  // in one, so the store into r may change q.
+  const SymbolAddrs apart{{"__zpabi_g__q", 0x90}, {"__zpabi_h__r", 0x91}};
+  CHECK(kept(twice, apart, ctx));
+  // When g calls h, the linker keeps q and r apart too, and the second
+  // copy into q goes.
+  AsmContext calls = ctx;
+  calls.reaches =
+      std::make_shared<const Reaches>(Reaches{{"f", {"g", "h"}}, {"g", {"h"}}, {"h", {}}});
+  CHECK_FALSE(kept(twice, apart, calls));
+  // The unit puts q and r in one byte, and the linker may put them in
+  // two, so a copy of m into q isn't a copy into r.
+  const SymbolAddrs together{{"__zpabi_g__q", 0x90}, {"__zpabi_h__r", 0x90}};
+  const ir::Program into_both = program_of(
+      {load(m), store(q), load(m), store(r), store(byte("s")), call("h"), ir::Return{}});
+  CHECK(kept(into_both, together, ctx));
 }

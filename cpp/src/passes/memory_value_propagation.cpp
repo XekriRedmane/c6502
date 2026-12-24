@@ -124,6 +124,14 @@ struct Ctx {
   std::set<ReadKey> dearer;
   std::set<ReadKey> allowed;
   std::size_t index = 0;
+  // The prefixes of the function's own slots, the unit's addresses of
+  // every slot, the addresses that two slots share, and those that two
+  // of the function's own slots share (`names_base`).
+  std::string own_zpabi;
+  std::string own_local;
+  std::set<long long> slot_addrs;
+  std::set<long long> shared_slot;
+  std::set<long long> shared_own;
   // The zero-page address of each of `known`'s locations, indexed by
   // `LocId`, with -1 for one outside zero page and -2 for one not yet
   // looked up.
@@ -201,11 +209,35 @@ bool in_zero_page(const std::string& name, asdl::Int offset, const Ctx& ctx) {
   return ctx.actx.is_user_zp_global(name);
 }
 
+// Returns whether the `(zp),Y` base at address `addr`, whose byte `op`
+// names, is written by `op`'s symbol in the emitted code. The operand
+// keeps only the unit's address, and `Emitter::pick_symbol` names it by
+// one of the function's own slots first, and then by a slot that the
+// function names. Several functions' slots can share an address in the
+// unit, and the linker may place them apart, so a callee's parameter
+// slot that still holds a copied pointer after the call may be written
+// by the name of another callee's slot at the same address, which
+// holds something else. So the base is one of the function's own
+// slots, which no other of them shares, or another function's slot
+// that no slot shares, or a byte that no slot symbol names, such as a
+// caller-saved byte at a fixed address, which keeps its address.
+bool names_base(const ir::Type_operand& op, long long addr, const Ctx& ctx) {
+  const auto* d = as<ir::Data>(op);
+  if (d == nullptr || !is_slot_name(d->name)) {
+    return true;
+  }
+  if (d->name.starts_with(ctx.own_zpabi) || d->name.starts_with(ctx.own_local)) {
+    return !ctx.shared_own.contains(addr);
+  }
+  return !ctx.shared_slot.contains(addr);
+}
+
 // Returns the address N of a zero-page pair whose two bytes hold what
 // the pair at `base` holds, other than `base` itself. With `fixed`, both
 // of N's bytes are `user_zp_byte`s, and N is below `base` when `base`
 // is a user's byte too, so that two user pointers holding one value
 // don't rewrite into each other in every sweep of the fixed point.
+// Without it, both bytes are `names_base`.
 std::optional<long long> copied_pair(long long base, const KnownState& s, const Ctx& ctx, bool fixed) {
   const ByteView lo = view(ir::ZP{.address = base, .offset = 0}, s, ctx);
   if (lo.same.empty()) {
@@ -215,11 +247,13 @@ std::optional<long long> copied_pair(long long base, const KnownState& s, const 
   const bool user_base = ctx.actx.is_user_zp_byte(base);
   for (const ir::Type_operand& l : lo.same) {
     const auto la = zp_addr(l, ctx.zp_addrs);
-    if (!la || *la == base || (fixed && (!user_zp_byte(l, ctx) || (user_base && *la > base)))) {
+    if (!la || *la == base || (fixed && (!user_zp_byte(l, ctx) || (user_base && *la > base))) ||
+        (!fixed && !names_base(l, *la, ctx))) {
       continue;
     }
     for (const ir::Type_operand& h : hi.same) {
-      if (zp_addr(h, ctx.zp_addrs) == *la + 1 && (!fixed || user_zp_byte(h, ctx))) {
+      if (zp_addr(h, ctx.zp_addrs) == *la + 1 &&
+          (fixed ? user_zp_byte(h, ctx) : names_base(h, *la + 1, ctx))) {
         return *la;
       }
     }
@@ -661,7 +695,25 @@ Round rewrite_once(ir::Function& fn, const AsmContext& actx, const SymbolAddrs& 
   std::vector<ir::Type_instruction> out;
   {
     const KnownStateAnalysis known(fn.instructions, KnownStateOptions{.ctx = &actx, .alias = alias});
-    Ctx ctx{.actx = actx, .zp_addrs = zp_addrs, .known = known};
+    Ctx ctx{.actx = actx,
+            .zp_addrs = zp_addrs,
+            .known = known,
+            .own_zpabi = zpabi_slot_prefix(fn.name),
+            .own_local = prefix};
+    std::set<long long> own_addrs;
+    for (const auto& [name, slot_addr] : zp_addrs) {
+      const auto addr = static_cast<long long>(slot_addr);
+      if (!is_slot_name(name)) {
+        continue;
+      }
+      if (!ctx.slot_addrs.insert(addr).second) {
+        ctx.shared_slot.insert(addr);
+      }
+      if ((name.starts_with(ctx.own_zpabi) || name.starts_with(ctx.own_local)) &&
+          !own_addrs.insert(addr).second) {
+        ctx.shared_own.insert(addr);
+      }
+    }
     const auto walk = [&] {
       out = fn.instructions;
       for (std::size_t i = 0; i < out.size(); ++i) {

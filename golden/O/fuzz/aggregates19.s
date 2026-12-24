@@ -37,12 +37,12 @@ __local_f2__p9_1	EQU	$90
 __local_f2__v5_3	EQU	$91
 __local_f2__a0_1	EQU	$92
 __local_f2__a0_0	EQU	$93
-__local_f0__0	EQU	$95
 __local_f0__1	EQU	$96
-__local_f0__a1	EQU	$97
+__local_f0__2	EQU	$97
+__local_f0__a1	EQU	$9C
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__a0_0,__zpabi_f0__a0_1,__zpabi_f0__a1,__zpabi_f0__a2_0,__zpabi_f0__a2_1,__zpabi_f0__a2_2,__zpabi_f0__a2_3 locals=__local_f0__0,__local_f0__1,__local_f0__a1 indirect=false in_cycle=false param_regs=A,X,Y,,,, nz=true
+; def f0 params=__zpabi_f0__a0_0,__zpabi_f0__a0_1,__zpabi_f0__a1,__zpabi_f0__a2_0,__zpabi_f0__a2_1,__zpabi_f0__a2_2,__zpabi_f0__a2_3 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__compound_literal_3,__local_f0__compound_literal_2,__local_f0__compound_literal_1,__local_f0__compound_literal_0,__local_f0__a1 indirect=false in_cycle=false param_regs=A,X,Y,,,, nz=true
 ; def f1 params= locals= indirect=false in_cycle=true
 ; def f2 params=__zpabi_f2__a0_0,__zpabi_f2__a0_1 locals=__local_f2__0,__local_f2__n19,__local_f2__w7,__local_f2__w18_1,__local_f2__q17,__local_f2__compound_literal_2,__local_f2__compound_literal_1,__local_f2__compound_literal_0,__local_f2__p13_1,__local_f2__p13_0,__local_f2__1,__local_f2__p9_0,__local_f2__p9_1,__local_f2__v5_3,__local_f2__a0_1,__local_f2__a0_0,__local_f2__2 indirect=false in_cycle=false param_regs=A,X
 ; def main params= locals= indirect=false in_cycle=false
@@ -101,15 +101,10 @@ f0:
    SUBROUTINE
 
    STY   __local_f0__a1
-   LDA   #$00
-   STA   mm+6
    TYA
    SEC
    SBC   #$0F
-   STA   mm+7
-   LDA   #$00
-   STA   mm+8
-   STA   mm+9
+   PHA
    INY
    TYA
    AND   #$03
@@ -119,15 +114,23 @@ f0:
    ASL
    TAX
    LDA   nod+14,X
-   STA   __local_f0__0
-   LDA   nod+15,X
    STA   __local_f0__1
+   LDA   nod+15,X
+   STA   __local_f0__2
    LDY   #$01
-   LDA   (__local_f0__0),Y
-   STA   mm+10
+   LDA   (__local_f0__1),Y
+   TAX
    INY
-   LDA   (__local_f0__0),Y
+   LDA   (__local_f0__1),Y
    STA   mm+11
+   TXA
+   STA   mm+10
+   LDA   #$00
+   STA   mm+6
+   STA   mm+8
+   STA   mm+9
+   PLA
+   STA   mm+7
    LDA   z0
    CLC
    ADC   #$01
@@ -164,7 +167,7 @@ f1:
    INY
    LDA   (FP),Y
    AND   #$03
-   STA   $86
+   STA   $87
    INY
    LDA   (FP),Y
    STA   DPTR
@@ -238,7 +241,7 @@ f1:
    STA   (zp),Y
 .if_end@4:
    LDA   #<mm
-   STA   $84
+   STA   $86
    LDX   #>mm
 .loop@0_start:
    CMP   #<(mm+12)
@@ -250,7 +253,7 @@ f1:
    LDY   #>ps
    JMP   .loop@1_start
 .loop@0_break:
-   LDA   $86
+   LDA   $87
    LSR
    AND   #$03
    ASL
@@ -269,7 +272,7 @@ f1:
    CLC
    ADC   $82
    STA   tt+1,X
-   LDA   $86
+   LDA   $87
    BEQ   .if_end@6
    SEC
    SBC   #$01
@@ -388,15 +391,13 @@ f1:
    STA   DPTR+1
    LDY   #$00
    LDA   (DPTR),Y
-   STA   tt+4
+   STA   $85
    LDA   #$00
-   STA   tt+5
+   STA   $84
    LDY   #$04
    LDA   (FP),Y
-   STA   DPTR
    INY
    LDA   (FP),Y
-   STA   DPTR+1
    LDY   #$0E
    LDA   (DPTR),Y
    STA   $82
@@ -419,10 +420,13 @@ f1:
    STA   tt+6
    LDA   #$00
    STA   tt+7
-   LDA   $84
+   STA   tt+5
+   LDA   $85
+   STA   tt+4
+   LDA   $86
    CLC
    ADC   #$06
-   STA   $84
+   STA   $86
    BCC   .lb_skip@0
    INX
 .lb_skip@0:

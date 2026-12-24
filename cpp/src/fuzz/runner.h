@@ -16,6 +16,12 @@
 // and the CPU's error is `CpuError`. The IR checks
 // are on in every path, so a pass that breaks the IR fails there even
 // when the program's result comes out right.
+//
+// A program split over units (fuzz/split.h) starts each unit with a
+// `// c6502-unit` line. The TAC interpreter runs the whole text as one
+// program, and each asm path compiles every unit with `-c` and links
+// them, as `c6502cpp compile` does, so a link error is that path's
+// result.
 #pragma once
 
 #include <array>
@@ -24,6 +30,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <variant>
 #include <vector>
 
@@ -79,10 +86,20 @@ class Runner {
   const std::string& include_dir() const { return include_dir_; }
 
  private:
+  Result run_linked(const std::vector<std::string>& units, bool optimize,
+                    const std::function<void()>& compiled) const;
+
   std::string include_dir_;
 };
 
 bool is_error(const Result& r);
+
+// The line that starts each unit of a program split over units.
+inline constexpr std::string_view kUnitMarker = "// c6502-unit";
+
+// Returns the units of `src`, each from a `// c6502-unit` line up to the
+// next, or `src` alone when it has fewer than two such lines.
+std::vector<std::string> units_of(const std::string& src);
 
 // Returns whether `r` is an error of a backend limit rather than a
 // miscompile: the soft-stack frame is addressed through `(FP),Y`, so a

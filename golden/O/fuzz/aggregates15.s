@@ -35,7 +35,7 @@ __local_f0__1	EQU	$94
 __local_f2__q23	EQU	$94
 __local_sum_rest__t_2	EQU	$94
 __local_f0__2	EQU	$95
-__local_f2__i16	EQU	$95
+__local_f2__compound_literal_0	EQU	$95
 __local_sum_rest__t_0	EQU	$95
 __local_f0__3	EQU	$96
 __local_f1__3	EQU	$96
@@ -56,7 +56,7 @@ __local_mix__v_0	EQU	$A1
 ; @zp-link-meta-begin
 ; def f0 params=__zpabi_f0__a0_0,__zpabi_f0__a0_1,__zpabi_f0__a1,__zpabi_f0__a2_0,__zpabi_f0__a2_1,__zpabi_f0__a3_0,__zpabi_f0__a3_1 locals=__local_f0__0,__local_f0__1,__local_f0__2,__local_f0__3 indirect=false in_cycle=false param_regs=A,X,Y,,,,
 ; def f1 params=__zpabi_f1__0_0,__zpabi_f1__0_1,__zpabi_f1__a0_0,__zpabi_f1__a0_1,__zpabi_f1__a1_0,__zpabi_f1__a1_1 locals=__local_f1__0,__local_f1__1,__local_f1__2,__local_f1__3,__local_f1__4 indirect=false in_cycle=false param_regs=A,X,,,,
-; def f2 params=__zpabi_f2__a0_0,__zpabi_f2__a0_1,__zpabi_f2__a1_0,__zpabi_f2__a1_1,__zpabi_f2__a1_2,__zpabi_f2__a1_3 locals=__local_f2__0,__local_f2__q23,__local_f2__i16,__local_f2__q8,__local_f2__1,__local_f2__pp17,__local_f2__2,__local_f2__3,__local_f2__i5,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__i19,__local_f2__a0,__local_f2__8,__local_f2__c3,__local_f2__10 indirect=false in_cycle=false param_regs=A,X,,,, changes=__zpabi_f2__a0_0,__zpabi_f2__a0_1
+; def f2 params=__zpabi_f2__a0_0,__zpabi_f2__a0_1,__zpabi_f2__a1_0,__zpabi_f2__a1_1,__zpabi_f2__a1_2,__zpabi_f2__a1_3 locals=__local_f2__0,__local_f2__q23,__local_f2__compound_literal_0,__local_f2__q8,__local_f2__1,__local_f2__pp17,__local_f2__2,__local_f2__3,__local_f2__i5,__local_f2__4,__local_f2__5,__local_f2__6,__local_f2__i19,__local_f2__a0,__local_f2__8,__local_f2__c3,__local_f2__10 indirect=false in_cycle=false param_regs=A,X,,,, changes=__zpabi_f2__a0_0,__zpabi_f2__a0_1
 ; def main params= locals=__local_main__0,__local_main__1,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__i,__local_main__addr_%709,__local_main__7,__local_main__8,__local_main__9,__local_main__addr_%750,__local_main__11,__local_main__12,__local_main__13 indirect=false in_cycle=false
 ; def mix params=__zpabi_mix__v_0,__zpabi_mix__v_1 locals=__local_mix__0,__local_mix__1,__local_mix__2,__local_mix__3,__local_mix__4,__local_mix__5,__local_mix__v_1,__local_mix__v_0 indirect=false in_cycle=false param_regs=A,X
 ; def sum_rest params= locals=__local_sum_rest__t_3,__local_sum_rest__t_2,__local_sum_rest__t_0,__local_sum_rest__0,__local_sum_rest__k,__local_sum_rest__1,__local_sum_rest__2 indirect=false in_cycle=false
@@ -288,13 +288,13 @@ f2:
    LDA   (zp),Y
    STA   vb+1
    LDA   vb+1
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
    LDA   (gp),Y
    INY
    CLC
    ADC   __local_f2__a0,Y
    EOR   #$80
-   EOR   __local_f2__i16
+   EOR   __local_f2__compound_literal_0
    STA   vb+1
    JSR   f0@run1
    AND   #$03
@@ -302,13 +302,13 @@ f2:
    ASL
    STA   __local_f2__q8
    LDA   #>(tt+2)
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
    LDA   #<(tt+2)
    CLC
    ADC   __local_f2__q8
    STA   __local_f2__q23
    BCC   .carry_inc@2
-   INC   __local_f2__i16
+   INC   __local_f2__compound_literal_0
 .carry_inc@2:
    LDA   g0
    LSR
@@ -319,14 +319,14 @@ f2:
    ADC   #$07
    PHA
    LDA   nod+62
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
    LDA   nod+63
    STA   __local_f2__q8
    LDY   #$0E
-   LDA   (__local_f2__i16),Y
+   LDA   (__local_f2__compound_literal_0),Y
    STA   __local_f2__0
    INY
-   LDA   (__local_f2__i16),Y
+   LDA   (__local_f2__compound_literal_0),Y
    STA   __local_f2__q23
    LDY   #$03
    PLA
@@ -365,7 +365,7 @@ f2:
    STA   __local_f2__q23
    LDA   gp+1
    ADC   #$00
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
    LDA   z0
    LSR
    AND   #$03
@@ -377,10 +377,10 @@ f2:
    TXA
    STA   vw+1
    LDA   #$07
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
    BNE   .loop@11_start
 .f2@rot@1:
-   LDA   __local_f2__i16
+   LDA   __local_f2__compound_literal_0
    AND   #$03
    ASL
    ASL
@@ -395,7 +395,7 @@ f2:
    TYA
    STA   tt+1,X
 .loop@11_start:
-   DEC   __local_f2__i16
+   DEC   __local_f2__compound_literal_0
    BPL   .f2@rot@1
 .default@12:
 .switch@0_break:
@@ -424,15 +424,15 @@ f2:
    TAX
    LDY   #$0E
    LDA   (__local_f2__0),Y
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
    INY
    LDA   (__local_f2__0),Y
    STA   __local_f2__q8
    DEY
-   LDA   (__local_f2__i16),Y
+   LDA   (__local_f2__compound_literal_0),Y
    STA   __local_f2__0
    INY
-   LDA   (__local_f2__i16),Y
+   LDA   (__local_f2__compound_literal_0),Y
    STA   __local_f2__q23
    TXA
    LDY   #$05
@@ -472,7 +472,7 @@ f2:
    STA   __local_f2__q8
    INY
    LDA   (gp),Y
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
    INY
    LDA   (gp),Y
    STA   __local_f2__q23
@@ -486,7 +486,7 @@ f2:
    TAX
    INY
    LDA   (gp),Y
-   ADC   __local_f2__i16
+   ADC   __local_f2__compound_literal_0
    PHA
    INY
    LDA   (gp),Y
@@ -512,20 +512,19 @@ f2:
    LDA   #<sb
    STA   __local_f2__q23
    LDA   #>sb
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
    LDY   #$00
    JMP   .loop@15_start
 .f2@reach@1:
-   LDA   #$FF
-   STA   tt+8
-   LDA   #$00
-   STA   tt+9
    LDY   #$0B
    LDA   (gp),Y
    EOR   #$FF
    STA   tt+10
+   LDA   #$FF
+   STA   tt+8
    LDA   #$00
    STA   tt+11
+   STA   tt+9
    LDA   __local_f2__i19
    AND   #$03
    ASL
@@ -539,7 +538,7 @@ f2:
    STA   __local_f2__q8
    LDA   gl+1
    EOR   gl+1
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
    LDA   gl+2
    EOR   gl+2
    STA   __local_f2__q23
@@ -558,7 +557,7 @@ f2:
    LDA   nod+10,X
    STA   __local_f2__q8
    LDA   nod+11,X
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
    LDA   nod+12,X
    STA   __local_f2__q23
    LDA   nod+13,X
@@ -566,7 +565,7 @@ f2:
    STA   __local_f2__0
    LDA   __local_f2__q8
    STA   gu
-   LDA   __local_f2__i16
+   LDA   __local_f2__compound_literal_0
    STA   gu+1
    LDA   __local_f2__q23
    STA   gu+2
@@ -585,7 +584,7 @@ f2:
 .if_end@20:
    INY
    BNE   .loop@15_start
-   INC   __local_f2__i16
+   INC   __local_f2__compound_literal_0
 .loop@15_start:
    LDA   (__local_f2__q23),Y
    BNE   .f2@rot@5
@@ -596,7 +595,7 @@ f2:
    LDA   #<buf
    STA   __local_f2__q23
    LDA   #>buf
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
    LDY   #$00
 .loop@16_start:
    LDA   (__local_f2__q23),Y
@@ -611,7 +610,7 @@ f2:
 .if_end@23:
    INC   __local_f2__q23
    BNE   .loop@16_start
-   INC   __local_f2__i16
+   INC   __local_f2__compound_literal_0
    JMP   .loop@16_start
 .case@1:
    LDA   by+7
@@ -634,12 +633,12 @@ f2:
    LDA   #<sb
    STA   __local_f2__q23
    LDA   #>sb
-   STA   __local_f2__i16
+   STA   __local_f2__compound_literal_0
 .loop@4_continue:
    LDA   (__local_f2__q23),Y
    INC   __local_f2__q23
    BNE   .inc_done@1
-   INC   __local_f2__i16
+   INC   __local_f2__compound_literal_0
 .inc_done@1:
    STA   (__local_f2__q8),Y
    INC   __local_f2__q8

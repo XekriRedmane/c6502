@@ -41,8 +41,8 @@
 // A function *writes* the bytes when it calls a member's owner and
 // passes, for that member's parameter, anything but its own value in the
 // bytes, or when it's a holder and assigns its variable. Then, for each
-// bound variable `v` of a function `F`, and, for rules 1 and 2, for each
-// member's parameter `v` in the body of its owner `F`,
+// bound variable `v` of a function `F`, and for each member's parameter
+// `v` in the body of its owner `F`,
 //
 // 1. a call in `F` to a member's owner passes `v` (or a local sharing
 //    its home) for that parameter, or `v` is dead after the call and
@@ -50,10 +50,16 @@
 //    would otherwise overwrite `v`, or read it after overwriting it;
 // 2. a call that `v` is live across reaches no function that writes the
 //    bytes, other than `F`;
-// 3. when any member's owner has external linkage, a call that `v` is
-//    live across reaches no function outside this unit (other than a
-//    routine with a fixed address, or an owner from another unit,
-//    below), since one in another unit might call the owner.
+// 3. a call that `v` is live across reaches no function outside this
+//    unit (other than a routine with a fixed address, or an owner from
+//    another unit, below) while code outside the unit can come back to
+//    the bytes. It can when an owner is from another unit, or through
+//    an *entry*, a function with external linkage or whose address is
+//    taken, that is a member's owner or reaches a writer other than
+//    `F`. An entry that reaches `F` doesn't count, since calling it
+//    while `F` runs makes a cycle, which the linker rejects. A cycle
+//    through hand-written assembly is outside the linker's call graph,
+//    the limit that docs/calling_conventions.md gives under Limits.
 //
 // A binding that breaks a condition is dropped, and the check is
 // repeated, since dropping an alias can make its function a writer. When
@@ -70,13 +76,54 @@
 // inc_sector_and_write(uint8_t *const buffer);`. The compiler takes that
 // as a promise that the function leaves its parameter's bytes alone, and
 // so does everything it calls, and rule 2 can't be checked for what it
-// calls here. So each share records what the linker needs to check it
-// for the whole program: for each function in it, the callees its value
-// is live across (`live`), the callers whose every call to an owner
-// passes their own value in the bytes (`forwards`), and the holders that
-// assign their variable (`writers`). The linker merges the shares of all
-// units and repeats rule 2 with the program's call graph and each
-// definition's record of the parameters it assigns.
+// calls here.
+//
+// The promise covers that owner's own parameter only. The code it
+// reaches may call another owner of the share with a new value, since
+// only this unit puts the two in one byte. So a value stays in the bytes
+// across a call of such an owner only when the share has no second owner
+// that another unit defines, and no entry of this unit can write the
+// bytes (rule 3). The owner also keeps its own parameter in the bytes
+// while it runs, and the code it reaches may come back into this unit.
+// So such an owner joins a share only when the share has no second owner
+// that another unit defines, and no entry of this unit that doesn't
+// reach the owner is an owner or reaches a writer.
+//
+// Another unit may also keep a value in the bytes of a parameter of a
+// function with external linkage across a call of it, so such a
+// function passes a member's owner only its own value in the bytes, and
+// the rules take the parameter to be live across every call in the
+// function's body.
+//
+// A unit that defines one of two functions with external linkage may
+// put the parameter bytes of both in one share, when that function
+// passes its parameter on to the other. So when an owner here has
+// external linkage, and it or the callee is defined in another unit, a
+// value doesn't stay in the bytes across a call that passes arguments to
+// another function with external linkage.
+//
+// Two functions `G1` and `G2` that this unit defines can also meet in
+// one share through other units, when a share here puts `G2`'s
+// parameter with that of an owner `X` from another unit, and `X` passes
+// it on to `G1`. A call `G2(w, v)`, with `v` kept in `G1`'s bytes and `w`
+// passed on, would then store `w` over `v`, which may come before the
+// copy of `v`. Each share of a unit holds at most one owner from another
+// unit, so the bytes of two shares here meet after the link only when
+// one of them holds such an owner and the other an owner that another
+// unit can name. So a value doesn't stay in the bytes across, or go as
+// an argument of, a call that passes something else to a parameter in
+// another share here, when the two shares are such a pair. A call of an
+// owner of the value's own share is left out, since that owner would
+// then have two parameters in the merged bytes, and `merge_shares` stops
+// the link for that.
+//
+// Each share records what the linker needs to check it for the whole
+// program: for each function in it, the callees its value or its own
+// parameter is live across (`live`), the callers whose every call to an
+// owner passes their own value in the bytes (`forwards`), and the
+// holders that assign their variable (`writers`). The linker merges the
+// shares of all units and repeats rule 2 with the program's call graph
+// and each definition's record of the parameters it assigns.
 //
 // The allocators (`allocate_zp_slots`, `allocate_function_locals`) keep
 // a share's bytes off every other byte of every function that can be on
@@ -771,18 +818,32 @@ SlotShare with_link_records(SlotShare share, const std::vector<Binding>& cands,
                             const SlotsByFn& slots, const Bindings& bindings,
                             const NameSet& writers) {
   std::map<std::string, NameSet, std::less<>> across;
-  for (const std::size_t i : mine) {
-    const Binding& b = cands[i];
-    const tac::Function& fn = *fns.at(b.fn);
-    const std::vector<NameSet>& lv = live.at(b.fn);
+  const auto note = [&](const std::string& f, const std::string& var) {
+    const tac::Function& fn = *fns.at(f);
+    const std::vector<NameSet>& lv = live.at(f);
     for (std::size_t k = 0; k < fn.instructions.size(); ++k) {
       const auto* call = asdl::as<tac::FunctionCall>(fn.instructions[k]);
-      if (call != nullptr && lv[k].contains(b.var) && !defines(*call, b.var)) {
-        across[b.fn].insert(call->name);
+      if (call != nullptr && lv[k].contains(var) && !defines(*call, var)) {
+        across[f].insert(call->name);
+      }
+    }
+  };
+  for (const std::size_t i : mine) {
+    note(cands[i].fn, cands[i].var);
+  }
+  const auto indexes = member_indexes(share, slots);
+  // A member's owner keeps its own parameter in the bytes too.
+  for (const auto& [g, js] : indexes) {
+    if (!live.contains(g)) {
+      continue;
+    }
+    const std::vector<std::string>& ps = fns.at(g)->params;
+    for (const std::size_t j : js) {
+      if (j < ps.size()) {
+        note(g, ps[j]);
       }
     }
   }
-  const auto indexes = member_indexes(share, slots);
   const NameSet share_slots = share.slots();
   std::set<FnPair> forwards;
   for (const auto& [name, fn] : fns) {
@@ -852,6 +913,16 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
   for (const auto& [n, fn] : fns) {
     if (eligible.contains(n) && !recursion.contains(n)) {
       ok.insert(n);
+    }
+  }
+  // The functions through which code outside the unit enters it, for
+  // rule 3: those with external linkage and those whose address is
+  // taken.
+  std::vector<std::string> entries;
+  const NameSet taken = abi_selection::address_taken(prog);
+  for (const auto& [n, fn] : fns) {
+    if (fn->is_global || taken.contains(n)) {
+      entries.push_back(n);
     }
   }
   std::map<std::string, NameSet, std::less<>> changed;
@@ -1011,6 +1082,21 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
     }
     cands = std::move(kept);
     writers = writers_of(fns, cands, by_binding, shares, slots);
+    // The share of each member's parameter, by its function and index,
+    // and whether each share holds an owner that another unit defines
+    // (`foreign`) or one that another unit can name (`named`).
+    std::map<SlotKey, std::size_t> share_of_param;
+    std::vector<bool> foreign(shares.size());
+    std::vector<bool> named(shares.size());
+    for (std::size_t k = 0; k < shares.size(); ++k) {
+      for (const std::string& f : shares[k].owners()) {
+        foreign[k] = foreign[k] || !fns.contains(f);
+        named[k] = named[k] || !fns.contains(f) || fns.at(f)->is_global;
+      }
+      for (const auto& [f, js] : member_indexes(shares[k], slots)) {
+        for (const std::size_t j : js) share_of_param[SlotKey(f, j)] = k;
+      }
+    }
     std::set<std::size_t> bad;
     for (std::size_t bi = 0; bi < cands.size(); ++bi) {
       const Binding& b = cands[bi];
@@ -1019,29 +1105,68 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
       const SlotShare& share = shares[k];
       const NameSet owners = share.owners();
       NameSet extern_owners;
-      bool global_owner = false;
       for (const auto& f : owners) {
-        const tac::Function* const* def = fns.find(f);
-        if (def == nullptr) {
+        if (!fns.contains(f)) {
           extern_owners.insert(f);
-          global_owner = true;
-        } else if ((*def)->is_global) {
-          global_owner = true;
         }
       }
       const auto indexes = member_indexes(share, slots);
+      // Whether another unit can name the function `f`.
+      const auto visible = [&](const std::string& f) {
+        return !fns.contains(f) || fns.at(f)->is_global;
+      };
+      const bool visible_owner = std::any_of(owners.begin(), owners.end(), visible);
+      // Whether a call from `fname` that leaves the unit may come back to
+      // the bytes through an entry (rule 3).
+      const auto entry_exposed = [&](const std::string& fname) {
+        for (const std::string& e : entries) {
+          const NameSet* r = reach.find(e);
+          if (e == fname || (r != nullptr && r->contains(fname))) {
+            continue;
+          }
+          if (owners.contains(e) || writers[k].contains(e)) {
+            return true;
+          }
+          if (r != nullptr && std::any_of(r->begin(), r->end(), [&](const std::string& c) {
+                return c != fname && writers[k].contains(c);
+              })) {
+            return true;
+          }
+        }
+        return false;
+      };
+      // Whether a call from `fname` that leaves the unit may write the
+      // bytes. Code outside the unit may call a member's owner that
+      // another unit defines, with any value.
+      const auto exposed = [&](const std::string& fname) {
+        return !extern_owners.empty() || entry_exposed(fname);
+      };
+      // Whether a call from `fname` of an owner that another unit defines
+      // may write the bytes. The declaration's `const` covers only that
+      // owner's own parameter, and the code it reaches may call another
+      // owner, or a writer of this unit, which only this unit's share
+      // puts in the same bytes.
+      const auto promise_short = [&](const std::string& fname) {
+        return extern_owners.size() > 1 || entry_exposed(fname);
+      };
       // Returns whether `var` of `fname`, kept in the bytes with the
-      // names in `group`, breaks rule 1 or 2, or rule 3 when `rule3`.
+      // names in `group`, breaks rule 1, 2, or 3. A parameter of a
+      // function with external linkage is live across every call in it,
+      // since a caller in another unit may keep a value in its bytes
+      // across the call of the function, on the promise of a `const`
+      // declaration.
       const auto breaks = [&](const std::string& fname, const std::string& var,
-                              const NameSet& group, bool rule3) {
+                              const NameSet& group) {
         const tac::Function& fn = *fns.at(fname);
         const std::vector<NameSet>& lv = live.at(fname);
+        const bool to_end =
+            fn.is_global && std::find(fn.params.begin(), fn.params.end(), var) != fn.params.end();
         for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
           const auto* call = asdl::as<tac::FunctionCall>(fn.instructions[i]);
           if (call == nullptr) {
             continue;
           }
-          const bool v_live = lv[i].contains(var) && !defines(*call, var);
+          const bool v_live = (to_end || lv[i].contains(var)) && !defines(*call, var);
           const bool passed = std::any_of(call->args.begin(), call->args.end(),
                                           [&](const tac::Type_val& a) {
                                             const std::string* n = var_name(a);
@@ -1056,6 +1181,31 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
               }
             }
           }
+          // Another unit that defines an owner or the callee may put the
+          // callee's parameter bytes in the owner's, so the arguments of
+          // the call may overwrite the value. The bytes of another share
+          // here can meet these after the link too ("Across units" says
+          // when). A value that the call passes counts even when it's dead
+          // after the call, since the store of the other argument can come
+          // before the copy of the value.
+          const auto through_other_share = [&] {
+            for (std::size_t j = 0; j < call->args.size(); ++j) {
+              const auto it = share_of_param.find(SlotKey(call->name, j));
+              if (it == share_of_param.end() || it->second == k) continue;
+              const std::string* arg = var_name(call->args[j]);
+              if ((arg == nullptr || !group.contains(*arg)) &&
+                  ((visible_owner && foreign[it->second]) || (!extern_owners.empty() && named[it->second]))) {
+                return true;
+              }
+            }
+            return false;
+          };
+          if ((v_live || passed) && !owners.contains(call->name) && !call->args.empty() &&
+              ((visible_owner && visible(call->name) &&
+                (!extern_owners.empty() || !fns.contains(call->name))) ||
+               through_other_share())) {
+            return true;
+          }
           if (!v_live) {
             continue;
           }
@@ -1068,31 +1218,60 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
               return true;
             }
           }
-          if (rule3 && global_owner) {
-            for (const auto& c : called) {
-              if (!fns.contains(c) && !fixed.contains(c) && !extern_owners.contains(c)) {
-                return true;
-              }
-            }
+          const bool leaves = std::any_of(called.begin(), called.end(), [&](const std::string& c) {
+            return !fns.contains(c) && !fixed.contains(c) && !extern_owners.contains(c);
+          });
+          if (leaves && exposed(fname)) {
+            return true;
+          }
+          if (std::any_of(called.begin(), called.end(), [&](const std::string& c) {
+                return extern_owners.contains(c) && promise_short(fname);
+              })) {
+            return true;
           }
         }
         return false;
       };
-      if (breaks(b.fn, b.var, group, true)) {
+      if (breaks(b.fn, b.var, group)) {
         bad.insert(bi);
       }
-      // The owner keeps its parameter in the bytes too, and rules 1 and 2
-      // apply to it in the owner's body. An owner that passes another
-      // value to a member's owner while its parameter is live would
-      // otherwise overwrite its own parameter. Rule 3 isn't checked here.
-      // When the owner calls a function in another unit while its
-      // parameter is live, and that function passes another value to a
-      // different member's owner, the parameter is overwritten. The
-      // linker doesn't catch this case either, since the share's `live`
-      // record covers only the bound variables.
+      // A caller in another unit may keep a value in the parameter's
+      // bytes across a call of a function with external linkage, on the
+      // promise of a `const` declaration, so the function can't pass
+      // another value to a member's owner while the two share the bytes.
+      if (b.alias && fns.at(b.fn)->is_global && writers[k].contains(b.fn)) {
+        bad.insert(bi);
+      }
+      // The owner keeps its parameter in the bytes too, so the rules apply
+      // to it in the owner's body. An owner that passes another value to
+      // a member's owner while its parameter is live, or that calls out
+      // of the unit to code that does, would otherwise overwrite its own
+      // parameter.
       if (live.contains(b.owner)) {
         const std::vector<std::string>& ps = params.at(b.owner);
-        if (b.index < ps.size() && breaks(b.owner, ps[b.index], NameSet{ps[b.index]}, false)) {
+        if (b.index < ps.size() && breaks(b.owner, ps[b.index], NameSet{ps[b.index]})) {
+          bad.insert(bi);
+        }
+      }
+      // An owner that another unit defines keeps its parameter in the
+      // bytes while it runs, and the code it reaches may call another
+      // owner that another unit defines, or come back into this unit
+      // through an entry that is an owner here or reaches a writer, and
+      // write the bytes. An entry that reaches the owner doesn't count, as
+      // in rule 3.
+      if (extern_owners.contains(b.owner)) {
+        bool comes_back = extern_owners.size() > 1;
+        for (const std::string& e : entries) {
+          const NameSet* r = reach.find(e);
+          if (comes_back || (r != nullptr && r->contains(b.owner))) {
+            continue;
+          }
+          comes_back = owners.contains(e) || writers[k].contains(e) ||
+                       (r != nullptr && std::any_of(r->begin(), r->end(), [&](const std::string& c) {
+                          return writers[k].contains(c);
+                        }));
+        }
+        if (comes_back) {
           bad.insert(bi);
         }
       }

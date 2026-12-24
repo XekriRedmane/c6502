@@ -541,10 +541,9 @@ f3:
    LDA   SSP+1
    STA   FP+1
 
-   LDA   e1
-   STA   __local_f3__1
+   LDA   #$02
    CLC
-   ADC   #$02
+   ADC   e1
    STA   __local_f3__5
    CLC
    LDA   FP
@@ -622,7 +621,7 @@ f3:
    STA   __local_f3__i7+1
    INY
    LDA   (__local_f3__i7),Y
-   STA   e1
+   PHA
    CLC
    LDA   FP
    ADC   #$05
@@ -630,8 +629,10 @@ f3:
    LDA   FP+1
    ADC   #$00
    STA   __local_f3__i7+1
-   LDA   __local_f3__1
+   LDA   e1
    STA   (__local_f3__i7),Y
+   PLA
+   STA   e1
    JMP   .switch@7_break
 .case@11:
    LDY   #$03

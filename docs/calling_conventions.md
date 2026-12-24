@@ -942,7 +942,11 @@ zero-page bytes of its own, as the last condition above says.
 Each source file is compiled on its own, and the parameter and local
 bytes it binds with `EQU` lines are only right for that file. So
 source files compiled with `-O` are linked by `c6502cpp compile`,
-which assigns the bytes for the whole program at once. A function declared `extern` and defined in another file gets
+which assigns the bytes for the whole program at once. The linker
+may give one byte to two functions that never run at once, whatever
+bytes the file gave them, so the optimizer takes the bytes of two
+functions of which neither reaches the other for bytes that may be
+the same. A function declared `extern` and defined in another file gets
 zp_abi on both sides by the same rules, and the linker checks that
 the files agree on the size of its parameters and the registers they
 arrive in. Each file names the parameter bytes after its own
@@ -958,7 +962,59 @@ defined in another file when its declaration makes the parameter
 `const`, as in `bool write_page(uint8_t *const buffer);`. The linker
 checks, for the whole program, that nothing such a call reaches
 writes those bytes, and stops with an error naming the function that
-does.
+does. A function with external linkage writes a parameter's bytes
+only when its source assigns the parameter, so a definition that
+never assigns it keeps the promise, whatever the optimizer does with
+the function's locals.
+
+Inside one file, a function that passes a value it still needs to a
+callee may keep the value in the callee's parameter bytes, and the
+callee keeps its parameter there too. While such a value is live, a
+call that leaves the file can come back into it and write the bytes.
+So the compiler keeps a value there across such a call only when no
+function of the file that other files can call, one with external
+linkage or whose address is taken, takes a parameter in the bytes or
+reaches a function that writes them. A function that reaches the one
+holding the value doesn't count, because calling it while that
+function runs makes a cycle, which the linker rejects. The link
+metadata also records the calls that each value in the bytes is live
+across, a callee's own parameter included, and the linker repeats the
+check for the whole program.
+
+Each file decides which bytes its functions share, so the files of a
+program have to agree on them. A `const` declaration in another file
+covers only that function's own parameter, so a value stays across a
+call of a function defined in another file only when that function is
+the only one in the bytes that another file defines, and no function
+that other files can call reaches a function that writes the bytes.
+That function keeps its own parameter in the bytes while it runs, so
+it goes in a share only when no function that other files can call,
+and that doesn't reach it, is in the bytes or reaches a function that
+writes them.
+Another file may keep a value in a parameter's bytes across a call of
+a function that other files can call, so such a function doesn't
+share the parameter's bytes with a callee that it passes another
+value, and the file takes the parameter to be live across every call
+in the function, for each of the rules above. A file that defines a
+function that other files can call may put the parameter bytes of a
+function it calls in the same share, when it passes its parameter on.
+So when a function in the shared bytes is one that other files can
+call, and it or the callee is defined in another file, a value stays
+there only across calls that pass no arguments to another such
+function.
+
+Two functions `G1` and `G2` of one file can also share bytes after the
+link, when the file puts `G2`'s parameter in the bytes of a function
+`X` of another file, and `X` passes it on to `G1`. A function of the
+first file that keeps a value `v` in `G1`'s bytes and calls `G2(w, v)`,
+where `w` goes to the parameter shared with `X`, would then store `w`
+over `v`, and the store of `w` may come before the copy of `v`. A file
+puts at most one function of another file in each set of shared bytes,
+so two of its sets meet after the link only when one of them holds a
+function of another file and the other a function that other files can
+call. So a value in one set of such a pair isn't kept across a call
+that passes another value to a parameter in the other set, and it isn't
+passed as an argument of such a call.
 
 Every unit of a program has to be compiled with `-O`, or every one
 without it, because a unit compiled without `-O` passes every call's
@@ -1018,6 +1074,25 @@ uses the hardware stack, however much room the soft stack has. A call
 marked `[[c6502::save_hardware_stack]]` also keeps the bytes
 it saved there until it returns, so a call that saves 7 bytes uses 9
 per level.
+
+**Calls back from assembly.** An assembly file without link
+metadata, such as a hand-written one, gives the linker no record of
+what its routines call, so the linker's call graph has no edge from a
+routine into C. A C function `f` that calls an assembly routine,
+which calls a C function `g` back, then looks to the linker like a
+function that never runs at the same time as `g`. The linker may give
+`g`'s parameters and locals the zero-page bytes that `f` keeps a value
+in across the call, and `g` overwrites the value. The same holds for a
+value that `f` keeps in a callee's parameter bytes, as the section on
+sharing them above describes. A cycle of calls through assembly isn't
+reported as recursion either, and the rules that let a value stay in
+shared bytes, and the bytes of a function's result, take every cycle
+to be one that the linker rejects. No attribute keeps
+the bytes apart. `save_hardware_stack` marks only a call that recurses
+within one source file, and a `zeropage(addr)` parameter fixes only
+that parameter's bytes. A program whose assembly calls back into C can
+be compiled without `-O`, which keeps every call's values in a frame
+of its own on the soft stack.
 
 **Zero page runs out.** zp_abi parameters come from the 64 bytes at
 `$80`-`$BF`. When a long chain of calls uses more than that, the

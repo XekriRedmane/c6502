@@ -33,6 +33,7 @@
 #include "fuzz/mixed.h"
 #include "fuzz/reduce.h"
 #include "fuzz/runner.h"
+#include "fuzz/split.h"
 #include "fuzz/stmts.h"
 #include "fuzz/yarpgen.h"
 #include "passes/ir_check.h"
@@ -53,11 +54,13 @@ constexpr const char* kUsage =
     "       c6502cpp fuzz run PATH...\n"
     "       c6502cpp fuzz reduce [--tac-opt] PATH\n"
     "       c6502cpp fuzz tac-passes PATH...\n"
-    "GENERATOR is exprs, calls, stmts, loops, mixed, aggregates, or yarpgen. The\n"
-    "mixed seeds from 1000000000 on also read a few bits of a wide value at a\n"
-    "variable shift.\n";
+    "GENERATOR is exprs, calls, stmts, loops, mixed, aggregates, split, or\n"
+    "yarpgen. split writes programs of two or three units, which the asm paths\n"
+    "compile separately and link. The mixed seeds from 1000000000 on also read\n"
+    "a few bits of a wide value at a variable shift, and those from 2000000000\n"
+    "on also sum bit fields of a byte.\n";
 
-enum class Generator { kExprs, kCalls, kStmts, kLoops, kMixed, kAggregates, kYarpgen };
+enum class Generator { kExprs, kCalls, kStmts, kLoops, kMixed, kAggregates, kSplit, kYarpgen };
 
 std::optional<Generator> generator_named(const std::string& name) {
   if (name == "exprs") return Generator::kExprs;
@@ -66,6 +69,7 @@ std::optional<Generator> generator_named(const std::string& name) {
   if (name == "loops") return Generator::kLoops;
   if (name == "mixed") return Generator::kMixed;
   if (name == "aggregates") return Generator::kAggregates;
+  if (name == "split") return Generator::kSplit;
   if (name == "yarpgen") return Generator::kYarpgen;
   return std::nullopt;
 }
@@ -100,6 +104,7 @@ GeneratedProgram make_program(Generator g, Int seed, const Setup& setup) {
     case Generator::kLoops: return loops::make_program(seed);
     case Generator::kMixed: return mixed::make_program(seed);
     case Generator::kAggregates: return aggregates::make_program(seed);
+    case Generator::kSplit: return split::make_program(seed);
     case Generator::kYarpgen: return yarpgen::make_program(seed, yarpgen::binary(setup.root));
   }
   throw std::logic_error("no such generator");

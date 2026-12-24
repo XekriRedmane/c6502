@@ -3,6 +3,7 @@
 #include <utility>
 
 #include "passes/asm_aliasing.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -78,6 +79,56 @@ bool AsmContext::keeps_register(std::string_view name, std::string_view reg) con
   }
   const auto it = promises->find(name);
   return it != promises->end() && it->second.find(reg) != it->second.end();
+}
+
+namespace {
+
+// Returns the function part of the slot symbol `name`, `f` for
+// `__zpabi_f__p_0` and for `__local_f__3`, or "" for any other name.
+std::string_view slot_function(std::string_view name) {
+  const std::string_view prefix = slot_owner_prefix(name);
+  // Both `__zpabi_` and `__local_` are 8 characters, and the prefix
+  // ends with `__`.
+  return prefix.size() > 10 ? prefix.substr(8, prefix.size() - 10) : std::string_view{};
+}
+
+}  // namespace
+
+bool AsmContext::may_share_after_link(std::string_view a, std::string_view b) const {
+  if (reaches == nullptr) {
+    return false;
+  }
+  // The functions that use the byte: the slot's own and, for a slot of
+  // a share, every function of the share.
+  const auto users = [&](std::string_view name) {
+    NameSet out;
+    if (const std::string_view f = slot_function(name); !f.empty()) {
+      out.emplace(f);
+    }
+    if (share_users != nullptr) {
+      if (const auto it = share_users->find(name); it != share_users->end()) {
+        out.insert(it->second.begin(), it->second.end());
+      }
+    }
+    return out;
+  };
+  const NameSet ua = users(a);
+  const NameSet ub = users(b);
+  if (ua.empty() || ub.empty()) {
+    return false;
+  }
+  const auto calls = [&](const std::string& from, const std::string& to) {
+    const auto it = reaches->find(from);
+    return it != reaches->end() && it->second.contains(to);
+  };
+  for (const std::string& x : ua) {
+    for (const std::string& y : ub) {
+      if (x == y || calls(x, y) || calls(y, x)) {
+        return false;
+      }
+    }
+  }
+  return true;
 }
 
 AsmContext AsmContext::with_nz_returns(NameSet names) const {

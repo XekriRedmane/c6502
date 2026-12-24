@@ -83,12 +83,22 @@ ir::Type_operand count_key(const ir::Type_operand& key, const SymbolAddrs* zp_sl
   return ir::ZP{.address = it->second + d->offset, .offset = 0};
 }
 
+// Returns whether the slot that the written key `w` names may share a
+// byte with the slot `cell` in a linked program, though the unit's
+// addresses count them apart (`AsmContext::may_share_after_link`).
+bool shared_after_link(const MemLoc& w, const ir::Type_operand& cell, const AsmContext& ctx) {
+  const auto* a = as<ir::Data>(w.op);
+  const auto* b = as<ir::Data>(cell);
+  return a != nullptr && b != nullptr && ctx.may_share_after_link(a->name, b->name);
+}
+
 // Returns whether `inst` may write `cell` other than as a `Data` or
-// `ZP` byte, whose writes are counted exactly by key.
+// `ZP` byte, whose writes are counted by key, or as a slot that the
+// linker may put in `cell`'s byte.
 bool may_write(const ir::Type_instruction& inst, const ir::Type_operand& cell,
                const AsmContext& ctx, const MayAliasOptions& alias) {
   for (const MemLoc& w : memory_effects(inst).writes) {
-    if (!written_key(w) && may_alias(w, cell, ctx, alias)) {
+    if ((!written_key(w) || shared_after_link(w, cell, ctx)) && may_alias(w, cell, ctx, alias)) {
       return true;
     }
   }

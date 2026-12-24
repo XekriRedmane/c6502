@@ -1,5 +1,6 @@
 // The call summaries of call_writes.h, and the alias query's answers
 // for a call of a function that has one.
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -7,6 +8,7 @@
 #include "doctest.h"
 #include "errors.h"
 #include "passes/asm_aliasing.h"
+#include "passes/asm_context.h"
 #include "passes/call_writes.h"
 
 namespace ir = c6502::asm_ast;
@@ -143,4 +145,80 @@ TEST_CASE("call_writes: the final code writes no parameter slot that a summary l
   CHECK_THROWS_AS(check_call_writes(prog, promised), c6502::InternalError);
   // A function with no summary promised nothing.
   CHECK_NOTHROW(check_call_writes(prog, {}));
+}
+
+TEST_CASE("call_writes: each argument byte a call reads holds what the caller stored") {
+  // main calls mix twice and stores v once, since mix leaves v alone. A
+  // store into f's c between the calls may write v's byte after the
+  // link, where f and mix never run at once, though the unit put c and v
+  // at different addresses.
+  const ir::Type_operand v = ir::Data{.name = "__zpabi_mix__v", .offset = 0};
+  const ir::Type_operand c = ir::Data{.name = "__zpabi_f__c", .offset = 0};
+  const SymbolAddrs slots{{"__zpabi_mix__v", 0x80}, {"__zpabi_f__c", 0x81}};
+  const auto program = [&](std::vector<ir::Type_instruction> main_body) {
+    return ir::Program{.top_level = {function_of("main", std::move(main_body)),
+                                     function_of("mix", {ir::Return{}}),
+                                     function_of("f", {ir::Return{}})}};
+  };
+  AsmContext ctx;
+  ctx.reaches = std::make_shared<const Reaches>(
+      Reaches{{"main", {"mix", "f"}}, {"mix", {}}, {"f", {}}});
+  const ir::Program broken = program({store(v), ir::Call{.name = "mix"}, store(c),
+                                      ir::Call{.name = "f"}, ir::Call{.name = "mix"},
+                                      ir::Return{}});
+  CHECK_THROWS_AS(check_call_args(broken, ctx, slots, {}), c6502::InternalError);
+  // Storing c before v leaves v as main stored it at both calls.
+  const ir::Program kept = program({store(c), ir::Call{.name = "f"}, store(v),
+                                    ir::Call{.name = "mix"}, ir::Call{.name = "mix"},
+                                    ir::Return{}});
+  CHECK_NOTHROW(check_call_args(kept, ctx, slots, {}));
+  // When f calls mix, the linker keeps their bytes apart.
+  ctx.reaches = std::make_shared<const Reaches>(
+      Reaches{{"main", {"mix", "f"}}, {"mix", {}}, {"f", {"mix"}}});
+  const ir::Program apart = program({store(v), ir::Call{.name = "mix"}, store(c),
+                                     ir::Call{.name = "mix"}, ir::Return{}});
+  CHECK_NOTHROW(check_call_args(apart, ctx, slots, {}));
+}
+
+TEST_CASE("call_writes: an argument stored before a jump table reaches a case's call") {
+  // main stores mix's v and dispatches on X. The second case calls mix
+  // with v as main stored it, and comes back to `.end` through the
+  // `JMP mix`, after which main calls mix again.
+  const ir::Type_operand v = ir::Data{.name = "__zpabi_mix__v", .offset = 0};
+  const SymbolAddrs slots{{"__zpabi_mix__v", 0x80}};
+  const ir::Program prog{.top_level = {
+                             function_of("main", {store(v),
+                                                  ir::JumpTable{.table = ".t",
+                                                                .index = "X",
+                                                                .targets = {".c0", ".c1"},
+                                                                .return_to = ".end"},
+                                                  ir::Label{.name = ".c0"}, ir::Return{},
+                                                  ir::Label{.name = ".c1"},
+                                                  ir::Jump{.target = "mix"},
+                                                  ir::Label{.name = ".end"},
+                                                  ir::Call{.name = "mix"}, ir::Return{}}),
+                             function_of("mix", {ir::Return{}})}};
+  AsmContext ctx;
+  ctx.reaches = std::make_shared<const Reaches>(Reaches{{"main", {"mix"}}, {"mix", {}}});
+  CHECK_NOTHROW(check_call_args(prog, ctx, slots, {}));
+}
+
+TEST_CASE("call_writes: a store through a pointer before a call of another unit's function") {
+  // f2 stores f1's v, then stores through its own pointer p, which
+  // can't hold the address of f1's v, since f1, which another unit
+  // defines, doesn't run before the call. A pointer that f2 makes from
+  // v's address can.
+  const ir::Type_operand v = ir::Data{.name = "__zpabi_f1__v", .offset = 0};
+  const SymbolAddrs slots{{"__zpabi_f1__v", 0x80}, {"__zpabi_f2__p", 0x82}};
+  const ir::Type_operand through_p = ir::IndirectZpY{.address = 0x82};
+  const auto program = [&](std::vector<ir::Type_instruction> before) {
+    std::vector<ir::Type_instruction> body = std::move(before);
+    body.insert(body.end(), {store(v), store(through_p), ir::Call{.name = "f1"}, ir::Return{}});
+    return ir::Program{.top_level = {function_of("f2", std::move(body))}};
+  };
+  AsmContext ctx;
+  ctx.reaches = std::make_shared<const Reaches>(Reaches{{"f2", {"f1"}}});
+  CHECK_NOTHROW(check_call_args(program({}), ctx, slots, {}));
+  const ir::Type_instruction take = ir::LoadAddress{.src = v, .dst = ir::Data{.name = "__zpabi_f2__p", .offset = 0}};
+  CHECK_THROWS_AS(check_call_args(program({take}), ctx, slots, {}), c6502::InternalError);
 }

@@ -55,14 +55,17 @@ __zpabi_int_gt_ulong__ul_4	EQU	$88
 __zpabi_long_gt_ulong__ul_0	EQU	$88
 __zpabi_uint_gt_long__l_4	EQU	$88
 __zpabi_uint_lt_ulong__ul_4	EQU	$88
+__local_ternary_int_uint__flag_0	EQU	$89
 __zpabi_int_gt_ulong__ul_5	EQU	$89
 __zpabi_long_gt_ulong__ul_1	EQU	$89
 __zpabi_uint_gt_long__l_5	EQU	$89
 __zpabi_uint_lt_ulong__ul_5	EQU	$89
+__local_ternary_int_uint__0	EQU	$8A
 __zpabi_int_gt_ulong__ul_6	EQU	$8A
 __zpabi_long_gt_ulong__ul_2	EQU	$8A
 __zpabi_uint_gt_long__l_6	EQU	$8A
 __zpabi_uint_lt_ulong__ul_6	EQU	$8A
+__local_ternary_int_uint__1	EQU	$8B
 __zpabi_int_gt_ulong__ul_7	EQU	$8B
 __zpabi_long_gt_ulong__ul_3	EQU	$8B
 __zpabi_uint_gt_long__l_7	EQU	$8B
@@ -79,7 +82,7 @@ __local_main__0	EQU	$90
 ; def int_gt_ulong params=__zpabi_int_gt_ulong__i_0,__zpabi_int_gt_ulong__i_1,__zpabi_int_gt_ulong__i_2,__zpabi_int_gt_ulong__i_3,__zpabi_int_gt_ulong__ul_0,__zpabi_int_gt_ulong__ul_1,__zpabi_int_gt_ulong__ul_2,__zpabi_int_gt_ulong__ul_3,__zpabi_int_gt_ulong__ul_4,__zpabi_int_gt_ulong__ul_5,__zpabi_int_gt_ulong__ul_6,__zpabi_int_gt_ulong__ul_7 locals=__local_int_gt_ulong__0,__local_int_gt_ulong__1,__local_int_gt_ulong__2,__local_int_gt_ulong__3 indirect=false in_cycle=false
 ; def long_gt_ulong params=__zpabi_long_gt_ulong__l_0,__zpabi_long_gt_ulong__l_1,__zpabi_long_gt_ulong__l_2,__zpabi_long_gt_ulong__l_3,__zpabi_long_gt_ulong__l_4,__zpabi_long_gt_ulong__l_5,__zpabi_long_gt_ulong__l_6,__zpabi_long_gt_ulong__l_7,__zpabi_long_gt_ulong__ul_0,__zpabi_long_gt_ulong__ul_1,__zpabi_long_gt_ulong__ul_2,__zpabi_long_gt_ulong__ul_3,__zpabi_long_gt_ulong__ul_4,__zpabi_long_gt_ulong__ul_5,__zpabi_long_gt_ulong__ul_6,__zpabi_long_gt_ulong__ul_7 locals=__local_long_gt_ulong__0 indirect=false in_cycle=false
 ; def main params= locals=__local_main__0,__local_main__1 indirect=false in_cycle=false
-; def ternary_int_uint params=__zpabi_ternary_int_uint__flag_0,__zpabi_ternary_int_uint__flag_1,__zpabi_ternary_int_uint__i_0,__zpabi_ternary_int_uint__i_1,__zpabi_ternary_int_uint__i_2,__zpabi_ternary_int_uint__i_3,__zpabi_ternary_int_uint__ui_0,__zpabi_ternary_int_uint__ui_1,__zpabi_ternary_int_uint__ui_2,__zpabi_ternary_int_uint__ui_3 locals=__local_ternary_int_uint__flag_1,__local_ternary_int_uint__flag_0,__local_ternary_int_uint__0,__local_ternary_int_uint__1 indirect=false in_cycle=false param_regs=A,X,,,,,,,, changes=__zpabi_ternary_int_uint__i_0,__zpabi_ternary_int_uint__i_1,__zpabi_ternary_int_uint__i_2
+; def ternary_int_uint params=__zpabi_ternary_int_uint__flag_0,__zpabi_ternary_int_uint__flag_1,__zpabi_ternary_int_uint__i_0,__zpabi_ternary_int_uint__i_1,__zpabi_ternary_int_uint__i_2,__zpabi_ternary_int_uint__i_3,__zpabi_ternary_int_uint__ui_0,__zpabi_ternary_int_uint__ui_1,__zpabi_ternary_int_uint__ui_2,__zpabi_ternary_int_uint__ui_3 locals=__local_ternary_int_uint__flag_1,__local_ternary_int_uint__flag_0,__local_ternary_int_uint__0,__local_ternary_int_uint__1 indirect=false in_cycle=false param_regs=A,X,,,,,,,,
 ; def uint_gt_long params=__zpabi_uint_gt_long__u_0,__zpabi_uint_gt_long__u_1,__zpabi_uint_gt_long__u_2,__zpabi_uint_gt_long__u_3,__zpabi_uint_gt_long__l_0,__zpabi_uint_gt_long__l_1,__zpabi_uint_gt_long__l_2,__zpabi_uint_gt_long__l_3,__zpabi_uint_gt_long__l_4,__zpabi_uint_gt_long__l_5,__zpabi_uint_gt_long__l_6,__zpabi_uint_gt_long__l_7 locals=__local_uint_gt_long__0 indirect=false in_cycle=false
 ; def uint_lt_ulong params=__zpabi_uint_lt_ulong__u_0,__zpabi_uint_lt_ulong__u_1,__zpabi_uint_lt_ulong__u_2,__zpabi_uint_lt_ulong__u_3,__zpabi_uint_lt_ulong__ul_0,__zpabi_uint_lt_ulong__ul_1,__zpabi_uint_lt_ulong__ul_2,__zpabi_uint_lt_ulong__ul_3,__zpabi_uint_lt_ulong__ul_4,__zpabi_uint_lt_ulong__ul_5,__zpabi_uint_lt_ulong__ul_6,__zpabi_uint_lt_ulong__ul_7 locals=__local_uint_lt_ulong__0 indirect=false in_cycle=false
 ; call main -> int_gt_uint
@@ -228,24 +231,30 @@ ternary_int_uint:
    STX   __local_ternary_int_uint__flag_1
    ORA   __local_ternary_int_uint__flag_1
    BEQ   .cond_else@0
+   LDA   __zpabi_ternary_int_uint__i_0
+   STA   __local_ternary_int_uint__1
+   LDA   __zpabi_ternary_int_uint__i_1
+   STA   __local_ternary_int_uint__0
+   LDA   __zpabi_ternary_int_uint__i_2
+   STA   __local_ternary_int_uint__flag_0
    LDA   __zpabi_ternary_int_uint__i_3
    JMP   .cond_end@1
 .cond_else@0:
    LDA   __zpabi_ternary_int_uint__ui_0
-   STA   __zpabi_ternary_int_uint__i_0
+   STA   __local_ternary_int_uint__1
    LDA   __zpabi_ternary_int_uint__ui_1
-   STA   __zpabi_ternary_int_uint__i_1
+   STA   __local_ternary_int_uint__0
    LDA   __zpabi_ternary_int_uint__ui_2
-   STA   __zpabi_ternary_int_uint__i_2
+   STA   __local_ternary_int_uint__flag_0
    LDA   __zpabi_ternary_int_uint__ui_3
 .cond_end@1:
    BNE   .thread@0
-   LDA   __zpabi_ternary_int_uint__i_2
+   LDA   __local_ternary_int_uint__flag_0
    BNE   .thread@0
-   LDA   __zpabi_ternary_int_uint__i_1
+   LDA   __local_ternary_int_uint__0
    CMP   #$FF
    BNE   .thread@0
-   LDA   __zpabi_ternary_int_uint__i_0
+   LDA   __local_ternary_int_uint__1
    CMP   #$FF
    BEQ   .cmp_true@3
 .thread@0:

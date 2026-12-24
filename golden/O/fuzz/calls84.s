@@ -29,6 +29,8 @@ __local_main__m	EQU	$96
 __local_f0__r_6	EQU	$9D
 __local_f0__r_5	EQU	$9E
 __local_f0__r_4	EQU	$9F
+__local_f0__r_1	EQU	$A0
+__local_f0__r_0	EQU	$A1
 __local_f0__r_3	EQU	$A2
 __local_f0__r_2	EQU	$A3
 __local_f0__0	EQU	$A4
@@ -45,7 +47,7 @@ __local_f4__1	EQU	$B3
 __local_f4__2	EQU	$B4
 
 ; @zp-link-meta-begin
-; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2_0,__zpabi_f0__p2_1 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__r_4,__local_f0__r_1,__local_f0__r_0,__local_f0__r_3,__local_f0__r_2,__local_f0__0,__local_f0__l0,__local_f0__ps,__local_f0__1,__local_f0__p0,__local_f0__2,__local_f0__3,__local_f0__4 indirect=false in_cycle=false param_regs=,,S,S,A,,,,,, changes=__zpabi_f0__p2_0,__zpabi_f0__p2_1
+; def f0 params=__zpabi_f0__0_0,__zpabi_f0__0_1,__zpabi_f0__ps_0,__zpabi_f0__ps_1,__zpabi_f0__p0,__zpabi_f0__p1_0,__zpabi_f0__p1_1,__zpabi_f0__p1_2,__zpabi_f0__p1_3,__zpabi_f0__p2_0,__zpabi_f0__p2_1 locals=__local_f0__r_6,__local_f0__r_5,__local_f0__r_4,__local_f0__r_1,__local_f0__r_0,__local_f0__r_3,__local_f0__r_2,__local_f0__0,__local_f0__l0,__local_f0__ps,__local_f0__1,__local_f0__p0,__local_f0__2,__local_f0__3,__local_f0__4 indirect=false in_cycle=false param_regs=,,S,S,A,,,,,,
 ; def f2 params= locals=__local_f2__0 indirect=false in_cycle=false carry=true
 ; def f3 params=__zpabi_f3__pc,__zpabi_f3__p0 locals=__local_f3__0,__local_f3__1,__local_f3__2,__local_f3__p0,__local_f3__3 indirect=false in_cycle=false param_regs=C,A
 ; def f4 params=__zpabi_f4__p0,__zpabi_f4__p1,__zpabi_f4__p2_0,__zpabi_f4__p2_1,__zpabi_f4__p3_0,__zpabi_f4__p3_1 locals=__local_f4__0,__local_f4__p0,__local_f4__1,__local_f4__2 indirect=false in_cycle=false param_regs=A,,,,, carry=true preserves=Y
@@ -320,6 +322,10 @@ f0:
    LDA   #$FF
 .sx_done@30:
    STA   __local_f0__r_2
+   LDA   __zpabi_f0__p2_0
+   STA   __local_f0__r_0
+   LDA   __zpabi_f0__p2_1
+   STA   __local_f0__r_1
    LDA   __local_f0__l0
    AND   #$07
    TAX
@@ -346,10 +352,10 @@ f0:
    LDA   #$01
 .or_end@21:
    STA   __local_f0__r_5
-   LDA   __zpabi_f0__p2_0
+   LDA   __local_f0__r_0
    LDY   #$00
    STA   (__zpabi_f0__0_0),Y
-   LDA   __zpabi_f0__p2_1
+   LDA   __local_f0__r_1
    INY
    STA   (__zpabi_f0__0_0),Y
    LDA   __local_f0__r_2

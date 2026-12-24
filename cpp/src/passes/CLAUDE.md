@@ -35,7 +35,10 @@ doesn't show.
   and changes no value. A pass that counts the writes of a byte by its
   name maps each slot to its address through `zp_slot_symbols`, as
   licm does, since one function can name one byte by two slots, such
-  as the parameter slots of two callees that never run at once.
+  as the parameter slots of two callees that never run at once. Those
+  addresses are the unit's own, and the linker places the slots again
+  for the whole program, so such a pass also counts a write of a slot
+  that `AsmContext::may_share_after_link` pairs with the byte.
 - `apply_jump_tables` runs after the last `carry_known` and before
   `expand_long_branches`, so that no pass that follows control flow
   meets a `JumpTable`.
@@ -195,7 +198,12 @@ doesn't show.
   the linker may place that slot elsewhere (`Emitter::pick_symbol`
   in cpp/src/asm_emit.cpp). `asm_aliasing.through_slot_pointer` keeps
   `outline_runs` and `shared_tails` from moving such an access into a
-  new function.
+  new function. The operand keeps only the unit's address, so
+  `memory_value_propagation` reads through a copy of DPTR only where
+  the emitter writes the name of the slot that holds the copy
+  (`names_base`). A callee's parameter slot that still holds the
+  pointer can share its address with another callee's slot, and the
+  emitter may write that other slot's name.
 - The addresses of user zero-page objects stay out of
   `zp_slot_symbols`, because other passes treat a slot symbol in
   `$80`-`$FF` as scratch that's dead at return.

@@ -276,3 +276,40 @@ TEST_CASE("slot_coalescing: test_slot_coalescing.py::TestCalleeSlot::test_tail_c
       "output-json\n"
       "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__zpabi_g__q\\\" 0) false)\\n    Mov(Data(\\\"__zpabi_g__q\\\" 0) Reg(A) false)\\n    Jump(\\\"g\\\" [])\\n  ])\\n  Function(\\\"g\\\" false [] [\\n    Return(false false false false)\\n  ])\\n  Function(\\\"h\\\" false [] [\\n    Return(false false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
 }
+
+// The second call of h reads the r that f stored for the first, since a
+// sweep dropped the second store when h's summary left r alone. The
+// local l is written while r holds that value, so l can't be g's q: the
+// linker may give q and r one byte, since g and h never run at once,
+// though the unit put them at 144 and 145.
+TEST_CASE("slot_coalescing: a local isn't written into a callee's slot while another callee's argument waits") {
+  c6502::testing::check_record(
+      "c6502-capture 2\n"
+      "pass slot_coalescing\n"
+      "source cpp/tests/test_slot_coalescing_calls.cpp\n"
+      "args {\"args\": [{\"dict\": [[\"f\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [\"__zpabi_f__p\"], \"addrs\": [128], \"param_registers\": [null], \"pinned\": [null]}}], [\"g\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [\"__zpabi_g__q\"], \"addrs\": [144], \"param_registers\": [null], \"pinned\": [null]}}], [\"h\", {\"object\": \"passes.abi_selection.ZpLayout\", \"fields\": {\"slot_symbols\": [\"__zpabi_h__r\"], \"addrs\": [145], \"param_registers\": [null], \"pinned\": [null]}}]]}, [], {\"dict\": [[\"__zpabi_f__p\", 128], [\"__local_f__l\", 129], [\"__local_f__m\", 130], [\"__zpabi_g__q\", 144], [\"__zpabi_h__r\", 145]]}], \"kwargs\": {}}\n"
+      "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
+      "input\n"
+      "Program([\n"
+      "  Function(\"f\" true [] [\n"
+      "    Mov(Imm(5) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"__zpabi_h__r\" 0) false)\n"
+      "    Call(\"h\" [] [] None)\n"
+      "    Mov(Data(\"__local_f__m\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"__local_f__l\" 0) false)\n"
+      "    Mov(Data(\"__local_f__l\" 0) Reg(A) false)\n"
+      "    Mov(Reg(A) Data(\"__zpabi_g__q\" 0) false)\n"
+      "    Call(\"g\" [] [] None)\n"
+      "    Call(\"h\" [] [] None)\n"
+      "    Return(false false false false)\n"
+      "  ])\n"
+      "  Function(\"g\" false [] [\n"
+      "    Return(false false false false)\n"
+      "  ])\n"
+      "  Function(\"h\" false [] [\n"
+      "    Return(false false false false)\n"
+      "  ])\n"
+      "])\n"
+      "output-json\n"
+      "{\"tuple\": [{\"asdl\": \"asm_ast\", \"dump\": \"Program([\\n  Function(\\\"f\\\" true [] [\\n    Mov(Imm(5) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__zpabi_h__r\\\" 0) false)\\n    Call(\\\"h\\\" [] [] None)\\n    Mov(Data(\\\"__local_f__m\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__local_f__l\\\" 0) false)\\n    Mov(Data(\\\"__local_f__l\\\" 0) Reg(A) false)\\n    Mov(Reg(A) Data(\\\"__zpabi_g__q\\\" 0) false)\\n    Call(\\\"g\\\" [] [] None)\\n    Call(\\\"h\\\" [] [] None)\\n    Return(false false false false)\\n  ])\\n  Function(\\\"g\\\" false [] [\\n    Return(false false false false)\\n  ])\\n  Function(\\\"h\\\" false [] [\\n    Return(false false false false)\\n  ])\\n])\\n\"}, {\"dict\": []}]}\n");
+}

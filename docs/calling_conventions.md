@@ -962,7 +962,10 @@ defined in another file when its declaration makes the parameter
 `const`, as in `bool write_page(uint8_t *const buffer);`. The linker
 checks, for the whole program, that nothing such a call reaches
 writes those bytes, and stops with an error naming the function that
-does.
+does. A function with external linkage writes a parameter's bytes
+only when its source assigns the parameter, so a definition that
+never assigns it keeps the promise, whatever the optimizer does with
+the function's locals.
 
 Inside one file, a function that passes a value it still needs to a
 callee may keep the value in the callee's parameter bytes, and the

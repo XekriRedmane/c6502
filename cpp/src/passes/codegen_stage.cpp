@@ -125,6 +125,33 @@ Reaches share_users(const std::vector<SlotShare>& shares) {
   return out;
 }
 
+// Returns the parameter bytes of the functions of `tac` with external
+// linkage that `changes`, the bytes the source assigns, leaves out.
+// Another unit may declare such a parameter `const` and keep a value in
+// its bytes across a call, which the function's source allows.
+NameSet kept_params(const tac_ast::Program& tac, const AbiLayouts& abi,
+                    const OrderedMap<std::string, std::vector<std::string>>& changes) {
+  NameSet out;
+  for (const auto& tl : tac.top_level) {
+    const auto* fn = asdl::as<tac_ast::Function>(tl);
+    if (fn == nullptr || !fn->is_global) {
+      continue;
+    }
+    const auto it = std::find_if(abi.begin(), abi.end(),
+                                 [&](const auto& entry) { return entry.first == fn->name; });
+    if (it == abi.end() || !it->second) {
+      continue;
+    }
+    const std::vector<std::string>* changed = changes.find(fn->name);
+    for (const std::string& s : it->second->slot_symbols) {
+      if (changed == nullptr || std::find(changed->begin(), changed->end(), s) == changed->end()) {
+        out.insert(s);
+      }
+    }
+  }
+  return out;
+}
+
 // Returns the registers that the C function `name` promises to give
 // back, which the link checks every unit agrees on. A routine at a fixed
 // address is left out, since no unit compiles its code.
@@ -378,6 +405,12 @@ StageResult optimized_with(const tac_ast::Program& unoptimized_tac, const tac_as
   region.sections = section_info(front.prog, tables.symbols);
   region.stack_resets = stack_reset_functions(tables.symbols);
   region.inline_callees = inline_callees(front.abi, tables.c99, tables.symbols, &tables.types);
+  // The optimized code may copy a parameter into a local before it
+  // changes it, so the parameters that the source assigns come from the
+  // unoptimized code.
+  region.kept_params = kept_params(
+      tac, region.abi,
+      changed_param_slots(unoptimized_tac, front.abi, tables.symbols, &tables.types));
   StageResult out;
   if (emit) {
     const OrderedMap<std::string, std::vector<std::string>> changes =

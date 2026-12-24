@@ -105,7 +105,7 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("slot_coalescing");
   auto [coalesced, written] =
       apply_slot_coalescing(std::move(prog), args.abi, args.shares, args.slot_symbols,
-                            &summaries_read);
+                            &summaries_read, &args.kept_params);
   prog = std::move(coalesced);
   asm_dump::after("slot_coalescing", prog);
   out.coalesced_params = std::move(written);

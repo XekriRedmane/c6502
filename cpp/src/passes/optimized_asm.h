@@ -28,6 +28,9 @@ struct RegionArgs {
   // What `apply_slot_coalescing` reads of `abi` and `shares`.
   AbiLayouts abi;
   std::vector<SlotShare> shares;
+  // The parameter bytes that `apply_slot_coalescing` leaves alone, since
+  // another unit may count on the function keeping them.
+  NameSet kept_params;
   // The functions `apply_ret_slot_coalescing` may change.
   NameSet ret_eligible;
   // The names that are zero-page bytes, and the addresses of the

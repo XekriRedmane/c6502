@@ -38,9 +38,13 @@
 // a copy into the slot, which is the copy that goes.
 //
 // The link metadata records each slot this pass writes as one its
-// function assigns, so a unit that declares the function with a `const`
-// parameter, and so would keep a value of its own in the slot, is
-// rejected by the linker (`slot_sharing.check_linked_shares`).
+// function assigns. Another unit that declares the function with a
+// `const` parameter may keep a value of its own in the slot across a
+// call, and the linker rejects that unit when the function assigns the
+// parameter (`slot_sharing.check_linked_shares`). The source keeps that
+// promise when it never assigns the parameter, so the pass gives no
+// local a parameter byte of a function with external linkage that the
+// source leaves alone (`kept`).
 //
 // A callee's parameter slot
 //
@@ -890,7 +894,7 @@ NameSet copied_params(Instrs instrs, std::string_view fn_name) {
 std::pair<asm_ast::Program, WrittenSlots> apply_slot_coalescing(
     asm_ast::Program prog, const AbiLayouts& abi,
     const std::vector<SlotShare>& shares, const SymbolAddrs& slot_symbols,
-    const CallWrites* promised) {
+    const CallWrites* promised, const NameSet* kept) {
   const NameSet unreachable = unreachable_by_pointer(prog);
   NameSet shared;
   for (const auto& share : shares) {
@@ -939,7 +943,7 @@ std::pair<asm_ast::Program, WrittenSlots> apply_slot_coalescing(
     for (std::size_t k = 0; k < layout->slot_symbols.size(); ++k) {
       const std::string& s = layout->slot_symbols[k];
       if (plain_slot(*layout, k) && !shared.contains(s) && unreachable.contains(s) &&
-          may_write(s)) {
+          may_write(s) && (kept == nullptr || !kept->contains(s))) {
         slots.push_back(s);
       }
     }

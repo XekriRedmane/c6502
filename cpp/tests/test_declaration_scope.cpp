@@ -9,6 +9,9 @@
 // clang's `int` has 4 bytes, so each `sizeof` that equals
 // `sizeof(int)` is written as 99, which makes the value the same on
 // both compilers.
+#include <cstddef>
+#include <iterator>
+#include <span>
 #include <string>
 
 #include "compile_case.h"
@@ -738,8 +741,100 @@ int main(void) { enum { N = 8 }; return (int)sizeof(struct N); }
      3, false},
 };
 
-TEST_CASE("each name's scope starts where C23 says, against clang's results") {
-  for (const Row& row : kRows) {
+// Names that a parameter's type declares. An enumeration constant or
+// enum tag there is in scope to the end of the parameter list, and in
+// a function definition to the end of the body (C23 §6.2.1p4). The
+// parameters of a pointer-to-function parameter are a list of their own,
+// whose names end with it. Struct and union tags there are in the scope
+// around the list, which c6502 has always allowed.
+const Row kParamRows[] = {
+    {"enum constant", "definition", "body under an object",
+     R"~~(int A = 9;
+int f(enum { A = 3 } x) { return A; }
+int main(void) { return f(0); }
+)~~",
+     3, false},
+    {"enum constant", "definition", "body",
+     R"~~(int f(enum { A = 3 } x) { return A; }
+int main(void) { return f(0); }
+)~~",
+     3, false},
+    {"enum constant", "definition", "later parameter",
+     R"~~(int f(enum { N = 2 } x, char (*a)[N]) { return sizeof *a; }
+int main(void) { return f(0, 0); }
+)~~",
+     2, false},
+    {"enum constant", "definition", "inner block",
+     R"~~(int f(enum { A = 3 } x) { { int A = 5; return A; } }
+int main(void) { return f(0); }
+)~~",
+     5, false},
+    {"enum constant", "definition", "body declares it again",
+     R"~~(int f(enum { A = 3 } x) { int A = 5; return A; }
+int main(void) { return f(0); }
+)~~",
+     0, true},
+    {"enum constant", "prototype", "after",
+     R"~~(int f(enum { A = 3 } x);
+int A = 9;
+int main(void) { return A; }
+)~~",
+     9, false},
+    {"enum constant", "pointer's parameters", "body under an object",
+     R"~~(int A = 7;
+int f(int (*g)(enum { A = 3 } y)) { return A; }
+int main(void) { return f(0); }
+)~~",
+     7, false},
+    {"enum constant", "pointer's parameters", "body",
+     R"~~(int f(int (*g)(enum { B = 4 } y)) { return B; }
+int main(void) { return f(0); }
+)~~",
+     0, true},
+    {"enum constant", "nested declarator", "body under an object",
+     R"~~(int A = 9;
+int k(void) { return 4; }
+int (*f(enum { A = 3 } x))(void) { return A == 3 ? k : 0; }
+int main(void) { return f(0)(); }
+)~~",
+     4, false},
+    {"enum tag", "definition", "body",
+     R"~~(int f(enum E { A } x) { return (sizeof(enum E) == sizeof(int)) + 1; }
+int main(void) { return f(0); }
+)~~",
+     2, false},
+    {"enum tag", "prototype", "after",
+     R"~~(int f(enum E { A } x);
+enum E { B = 4 };
+int main(void) { return B; }
+)~~",
+     4, false},
+    {"enum tag", "nested declarator", "body",
+     R"~~(int k(void) { return 5; }
+int (*f(enum E { A } x))(void) { enum E e = A; return e == A ? k : 0; }
+int main(void) { return f(0)(); }
+)~~",
+     5, false},
+    {"struct tag", "definition", "body",
+     R"~~(int f(struct S *p) { struct S *q = p; return q == 0; }
+int main(void) { return f(0); }
+)~~",
+     1, false},
+    {"union tag", "definition", "body",
+     R"~~(int f(union U *p) { union U *q = p; return q == 0; }
+int main(void) { return f(0); }
+)~~",
+     1, false},
+    {"struct tag", "nested declarator", "body",
+     R"~~(int k(void) { return 6; }
+int (*f(struct S *p))(void) { struct S *q = p; return q == 0 ? k : 0; }
+int main(void) { return f(0)(); }
+)~~",
+     6, false},
+};
+
+void check_rows(const Row* rows, std::size_t count) {
+  for (const Row& row : std::span(rows, count)) {
     CAPTURE(row.outer);
     CAPTURE(row.inner);
     CAPTURE(row.place);
@@ -753,6 +848,14 @@ TEST_CASE("each name's scope starts where C23 says, against clang's results") {
       CHECK(got.value == row.value);
     }
   }
+}
+
+TEST_CASE("each name's scope starts where C23 says, against clang's results") {
+  check_rows(kRows, std::size(kRows));
+}
+
+TEST_CASE("the names a parameter's type declares are in scope where C23 says") {
+  check_rows(kParamRows, std::size(kParamRows));
 }
 
 TEST_CASE("a declarator and its initializer see the names in scope at each point") {

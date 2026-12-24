@@ -301,7 +301,7 @@ class Declarations {
   std::vector<std::vector<lark::Token>> pointer();
   Suffix array_suffix();
   FunctionSuffix function_suffix(bool abstract);
-  std::vector<Param> parameter_type_list(std::optional<lark::Token> first);
+  void parameter_type_list(FunctionSuffix& f, std::optional<lark::Token> first);
   Param parameter_declaration(std::optional<lark::Token> first);
   void declarator_action(const Declarator& d);
 
@@ -900,7 +900,7 @@ FunctionSuffix Declarations::function_suffix(bool abstract) {
       f.kind = FunctionSuffix::Kind::kVoid;
     } else {
       f.kind = FunctionSuffix::Kind::kParams;
-      f.params = parameter_type_list(void_token);
+      parameter_type_list(f, void_token);
     }
   } else if (!abstract && p_.at(t_.IDENTIFIER)) {
     f.kind = FunctionSuffix::Kind::kIdentifierList;
@@ -911,20 +911,20 @@ FunctionSuffix Declarations::function_suffix(bool abstract) {
     }
   } else {
     f.kind = FunctionSuffix::Kind::kParams;
-    f.params = parameter_type_list(std::nullopt);
+    parameter_type_list(f, std::nullopt);
   }
   p_.expect(t_.RPAREN);
   return f;
 }
 
-std::vector<Param> Declarations::parameter_type_list(std::optional<lark::Token> first) {
+void Declarations::parameter_type_list(FunctionSuffix& f, std::optional<lark::Token> first) {
   // A parameter's scope begins at the end of its declarator (C23
   // §6.2.1p7), so a later parameter's array size can name it, as in
   // `int f(int a, int b[sizeof a])`, and the list's scope ends before
   // the `)` is taken, so that the token after it is lexed outside.
   ScopePtr scope = ctx_.push_scope();
   scope->prototype = true;
-  std::vector<Param> params;
+  std::vector<Param>& params = f.params;
   const auto declare = [&](Param param) {
     if (param.name && scope->names.find(*param.name) == nullptr) {
       ctx_.declare(*param.name, object_binding(ctx_, param.type), scope);
@@ -944,7 +944,7 @@ std::vector<Param> Declarations::parameter_type_list(std::optional<lark::Token> 
     declare(parameter_declaration(std::nullopt));
   }
   ctx_.remove_scope(scope);
-  return params;
+  f.scope = std::move(scope);
 }
 
 Param Declarations::parameter_declaration(std::optional<lark::Token> first) {
@@ -1042,11 +1042,11 @@ Declarator Declarations::declarator(Mode mode) {
           f.kind = FunctionSuffix::Kind::kVoid;
         } else {
           f.kind = FunctionSuffix::Kind::kParams;
-          f.params = parameter_type_list(void_token);
+          parameter_type_list(f, void_token);
         }
       } else {
         f.kind = FunctionSuffix::Kind::kParams;
-        f.params = parameter_type_list(std::nullopt);
+        parameter_type_list(f, std::nullopt);
       }
       p_.expect(t_.RPAREN);
       dd.suffixes.push_back(std::move(s));
@@ -1128,6 +1128,20 @@ void Declarations::declarator_action(const Declarator& d) {
           }
           ctx_.declare(*param, object_binding(ctx_, type), scope);
         }
+      }
+    }
+    // The enumeration constants and enum tags that the parameters' types
+    // declare are in scope to the end of the body (C23 §6.2.1p4), as
+    // the parameters are. Struct and union tags are already in the
+    // scope around the list (`ParseContext::introduce_tag`).
+    if (f.param_scope) {
+      for (const auto& [name, binding] : f.param_scope->names) {
+        if (binding.is_enumerator()) {
+          ctx_.declare(name, binding, scope);
+        }
+      }
+      for (const auto& [tag, e] : f.param_scope->enum_tags) {
+        scope->enum_tags.insert_or_assign(tag, e);
       }
     }
   });

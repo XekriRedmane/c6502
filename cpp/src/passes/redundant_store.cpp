@@ -14,10 +14,17 @@
 //     runtime's symbols, which resolve to known zero-page bytes
 //     (`runtime_zp_addrs`).
 //   * `Data(name, off)` with `name` a slot that `zp_slot_symbols` places,
-//     followed as the zero-page byte at its address. The plan gives the
-//     slots of functions that never run at once the same bytes, so one
-//     function can name a byte by two slots, such as the parameters it
-//     passes to two callees, and a store to either writes both.
+//     followed as the byte of that slot (`slot_byte`) at the unit's
+//     address for it. The plan gives the slots of functions that never
+//     run at once the same bytes, so one function can name a byte by two
+//     slots, such as the parameters it passes to two callees, and a
+//     store to either may write both. The linker places the slots again
+//     for the whole program, so two slots at one address in the unit
+//     may be two bytes in the program, and two slots at different
+//     addresses in the unit may be one byte
+//     (`AsmContext::may_share_after_link`). A store through one slot
+//     therefore drops the entries of the other and records no copy into
+//     the other.
 //   * `Data(name, off)` with `name` a user static, whose link-time
 //     address isn't known here. It is followed by `(name, off)` and
 //     taken to overlap no other static and no zero-page byte.
@@ -33,15 +40,17 @@
 //
 // Invalidation
 //
-// For each instruction other than a matched pair, the pass finds the
-// bytes it may write and drops every entry whose key or value may alias
-// one of them. A write it can't classify, such as `STA (DPTR),Y`,
-// clears the whole map.
+// For each instruction, the pass finds the bytes it may write and drops
+// every entry whose key or value may alias one of them. A write it
+// can't classify, such as `STA (DPTR),Y`, clears the whole map.
 //
 // A write through `IndexedData` with a known base writes the range from
 // the base to the base plus 255, and a followed byte with a known
 // address is in it when `base <= addr <= base + 255`. A user static
-// `(name, off)`, whose address isn't known, may be in any such range.
+// `(name, off)`, whose address isn't known, may be in any such range,
+// and so may a slot that the linker may share with a byte of the range.
+// A `ZP` byte is followed by the unit's address alone, so it may be the
+// byte of any slot that the unit places at that address.
 //
 // The flags
 //
@@ -55,11 +64,14 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <string_view>
+#include <tuple>
 #include <utility>
 #include <vector>
 
 #include "passes/asm_aliasing.h"
 #include "passes/asm_liveness.h"
+#include "passes/slot_prefix.h"
 
 namespace c6502::passes {
 
@@ -69,6 +81,10 @@ namespace ir = ::c6502::asm_ast;
 using ::c6502::asdl::as;
 using ::c6502::asdl::isa;
 
+// A byte the pass follows. A `kByte` of a slot keeps the slot's byte in
+// `name` and `offset` (`slot_byte`) as well as the unit's address, so
+// two slots at one address in the unit are two bytes. Any other `kByte`
+// has an empty `name`.
 struct AddrId {
   enum Kind { kByte, kStatic };
   Kind kind = kByte;
@@ -93,13 +109,16 @@ bool is_reg_a(const ir::Type_operand& op) {
 
 bool is_stable_mem(const ir::Type_operand& op) { return isa<ir::ZP, ir::Data>(op); }
 
+using Known = std::map<AddrId, AddrId>;
+
 class Pass {
  public:
   Pass(const AsmContext& ctx, const SymbolAddrs* zp_slot_symbols)
-      : zp_bytes_(runtime_zp_addrs(ctx)) {
+      : ctx_(ctx), zp_bytes_(runtime_zp_addrs(ctx)) {
     if (zp_slot_symbols != nullptr) {
       for (const auto& [name, addr] : *zp_slot_symbols) {
         zp_bytes_.emplace(name, addr);
+        slots_at_[static_cast<long long>(addr)].push_back(name);
       }
     }
   }
@@ -115,8 +134,12 @@ class Pass {
     if (const auto* d = as<ir::Data>(op)) {
       const auto it = zp_bytes_.find(d->name);
       if (it != zp_bytes_.end()) {
-        return AddrId{.kind = AddrId::kByte,
-                      .addr = static_cast<long long>(it->second + d->offset)};
+        AddrId id{.kind = AddrId::kByte,
+                  .addr = static_cast<long long>(it->second + d->offset)};
+        if (is_slot(d->name)) {
+          std::tie(id.name, id.offset) = slot_byte(d->name, static_cast<long long>(d->offset));
+        }
+        return id;
       }
       return AddrId{.kind = AddrId::kStatic,
                     .name = d->name,
@@ -125,9 +148,15 @@ class Pass {
     return std::nullopt;
   }
 
+  // Returns the first address that `op` may write, or null when that
+  // isn't known. A slot's place in the program is the linker's, so a
+  // range from a slot isn't known.
   std::optional<long long> indexed_base(const ir::IndexedData& op) const {
     if (op.name.empty()) {
       return static_cast<long long>(op.offset);
+    }
+    if (ctx_.reaches != nullptr && is_slot(op.name)) {
+      return std::nullopt;
     }
     const auto it = zp_bytes_.find(op.name);
     if (it != zp_bytes_.end()) {
@@ -186,21 +215,62 @@ class Pass {
     return {WriteId{.unknown = true}};
   }
 
+  bool aliases(const AddrId& id, const WriteId& w) const;
+  void forget(Known& known, const WriteId& w) const;
+
+ private:
+  static bool is_slot(std::string_view name) { return !slot_owner_prefix(name).empty(); }
+
+  // Returns the slot bytes that `id` may be in the program: its own slot,
+  // or for a `ZP` byte each slot the unit places at its address.
+  std::vector<std::string_view> slots_of(const AddrId& id) const {
+    if (!id.name.empty()) {
+      return {id.name};
+    }
+    std::vector<std::string_view> out;
+    if (const auto it = slots_at_.find(id.addr); it != slots_at_.end()) {
+      out.assign(it->second.begin(), it->second.end());
+    }
+    return out;
+  }
+
+  // Returns whether the linker may put `a` and `b` in one byte, where
+  // the unit puts them at different addresses.
+  bool may_share(const AddrId& a, const AddrId& b) const {
+    if (ctx_.reaches == nullptr) {
+      return false;
+    }
+    for (const std::string_view x : slots_of(a)) {
+      for (const std::string_view y : slots_of(b)) {
+        if (ctx_.may_share_after_link(x, y)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  const AsmContext& ctx_;
   SymbolAddrs zp_bytes_;
+  // The slots that the unit places at each address.
+  std::map<long long, std::vector<std::string>> slots_at_;
 };
 
-bool aliases(const AddrId& id, const WriteId& w) {
+bool Pass::aliases(const AddrId& id, const WriteId& w) const {
   if (w.is_range) {
     if (!w.base) {
       return true;
     }
     if (id.kind == AddrId::kByte) {
-      return *w.base <= id.addr && id.addr < *w.base + 256;
+      // A range that reaches zero page may write any slot, wherever the
+      // linker puts it.
+      return (*w.base <= id.addr && id.addr < *w.base + 256) ||
+             (ctx_.reaches != nullptr && *w.base < 0x100 && !slots_of(id).empty());
     }
     return true;
   }
   if (w.id.kind == AddrId::kByte && id.kind == AddrId::kByte) {
-    return w.id.addr == id.addr;
+    return w.id.addr == id.addr || may_share(id, w.id);
   }
   if (w.id.kind == AddrId::kStatic && id.kind == AddrId::kStatic) {
     return w.id.name == id.name && w.id.offset == id.offset;
@@ -230,11 +300,10 @@ match_lda_sta(const ir::Type_instruction& a, const ir::Type_instruction* b) {
   return std::make_pair(&load->src, &store->dst);
 }
 
-using Known = std::map<AddrId, AddrId>;
-
-void drop_entries_using(Known& known, const AddrId& id) {
+// Drops every entry whose key or value `w` may write.
+void Pass::forget(Known& known, const WriteId& w) const {
   for (auto it = known.begin(); it != known.end();) {
-    if (it->second == id) {
+    if (aliases(it->first, w) || aliases(it->second, w)) {
       it = known.erase(it);
     } else {
       ++it;
@@ -269,7 +338,7 @@ void Pass::rewrite_function(ir::Function& fn) const {
         }
       }
       if (dst_id) {
-        drop_entries_using(known, *dst_id);
+        forget(known, WriteId{.id = *dst_id});
         if (src_id) {
           known[*dst_id] = *src_id;
         }
@@ -289,13 +358,7 @@ void Pass::rewrite_function(ir::Function& fn) const {
           known.clear();
           break;
         }
-        for (auto it = known.begin(); it != known.end();) {
-          if (aliases(it->first, w) || aliases(it->second, w)) {
-            it = known.erase(it);
-          } else {
-            ++it;
-          }
-        }
+        forget(known, w);
       }
     }
     out.push_back(instr);

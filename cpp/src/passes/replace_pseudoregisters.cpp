@@ -6,6 +6,7 @@
 #include <variant>
 
 #include "errors.h"
+#include "passes/asm_aliasing.h"
 #include "passes/decimal_arith.h"
 #include "pyrepr.h"
 
@@ -452,6 +453,16 @@ FrameDims replace_function(ir::Function& fn, const NameSet& statics, const Symbo
              tables.address_taken_symbols);
   for (const auto& instr : fn.instructions) {
     operands_in(instr, [&](const ir::Type_operand& op) { r.discover(op); });
+  }
+  // `operands_in` leaves out the destination of a `LoadAddress`, which
+  // takes its slot where another instruction names the pseudo. A pseudo
+  // that nothing else names, such as the address that `(void)&x;` takes
+  // and drops, takes its slot in this second walk, after every other
+  // local's, so that no other local's slot moves.
+  for (const auto& instr : fn.instructions) {
+    for (const auto& op : instruction_operands(instr)) {
+      r.discover(op);
+    }
   }
   const auto [arg_bytes, local_bytes] = r.finalize();
   FrameDims dims{.arg_bytes = arg_bytes,

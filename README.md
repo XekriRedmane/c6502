@@ -407,10 +407,13 @@ cpp/build/bin/c6502cpp fuzz reduce fuzz_out/calls/calls534.c   # shrink a failin
 ```
 
 Failing programs land in `fuzz_out/`. A program whose unoptimized
-build runs past the cycle limit, or past `--time-limit` seconds (300 by
-default) for the whole seed, counts as "over the limit" when its `-O`
-build agrees with the TAC interpreter, and as wrong otherwise. A seed
-stopped at the time limit before its unoptimized build counts as wrong.
+build runs past the cycle limit, or whose unoptimized run is still
+going at `--time-limit` seconds (300 by default) for the whole seed,
+counts as "over the limit" when its `-O` build agrees with the TAC
+interpreter, and as wrong otherwise. Programs over the limit land in
+`fuzz_out/<generator>/over_limit/`, and the summary counts them by
+which paths ran past which limit. A seed stopped at the time limit
+before its unoptimized run, a compile included, counts as wrong.
 `c6502cpp fuzz` with no arguments prints the usage of each of its
 forms.
 

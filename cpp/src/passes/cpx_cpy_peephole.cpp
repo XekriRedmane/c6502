@@ -53,6 +53,13 @@ std::optional<ir::Type_instruction> try_fuse_through_tmp(const ir::Function& fn,
         isa<ir::Imm, ir::Data, ir::ZP>(load->src))) {
     return std::nullopt;
   }
+  // The compare carries no volatile bit, so in the sweep a pass such as
+  // redundant_compare could drop it and the read with it. A volatile
+  // load stays a load here, and late_volatile_fold makes the `CPX`
+  // after the last such pass.
+  if (load->is_volatile) {
+    return std::nullopt;
+  }
   if (!(store != nullptr && is_reg_a(store->src) && !store->is_volatile &&
         isa<ir::Data, ir::ZP>(store->dst))) {
     return std::nullopt;

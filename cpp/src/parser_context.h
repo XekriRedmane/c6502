@@ -113,6 +113,12 @@ struct Scope {
   // Each enum tag's type (Int, or a fixed underlying type) and how it
   // was declared.
   OrderedMap<std::string, EnumTag> enum_tags;
+  // True for the scope of a parameter list (C99 §6.2.1p4's function
+  // prototype scope), which holds the parameters declared so far, so
+  // that a later parameter's declarator can name them. A struct or union
+  // tag that a parameter's type introduces goes in the scope around the
+  // list, where identifier resolution places it too.
+  bool prototype = false;
 };
 
 // Follows the tokens from `struct`, `union`, or `enum` to the `{` of its
@@ -335,6 +341,20 @@ class TokenStream {
 
  private:
   void lex_next();
+  // Returns whether the typedef name `name`, after `auto` and any
+  // qualifiers and storage classes after it, is the name that a
+  // declaration with an inferred type declares, as in `typedef long T;
+  // ... auto const T = 1;`, which clang 20 takes in C23 mode. The `=`
+  // after the name, or after an attribute specifier sequence that
+  // follows it, tells it from `auto T x;`, where T is the type. The `=`
+  // is found in the text, since the lexer reads one token ahead of the
+  // parser and the decision is made as the name is lexed.
+  bool declares_inferred(const lark::Token& name) const;
+  // Returns whether the typedef name `name` is a label, as in `T: return
+  // 3;`, since labels have a name space of their own (C23 §6.2.3). Where
+  // the parser can shift `return`, a statement starts, and a `:` after
+  // the name makes it a label, since no declaration starts `T :`.
+  bool names_label(const lark::Token& name) const;
 
   const lark_table::Table& table_;
   std::string source_;
@@ -350,7 +370,13 @@ class TokenStream {
   // Lark's `last_token` an IDENTIFIER.
   bool retyped_at_lex_ = false;
   std::optional<lark::Token> last_real_;
-  int identifier_, typedef_name_, lbrace_, rbrace_, for_;
+  int identifier_, typedef_name_, lbrace_, rbrace_, for_, auto_, return_;
+  // The qualifiers and storage classes that may come between `auto` and
+  // the name in `declares_inferred`.
+  std::vector<int> after_auto_kinds_;
+  // Whether the tokens lexed since the latest `auto` are all among
+  // `after_auto_kinds_`, so that an identifier lexed next follows `auto`.
+  bool after_auto_ = false;
 };
 
 // Returns the message for the syntax error `e` when it's `bool`,

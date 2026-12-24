@@ -9,15 +9,19 @@
 // `ERR <class>: <message>` when the path raised (a rejection by the
 // compiler, an assembler error, a failed IR check, or a hook's or the
 // CPU's error), with the message cut to 120 characters, or `TIMEOUT`
-// when the path ran past `kMaxCycles` or `kMaxTacSteps`. A rejection
-// is named by its error class, a failed IR check or another compiler bug
-// is `InternalError`, and the CPU's error is `CpuError`. The IR checks
+// when the path ran past `kMaxCycles` or `kMaxTacSteps`, or
+// `kCompileTimeout` when a fuzz worker was stopped at its time limit
+// while the unoptimized path compiled. A rejection is named by its error
+// class, a failed IR check or another compiler bug is `InternalError`,
+// and the CPU's error is `CpuError`. The IR checks
 // are on in every path, so a pass that breaks the IR fails there even
 // when the program's result comes out right.
 #pragma once
 
 #include <array>
 #include <cstdint>
+#include <functional>
+#include <map>
 #include <optional>
 #include <string>
 #include <variant>
@@ -32,6 +36,12 @@ inline constexpr std::uint64_t kMaxCycles = 20'000'000;
 // few cycles on the 6502, so a program that ends within `kMaxCycles`
 // ends within this many instructions too.
 inline constexpr std::uint64_t kMaxTacSteps = 20'000'000;
+
+// The unoptimized path's result when a fuzz worker's time limit stopped
+// its compile. A compile that doesn't end is a fault of the compiler, so
+// this result disagrees with every other and doesn't count as over the
+// limit.
+inline constexpr const char* kCompileTimeout = "COMPILE TIMEOUT";
 
 enum class Mode { kTac, kUnopt, kOpt };
 inline constexpr Mode kModes[] = {Mode::kTac, Mode::kUnopt, Mode::kOpt};
@@ -53,8 +63,18 @@ class Runner {
   explicit Runner(std::string include_dir);
 
   Result run_tac(const std::string& src) const;
-  Result run_asm(const std::string& src, bool optimize) const;
-  Results run_all(const std::string& src) const;
+  // Runs `src` in the simulator, and calls `compiled`, when given, once
+  // the program is built and before it runs.
+  Result run_asm(const std::string& src, bool optimize,
+                 const std::function<void()>& compiled = nullptr) const;
+  // Runs `src` on the TAC path, then on `-O`, and last on the
+  // unoptimized build, which may run several times as long as the other
+  // two. `progress`, when given, receives the results so far twice, with
+  // `kCompileTimeout` in the unoptimized result's place before its
+  // compile starts, and `TIMEOUT` there before its run starts, so that a
+  // worker stopped in either step leaves a record of how far it got.
+  Results run_all(const std::string& src,
+                  const std::function<void(const Results&)>& progress = nullptr) const;
 
   const std::string& include_dir() const { return include_dir_; }
 
@@ -86,6 +106,26 @@ std::vector<Mode> disagreements(const Results& res, std::optional<std::int64_t> 
 // and `-O` both time out, an unoptimized build over the frame limit
 // leaves no result that could show one.
 bool over_limit(const Results& res, const std::vector<Mode>& bad);
+
+// Returns which paths of a program over the limit ran past which limit,
+// such as `unopt past the cycle limit`. `stopped` says that the worker
+// ran past its time limit in the unoptimized run, which leaves that
+// run's result `TIMEOUT`.
+std::string limits_reached(const Results& res, const std::vector<Mode>& bad, bool stopped);
+
+// The counts of a fuzz run's programs that weren't right.
+struct Tally {
+  int wrong = 0;
+  int rejected = 0;
+  int over_limit = 0;
+  // The programs over the limit, by what `limits_reached` gives for each.
+  std::map<std::string, int> limits;
+
+  void add_over_limit(const std::string& limits_text);
+  // Returns the summary of the run of `count` programs, which counts the
+  // programs over the limit by the limits each reached.
+  std::string text(std::int64_t count) const;
+};
 
 // Returns `tac=<r> unopt=<r> opt=<r>`.
 std::string format_result(const Results& res);

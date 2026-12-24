@@ -64,10 +64,15 @@ std::optional<ir::Branch> try_match(Instrs instrs, const LabelMap& labels, std::
   }
   // The `CMP M` reads M after the store, so the store may not reach M,
   // by its name or through a pointer or an index. M is a pseudo only
-  // before the register allocation. The lowering then loads DPTR through
-  // A after the `SBC`, so no store through a pointer stands right after
-  // the `SBC`, and only a store that names M reaches it here.
-  if (isa<ir::Pseudo>(m) ? i3->dst == m : writes_memory(*i3, m, ctx, alias)) {
+  // before the register allocation, where `writes_memory` doesn't know
+  // where M lives. The pseudo of a static becomes the static's `Data`
+  // byte, and the address of a local's pseudo can be taken, so the store
+  // there has to go to a register or to another pseudo byte.
+  if (isa<ir::Pseudo>(m)) {
+    if (!(isa<ir::Reg>(i3->dst) || (isa<ir::Pseudo>(i3->dst) && i3->dst != m))) {
+      return std::nullopt;
+    }
+  } else if (writes_memory(*i3, m, ctx, alias)) {
     return std::nullopt;
   }
   const auto* i4 = as<ir::Mov>(instrs[start + 4]);

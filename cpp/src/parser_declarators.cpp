@@ -99,6 +99,7 @@ asdl::Int array_size(Descent& p, const ArraySuffix& suffix) {
 Applied apply_direct(Descent& p, const Direct& dd, Type base, bool abstract) {
   std::optional<std::vector<std::optional<std::string>>> params;
   std::optional<std::vector<std::string>> registers;
+  ScopePtr param_scope;
   for (auto it = dd.suffixes.rbegin(); it != dd.suffixes.rend(); ++it) {
     if (it->is_array) {
       const asdl::Int size = array_size(p, it->array);
@@ -127,23 +128,26 @@ Applied apply_direct(Descent& p, const Direct& dd, Type base, bool abstract) {
     base = std::move(fun);
     params = std::move(names);
     registers = std::move(markers);
+    param_scope = f.scope;
   }
   switch (dd.core) {
     case Direct::Core::kName:
-      return {dd.name, std::move(base), std::move(params), std::move(registers)};
+      return {dd.name, std::move(base), std::move(params), std::move(registers),
+              std::move(param_scope)};
     case Direct::Core::kParen: {
       Applied inner = abstract ? Applied{"", apply_abstract_declarator(p, *dd.inner, base), {}, {}}
                                : apply_declarator(p, *dd.inner, base);
       if (!inner.params) {
         inner.params = std::move(params);
         inner.registers = std::move(registers);
+        inner.param_scope = std::move(param_scope);
       }
       return inner;
     }
     case Direct::Core::kNone:
       break;
   }
-  return {"", std::move(base), std::move(params), std::move(registers)};
+  return {"", std::move(base), std::move(params), std::move(registers), std::move(param_scope)};
 }
 
 const Direct& named_core(const Declarator& d) {

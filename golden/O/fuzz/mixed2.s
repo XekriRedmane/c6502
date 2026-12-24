@@ -278,9 +278,9 @@ f2:
    BNE   .copy@30
    BEQ   .if_end@24
 .if_else@25:
-   LDA   vg
+   LDA   ae+10
    CLC
-   ADC   ae+10
+   ADC   vg
    STA   ae+9
 .if_end@24:
    LDX   #$03

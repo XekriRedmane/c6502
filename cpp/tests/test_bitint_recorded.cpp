@@ -1794,7 +1794,7 @@ TEST_CASE("parse: test_bitint.py::TestSpecifier::test_width_errors (call 6)") {
       "input-json\n"
       "\"int n; _BitInt(n) x;\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"the width N of _BitInt(N) must be an integer constant expression (C23 \\u00a76.7.3.1p4): undeclared identifier 'n'\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"the width N of _BitInt(N) must be an integer constant expression (C23 \\u00a76.7.3.1p4): 'n' is an object, and c6502 takes an object in an integer constant expression only in the operand of `sizeof`, or as a `constexpr` object of arithmetic type\"}\n");
 }
 
 TEST_CASE("parse: test_bitint.py::TestSpecifier::test_width_errors (call 7)") {

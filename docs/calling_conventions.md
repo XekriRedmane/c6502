@@ -1019,37 +1019,41 @@ passed as an argument of such a call.
 An assembly file without link metadata, such as a hand-written one,
 gives the linker no record of what its routines call. The linker reads
 it from the relocations instead. A routine runs from its function
-symbol (a label with `SUBROUTINE`) to the next one, and a call of it
-counts as a call of every compiled function that its relocations refer
-to. It also counts as a call of what the routines and data its
-relocations refer to reach in turn, in its own file or in another such
-file, and of what the next routine of the file reaches, since a routine
-may run on into the next. A label without `SUBROUTINE` counts as data,
-unless the file has no `SUBROUTINE` at all, when the whole file counts
-as one routine. A compiled function that calls a routine that calls back
-into C this way keeps its zero-page bytes apart from those of the
-function called back.
+symbol (a label with `SUBROUTINE`) to the next one, and a label
+without `SUBROUTINE` is a piece of its own. The operand of a `JSR`, a
+`JMP`, or a branch is a call or jump from the piece that holds it, and
+a call of a routine counts as a call of every compiled function that
+it calls or jumps to, and of what the pieces it calls or jumps to reach
+in turn, in its own file or in another such file. An address with an
+addend, such as `JSR r-4`, is the piece at that place in the file.
+Every other relocation takes an address, such as `LDA #<g`, `DC.W g`,
+or `STA cb+1`, which a routine may later store in a vector or in an
+instruction's operand and call through, so what it refers to counts for
+a call of any routine of the program. A piece may also run on into the
+next piece of its file, and reaches it unless its last instruction is
+an `RTS`, an `RTI`, or a `JMP`. The linker finds that instruction, and
+the operands of the calls and jumps, by decoding the piece from its
+start, and a piece whose decoding doesn't end at its end, because it
+holds data, keeps the edge to the next piece and counts every
+relocation it holds as taking an address. A compiled function that
+calls a routine that calls back into C keeps its zero-page bytes apart
+from those of the function called back.
 
-A file may hold both a routine that calls C, such as the start of a
-program, and a routine that C calls. They make a cycle of calls, which
-the linker rejects, only when the routine that C calls reaches the other
-one by the rules above. The next routine counts even after an `RTS`, so
-the program's start has to come before the routines that C calls, or go
-in a file of its own.
+A call of the program's `main` counts only when the routine that C
+calls reaches it without passing through an address that a relocation
+takes. A table of vectors that names the start of the program takes
+the start's address, and the start runs `main` before any call that
+could come back into it. A file may then hold both the start, which
+calls `main`, and a routine that C calls, in either order and with such
+a table. A routine that C calls and that calls `main` itself, and any
+other pair of a routine that calls C and a routine that C calls, make a
+cycle of calls, which the linker rejects, when the routine that C calls
+reaches the other one by the rules above.
 
-Some calls back into C aren't in the relocations of the routine that
-makes them, and a compiled function that such a call runs may be given
-the bytes of a function that is still running.
-
-- A routine that runs without a call from C, such as an interrupt
-  handler named only by a table of vectors, isn't covered.
-- When one routine stores the address of a function in a vector or in the
-  operand of an instruction, and another routine jumps through it, only
-  the routine that stored the address counts as calling the function.
-- A jump to an address before a label, such as `JMP r-3`, counts as a
-  jump to `r`.
-- In a file with a `SUBROUTINE`, a label without one that runs on into
-  the next label doesn't count as reaching it.
+A routine that runs without a call from C, such as an interrupt
+handler, isn't covered, and neither is a call of a compiled function by
+an address written as a number. A compiled function that such a call
+runs may be given the bytes of a function that is still running.
 
 Every unit of a program has to be compiled with `-O`, or every one
 without it, because a unit compiled without `-O` passes every call's

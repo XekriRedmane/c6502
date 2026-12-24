@@ -149,10 +149,10 @@ TEST_CASE("volatile reads: a volatile local read by a compare in another arm") {
   CHECK(reads == 3);
 }
 
-// cpx_cpy folded both reads of v into `CPX v`, which carries no
-// volatile bit, and redundant_compare then dropped the second compare
-// as one that sets the flags the first one set. The device gives 1, 2,
-// 3, ... so each `i < v` holds, and each pass reads v twice.
+// A `CPX v` made in the sweep carries no volatile bit, so
+// redundant_compare would drop the second one, as a compare that sets
+// the flags the first one set, and its read of v with it. The device
+// gives 1, 2, 3, ... so each `i < v` holds, and each pass reads v twice.
 TEST_CASE("volatile reads: a loop counter compared twice with a volatile global") {
   const std::string src = R"c(
       unsigned char t[8], g;
@@ -174,9 +174,9 @@ TEST_CASE("volatile reads: a loop counter compared twice with a volatile global"
 }
 
 // volatile_void_read_cmp turns the unused read of `*p` into `CMP (p),Y`,
-// which carries no volatile bit, and rotate_loop_test entered the loop
-// at its body since x < 3 holds the first time, so the test's first
-// read of `*p` went with it.
+// which carries no volatile bit. x < 3 holds the first time, so
+// rotate_loop_test would enter the loop at its body, and skip the
+// test's first read of `*p`, if it took the `CMP` to have no effect.
 TEST_CASE("volatile reads: an unused read through a pointer in a loop's test") {
   const std::string src = R"c(
       volatile unsigned char *p = (volatile unsigned char *)0xC800;

@@ -105,9 +105,10 @@ struct FunctionSuffix {
   enum class Kind { kEmpty, kVoid, kParams, kIdentifierList };
   Kind kind = Kind::kEmpty;
   std::vector<Param> params;
-  // The parameter list's scope, after the list ends, with the
-  // enumeration constants and enum tags that the parameters' types
-  // declare. A function definition's body takes them (C23 §6.2.1p4).
+  // The scope of a `kParams` list, which has ended, or null for the
+  // other kinds. It holds the enumeration constants and enum tags that
+  // the parameters' types declare, which are in scope in a function
+  // definition's body too (C23 §6.2.1p4).
   ScopePtr scope;
 };
 
@@ -153,7 +154,7 @@ struct Applied {
   Type type;
   std::optional<std::vector<std::optional<std::string>>> params;
   std::optional<std::vector<std::string>> registers;
-  // The scope of that function suffix's parameter list, or null.
+  // The `scope` of that function suffix.
   ScopePtr param_scope;
 };
 

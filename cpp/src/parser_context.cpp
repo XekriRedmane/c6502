@@ -232,7 +232,7 @@ bool TokenStream::declares_inferred(const lark::Token& name) const {
   };
   skip_space();
   // An attribute specifier sequence after the name appertains to the
-  // object it declares (C23 §6.7.7.1p6), as in `auto T [[maybe_unused]]
+  // object it declares (C23 §6.7.7.1p5), as in `auto T [[maybe_unused]]
   // = 1;`. Its brackets are skipped as balanced, and a string literal in
   // an attribute's arguments whole.
   while (at + 1 < text_.size() && text_[at] == U'[' && text_[at + 1] == U'[') {

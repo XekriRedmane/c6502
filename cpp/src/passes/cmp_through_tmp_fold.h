@@ -21,9 +21,9 @@ asm_ast::Program apply_cmp_through_tmp_fold(asm_ast::Program prog, const AsmCont
 // is a byte the compiler owns (`compiler_owned`), such as a volatile
 // local. Only a `Mov` carries a volatile bit, so nothing marks the read
 // once it is folded, and this runs after the last pass that may drop,
-// repeat, or reorder an `ADC`, `SBC`, `AND`, `ORA`, `EOR`, or `CMP` that
-// reads memory (cpp/src/passes/CLAUDE.md). The read moves past the
-// load of `other` only. That load is a load of memory that isn't
+// repeat, or reorder an `ADC`, `SBC`, `AND`, `ORA`, `EOR`, `CMP`, `CPX`,
+// or `CPY` that reads memory (cpp/src/passes/CLAUDE.md). The read moves
+// past the load of `other` only. That load is a load of memory that isn't
 // volatile, a `PLA`, or a `TXA` or `TYA`. A `TXA` or `TYA` goes, with
 // the `TAX` or `TAY` that made the copy, when only stores of A follow
 // the copy and nothing else reads it. Where `other`'s load is the
@@ -36,7 +36,9 @@ asm_ast::Program apply_cmp_through_tmp_fold(asm_ast::Program prog, const AsmCont
 // src; STX tmp`, which leaves A as it was, so this also folds `LDX src;
 // STX tmp; OP tmp`, and the same with Y, into `OP src` when X (or Y) and
 // `tmp` are dead after `OP`. A `CLC` or `SEC` may come before an `ADC`
-// or `SBC`.
+// or `SBC`. It also folds `LDA src; STA tmp; CPX tmp`, and the same with
+// `CPY` or with the load through X or Y, into `CPX src`, which
+// `apply_cpx_cpy_peephole` does only for a load that isn't volatile.
 asm_ast::Program apply_late_volatile_fold(asm_ast::Program prog, const AsmContext& ctx,
                                           const SymbolAddrs* zp_slot_symbols = nullptr);
 

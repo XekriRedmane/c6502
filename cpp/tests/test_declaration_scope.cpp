@@ -745,8 +745,8 @@ int main(void) { enum { N = 8 }; return (int)sizeof(struct N); }
 // enum tag there is in scope to the end of the parameter list, and in
 // a function definition to the end of the body (C23 §6.2.1p4). The
 // parameters of a pointer-to-function parameter are a list of their own,
-// whose names end with it. Struct and union tags there are in the scope
-// around the list, which c6502 has always allowed.
+// whose names end with it. c6502 puts a struct or union tag there in the
+// scope around the list, so a definition's body can name it too.
 const Row kParamRows[] = {
     {"enum constant", "definition", "body under an object",
      R"~~(int A = 9;

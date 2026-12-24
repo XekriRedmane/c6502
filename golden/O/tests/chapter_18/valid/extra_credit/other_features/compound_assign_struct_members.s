@@ -96,10 +96,9 @@ main:
    STA   __local_main__o+28
    LDA   #$78
    STA   __local_main__o+29
-   LDA   #$0D
+   LDA   #$0C
    STA   __local_main__4
 .clear@0:
-   DEC   __local_main__4
    LDA   __local_main__4
    CLC
    ADC   #<__local_main__o
@@ -110,8 +109,8 @@ main:
    LDA   #$00
    LDY   #$1E
    STA   (__local_main__0),Y
-   LDA   __local_main__4
-   BNE   .clear@0
+   DEC   __local_main__4
+   BPL   .clear@0
    STA   __local_main__o+43
    STA   __local_main__o+44
    STA   __local_main__o+45

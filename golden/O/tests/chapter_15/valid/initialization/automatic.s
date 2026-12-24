@@ -121,10 +121,9 @@ test_partial:
    STA   __local_test_partial__arr+14
    LDA   #$41
    STA   __local_test_partial__arr+15
-   LDA   #$18
+   LDA   #$17
    STA   __local_test_partial__4
 .clear@4:
-   DEC   __local_test_partial__4
    LDA   __local_test_partial__4
    CLC
    ADC   #<__local_test_partial__arr
@@ -135,8 +134,8 @@ test_partial:
    LDA   #$00
    LDY   #$10
    STA   (__local_test_partial__0),Y
-   LDA   __local_test_partial__4
-   BNE   .clear@4
+   DEC   __local_test_partial__4
+   BPL   .clear@4
    LDA   __local_test_partial__arr+7
    CMP   #$3F
    BNE   .and_false@5

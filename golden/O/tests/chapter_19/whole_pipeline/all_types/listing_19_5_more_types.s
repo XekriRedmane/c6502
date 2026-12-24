@@ -21,10 +21,9 @@ __local_target__my_struct	EQU	$87
 target:
    SUBROUTINE
 
-   LDA   #$0C
+   LDA   #$0B
    STA   __local_target__4
 .clear@0:
-   DEC   __local_target__4
    LDA   __local_target__4
    CLC
    ADC   #<__local_target__my_struct
@@ -35,8 +34,8 @@ target:
    LDA   #$00
    LDY   #$0A
    STA   (__local_target__0),Y
-   LDA   __local_target__4
-   BNE   .clear@0
+   DEC   __local_target__4
+   BPL   .clear@0
    STA   HARGS+9
    STA   HARGS+10
    STA   HARGS+11

@@ -235,10 +235,10 @@ f1:
    SEC
    SBC   #$FE
    STA   e2
-   LDX   #$09
+   LDX   #$08
 .copy@2:
    DEX
-   BNE   .copy@2
+   BPL   .copy@2
    LDY   #$86
 .loop@1_start:
    LDA   g2

@@ -190,9 +190,17 @@ What's left of `makeindata` is the loop's end (`DEC; LDA; CMP #$FF;
 BNE`), `(line >> 6) * 0x28` from the bits in place, and ARG_PARK. Its
 review found that slot_sharing misses an owner's own parameter when
 another unit calls back (C:/w/u1loop/bitfaults/h/a2.c and b2.c), which a
-follow-up branch has. Next: counters that count down through 0, with
-DEC_TOP (rank 12), for `makeindata` and `stuph_draw`. Then a new
-analysis, since round 9's table is from before all of these.
+follow-up branch has.
+
+Then DEC_TOP (rank 12, 24 Dec 2026), for counters that go down through
+0: 1,105 cycles and 10 bytes saved, where the ranking had 0.44M.
+`text_scroll` needs MON_WNDWDTH at most 128, which nothing proves, and
+`makeindata`'s `line` starts at 191, above what a sign test can take.
+Units +0.0% in bytes and +1.0% in cycles, and the same 28 units are
+over. Left open: one random function 154 bytes larger, whose test loses
+a jump threading (C:/w/u1loop/downfaults/sz/u5058.c), and a `keep` loop
+that a `goto` enters in the middle, which the two passes don't
+recognize.
 C:/w/u1loop/measure_cycles.sh OUTDIR prints the table.
 
 A comment edit broke size_table.sh, and the merge script had neither

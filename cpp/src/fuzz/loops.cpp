@@ -26,7 +26,8 @@ struct Callee {
 
 class Generator {
  public:
-  explicit Generator(py_random::Random& rng) : r_(rng) {}
+  Generator(py_random::Random& rng, asdl::Int seed)
+      : r_(rng), down_(seed * 7 + 5), with_down_(seed >= kCountdownSeeds) {}
 
   std::string program();
 
@@ -51,6 +52,10 @@ class Generator {
   std::string function(const std::string& name);
 
   py_random::Random& r_;
+  // The draws that place the countdown forms in the programs of seeds
+  // from `kCountdownSeeds` on.
+  py_random::Random down_;
+  bool with_down_;
   // Whether the array is at a fixed address and each function steps the
   // pointers `r` and `q` through its pages.
   bool paged_ = false;
@@ -64,6 +69,9 @@ class Generator {
   Strings vars_;
   Strings indexes_;
   Strings decls_;
+  // The counters declared `int8_t`, which the signed countdown forms
+  // step.
+  std::set<std::string> signed_;
   std::set<std::string> locked_;
   int loops_ = 0;
   bool is_void_ = false;
@@ -282,18 +290,37 @@ std::string Generator::loop(int depth) {
   const std::string v = "i" + std::to_string(uid_);
   decls_.push_back(v);
   const int n = static_cast<int>(r_.randint(1, 9));
+  // A countdown form replaces half the loops of a seed from
+  // `kCountdownSeeds` on. A wide one, drawn only for a function's
+  // outermost loops, starts from any byte.
+  int down = -1;
+  bool wide = false;
+  if (with_down_ && down_.random() < 0.5) {
+    down = static_cast<int>(down_.randrange(6));
+    wide = depth == 0 && down_.random() < 0.3;
+  }
+  if (down >= 4) {
+    signed_.insert(v);
+  }
   locked_.insert(v);
   const Strings saved_vars = vars_;
   const Strings saved_indexes = indexes_;
   vars_.insert(vars_.end(), {v, v});
   // The counter is at most 9 in the body, which keeps `p[v]` in the
   // array.
-  indexes_.insert(indexes_.end(), {v, v});
+  if (!wide) {
+    indexes_.insert(indexes_.end(), {v, v});
+  }
   const int k = static_cast<int>(r_.randint(1, 4));
-  const int form = static_cast<int>(r_.randrange(7));
+  const int drawn = static_cast<int>(r_.randrange(7));
+  const int form = down >= 0 ? 7 : drawn;
   std::string start = std::to_string(n);
   if (chance(1.0 / 3)) {
     start = "(uint8_t)((" + r_.choice(saved_vars) + " & 7) + 1)";
+  }
+  if (wide) {
+    start = down_.random() < 0.5 ? down_.choice(saved_vars)
+                                 : down_.choice(Strings{"0", "1", "127", "128", "129", "200", "255"});
   }
   // The `;` of a `for` header is written `;\x01`, which the layout keeps
   // on one line.
@@ -330,6 +357,38 @@ std::string Generator::loop(int depth) {
           ": " + simple() + " } while (--" + v + ");";
       break;
     }
+    case 7: {
+      // From a start of 1 to 9, each form runs its body `start` times,
+      // with the counter going from `start - 1` down to 0, and leaves
+      // the counter at -1, which is 255 in a `uint8_t`. A wide start may
+      // run the body any number of times from 0 to 256. A `continue`
+      // reaches the step in each form.
+      const std::string body = block(k, depth + 1, true);
+      const std::string less = start + " - 1";
+      switch (down) {
+        case 0:
+          s = v + " = " + start + "; while (" + v + "--) { " + body + " }";
+          break;
+        case 1:
+          s = "for (" + v + " = " + less + ";\x01" + v + " != 0xFF;\x01" + v + "--) { " + body +
+              " }";
+          break;
+        case 2:
+          s = "for (" + v + " = " + start + ";\x01" + v + "-- > 0;) { " + body + " }";
+          break;
+        case 3:
+          s = v + " = " + less + "; do { " + body + " } while (" + v + "-- != 0);";
+          break;
+        case 4:
+          s = v + " = " + less + "; do { " + body + " } while (--" + v + " >= 0);";
+          break;
+        default:
+          s = "for (" + v + " = " + less + ";\x01" + v + " >= 0;\x01" + v + "--) { " + body +
+              " }";
+          break;
+      }
+      break;
+    }
     default:
       s = v + " = " + start + "; while (" + v + ") { --" + v + "; " + block(k, depth + 1, true) +
           " }";
@@ -356,6 +415,7 @@ std::string Generator::function(const std::string& name) {
   const Strings params = {"a", "b", "c"};
   vars_.assign(params.begin(), params.begin() + n);
   decls_.clear();
+  signed_.clear();
   locked_.clear();
   loops_ = 0;
   is_void_ = chance(0.15);
@@ -391,7 +451,7 @@ std::string Generator::function(const std::string& name) {
   const std::string tail = ret();
   std::string decls;
   for (const std::string& v : decls_) {
-    decls += " uint8_t " + v + " = 0;";
+    decls += (signed_.contains(v) ? " int8_t " : " uint8_t ") + v + " = 0;";
   }
   const std::string attr = pick({"", "", "", "[[c6502::preserves_y]] ", "[[c6502::preserves_x]] ",
                                  "[[c6502::preserves_x, c6502::preserves_y]] "});
@@ -532,7 +592,7 @@ GeneratedProgram make_program(asdl::Int seed) {
     return {goto_program(seed), std::nullopt};
   }
   py_random::Random rng(seed);
-  Generator gen(rng);
+  Generator gen(rng, seed);
   return {gen.program(), std::nullopt};
 }
 

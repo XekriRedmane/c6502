@@ -2,7 +2,9 @@
 // mixed.h, aggregates.h, and split.h) against the programs in
 // golden/fuzz/.
 #include <optional>
+#include <regex>
 #include <string>
+#include <vector>
 
 #include "compile_case.h"
 #include "doctest.h"
@@ -49,6 +51,36 @@ TEST_CASE("fuzz: the loops generator writes golden/fuzz/'s programs") {
     CHECK(p.expected == std::nullopt);
   }
   CHECK(fuzz::loops::make_program(7) == fuzz::loops::make_program(7));
+}
+
+TEST_CASE("fuzz: loops counts down through 0 only from kCountdownSeeds on") {
+  // The text of each countdown form, and of an `int8_t` counter. The
+  // family of loops over words, which a quarter of the seeds write, has
+  // a `for` over a byte that tests for 0xFF too, but the layout puts its
+  // header on three lines.
+  const std::vector<std::string> forms = {R"(while \(i\d+--\))",
+                                          R"(for \(i\d+ = [^;\n]*; i\d+ != 0xFF; i\d+--\))",
+                                          R"(i\d+-- > 0;\))",
+                                          R"(while \(i\d+-- != 0\))",
+                                          R"(while \(--i\d+ >= 0\))",
+                                          R"(i\d+ >= 0; i\d+--\))",
+                                          R"(\bint8_t i\d+ = 0)"};
+  std::vector<int> found(forms.size());
+  std::vector<int> below(forms.size());
+  for (int i = 0; i < 200; ++i) {
+    const std::string high = fuzz::loops::make_program(fuzz::loops::kCountdownSeeds + i).source;
+    const std::string low = fuzz::loops::make_program(fuzz::loops::kCountdownSeeds - 1 - i).source;
+    for (std::size_t f = 0; f < forms.size(); ++f) {
+      const std::regex form(forms[f]);
+      found[f] += std::regex_search(high, form) ? 1 : 0;
+      below[f] += std::regex_search(low, form) ? 1 : 0;
+    }
+  }
+  for (std::size_t f = 0; f < forms.size(); ++f) {
+    INFO(forms[f]);
+    CHECK(found[f] > 0);
+    CHECK(below[f] == 0);
+  }
 }
 
 TEST_CASE("fuzz: the aggregates generator writes golden/fuzz/'s programs") {

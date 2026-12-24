@@ -397,12 +397,12 @@ check_increment_static_element:
 main:
    SUBROUTINE
 
-   LDY   #$0A
+   LDY   #$09
    LDA   #$00
 .clear@19:
-   DEY
    STA   __local_main__unsigned_arr,Y
-   BNE   .clear@19
+   DEY
+   BPL   .clear@19
    STA   __local_main__unsigned_arr+11
    LDA   #$07
    STA   __local_main__unsigned_arr+10
@@ -456,11 +456,11 @@ main:
    STX   __local_main__0
    ORA   __local_main__0
    BNE   .tail@0
-   LDY   #$14
+   LDY   #$13
 .clear@23:
-   DEY
    STA   __local_main__int_arr,Y
-   BNE   .clear@23
+   DEY
+   BPL   .clear@23
    STA   __local_main__int_arr+21
    LDA   #$0F
    STA   __local_main__int_arr+20

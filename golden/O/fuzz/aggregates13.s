@@ -310,13 +310,12 @@ f0:
    LDA   #>tt
    ADC   #$00
    STA   __local_f0__w12_0
-   LDY   #$04
+   LDY   #$03
 .copy@1:
-   DEY
    LDA   (__local_f0__i6),Y
    STA   (__local_f0__n13),Y
-   TYA
-   BNE   .copy@1
+   DEY
+   BPL   .copy@1
    LDY   #$07
    LDA   (FP),Y
    CLC
@@ -330,9 +329,7 @@ f0:
    STA   __local_f0__i7
 .loop@2_start:
    DEC   __local_f0__i7
-   LDA   __local_f0__i7
-   CMP   #$FF
-   BNE   .f0@reach@0
+   BPL   .f0@reach@0
 .loop@2_break:
    LDY   __local_f0__6
    LDA   (__local_f0__2),Y

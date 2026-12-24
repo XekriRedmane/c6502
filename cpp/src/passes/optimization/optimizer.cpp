@@ -7,6 +7,7 @@
 #include "passes/optimization/copy_folding.h"
 #include "passes/optimization/copy_propagation.h"
 #include "passes/optimization/count_down.h"
+#include "passes/optimization/countdown_test.h"
 #include "passes/optimization/cse.h"
 #include "passes/optimization/dead_loop_elimination.h"
 #include "passes/optimization/dead_store_elimination.h"
@@ -70,6 +71,7 @@ PhaseDriver make_driver() {
       {"fold_into_constant_phi", &fold_into_constant_phis, "FoldIntoConstantPhi"},
       {"reduce_strength", &reduce_strength, "RuleSet"},
       {"fold_producer_jumps", &fold_producer_jumps, "RuleSet"},
+      {"fold_counter_exit_values", &fold_counter_exit_values, "FoldCounterExitValues"},
       {"eliminate_dead_loops", &eliminate_dead_loops, "EliminateDeadLoops"},
       {"thread_constant_jumps", &thread_constant_jumps, "ThreadConstantJumps"},
       {"eliminate_unreachable_code", &eliminate_unreachable_code, "EliminateUnreachableCode"},
@@ -108,6 +110,7 @@ PhaseDriver make_driver() {
       {"hoist_subtract_to_compare", &hoist_subtract_to_compare, "HoistSubtractToCompare"},
       {"hoist_divmod_pairs", &hoist_divmod_pairs, "HoistDivmodPairs"},
       {"count_loops_down", &count_loops_down, "CountLoopsDown"},
+      {"move_countdown_steps_down", &move_countdown_steps_down, "MoveCountdownStepsDown"},
       // After the fixed point, whose index and constant folds read an
       // add, and after every pass here that matches one.
       {"or_disjoint_adds", &or_disjoint_adds, "OrDisjointAdds"},

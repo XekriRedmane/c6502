@@ -97,11 +97,11 @@ f0:
 
    TXA
    PHA
-   LDX   #$05
+   LDX   #$04
 .loop@1_start:
-   DEX
    STX   g2
-   BNE   .loop@1_start
+   DEX
+   BPL   .loop@1_start
    JSR   h1
    STA   DPTR
    PLA

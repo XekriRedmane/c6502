@@ -753,9 +753,7 @@ npc_move_ai:
    STA   DIR_SCORES,X
 .loop@1_start:
    DEC   __local_npc_move_ai__dir
-   LDA   __local_npc_move_ai__dir
-   CMP   #$FF
-   BNE   .npc_move_ai@rot@1
+   BPL   .npc_move_ai@rot@1
    LDA   #$7F
    STA   __local_npc_move_ai__best_score
    LDY   #$00
@@ -770,8 +768,7 @@ npc_move_ai:
    TAY
 .loop@2_start:
    DEX
-   CPX   #$FF
-   BNE   .npc_move_ai@rot@2
+   BPL   .npc_move_ai@rot@2
    LDA   REVERSE_DIR,Y
    STA   AI_PREV_DIR
    TYA

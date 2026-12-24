@@ -146,10 +146,9 @@ __local_test_add_different_index_types__double_arr	EQU	$8E
 test_add_constant_to_pointer:
    SUBROUTINE
 
-   LDA   #$1C
+   LDA   #$1B
    STA   __local_test_add_constant_to_pointer__4
 .clear@0:
-   DEC   __local_test_add_constant_to_pointer__4
    LDA   __local_test_add_constant_to_pointer__4
    CLC
    ADC   #<__local_test_add_constant_to_pointer__long_arr
@@ -160,8 +159,8 @@ test_add_constant_to_pointer:
    LDA   #$00
    LDY   #$0C
    STA   (__local_test_add_constant_to_pointer__0),Y
-   LDA   __local_test_add_constant_to_pointer__4
-   BNE   .clear@0
+   DEC   __local_test_add_constant_to_pointer__4
+   BPL   .clear@0
 
 test_add_constant_to_pointer@tail0:
    SUBROUTINE
@@ -177,10 +176,9 @@ test_add_negative_index:
    STA   __local_test_add_negative_index__unsigned_arr+5
    LDA   #$02
    STA   __local_test_add_negative_index__unsigned_arr+4
-   LDA   #$0E
+   LDA   #$0D
    STA   __local_test_add_negative_index__4
 .clear@1:
-   DEC   __local_test_add_negative_index__4
    LDA   __local_test_add_negative_index__4
    CLC
    ADC   #<__local_test_add_negative_index__unsigned_arr
@@ -191,8 +189,8 @@ test_add_negative_index:
    LDA   #$00
    LDY   #$06
    STA   (__local_test_add_negative_index__0),Y
-   LDA   __local_test_add_negative_index__4
-   BNE   .clear@1
+   DEC   __local_test_add_negative_index__4
+   BPL   .clear@1
    LDA   __local_test_add_negative_index__unsigned_arr+5
    BNE   .thread@1
    LDA   __local_test_add_negative_index__unsigned_arr+4
@@ -243,12 +241,12 @@ test_add_pointer_to_int:
 test_add_different_index_types:
    SUBROUTINE
 
-   LDY   #$28
+   LDY   #$27
    LDA   #$00
 .clear@4:
-   DEY
    STA   __local_test_add_different_index_types__double_arr,Y
-   BNE   .clear@4
+   DEY
+   BPL   .clear@4
    STA   __local_test_add_different_index_types__double_arr+40
    STA   __local_test_add_different_index_types__double_arr+41
    STA   __local_test_add_different_index_types__double_arr+42
@@ -259,10 +257,9 @@ test_add_different_index_types:
    STA   __local_test_add_different_index_types__double_arr+46
    LDA   #$40
    STA   __local_test_add_different_index_types__double_arr+47
-   LDA   #$28
+   LDA   #$27
    STA   __local_test_add_different_index_types__4
 .clear@5:
-   DEC   __local_test_add_different_index_types__4
    LDA   __local_test_add_different_index_types__4
    CLC
    ADC   #<__local_test_add_different_index_types__double_arr
@@ -273,8 +270,8 @@ test_add_different_index_types:
    LDA   #$00
    LDY   #$30
    STA   (__local_test_add_different_index_types__0),Y
-   LDA   __local_test_add_different_index_types__4
-   BNE   .clear@5
+   DEC   __local_test_add_different_index_types__4
+   BPL   .clear@5
    LDA   #>__local_test_add_different_index_types__double_arr
    STA   __local_test_add_different_index_types__11
    JSR   test_add_different_index_types@run0
@@ -656,12 +653,12 @@ test_subtract_negative_index:
 test_subtract_different_index_types:
    SUBROUTINE
 
-   LDY   #$30
+   LDY   #$2F
    LDA   #$00
 .clear@16:
-   DEY
    STA   __local_test_subtract_different_index_types__double_arr,Y
-   BNE   .clear@16
+   DEY
+   BPL   .clear@16
    STA   __local_test_subtract_different_index_types__double_arr+48
    STA   __local_test_subtract_different_index_types__double_arr+49
    STA   __local_test_subtract_different_index_types__double_arr+50
@@ -672,10 +669,9 @@ test_subtract_different_index_types:
    STA   __local_test_subtract_different_index_types__double_arr+54
    LDA   #$40
    STA   __local_test_subtract_different_index_types__double_arr+55
-   LDA   #$20
+   LDA   #$1F
    STA   __local_test_subtract_different_index_types__4
 .clear@17:
-   DEC   __local_test_subtract_different_index_types__4
    LDA   __local_test_subtract_different_index_types__4
    CLC
    ADC   #<__local_test_subtract_different_index_types__double_arr
@@ -686,8 +682,8 @@ test_subtract_different_index_types:
    LDA   #$00
    LDY   #$38
    STA   (__local_test_subtract_different_index_types__0),Y
-   LDA   __local_test_subtract_different_index_types__4
-   BNE   .clear@17
+   DEC   __local_test_subtract_different_index_types__4
+   BPL   .clear@17
    LDA   #>__local_test_subtract_different_index_types__double_arr
    STA   __local_test_subtract_different_index_types__9
    LDA   #<__local_test_subtract_different_index_types__double_arr

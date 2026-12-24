@@ -207,15 +207,14 @@ f0:
    LDA   #>ae
    ADC   #$00
    STA   __local_f0__0
-   LDX   #$09
+   LDX   #$08
 .copy@3:
-   DEX
    TXA
    TAY
    LDA   (__local_f0__i2_0),Y
    STA   e0,X
-   TXA
-   BNE   .copy@3
+   DEX
+   BPL   .copy@3
 .case@3:
 .switch@0_break:
    LDA   #$FB
@@ -651,11 +650,11 @@ f3:
    STA   __local_f3__0
    CMP   e0+5
    BEQ   .if_else@12
-   LDX   #$09
+   LDX   #$08
 .copy@13:
    DEX
-   BNE   .copy@13
-   BEQ   .if_end@11
+   BPL   .copy@13
+   BMI   .if_end@11
 .if_else@12:
    LDA   #$03
    CLC
@@ -698,15 +697,14 @@ f3:
    LDA   #>ae
    ADC   #$00
    STA   __local_f3__1
-   LDX   #$09
+   LDX   #$08
 .copy@14:
-   DEX
    TXA
    TAY
    LDA   (__local_f3__0),Y
    STA   e0,X
-   TXA
-   BNE   .copy@14
+   DEX
+   BPL   .copy@14
 .case@14:
    LDA   g1
    AND   #$03
@@ -754,8 +752,7 @@ f3:
    STA   __local_f3__i7
 .loop@15_continue:
    LDA   __local_f3__i7
-   CMP   #$FF
-   BEQ   .f3@asm_ssa_split@2
+   BMI   .f3@asm_ssa_split@2
    DEC   __local_f3__i7
    LDA   g1
    BEQ   .loop@15_continue
@@ -789,13 +786,12 @@ f3:
 .jcmp_novf@3:
    BMI   .loop@15_continue
 .f3@ssa_block@17:
-   LDX   #$09
+   LDX   #$08
 .copy@20:
-   DEX
    LDA   ae+9,X
    STA   e0,X
-   TXA
-   BNE   .copy@20
+   DEX
+   BPL   .copy@20
    LDX   __local_f3__3
    CLC
    LDA   FP

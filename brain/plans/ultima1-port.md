@@ -221,8 +221,8 @@ cycles, 5 of them on both. To resume, in this order:
 3. C that c6502 rejects, though it's valid: a declaration right after a
    `case` or a label, a label named like a typedef right after a `for`
    loop, `#line`, an unnamed parameter in a definition, a member of a
-   `constexpr` struct in a constant expression, `alignof` and `alignas`,
-   and a definition with a `volatile` parameter that another unit
+   `constexpr` struct in a constant expression, a struct defined in the
+   type name of `sizeof`, `alignof`, a cast, or `typeof`, and a definition with a `volatile` parameter that another unit
    declares `const`. It accepts `int f(enum { A = 3 } x, int A);`, which
    is invalid. The programs are in C:/w/u1loop/loopfaults6b.
 4. YARPGen seeds 200222, 200335, 87088, and 87108 take 300 to 400

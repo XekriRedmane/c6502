@@ -2,9 +2,11 @@
 
 This directory holds real-world C sources that exercise the compiler
 end to end. The `.c` files at the top level are single routines of
-Apple II game code. The four subdirectories are whole Apple II games
-ported to C from reverse-engineered listings, and each is linked from
-several units with linker scripts.
+Apple II game code, except page_table.c, a table of reversed bytes
+that `alignas(256)` places at the start of a page. The four
+subdirectories are whole Apple II games ported to C from
+reverse-engineered listings, and each is linked from several units
+with linker scripts.
 
 ## The single-routine examples
 

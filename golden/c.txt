@@ -169,6 +169,19 @@ file prog_t sha256 54a65db640b2bf3d268a4b6b9f6798618814e9951e468ccf593ae29b51e4e
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 79f94b8fbeb21f5ae1176e18243f4f32a274376847129ce9fe714ebdabd09e9a 4924
 end
+job examples/page_table.c
+run ["c6502", "examples/page_table.c", "-c", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 0caced6257066a038d9186aaec0286b54897f244ca8a8d415f22aff5a014cd70 3228
+file prog_t sha256 1ee51210ef23b59a52d15f4bb140f5b06826ff800fc9be54a453b81f7ab42608 4572
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 ae38e0c38934aa08c2cd484ec3d52d7c678a50e00f08ff4ebc9190f9b90e944c 12308
+end
 job examples/refresh_hit_entities.c
 run ["c6502", "examples/refresh_hit_entities.c", "-c", "-o", "unit.o"]
 status 0

@@ -65,6 +65,11 @@ run ["c6502", "examples/paint_strip_reg.c", "--tac", "-o", "out.txt"]
 status 0
 file out.txt sha256 147810aad0b7b463586e0d07c892da3a40a010a46de85f9e0d370b39ed3184bd 3778
 end
+job examples/page_table.c
+run ["c6502", "examples/page_table.c", "--tac", "-o", "out.txt"]
+status 0
+file out.txt sha256 fd6da77765a2e5902b7c8ad3778eb80edaf4127b110dd2aeadf310320a6ec581 12401
+end
 job examples/refresh_hit_entities.c
 run ["c6502", "examples/refresh_hit_entities.c", "--tac", "-o", "out.txt"]
 status 0

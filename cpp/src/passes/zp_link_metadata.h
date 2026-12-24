@@ -59,8 +59,23 @@ struct ItemMeta {
   bool zero = false;
   bool merge = false;
   std::optional<std::string> into;
+  // The alignment of an object, which its address is a multiple of. The
+  // record gives it only when it's above 1.
+  asdl::Int align = 1;
 
   bool operator==(const ItemMeta&) const = default;
+};
+
+// An object the unit declares `extern` with an alignment above 1, from
+// an alignment specifier or its type, and doesn't define. The linker
+// stops when the object's definition has a weaker alignment, since a
+// read of the object would then assume an alignment its address may not
+// have (C23 §6.7.6p8 leaves this undefined).
+struct ExternAlignMeta {
+  std::string name;
+  asdl::Int align = 1;
+
+  bool operator==(const ExternAlignMeta&) const = default;
 };
 
 // A zero-page object of the unit. `at` is its address when it was
@@ -137,6 +152,7 @@ struct LinkMetadata {
   std::optional<asdl::Int> hargs_size;
   std::optional<asdl::Int> hargs_need;
   std::vector<ItemMeta> items;
+  std::vector<ExternAlignMeta> extern_aligns;
   std::vector<SlotShare> shares;
   std::vector<SplitMeta> splits;
   std::vector<KeepMeta> keeps;

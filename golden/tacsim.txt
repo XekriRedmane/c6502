@@ -66,6 +66,12 @@ result {"value": 191}
 optimized {"value": 191}
 found null
 end
+job examples/page_table.c
+tacsim ["examples/page_table.c"]
+result {"value": 0}
+optimized {"value": 0}
+found null
+end
 job examples/refresh_hit_entities.c
 tacsim ["examples/refresh_hit_entities.c"]
 result {"error": {"type": "TacSimError", "message": "unknown function: 'main'"}}

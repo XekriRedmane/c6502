@@ -1566,7 +1566,12 @@ int instruction_size(const ir::Type_instruction& instr,
 
 // Assembles `program` at `origin`.
 AssembledProgram assemble(const ir::Program& program, std::int64_t origin,
-                          const std::map<std::string, std::int64_t>& extra_symbols) {
+                          const std::map<std::string, std::int64_t>& extra_symbols,
+                          const std::map<std::string, std::int64_t>& alignments) {
+  const auto aligned = [&alignments](const std::string& name, std::int64_t at) {
+    const auto it = alignments.find(name);
+    return it == alignments.end() ? at : (at + it->second - 1) / it->second * it->second;
+  };
   Symbols symbols = {{"SSP", 0x00}, {"FP", 0x02}, {"HARGS", 0x04}, {"DPTR", 0x24}};
   for (const auto& [name, addr] : extra_symbols) {
     symbols[name] = addr;
@@ -1602,6 +1607,7 @@ AssembledProgram assemble(const ir::Program& program, std::int64_t origin,
       }
     } else {
       const auto& sv = std::get<ir::StaticVariable>(tl);
+      addr = aligned(sv.name, addr);
       define(sv.name, addr, "duplicate symbol ");
       for (const ir::Type_static_init& item : sv.init) {
         addr += init_size(item);
@@ -1633,7 +1639,9 @@ AssembledProgram assemble(const ir::Program& program, std::int64_t origin,
         addr += static_cast<std::int64_t>(bytes.size());
       }
     } else {
-      for (const ir::Type_static_init& item : std::get<ir::StaticVariable>(tl).init) {
+      const auto& sv = std::get<ir::StaticVariable>(tl);
+      addr = aligned(sv.name, addr);
+      for (const ir::Type_static_init& item : sv.init) {
         bytes.clear();
         emitter.init(item, bytes);
         if (static_cast<std::int64_t>(bytes.size()) != init_size(item)) {

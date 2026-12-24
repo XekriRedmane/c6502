@@ -815,6 +815,9 @@ class Assembler {
     auto sec = std::make_shared<elf::Section>();
     sec->name = name;
     sec->type = zero ? elf::SHT_NOBITS : elf::SHT_PROGBITS;
+    if (meta != item_meta_.end()) {
+      sec->align = static_cast<std::int64_t>(meta->second.align);
+    }
     if (it.function) {
       sec->flags = elf::SHF_ALLOC | elf::SHF_EXECINSTR;
     } else if (name == ".rodata" || name.rfind(".rodata.", 0) == 0) {

@@ -91,6 +91,46 @@ void check_stack_resets(const ld::Objects& inputs, const std::vector<LinkMetadat
   }
 }
 
+// Throws when a unit declares an object `extern` with an alignment that
+// its definition lacks: a definition in a compiled unit whose own
+// alignment is weaker, or another definition, such as a label of an
+// `.asm` file or a `--defsym`, at an address that isn't a multiple of the
+// alignment. C23 §6.7.6p8 leaves such a program undefined, and the
+// declaring unit's code may rely on the alignment. `metas[k]` is the
+// metadata of `objects[k]`, `compiled[k]` whether it was compiled, and a
+// name with no definition is left to the check that reports it.
+void check_extern_alignments(const ld::Objects& objects, const std::vector<LinkMetadata>& metas,
+                             const std::vector<bool>& compiled, const ld::Resolver& resolver) {
+  for (std::size_t k = 0; k < metas.size() && k < objects.size(); ++k) {
+    for (const ExternAlignMeta& e : metas[k].extern_aligns) {
+      const std::string declared = "`" + e.name + "` is declared in " + objects[k].first +
+                                   " with the alignment " + pyrepr::integer(e.align);
+      const auto* def = resolver.definitions().defs.find(e.name);
+      const auto unit = def != nullptr ? static_cast<std::size_t>(def->first) : 0;
+      if (def != nullptr && def->second->section != nullptr && unit < compiled.size() &&
+          compiled[unit] && def->second->section->align < e.align) {
+        throw link_error(declared + ", and its definition in " + objects[unit].first +
+                         " has the alignment " + pyrepr::integer(def->second->section->align) +
+                         ". Give the definition the declaration's alignment (C23 §6.7.6p8)");
+      }
+      std::int64_t address = 0;
+      try {
+        elf::Symbol named;
+        named.name = e.name;
+        address = resolver.value(named, static_cast<int>(k));
+      } catch (const CompileError& err) {
+        if (err.python_type() != "LinkError") throw;
+        continue;
+      }
+      if (address % static_cast<std::int64_t>(e.align) != 0) {
+        throw link_error(declared + ", and its definition is at $" + pyrepr::hex(address, 4) +
+                         ", which isn't a multiple of it. Give the definition the declaration's "
+                         "alignment (C23 §6.7.6p8)");
+      }
+    }
+  }
+}
+
 // Throws when a compiled unit defines a function, static or not, with
 // the name of a runtime helper. The helper's calls in that unit, and in
 // every unit when the function isn't static, would reach the function,
@@ -701,6 +741,7 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
     for (const auto& [name, v] : *table) extra.insert_or_assign(name, v);
   }
   const ld::Resolver resolver(objects, parts, std::move(extra));
+  check_extern_alignments(objects, metas, compiled, resolver);
   if (script) check_residence(*script, placement.outputs, objects, resolver.definitions());
   const std::vector<ld::OutputSymbol> symbols = output_symbols(
       objects, placement.outputs, addr_of, placed, zp_objects, placement.symbols, defsyms);

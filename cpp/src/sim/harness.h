@@ -100,9 +100,11 @@ class Simulation {
 // with the runtime's helpers and `symbols` as extra symbols, and loads
 // it. `symbols` are those the code generation stage returns. Throws
 // `std::invalid_argument` when the program has no `main`, or when it
-// covers `kSspInit`, the soft stack's start.
+// covers `kSspInit`, the soft stack's start. `alignments` gives the
+// statics aligned above 1 their alignments, as `assemble` takes them.
 Simulation build_sim(const asm_ast::Program& program, const passes::OrderedSymbolAddrs& symbols,
-                     std::int64_t origin = kDefaultOrigin);
+                     std::int64_t origin = kDefaultOrigin,
+                     const std::map<std::string, std::int64_t>& alignments = {});
 
 // Loads the ELF executable `exe` at its segments' load addresses with
 // the runtime for its layout. Its symbols are the executable's defined

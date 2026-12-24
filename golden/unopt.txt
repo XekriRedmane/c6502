@@ -66,6 +66,11 @@ run ["c6502", "examples/paint_strip_reg.c", "-S", "-o", "out.s"]
 status 0
 file out.s text unopt/examples/paint_strip_reg.s
 end
+job examples/page_table.c
+run ["c6502", "examples/page_table.c", "-S", "-o", "out.s"]
+status 0
+file out.s text unopt/examples/page_table.s
+end
 job examples/refresh_hit_entities.c
 run ["c6502", "examples/refresh_hit_entities.c", "-S", "-o", "out.s"]
 status 0

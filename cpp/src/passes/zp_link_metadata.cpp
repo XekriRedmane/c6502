@@ -146,7 +146,11 @@ std::vector<std::string> format_metadata(const LinkMetadata& meta) {
   for (const auto& it : meta.items) {
     lines.push_back("; item " + it.name + " section=" + it.section + " local=" +
                     boolean(it.local) + " zero=" + boolean(it.zero) +
-                    (it.merge ? " merge=true" : "") + (it.into ? " into=" + *it.into : ""));
+                    (it.merge ? " merge=true" : "") + (it.into ? " into=" + *it.into : "") +
+                    (it.align > 1 ? " align=" + pyrepr::integer(it.align) : ""));
+  }
+  for (const auto& e : meta.extern_aligns) {
+    lines.push_back("; extern_align " + e.name + " align=" + pyrepr::integer(e.align));
   }
   for (const auto& s : meta.splits) {
     lines.push_back("; split " + s.name + " table=" + s.table +
@@ -519,7 +523,14 @@ void parse_record(std::string_view text, LinkMetadata& out) {
                                  .zero = r.is_true("zero"),
                                  .merge = r.is_true("merge"),
                                  .into = r.has("into") ? std::optional(r.get("into"))
-                                                       : std::nullopt});
+                                                       : std::nullopt,
+                                 .align = r.has("align") ? r.number(r.get("align"), 10)
+                                                         : asdl::Int(1)});
+  } else if (kind == "extern_align") {
+    if (parts.size() != 3) r.malformed();
+    r.read_fields(2);
+    out.extern_aligns.push_back(
+        ExternAlignMeta{.name = parts[1], .align = r.number(r.at("align"), 10)});
   } else if (kind == "split") {
     if (parts.size() != 5) r.malformed();
     r.read_fields(2);

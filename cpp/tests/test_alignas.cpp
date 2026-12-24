@@ -215,6 +215,9 @@ TEST_CASE("alignas: an alignment that isn't valid is an error") {
   rejects("struct w { alignas(4) char c; };\nalignas(2) struct w g;\n",
           "'g' has the alignment specifier 2, which is weaker than the alignment 4 of its type "
           "struct w (C23 §6.7.6p5)");
+  rejects("struct w { alignas(4) char c; };\nalignas(2) struct w g[2][3];\n",
+          "'g' has the alignment specifier 2, which is weaker than the alignment 4 of its type "
+          "struct w[2][3] (C23 §6.7.6p5)");
 }
 
 TEST_CASE("alignas: a specifier where C23 forbids one is an error") {
@@ -256,6 +259,9 @@ TEST_CASE("alignas: alignof of a type it can't measure is an error") {
           "`alignof` can't be applied to an incomplete type, and `void` is one (C23 §6.5.4.4p1)");
   rejects("int x = alignof(int[]);\n",
           "`alignof` can't be applied to an incomplete type, and `int[]` is one (C23 §6.5.4.4p1)");
+  rejects(
+      "int x = alignof(int[][3]);\n",
+      "`alignof` can't be applied to an incomplete type, and `int[][3]` is one (C23 §6.5.4.4p1)");
   rejects("int x = alignof(struct u);\n",
           "`alignof` can't be applied to an incomplete type, and `struct u` is one (C23 "
           "§6.5.4.4p1)");

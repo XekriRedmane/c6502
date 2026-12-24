@@ -40,4 +40,50 @@ int main(void) {
   CHECK(sim::build_linked_sim(read_file(exe)).run().return_int() == 32693);
 }
 
+TEST_CASE("link alias: a pointer read through a callee's parameter slot") {
+  // In the second unit f0 and f1 never run at once, so the unit puts
+  // f0's p and f1's b in one pair of bytes. After the second call of f0
+  // that pair still holds p, and the read of p[1] may go through it. The
+  // first unit's f1 calls f0, so the linker places the two apart, and
+  // the read has to name f0's slot, which `outline_runs` has moved out
+  // of f4's body, and never f1's, which holds vv.
+  const std::string first = R"c(
+#include <stdint.h>
+uint8_t arr[8] = {1, 2, 3, 250, 128, 9, 77, 5};
+volatile uint8_t vv = 9;
+uint8_t f0(uint8_t a, uint8_t *p);
+uint16_t f4(uint8_t a, uint8_t *p);
+uint16_t f1(uint16_t a, uint32_t b) {
+    return (uint16_t)(a + (uint16_t)b + f0(1, &arr[0]));
+}
+int main(void) {
+    return f4(3, &arr[2]);
+}
+)c";
+  const std::string second = R"c(
+#include <stdint.h>
+extern volatile uint8_t vv;
+uint16_t f1(uint16_t a, uint32_t b);
+uint8_t f0(uint8_t a, uint8_t *p) {
+    return (uint8_t)(a + p[1]);
+}
+uint16_t f4(uint8_t a, uint8_t *p) {
+    uint8_t w = f0(a, p);
+    uint16_t y = f1(1, vv);
+    uint8_t x = f0(a, p);
+    return (uint16_t)(w + x + y + p[1]);
+}
+)c";
+  TempDir tmp;
+  const std::string obj0 = tmp.file("u0.o");
+  const std::string obj1 = tmp.file("u1.o");
+  REQUIRE(compile_object(first, obj0) == 0);
+  REQUIRE(compile_object(second, obj1) == 0);
+  const std::string exe = tmp.file("x");
+  const compile_command::Outcome o = link({obj0, obj1}, exe);
+  REQUIRE_MESSAGE(o.status.value_or(1) == 0, o.err());
+  // 253 + 13 + 253 + 250, where f1 returns 1 + 9 + 3.
+  CHECK(sim::build_linked_sim(read_file(exe)).run().return_int() == 769);
+}
+
 }  // namespace c6502::suite

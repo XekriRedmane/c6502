@@ -185,7 +185,12 @@ doesn't show.
   the linker may place that slot elsewhere (`Emitter::pick_symbol`
   in cpp/src/asm_emit.cpp). `asm_aliasing.through_slot_pointer` keeps
   `outline_runs` and `shared_tails` from moving such an access into a
-  new function.
+  new function. The operand keeps only the unit's address, so
+  `memory_value_propagation` reads through a copy of DPTR only where
+  the emitter writes the name of the slot that holds the copy
+  (`names_base`). A callee's parameter slot that still holds the
+  pointer can share its address with another callee's slot, and the
+  emitter may write that other slot's name.
 - The addresses of user zero-page objects stay out of
   `zp_slot_symbols`, because other passes treat a slot symbol in
   `$80`-`$FF` as scratch that's dead at return.

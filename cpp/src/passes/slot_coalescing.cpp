@@ -61,6 +61,16 @@
 // apart. So the local can't be live across a store into another
 // function's slot either.
 //
+// Each write of the local becomes a write of the callee's slot, which
+// may be the byte of another function's parameter after the link. So
+// no parameter byte of a function other than the callee may be live
+// after a write of the local. Such a byte is live where a later call
+// or tail call of its function reads it, or an instruction names it,
+// with no store into it between. A sweep may have dropped the store of
+// an argument that a call before the loop left in the byte, as
+// redundant_store does when the callee's summary leaves the byte
+// alone, and the byte then stays live around the loop.
+//
 // The slot is a parameter byte of a function this one calls, other
 // than a register or `zeropage(addr)` byte, outside every share, and
 // out of reach of any pointer. The callee may change its own slot,
@@ -147,6 +157,14 @@ class Bits {
       out.w_[k] &= ~o.w_[k];
     }
     return out;
+  }
+  bool intersects(const Bits& o) const {
+    for (std::size_t k = 0; k < w_.size(); ++k) {
+      if ((w_[k] & o.w_[k]) != 0) {
+        return true;
+      }
+    }
+    return false;
   }
   bool operator==(const Bits&) const = default;
 
@@ -549,6 +567,86 @@ CalleeSlots callee_slots(const ir::Function& fn, const AbiLayouts& abi,
   return out;
 }
 
+// The parameter bytes of other functions that `fn` names, and which of
+// them are live after each instruction.
+struct OtherParams {
+  std::vector<std::string> names;
+  std::vector<Bits> live;
+};
+
+// Returns the parameter bytes of functions other than `fn` that `fn`
+// names, with their liveness. A call or a tail call reads its callee's
+// bytes and writes none of them, since a callee's summary may leave a
+// byte alone that a later call reads. A byte that `fn` reaches by
+// address, or names in an `IndexedData`, counts as live everywhere.
+OtherParams other_params(const ir::Function& fn, const SymbolAddrs& slot_symbols) {
+  const std::string own = zpabi_slot_prefix(fn.name);
+  NameSet set;
+  for (const auto& ins : fn.instructions) {
+    for (const auto& op : instruction_operands(ins)) {
+      if (const auto* d = as<ir::Data>(op);
+          d != nullptr && d->name.starts_with("__zpabi_") && !d->name.starts_with(own)) {
+        set.insert(d->name);
+      }
+    }
+  }
+  const NameIndex names(set);
+  OtherParams out;
+  for (std::size_t i = 0; i < names.size(); ++i) {
+    out.names.push_back(names.name(i));
+  }
+  if (set.empty()) {
+    out.live.assign(fn.instructions.size(), Bits(0));
+    return out;
+  }
+  std::unordered_set<std::string> labels;
+  for (const auto& ins : fn.instructions) {
+    if (const auto* label = as<ir::Label>(ins)) {
+      labels.insert(label->name);
+    }
+  }
+  const auto reads_of = [&](const std::string& callee) {
+    Bits bits(names.size());
+    const std::string prefix = zpabi_slot_prefix(callee);
+    for (std::size_t i = 0; i < names.size(); ++i) {
+      if (names.name(i).starts_with(prefix)) {
+        bits.set(i);
+      }
+    }
+    return bits;
+  };
+  Bits always(names.size());
+  for (const auto& n : by_address(fn.instructions, set, slot_symbols)) {
+    always.set(static_cast<std::size_t>(names.find(n)));
+  }
+  std::vector<ReadsWrites> rw;
+  rw.reserve(fn.instructions.size());
+  for (const auto& ins : fn.instructions) {
+    if (const auto* call = as<ir::Call>(ins)) {
+      rw.push_back({reads_of(call->name), Bits(names.size())});
+      continue;
+    }
+    if (const auto* jump = as<ir::Jump>(ins); jump != nullptr && !labels.contains(jump->target)) {
+      rw.push_back({reads_of(jump->target), Bits(names.size())});
+      continue;
+    }
+    ReadsWrites one = direct_reads_writes(ins, names);
+    for (const auto& op : instruction_operands(ins)) {
+      if (const auto* x = as<ir::IndexedData>(op)) {
+        if (const int i = names.find(x->name); i >= 0) {
+          always.set(static_cast<std::size_t>(i));
+        }
+      }
+    }
+    rw.push_back(std::move(one));
+  }
+  out.live = live_out(fn.instructions, rw, names.size());
+  for (Bits& b : out.live) {
+    b |= always;
+  }
+  return out;
+}
+
 void rename(std::vector<ir::Type_instruction>& instrs,
             const std::unordered_map<std::string, std::string>& renames) {
   for (auto& ins : instrs) {
@@ -669,10 +767,34 @@ std::vector<std::string> coalesce(
     }
     return false;
   };
+  const OtherParams others = other_params(fn, slot_symbols);
+  // Whether a write of `local` comes while a parameter byte of a
+  // function other than `callee` is live.
+  const auto overwrites_other = [&](int local, const std::string& callee) {
+    const std::string prefix = zpabi_slot_prefix(callee);
+    Bits mask(others.names.size());
+    bool any = false;
+    for (std::size_t i = 0; i < others.names.size(); ++i) {
+      if (!others.names[i].starts_with(prefix)) {
+        mask.set(i);
+        any = true;
+      }
+    }
+    if (!any) {
+      return false;
+    }
+    for (std::size_t k = 0; k < instrs.size(); ++k) {
+      if (rw[k].writes.test(static_cast<std::size_t>(local)) && others.live[k].intersects(mask)) {
+        return true;
+      }
+    }
+    return false;
+  };
   using Renames = std::unordered_map<std::string, std::string>;
   const auto merge = [&](int slot, std::set<int>& taken, Renames& renames) {
     std::vector<int> members{slot};
-    const bool callee_slot = ctx.owners.contains(names.name(slot));
+    const auto owner = ctx.owners.find(names.name(slot));
+    const bool callee_slot = owner != ctx.owners.end();
     bool grew = true;
     while (grew) {
       grew = false;
@@ -690,7 +812,7 @@ std::vector<std::string> coalesce(
                       pairs.contains({std::min(local, m), std::max(local, m)});
           }
         }
-        if (!related) {
+        if (!related || (callee_slot && overwrites_other(local, owner->second))) {
           continue;
         }
         bool clash = false;

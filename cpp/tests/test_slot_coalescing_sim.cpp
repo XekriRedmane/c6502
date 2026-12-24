@@ -176,6 +176,34 @@ int main(void) {
   }
 }
 
+TEST_CASE("slot_coalescing: a local in a callee's slot keeps another callee's argument") {
+  // The loop's call of mix passes v's high bytes as 0, which the call
+  // before the loop left in them, so a sweep drops their stores. main's
+  // local copy of *gp << 6 went into f's c, which the unit put at the
+  // bytes of mix's v, and its write at the loop's head changed the 0
+  // that the next call of mix reads (stmts seed 8500095).
+  const char* src = R"c(unsigned int acc;
+unsigned int g = 255;
+unsigned int *gp = &g;
+void mix(unsigned long v) { acc = acc * 3 + (unsigned int)v + (unsigned int)(v >> 16); }
+unsigned int f(int a, int b, long c) { return 0; }
+int main(void) {
+    unsigned char w = 0;
+    mix(f(3, 0, *gp << 6));
+    do {
+        mix((*gp)++);
+    } while (++w < 2);
+    return (int)(acc & 0x7FFF);
+}
+)c";
+  for (bool optimize : {false, true}) {
+    INFO("optimize=" << optimize);
+    auto r = build_sim(src, optimize).run();
+    CHECK_FALSE(r.timed_out);
+    CHECK(r.return_int() == 1021);
+  }
+}
+
 TEST_CASE("slot_coalescing: another unit's const declaration keeps a parameter's bytes") {
   // The second unit declares f0's a `const`, so it leaves v in a's
   // bytes across both calls. The first unit's f0 never assigns a, but

@@ -72,6 +72,7 @@
 #include <set>
 #include <vector>
 
+#include "passes/asm_aliasing.h"
 #include "passes/asm_liveness.h"
 #include "passes/optimization_asm/ssa_operands.h"
 
@@ -115,7 +116,9 @@ bool is_memory_dst(const ir::Type_operand& op) { return isa<ir::Data, ir::Stack>
 // aliases the `ZP` bytes at `addr` and `addr + 1`. Those cases matter
 // because moving the pass's store into `Data("DPTR", k)` ahead of an
 // `Indirect` read between would change part of the pointer the read
-// goes through, giving it a mixed address.
+// goes through, giving it a mixed address. An `IndexedData` aliases
+// every byte of its object, and an access through a pointer aliases
+// every `Data` byte other than a zero-page slot or a runtime byte.
 bool operands_alias(const ir::Type_operand& a, const ir::Type_operand& b) {
   const auto name_offset = [](const ir::Type_operand& op)
       -> std::optional<std::pair<const std::string*, asdl::Int>> {
@@ -161,6 +164,27 @@ bool operands_alias(const ir::Type_operand& a, const ir::Type_operand& b) {
   }
   if (const auto* izb = as<ir::IndirectZp>(b); izb != nullptr && za != nullptr) {
     return pointer_byte(*izb, *za);
+  }
+  // An indexed access may reach any byte of its object, whatever the
+  // index holds, so `arr,X` reads `arr+3` when X is 3.
+  const auto indexed_byte = [&](const ir::Type_operand& x, const ir::Type_operand& m) {
+    const auto* idx = as<ir::IndexedData>(x);
+    const auto nm = name_offset(m);
+    return idx != nullptr && nm && *nm->first == idx->name;
+  };
+  if (indexed_byte(a, b) || indexed_byte(b, a)) {
+    return true;
+  }
+  // An access through a pointer may reach any object whose address the
+  // program takes. A zero-page slot, HARGS, and the other runtime bytes
+  // are out of a C pointer's reach.
+  const auto through_pointer = [](const ir::Type_operand& p, const ir::Type_operand& m) {
+    const auto* d = as<ir::Data>(m);
+    return isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY>(p) && d != nullptr &&
+           !is_zp_symbol(d->name);
+  };
+  if (through_pointer(a, b) || through_pointer(b, a)) {
+    return true;
   }
   return false;
 }

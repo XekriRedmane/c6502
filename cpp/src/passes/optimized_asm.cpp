@@ -275,6 +275,14 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("long_branches");
   prog = expand_long_branches(std::move(prog));
   asm_dump::after("expand_long_branches", prog);
+  // Before `short_jumps`, whose branches on a flag that earlier code
+  // sets fall through on no run, though the check's walk follows them,
+  // and before `shared_tails` and `outline_runs`, which move the store
+  // of an argument out of the caller's body. The check counts a call
+  // only as a write.
+  if (ir_check::enabled()) {
+    check_call_args(prog, ctx, args.slot_symbols, noreturn);
+  }
   pass_order::ran("short_jumps");
   prog = apply_short_jumps(std::move(prog), promised, noreturn);
   asm_dump::after("short_jumps", prog);
@@ -292,12 +300,6 @@ RegionResult optimized_region(asm_ast::Program prog, const AsmContext& ctx,
   pass_order::ran("indirect_jumps");
   prog = apply_indirect_jumps(std::move(prog), ctx);
   asm_dump::after("indirect_jumps", prog);
-  // Before `shared_tails` and `outline_runs`, which move code whole, so
-  // that a store of an argument is still in the caller's body. The
-  // check counts a call only as a write.
-  if (ir_check::enabled()) {
-    check_call_args(prog, ctx, args.slot_symbols, noreturn);
-  }
   pass_order::ran("shared_tails");
   prog = apply_shared_tails(std::move(prog), &args.zp_names, args.slot_addrs,
                             &out.new_functions, &sections);

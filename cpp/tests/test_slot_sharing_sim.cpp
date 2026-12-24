@@ -668,6 +668,48 @@ TEST_CASE("slot_sharing sim: two units put different functions' bytes in one sha
   }
 }
 
+TEST_CASE("slot_sharing sim: another unit's const promise covers only its own function") {
+  // The second unit puts r in f2's q and f1's p, since f6 passes r on
+  // to both, and keeps r there across its call of f2 on the promise of
+  // q's `const`. f2 passes q on to f1, but the second unit can't see
+  // that, and f2 could as well pass f1 another value, which would write
+  // r's bytes. The link stopped with an error (split seed 41001840).
+  const std::string a = R"c(
+    #include <stdint.h>
+    uint8_t arr[8] = {1, 2, 3, 250, 128, 9, 77, 5};
+    uint16_t g16 = 700;
+    uint16_t f1(uint16_t a, uint8_t *p);
+    uint8_t f2(uint8_t b, uint8_t *q) {
+        uint16_t l = (uint16_t)(q[2] * b);
+        l += f1((uint16_t)(l / (q[3] | 1u)), q);
+        return (uint8_t)(b + q[1] + l);
+    }
+    uint16_t f6(uint16_t s, uint8_t *r);
+    int main(void) {
+        return f6(g16, &arr[1]) & 0x7FFF;
+    }
+    )c";
+  const std::string b = R"c(
+    #include <stdint.h>
+    extern uint16_t g16;
+    uint8_t f2(uint8_t b, uint8_t *const q);
+    uint16_t f1(uint16_t a, uint8_t *p) {
+        return (uint16_t)(a + p[1]);
+    }
+    uint16_t f6(uint16_t s, uint8_t *r) {
+        g16 ^= f2((uint8_t)s, r);
+        g16 += f1(r[3], r);
+        return (uint16_t)(g16 + r[1]);
+    }
+    )c";
+  for (const Inlining inlining : {Inlining::kOn, Inlining::kOff}) {
+    INFO("inlining=" << (inlining == Inlining::kOn));
+    const Linked l = link_units({a, b}, inlining);
+    REQUIRE_MESSAGE(l.status == 0, l.err);
+    CHECK(sim::build_linked_sim(l.exe).run().return_int() == 768);
+  }
+}
+
 TEST_CASE("slot_sharing sim: an owner that passes a member another value keeps its parameter") {
   // f3 passes p on as f0's b and f1's b, which makes all three one
   // share. f1 passes 3 as f0's b while its own b is still to be

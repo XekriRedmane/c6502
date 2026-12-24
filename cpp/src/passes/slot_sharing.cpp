@@ -76,6 +76,13 @@
 // so does everything it calls, and rule 2 can't be checked for what it
 // calls here.
 //
+// The promise covers that owner's own parameter only. The code it
+// reaches may call another owner of the share with a new value, since
+// only this unit puts the two in one byte. So a value stays in the bytes
+// across a call of such an owner only when the share has no second owner
+// that another unit defines, and no entry of this unit can write the
+// bytes (rule 3).
+//
 // A unit that defines one of two functions with external linkage may
 // put the parameter bytes of both in one share, when that function
 // passes its parameter on to the other. So when an owner here has
@@ -1070,14 +1077,11 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
       };
       const bool visible_owner = std::any_of(owners.begin(), owners.end(), visible);
       // Whether a call from `fname` that leaves the unit may come back to
-      // the bytes, through an entry that is a member's owner or that
-      // reaches a writer other than `fname`. An entry that reaches
-      // `fname` can't be called while `fname` runs without a cycle,
-      // which the linker rejects.
-      const auto exposed = [&](const std::string& fname) {
-        if (!extern_owners.empty()) {
-          return true;
-        }
+      // the bytes of this unit's functions, through an entry that is a
+      // member's owner or that reaches a writer other than `fname`. An
+      // entry that reaches `fname` can't be called while `fname` runs
+      // without a cycle, which the linker rejects.
+      const auto entry_exposed = [&](const std::string& fname) {
         for (const std::string& e : entries) {
           const NameSet* r = reach.find(e);
           if (e == fname || (r != nullptr && r->contains(fname))) {
@@ -1093,6 +1097,20 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
           }
         }
         return false;
+      };
+      // Whether a call that leaves the unit may come back to the bytes.
+      // A member's owner that another unit defines may be called by
+      // code outside the unit with any value.
+      const auto exposed = [&](const std::string& fname) {
+        return !extern_owners.empty() || entry_exposed(fname);
+      };
+      // Whether a call from `fname` of an owner that another unit defines
+      // may write the bytes. The declaration's `const` covers only that
+      // owner's own parameter, and the code it reaches may call another
+      // owner, or a writer of this unit, which only this unit's share
+      // puts in the same bytes.
+      const auto promise_short = [&](const std::string& fname) {
+        return extern_owners.size() > 1 || entry_exposed(fname);
       };
       // Returns whether `var` of `fname`, kept in the bytes with the
       // names in `group`, breaks rule 1, 2, or 3.
@@ -1144,6 +1162,11 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
             return !fns.contains(c) && !fixed.contains(c) && !extern_owners.contains(c);
           });
           if (leaves && exposed(fname)) {
+            return true;
+          }
+          if (std::any_of(called.begin(), called.end(), [&](const std::string& c) {
+                return extern_owners.contains(c) && promise_short(fname);
+              })) {
             return true;
           }
         }

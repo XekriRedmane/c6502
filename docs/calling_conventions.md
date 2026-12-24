@@ -979,15 +979,20 @@ across, a callee's own parameter included, and the linker repeats the
 check for the whole program.
 
 Each file decides which bytes its functions share, so the files of a
-program have to agree on them. A file that defines a function that
-other files can call may put the parameter bytes of a function it
-calls in the same share, when it passes its parameter on. So when a
-function in the shared bytes is one that other files can call, and it
-or the callee is defined in another file, a value stays there only
-across calls that pass no arguments to another such function. Two
-functions that one file defines are put in one share by another file
-only when a third function passes one value on to both, and the
-linker doesn't check that case.
+program have to agree on them. A `const` declaration in another file
+covers only that function's own parameter, so a value stays across a
+call of a function defined in another file only when that function is
+the only one in the bytes that another file defines, and no function
+that other files can call reaches a function that writes the bytes. A
+file that defines a function that other files can call may put the
+parameter bytes of a function it calls in the same share, when it
+passes its parameter on. So when a function in the shared bytes is
+one that other files can call, and it or the callee is defined in
+another file, a value stays there only across calls that pass no
+arguments to another such function. Two functions that one file
+defines are put in one share by another file only when a third
+function passes one value on to both, and the linker doesn't check
+that case.
 
 An assembly file without link metadata, such as a hand-written one,
 gives the linker no record of what its routines call. The linker takes

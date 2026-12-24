@@ -1462,7 +1462,8 @@ void sound_delay1(uint8_t count) {
 two passes that move loads and stores out of loops. The two passes
 that change where a loop counting down steps its counter and how it
 tests the counter's end leave the loop alone too, along with every
-loop nested in it, so that a delay loop keeps its timing. The other
+loop nested in it, so that a delay loop keeps its timing. They don't
+recognize a `keep` loop that a `goto` enters in the middle. The other
 optimizations still apply to it, so the loop may compile to fewer
 instructions than a straightforward translation.
 

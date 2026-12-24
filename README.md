@@ -72,8 +72,9 @@ for call. Those runs use files that aren't in this repository (see
 - An alignment above 1 goes only on an object with static storage
   duration and on a struct or union member. The soft stack and the
   zero-page slots aren't aligned, so it's an error on an automatic
-  object or a compound literal, and on a parameter or return value
-  whose type has one ([docs/language.md](docs/language.md#alignas-and-alignof)).
+  object, a parameter, or a return value, and so is an `alignas` above
+  1 on a compound literal
+  ([docs/language.md](docs/language.md#alignas-and-alignof)).
 - There's no startup code. Something has to set the soft stack
   pointer `SSP`, call `__zp_init`, and then call `main` (see
   [Zero page](#zero-page) below).

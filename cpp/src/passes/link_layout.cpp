@@ -330,11 +330,9 @@ const char* const kPageRule =
 // A chain of an object with an alignment above 1, `align`, which has no
 // `keep` loops and no `JMP (addr)` pointers, gets the fewest bytes that
 // put it at a multiple of `align`. `align_pinned` says the script fixes
-// the chain's address, which then has to be a multiple of `align`.
-// That's so after an assignment and at the start of an output section
-// with an address of its own, while a section that follows the one
-// before it, or starts at its region's next free address, takes the
-// padding at its start.
+// the chain's address, which then has to be a multiple of `align`. It's
+// false for a chain that `pinned` holds only because it starts an output
+// section with no address of its own, which takes the padding.
 std::int64_t chain_padding(asdl::Int pc, const std::vector<ChainSpan>& spans,
                            const std::set<std::int64_t>& jumps, std::int64_t align, bool pinned,
                            bool align_pinned, const std::string& section,

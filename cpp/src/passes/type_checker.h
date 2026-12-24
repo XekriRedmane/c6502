@@ -313,9 +313,9 @@ class TypeChecker {
   // object, one that disagrees with another declaration's, and one that
   // its fixed address isn't a multiple of.
   void check_object_alignment(const c99_ast::Type_var_decl& vd);
-  // Throws when an object, a parameter, a return value, or a compound
-  // literal on the soft stack, `what`, has the type `t` of an alignment
-  // above 1, which c6502 doesn't give the soft stack.
+  // Throws when the type `t` of `what`, a parameter, an argument, or a
+  // return value, has an alignment above 1, which c6502 doesn't give the
+  // soft stack or the zero-page slots.
   void no_automatic_alignment(const Type& t, std::string_view what) const;
 
   void push_tag_scope();

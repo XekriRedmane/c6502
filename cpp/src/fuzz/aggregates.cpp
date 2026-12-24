@@ -1062,8 +1062,8 @@ std::string strip_table_functions(const std::string& b) {
 }
 
 // The aligned type, its objects, `touch_aligned`, which writes them,
-// and `sum_aligned`, which folds them into the checksum. A specifier on
-// an object of `struct A` is 0 or stronger than the type's alignment,
+// and `sum_aligned`, which folds them into the checksum. An object of
+// `struct A` has no specifier or one stricter than the type's alignment,
 // which is its members' strictest, since a weaker one is an error.
 std::string Generator::aligned_part() {
   const auto pick = [this](const std::vector<Int>& from) { return align_r_.choice(from); };

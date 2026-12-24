@@ -340,10 +340,15 @@ the bytes count in the output section's size, as the padding for
 isn't aligned, since the program reads the object only where it runs.
 An output section that follows the previous section of its region, or
 the previous output section, starts where that one ends, so an aligned
-first item of the section gets the padding at the section's start. An
-output section's address that the script writes, and the first item
-after an assignment, are where the script puts them, and an aligned
-object there that isn't at a multiple of its alignment fails the link.
+first item of the section gets the padding at the section's start.
+
+The linker doesn't move the first item of an output section whose
+address the script writes, nor the first item after an assignment
+inside a section, and an aligned object there that isn't at a multiple
+of its alignment fails the link. An assignment that only sets a symbol
+counts too, so a script that writes `start = .;` in front of an aligned
+object writes `. = ALIGN(n);` before that, which puts the symbol and
+the object at the same address.
 
 ```
 c6502: link error: `tbl` has the alignment 256, and the linker can't move it from $3001, where it starts output section .data or follows an assignment, to a multiple of 256. Give the section an aligned address, or put something else in front of it in the script
@@ -360,7 +365,9 @@ in it are aligned.
 
 A unit whose `extern` declaration gives an alignment records it in its
 link metadata, and the link fails when the definition in another unit
-has a weaker one.
+has a weaker one. When the name is a label of a hand-written assembly
+file, a symbol of the script, or a `--defsym`, the link fails when its
+address isn't a multiple of the alignment.
 
 ```
 c6502: link error: `table` is declared in user.o with the alignment 256, and its definition in weak.o has the alignment 1. Give the definition the declaration's alignment (C23 §6.7.6p8)

@@ -27,8 +27,8 @@ int main(void) {
 }
 )c";
 
-// A unit that defines the table after a byte, so that the table would
-// start one byte into a page without the padding.
+// A unit that defines the table. Without a script, `.rodata` follows the
+// code, so only the padding puts the table at the start of a page.
 const std::string kTable = R"c(#include <stdint.h>
 uint8_t before = 1;
 alignas(256) const uint8_t table[256] = {1, 2, 3, 4};
@@ -103,8 +103,8 @@ TEST_CASE("alignas link: a definition weaker than its extern declaration fails t
 }
 
 TEST_CASE("alignas link: a script's sections pad in front of aligned objects") {
-  // .data starts one byte into a page, at the origin of its region, and
-  // its load address is in another region. The run address is the one
+  // .rodata starts one byte into a page, at the origin of its region,
+  // and its load address is in another region. The run address is the one
   // that's aligned. The .bss holds `sixteen` and is NOLOAD.
   const std::string script = R"(MEMORY
 {

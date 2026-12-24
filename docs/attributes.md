@@ -1382,7 +1382,8 @@ Every declaration that names a section has to name the same one, and
 the attribute can't go with `zeropage` or `address`. Without `-T` it
 has no effect. An object keeps its alignment in a section of its own,
 so `alignas(256) uint8_t buffer [[c6502::section(".page")]][256];`
-starts a page wherever the script puts `.page`.
+starts a page wherever the script puts `.page`, and the link fails when
+the script fixes its address at one that doesn't start a page.
 [linker_scripts.md](linker_scripts.md) describes
 sections and scripts.
 

@@ -6,10 +6,10 @@
  * `__alignof_is_defined`, and C23 removes all four. The header is
  * kept so that a program written for C11 still compiles.
  *
- * Every type c6502 has is aligned to 1 byte, and so is
- * `max_align_t`. An alignment above 1 can be given to an object with
- * static storage duration, or to a struct or union member
- * (docs/language.md).
+ * Every type is aligned to 1 byte, `max_align_t` included, except a
+ * struct or union with a member of a stricter alignment. An alignment
+ * above 1 can be given to an object with static storage duration, or
+ * to a struct or union member (docs/language.md).
  */
 #ifndef _STDALIGN_H
 #define _STDALIGN_H

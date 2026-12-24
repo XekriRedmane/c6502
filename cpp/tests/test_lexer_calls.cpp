@@ -2911,8 +2911,6 @@ TEST_CASE("tokens: test_lexer.py::TestSampleProgram::test_full_snippet (call 1)"
       false);
 }
 
-// `static_assert` and `_Static_assert` are keywords, and the tokens of
-// a static assertion list them as such.
 TEST_CASE("tokens: static_assert and its C11 spelling are keywords") {
   c6502::testing::check_tokens(
       "static_assert(1); _Static_assert(1, \"x\"); static_asserts",

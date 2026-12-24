@@ -216,7 +216,7 @@ asdl::Int Descent::alignof_type(const Type& target, std::string_view keyword) {
   }
   const auto* array = std::get_if<ir::Array>(&t);
   // The parser gives an array of unknown size the size 0, which
-  // `c_type` writes as the first `[0]` of `int[0][3]`.
+  // `c_type` writes as `[0]`.
   std::string name = tc::c_type(target);
   if (array != nullptr && array->size == 0) {
     if (const std::size_t at = name.find("[0]"); at != std::string::npos) {

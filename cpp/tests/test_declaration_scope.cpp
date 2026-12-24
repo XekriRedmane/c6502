@@ -930,14 +930,15 @@ TEST_CASE("a constexpr object's value can't name the object outside sizeof") {
 
 TEST_CASE("an array size that names an inner object hiding a constant is an error") {
   // The inner N is in scope in the next declaration, so b would be a
-  // variable-length array. The fold reports any object outside `sizeof`
-  // as undeclared, as it does for `int n; int a[n];`.
+  // variable-length array, which c6502 doesn't take.
   const Error e = compile_error(Stage::kTac,
                                 "constexpr int N = 3;\n"
                                 "int main(void) { int N = 5; int b[N]; return sizeof b; }\n");
   CHECK(is_source_error(e.type));
   CHECK(e.message ==
-        "array size must be an integer constant expression: undeclared identifier 'N'");
+        "array size must be an integer constant expression: 'N' is an object, and c6502 takes an "
+        "object in an integer constant expression only in the operand of `sizeof`, or as a "
+        "`constexpr` object of arithmetic type");
 }
 
 }  // namespace

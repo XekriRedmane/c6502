@@ -3965,7 +3965,7 @@ TEST_CASE("parse: test_constexpr.py::TestRules::test_rejected (call 109)") {
       "input-json\n"
       "\"typedef int ptrdiff_t;\\ntypedef unsigned int size_t;\\ntypedef char max_align_t;\\ntypedef int wchar_t;\\ntypedef typeof_unqual(nullptr) nullptr_t;\\nconstexpr int A[3] = {1, 2, 3}; int arr[A[1]];\\n\"\n"
       "output-error\n"
-      "{\"type\": \"NotImplementedError\", \"message\": \"array size must be an integer constant expression: undeclared identifier 'A'\"}\n");
+      "{\"type\": \"NotImplementedError\", \"message\": \"array size must be an integer constant expression: 'A' is an object, and c6502 takes an object in an integer constant expression only in the operand of `sizeof`, or as a `constexpr` object of arithmetic type\"}\n");
 }
 
 TEST_CASE("parse: test_constexpr.py::TestRules::test_rejected (call 110)") {

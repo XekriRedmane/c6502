@@ -3584,7 +3584,7 @@ TEST_CASE("parse: test_parser.py::TestArrayDeclarations::test_non_constant_size_
       "input-json\n"
       "\"int main(void) { int n = 10; int a[n]; return 0; }\"\n"
       "output-error\n"
-      "{\"type\": \"NotImplementedError\", \"message\": \"array size must be an integer constant expression: undeclared identifier 'n'\"}\n");
+      "{\"type\": \"NotImplementedError\", \"message\": \"array size must be an integer constant expression: 'n' is an object, and c6502 takes an object in an integer constant expression only in the operand of `sizeof`, or as a `constexpr` object of arithmetic type\"}\n");
 }
 
 TEST_CASE("parse: test_parser.py::TestArrayDeclarations::test_simple_int_array (call 1)") {

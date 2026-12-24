@@ -215,7 +215,7 @@ TEST_CASE("parse: test_enum.py::TestParse::test_errors (call 8)") {
       "input-json\n"
       "\"int x; enum { A = x };\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"the value of enumeration constant 'A' must be an integer constant expression: undeclared identifier 'x'\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"the value of enumeration constant 'A' must be an integer constant expression: 'x' is an object, and c6502 takes an object in an integer constant expression only in the operand of `sizeof`, or as a `constexpr` object of arithmetic type\"}\n");
 }
 
 TEST_CASE("parse: test_enum.py::TestParse::test_errors (call 9)") {

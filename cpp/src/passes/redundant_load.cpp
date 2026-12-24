@@ -393,7 +393,10 @@ bool Pass::swap_loads_ok(Instrs instrs, const LabelMap& labels, std::size_t i,
       return false;
     }
   }
-  if (const auto* idx = as<ir::IndexedData>(second->src); idx != nullptr && loc_of(idx->index) == fr) {
+  // The load can't go first when the register load changes which byte
+  // it reads, as `LDY #3` does for `LDA (p),Y` and `LDX` for
+  // `LDA arr,X`.
+  if (moves_address(ir::Type_instruction{*first}, second->src, ctx_, alias_)) {
     return false;
   }
   if (!known.holds(s, fr, second->src) || known.holds(s, kLocA, second->src)) {

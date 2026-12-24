@@ -990,15 +990,16 @@ that other files can call reaches a function that writes the bytes.
 Another file may keep a value in a parameter's bytes across a call of
 a function that other files can call, so such a function doesn't
 share the parameter's bytes with a callee that it passes another
-value. A file that defines a function that other files can call may
-put the parameter bytes of a function it calls in the same share, when
-it passes its parameter on. So when a function in the shared bytes is
-one that other files can call, and it or the callee is defined in
-another file, a value stays there only across calls that pass no
-arguments to another such function. Two functions that one file
-defines are put in one share by another file only when a third
-function passes one value on to both, and the linker doesn't check
-that case.
+value, and the file takes the parameter to be live across every call
+in the function, for each of the rules above. A file that defines a
+function that other files can call may put the parameter bytes of a
+function it calls in the same share, when it passes its parameter on.
+So when a function in the shared bytes is one that other files can
+call, and it or the callee is defined in another file, a value stays
+there only across calls that pass no arguments to another such
+function. Two functions that one file defines are put in one share by
+another file only when a third function passes one value on to both,
+and the linker doesn't check that case.
 
 An assembly file without link metadata, such as a hand-written one,
 gives the linker no record of what its routines call. The linker takes

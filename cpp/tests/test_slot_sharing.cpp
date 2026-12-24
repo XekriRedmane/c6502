@@ -14,11 +14,11 @@
 #include <set>
 #include <string>
 #include <string_view>
-#include <tuple>
 #include <vector>
 
 #include "compile_case.h"
 #include "doctest.h"
+#include "sim/harness.h"
 
 namespace {
 
@@ -154,25 +154,22 @@ int main(void) {
 )";
 
 // Compiles each source with `-c -O`, and inlining as `inline_calls`
-// says, and links them. Returns the exit status, the linked program as
-// `linked_text` gives it (empty when the link fails), and stderr.
-std::tuple<long long, std::string, std::string> link_units(const std::vector<std::string>& sources,
-                                                            bool inline_calls = true) {
+// says, links them, and returns what the program returns.
+std::int64_t run_units(const std::vector<std::string>& sources, bool inline_calls) {
   const suite::TempDir tmp;
   std::vector<std::string> paths;
   suite::MainOptions options;
   options.inline_calls = inline_calls;
   for (std::size_t k = 0; k < sources.size(); ++k) {
-    const std::string path = tmp.file("u" + std::to_string(k) + ".o");
-    const auto o = suite::compile_main({"c6502", "-", "-c", "-O", "-o", path}, sources[k],
-                                       options);
-    REQUIRE(o.status == 0);
-    paths.push_back(path);
+    paths.push_back(tmp.file("u" + std::to_string(k) + ".o"));
+    REQUIRE(suite::compile_main({"c6502", "-", "-c", "-O", "-o", paths.back()}, sources[k],
+                                options)
+                .status == 0);
   }
-  const std::string out = tmp.file("out");
-  const auto o = suite::link(paths, out);
-  const long long rc = o.status.value_or(-1);
-  return {rc, rc == 0 ? suite::linked_text(out) : "", o.err()};
+  const std::string exe = tmp.file("x");
+  const auto o = suite::link(paths, exe);
+  REQUIRE_MESSAGE(o.status.value_or(1) == 0, o.err());
+  return c6502::sim::build_linked_sim(suite::read_file(exe)).run().return_int();
 }
 
 }  // namespace
@@ -193,11 +190,14 @@ TEST_CASE("slot_sharing: without const nothing is held in another unit's bytes")
   CHECK(shares(codegen(src, false)).empty());
 }
 
-TEST_CASE("slot_sharing: a link fails when something the callee calls writes the held bytes") {
-  // `add_page` passes its parameter on to `scan`, so the two share
-  // bytes, and then `reset` passes `scan` another pointer while `main`
-  // still holds its own there.
-  const auto [rc, text, err] = link_units({R"(
+TEST_CASE("slot_sharing: a global function's parameter stays out of bytes that its calls write") {
+  // `add_page` passes its parameter on to `scan` and then calls `reset`,
+  // which passes `scan` another pointer. `main` in the other unit holds
+  // its pointer in `add_page`'s bytes across the call, on the promise of
+  // the `const` declaration, so `add_page`'s parameter is live across
+  // the call of `reset` and doesn't go in `scan`'s bytes. Each page of
+  // `buf` holds every byte value once, so the two pages sum to 65280.
+  CHECK(run_units({R"(
         #include <stdint.h>
         uint16_t total;
         uint8_t zeros[256];
@@ -210,10 +210,8 @@ TEST_CASE("slot_sharing: a link fails when something the callee calls writes the
             reset();
         }
         )",
-                                           kUnitUse},
-                                          false);
-  CHECK(rc != 0);
-  CHECK(suite::contains(err, "`reset`"));
+                   kUnitUse},
+                  false) == 65280);
 }
 
 TEST_CASE("slot_sharing: a pinned parameter is copied when the function calls another unit") {

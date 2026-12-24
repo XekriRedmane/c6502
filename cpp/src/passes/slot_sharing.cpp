@@ -85,7 +85,9 @@
 //
 // Another unit may also keep a value in the bytes of a parameter of a
 // function with external linkage across a call of it, so such a
-// function passes a member's owner only its own value in the bytes.
+// function passes a member's owner only its own value in the bytes, and
+// the rules take the parameter to be live across every call in the
+// function's body.
 //
 // A unit that defines one of two functions with external linkage may
 // put the parameter bytes of both in one share, when that function
@@ -1117,17 +1119,23 @@ std::pair<std::vector<SlotShare>, Bindings> find_shares(const tac::Program& prog
         return extern_owners.size() > 1 || entry_exposed(fname);
       };
       // Returns whether `var` of `fname`, kept in the bytes with the
-      // names in `group`, breaks rule 1, 2, or 3.
+      // names in `group`, breaks rule 1, 2, or 3. A parameter of a
+      // function with external linkage is live across every call in it,
+      // since a caller in another unit may keep a value in its bytes
+      // across the call of the function, on the promise of a `const`
+      // declaration.
       const auto breaks = [&](const std::string& fname, const std::string& var,
                               const NameSet& group) {
         const tac::Function& fn = *fns.at(fname);
         const std::vector<NameSet>& lv = live.at(fname);
+        const bool to_end =
+            fn.is_global && std::find(fn.params.begin(), fn.params.end(), var) != fn.params.end();
         for (std::size_t i = 0; i < fn.instructions.size(); ++i) {
           const auto* call = asdl::as<tac::FunctionCall>(fn.instructions[i]);
           if (call == nullptr) {
             continue;
           }
-          const bool v_live = lv[i].contains(var) && !defines(*call, var);
+          const bool v_live = (to_end || lv[i].contains(var)) && !defines(*call, var);
           const bool passed = std::any_of(call->args.begin(), call->args.end(),
                                           [&](const tac::Type_val& a) {
                                             const std::string* n = var_name(a);

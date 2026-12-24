@@ -1,13 +1,65 @@
 // Programs whose -O code depends on which zero-page slots share a byte,
 // compiled to an object and linked, so that the linker places the
 // slots anew for the whole program.
+#include <cstdint>
 #include <string>
+#include <vector>
 
 #include "compile_case.h"
 #include "doctest.h"
 #include "sim/harness.h"
 
 namespace c6502::suite {
+
+namespace {
+
+// Compiles each of `units` with `-c -O`, links them, and returns what
+// the program returns.
+std::int64_t run_units(const std::vector<std::string>& units) {
+  TempDir tmp;
+  std::vector<std::string> objs;
+  for (std::size_t k = 0; k < units.size(); ++k) {
+    objs.push_back(tmp.file("u" + std::to_string(k) + ".o"));
+    REQUIRE(compile_object(units[k], objs.back()) == 0);
+  }
+  const std::string exe = tmp.file("x");
+  const compile_command::Outcome o = link(objs, exe);
+  REQUIRE_MESSAGE(o.status.value_or(1) == 0, o.err());
+  return sim::build_linked_sim(read_file(exe)).run().return_int();
+}
+
+}  // namespace
+
+TEST_CASE("link alias: a global owner's parameter is live across each of its calls") {
+  // The second unit passes f2's b on to f0 and puts the two in one set of
+  // bytes. The first unit keeps l in f2's b across the call of f2, on the
+  // promise of the `const` declaration, and f2 calls f1, which passes f0
+  // another b. f2 has external linkage, so its b counts as live across
+  // the call of f1, which can come back to f0, and f2 stays out of the
+  // share.
+  CHECK(run_units({R"c(
+#include <stdint.h>
+volatile uint8_t vv = 9;
+uint32_t f2(uint8_t a, const uint32_t b);
+uint32_t f0(uint8_t a, uint32_t b);
+uint32_t f4(uint8_t a) {
+    uint32_t l = (uint32_t)a + vv;
+    uint32_t r = f2(1, l);
+    return r + l;
+}
+uint32_t f1(uint8_t a) { return f0(a, (uint32_t)a + 1000); }
+int main(void) { return (int)(f4(100) & 0x7FFF); }
+)c",
+                   R"c(
+#include <stdint.h>
+uint32_t f1(uint8_t a);
+uint32_t f0(uint8_t a, uint32_t b) { return a + b; }
+uint32_t f2(uint8_t a, uint32_t b) {
+    uint32_t x = f0(a, b);
+    return x + f1(a);
+}
+)c"}) == 1221);
+}
 
 TEST_CASE("link alias: a callee's argument bytes across a call of another function") {
   // main passes g16 to f as c twice, with a call of mix between. f and

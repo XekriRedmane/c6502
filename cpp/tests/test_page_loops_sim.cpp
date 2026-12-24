@@ -614,4 +614,122 @@ int main(void) { return f0() + gc; }
   CHECK(r.optimized == 8);
 }
 
+TEST_CASE("page loops sim: a global read or written beside the counter") {
+  // Each program reads or writes a global in a loop's test, in the outer
+  // loop of a nest, or in or between two loops in a row. Its result
+  // differs when the pass drops that read or write.
+  struct Case {
+    const char* source;
+    int expected;
+  };
+  const Case cases[] = {
+      // The test's side effect also runs on the pass that ends the loop.
+      {R"c(unsigned char h;
+int main(void) { for (unsigned m = 0; h++, m < 1; m++) { h = 0; } return h; }
+)c", 1},
+      {R"c(unsigned char h;
+int main(void) { unsigned m = 0; while (h++, m < 1) { h = 0; m++; } return h; }
+)c", 1},
+      {R"c(unsigned char h;
+static unsigned char f(void) { h++; return 1; }
+int main(void) { for (unsigned m = 0; f() && m < 3; m++) ; return h; }
+)c", 4},
+      // The value that the last test read is returned after the loop.
+      {R"c(unsigned char h;
+int main(void) {
+  unsigned char t = 0;
+  for (unsigned m = 0; t = h, m < 300; m++) h++;
+  return t;
+}
+)c", 44},
+      // The outer loop of a nest over one array writes a global.
+      {R"c(#include <stdint.h>
+uint8_t a[4][8];
+uint8_t row, sum;
+int main(void) {
+  for (uint8_t y = 0; y < 4; y++) {
+    row = y;
+    for (uint8_t x = 0; x < 8; x++) a[y][x] = 1;
+  }
+  for (uint8_t y = 0; y < 4; y++)
+    for (uint8_t x = 0; x < 8; x++) sum += a[y][x];
+  return row * 100 + sum;
+}
+)c", 332},
+      // A loop that the next one continues writes a global.
+      {R"c(#include <stdint.h>
+uint8_t a[512];
+uint8_t last;
+int main(void) {
+  for (uint16_t i = 0; i < 256; i++) { a[i] = 1; last = (uint8_t)i; }
+  for (uint16_t i = 0; i < 256; i++) a[256 + i] = 1;
+  return last + a[0] + a[511];
+}
+)c", 257},
+      // A global is written between two such loops.
+      {R"c(#include <stdint.h>
+uint8_t a[512];
+uint8_t g;
+int main(void) {
+  for (uint16_t i = 0; i < 256; i++) a[i] = 1;
+  g = 5;
+  for (uint16_t i = 0; i < 256; i++) a[256 + i] = 1;
+  return g + a[0] + a[511];
+}
+)c", 7},
+  };
+  for (const Case& c : cases) {
+    INFO(c.source);
+    const PipelineReturns r = finished_paths(c.source);
+    CHECK(r.unoptimized == c.expected);
+    CHECK(r.optimized == c.expected);
+  }
+}
+
+TEST_CASE("page loops sim: a value that the loop's test computes is read after the loop") {
+  // The value after the loop is the one of the test that ends it, one
+  // step past the last pass. Where the trip count is a variable, that
+  // test is also the only one when the count is 0.
+  struct Case {
+    const char* source;
+    int expected;
+  };
+  const Case cases[] = {
+      {R"c(#include <stdint.h>
+uint8_t a[300], g;
+int main(void){ unsigned t=0; for (unsigned m=0; t=m+5, m<100; m++) { a[m]=1; g++; } return t; }
+)c", 105},
+      {R"c(#include <stdint.h>
+uint8_t a[300]; uint8_t g;
+int main(void){ unsigned t=0; for (unsigned m=0; t=m*3, m<200; m++) { a[m]=1; g=(uint8_t)t; } return t+g; }
+)c", 685},
+      {R"c(#include <stdint.h>
+uint8_t a[700]; volatile unsigned vn=0, vk=7;
+int main(void){ unsigned n=vn,k=vk,t=0; for (unsigned m=0; t=k*3+1, m<n; m++) a[m]=1; return t+a[0]; }
+)c", 22},
+      {R"c(#include <stdint.h>
+uint8_t a[700]; volatile unsigned vn=600, vk=7;
+int main(void){ unsigned n=vn,k=vk,t=0; for (unsigned m=0; t=k*3+1, m!=n; m++) a[m]=1; return t+a[599]; }
+)c", 23},
+      {R"c(#include <stdint.h>
+uint8_t a[700];
+int main(void){ uint8_t*p=a; for (unsigned m=0; p=a+m, m<250; m++) a[m]=1; *p=9; return a[250]*10+a[249]; }
+)c", 91},
+      {R"c(#include <stdint.h>
+uint8_t a[20][32];
+int main(void){ unsigned t=0; for (unsigned y=0; t=y*32, y<20; y++) for (unsigned x=0;x<32;x++) a[y][x]=1; return t+a[19][31]; }
+)c", 641},
+      {R"c(#include <stdint.h>
+uint8_t g; [[gnu::noinline]] void s(void){g++;}
+int main(void){ unsigned t; for (unsigned m=0; t=m*5+3, m<40; m++) s(); return t+g; }
+)c", 243},
+  };
+  for (const Case& c : cases) {
+    INFO(c.source);
+    const PipelineReturns r = finished_paths(c.source);
+    CHECK(r.unoptimized == c.expected);
+    CHECK(r.optimized == c.expected);
+  }
+}
+
 }  // namespace c6502::suite

@@ -177,8 +177,8 @@ void check_one_convention(const ld::Objects& inputs, const std::vector<LinkMetad
 // that takes an address. A call or jump to the program's `main` counts
 // only when the routine called reaches it without a taken address, since
 // a taken address of the program's start, such as one in a table of
-// vectors, would otherwise make every routine reach `main`. The start
-// runs `main` before any call that could come back into it.
+// vectors, would otherwise make every routine reach `main`. So a call
+// of `main` through a taken address isn't found.
 class HandWrittenGraph {
  public:
   // `compiled[k]` is whether `objects[k]` was compiled, and `defs` the
@@ -207,9 +207,9 @@ class HandWrittenGraph {
     const auto g = globals_.find(name);
     if (g == globals_.end()) return std::nullopt;
     const std::size_t start = files_[g->second.file].at(g->second.section, g->second.offset);
-    // Each piece is visited once before the walk passes the piece of
-    // taken addresses and once after, since a call of main counts only
-    // before.
+    // Each piece is visited at most once before the walk passes the
+    // piece of taken addresses and at most once after, since a call of
+    // main counts only before.
     std::vector<bool> seen[2] = {std::vector<bool>(pieces_.size()), std::vector<bool>(pieces_.size())};
     std::vector<std::pair<std::size_t, bool>> work{{start, false}};
     seen[0][start] = true;

@@ -1025,13 +1025,15 @@ without `SUBROUTINE` is a piece of its own. The operand of a `JSR`, a
 a call of a routine counts as a call of every compiled function that
 it calls or jumps to, and of what the pieces it calls or jumps to reach
 in turn, in its own file or in another such file. An address with an
-addend, such as `JSR r-4`, is the piece at that place in the file.
+addend, such as `JSR r-4`, is the piece at that place among the
+pieces of the file that go in the same section.
 Every other relocation takes an address, such as `LDA #<g`, `DC.W g`,
 or `STA cb+1`, which a routine may later store in a vector or in an
 instruction's operand and call through, so what it refers to counts for
 a call of any routine of the program. A piece may also run on into the
-next piece of its file, and reaches it unless its last instruction is
-an `RTS`, an `RTI`, or a `JMP`. The linker finds that instruction, and
+file's next piece in the same section, and reaches it unless its last
+instruction is an `RTS`, an `RTI`, or a `JMP`. The linker finds that
+instruction, and
 the operands of the calls and jumps, by decoding the piece from its
 start, and a piece whose decoding doesn't end at its end, because it
 holds data, keeps the edge to the next piece and counts every
@@ -1042,8 +1044,9 @@ from those of the function called back.
 A call of the program's `main` counts only when the routine that C
 calls reaches it without passing through an address that a relocation
 takes. A table of vectors that names the start of the program takes
-the start's address, and the start runs `main` before any call that
-could come back into it. A file may then hold both the start, which
+the start's address, which would otherwise make every routine reach
+`main`. The linker doesn't find a call of `main` through such an
+address. A file may then hold both the start, which
 calls `main`, and a routine that C calls, in either order and with such
 a table. A routine that C calls and that calls `main` itself, and any
 other pair of a routine that calls C and a routine that C calls, make a

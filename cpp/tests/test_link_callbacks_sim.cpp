@@ -166,7 +166,7 @@ int main(void) { return f(); }
                       "table:\n   DC.W  g\n") == 16);
   // cb is a label without SUBROUTINE, which runs on into tail.
   CHECK(run_with_hand(source, "zz:\n   SUBROUTINE\n   RTS\ncb:\n   NOP\ntail:\n   JSR   g\n   RTS\n") == 16);
-  // cb calls the routine 4 bytes before cb2, which is the JSR g of other.
+  // cb calls the address 4 bytes before cb2, which is the JSR g of other.
   CHECK(run_with_hand(source,
                       "other:\n   SUBROUTINE\n   RTS\n   JSR   g\n   RTS\n"
                       "cb2:\n   SUBROUTINE\n   RTS\n"

@@ -121,11 +121,12 @@ target_compile_definitions(c6502_tests PRIVATE C6502_SOURCE_ROOT="${C6502_ROOT}"
 enable_testing()
 # `ctest -j` spreads the doctest cases over the cores. The slow cases are
 # named "shard: <name>", and each runs as a ctest entry of its own. The
-# names are read from the test files when CMake runs, so a new shard
-# needs CMake run again. The other cases run in blocks of
-# `cases_per_block`, by their place in doctest's order. The last block
-# has no end, so it runs every case past the others, and
-# `case_blocks` grows when that block becomes the slowest.
+# names are read from the test files when CMake runs, so CMake has to run
+# again after a shard is added or renamed. Until then a new shard has no
+# entry, and the entry of an old name matches no case and passes. The
+# other cases run in blocks of `cases_per_block`, by their place in
+# doctest's order. The last block has no end, so it runs every case past
+# the others. Raise `case_blocks` when that block becomes the slowest.
 set(cases_per_block 300)
 set(case_blocks 40)
 foreach(block RANGE 1 ${case_blocks})

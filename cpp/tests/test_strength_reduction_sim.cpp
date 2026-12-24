@@ -113,11 +113,10 @@ int main(void) { return f(-3); }
 
 TEST_CASE("strength_reduction sim: a byte times every byte constant") {
   // A byte times a constant of three signed powers of two is shifts and
-  // adds, where it had called `mul8`. Each constant from 0 to 255 times
-  // a few values is checked against the product computed by `check`,
-  // for the constants this rule takes and the others. The constants are
-  // split over 8 programs, since the compile time of one `main` with all
-  // 256 loops grows faster than its length.
+  // adds. Each constant from 0 to 255 times a few values is checked
+  // against the product computed by `check`, for the constants this rule
+  // takes and the others. The constants are split over 8 programs, since
+  // the compile time of `main` grows faster than the number of its loops.
   const int values[] = {0, 1, 2, 3, 0x45, 0x80, 0xAB, 0xFF};
   std::string list;
   for (const int v : values) list += (list.empty() ? "" : ", ") + std::to_string(v);

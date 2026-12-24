@@ -10,14 +10,15 @@
 # The lock is a directory, since mkdir is atomic. Its `owner` file holds
 # the holder's PID, label, and start time. A lock whose holder is no
 # longer running (a stopped task), or that has had no owner file for a
-# minute (a holder killed between its mkdir and its write), is removed,
-# so a crash can't wedge the queue. Two waiting scripts can find the
-# same dead holder, and the slower one would then remove the lock that
-# the other had taken in the meantime, so a script removes a lock only
-# while it holds a second one, `$lock.takeover`, and only after it has
-# read the holder again. RUN_EXCLUSIVE_LOCK names another lock
-# directory, and RUN_EXCLUSIVE_POLL the seconds between two tries, for a
-# test. The command's exit status is this script's.
+# minute (a holder killed between its mkdir and its write), is removed.
+# A dead holder whose PID another process has since been given counts as
+# running until that process ends. Two waiting scripts can find the same
+# dead holder, and the slower one would then remove the lock that the
+# other had taken, so a script removes a lock only while it holds a
+# second one, `$lock.takeover`, and only after it has read the holder
+# again. RUN_EXCLUSIVE_LOCK names another lock directory, and
+# RUN_EXCLUSIVE_POLL the whole number of seconds between two tries, for
+# a test. The command's exit status is this script's.
 lock=${RUN_EXCLUSIVE_LOCK:-/c/w/heavy.lock}
 label=$1
 shift
@@ -43,8 +44,8 @@ while ! mkdir "$lock" 2>/dev/null; do
     rmdir "$lock.takeover"
     continue
   fi
-  # A script killed during a takeover, which takes well under a second,
-  # leaves its lock behind.
+  # A script killed during a takeover leaves `$lock.takeover` behind. Five
+  # minutes is far longer than a takeover takes.
   find "$lock.takeover" -maxdepth 0 -mmin +5 -exec rmdir {} \; 2>/dev/null
   sleep "${RUN_EXCLUSIVE_POLL:-15}"
   waited=$((waited + ${RUN_EXCLUSIVE_POLL:-15}))

@@ -904,6 +904,17 @@ TEST_CASE("a declarator and its initializer see the names in scope at each point
                    "return T; }\n") == PipelineReturns{5, 5});
 }
 
+TEST_CASE("a label may have the name of a typedef") {
+  // Labels have a name space of their own (C23 §6.2.3).
+  CHECK(both_paths("typedef int T;\n"
+                   "int main(void) { T x = 1; goto T; x = 2; T: return x + sizeof(T); }\n") ==
+        PipelineReturns{3, 3});
+  // After `case` or `?`, a typedef name before `:` is no label.
+  CHECK(both_paths("typedef int T;\n"
+                   "int main(void) { int c = 2; switch (c) { case sizeof(T): T: return 4; } "
+                   "return c ? sizeof(T) : 1; }\n") == PipelineReturns{4, 4});
+}
+
 TEST_CASE("a typedef name used as a value is an error") {
   const Error e = compile_error(Stage::kTac,
                                 "int T = 3;\n"

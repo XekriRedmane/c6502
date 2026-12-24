@@ -350,6 +350,11 @@ class TokenStream {
   // is found in the text, since the lexer reads one token ahead of the
   // parser and the decision is made as the name is lexed.
   bool declares_inferred(const lark::Token& name) const;
+  // Returns whether the typedef name `name` is a label, as in `T: return
+  // 3;`, since labels have a name space of their own (C23 §6.2.3). Where
+  // the parser can shift `return`, a statement starts, and a `:` after
+  // the name makes it a label, since no declaration starts `T :`.
+  bool names_label(const lark::Token& name) const;
 
   const lark_table::Table& table_;
   std::string source_;
@@ -365,7 +370,7 @@ class TokenStream {
   // Lark's `last_token` an IDENTIFIER.
   bool retyped_at_lex_ = false;
   std::optional<lark::Token> last_real_;
-  int identifier_, typedef_name_, lbrace_, rbrace_, for_, auto_;
+  int identifier_, typedef_name_, lbrace_, rbrace_, for_, auto_, return_;
   // The qualifiers and storage classes that may come between `auto` and
   // the name in `declares_inferred`.
   std::vector<int> after_auto_kinds_;

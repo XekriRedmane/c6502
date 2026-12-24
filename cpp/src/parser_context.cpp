@@ -204,7 +204,8 @@ TokenStream::TokenStream(std::string_view source, ParseContext& ctx, std::string
       lbrace_(terminal(table_, "LBRACE")),
       rbrace_(terminal(table_, "RBRACE")),
       for_(terminal(table_, "FOR")),
-      auto_(terminal(table_, "AUTO")) {
+      auto_(terminal(table_, "AUTO")),
+      return_(terminal(table_, "RETURN")) {
   for (std::string_view name : {"CONST", "VOLATILE", "RESTRICT", "STATIC", "EXTERN", "REGISTER",
                                 "CONSTEXPR", "THREAD_LOCAL", "ALT_THREAD_LOCAL"}) {
     after_auto_kinds_.push_back(terminal(table_, name));
@@ -253,6 +254,18 @@ bool TokenStream::declares_inferred(const lark::Token& name) const {
   return at < text_.size() && text_[at] == U'=' && (at + 1 >= text_.size() || text_[at + 1] != U'=');
 }
 
+bool TokenStream::names_label(const lark::Token& name) const {
+  if (!recognizer_.can_shift(return_)) {
+    return false;
+  }
+  std::size_t at = name.end_pos;
+  while (at < text_.size() && (text_[at] == U' ' || text_[at] == U'\t' || text_[at] == U'\n' ||
+                               text_[at] == U'\r' || text_[at] == U'\f' || text_[at] == U'\v')) {
+    ++at;
+  }
+  return at < text_.size() && text_[at] == U':';
+}
+
 void TokenStream::lex_next() {
   std::optional<lark::Token> lt = lexer_.next_token();
   if (!lt) {
@@ -268,7 +281,7 @@ void TokenStream::lex_next() {
   ctx_.body_scope = nullptr;
   retyped_at_lex_ = false;
   if (lt->type == identifier_ && hooks_.typedef_query(*this, lt->value, false) &&
-      recognizer_.can_shift(typedef_name_) && !declares_inferred(*lt)) {
+      recognizer_.can_shift(typedef_name_) && !declares_inferred(*lt) && !names_label(*lt)) {
     // Lark's `Token.new_borrow_pos` makes a new token, so the lexer's
     // `last_token` stays the IDENTIFIER.
     lt->type = typedef_name_;

@@ -109,7 +109,9 @@ void check_call_writes(const asm_ast::Program& prog, const CallWrites& promised)
 // `may_alias` with `slot_symbols` and the summaries of `prog`'s
 // functions. That counts a store into another function's slot that
 // `ctx.may_share_after_link` lets the linker put in the same byte, and
-// a call whose summary writes such a slot. The passes that drop the
+// a call whose summary writes such a slot. A store through a pointer
+// counts as a write of a byte of a function that another unit defines
+// only when the caller takes the byte's address. The passes that drop the
 // store of an argument a byte still holds, such as redundant_store, rest
 // on the same rules, so a write that a later pass adds, such as a local
 // that slot_coalescing renames to a callee's slot, fails the check. A

@@ -261,7 +261,7 @@ namespace {
 // parameter bytes that `fn` stores changed since the store
 // (`check_call_args`).
 void check_args_of(const ir::Function& fn, const AsmContext& ctx, const SymbolAddrs& slot_symbols,
-                   const CallWrites& summaries) {
+                   const CallWrites& summaries, const NameSet& defined) {
   const Instrs instrs(fn.instructions);
   const std::string own = zpabi_slot_prefix(fn.name);
   // The other functions' parameter bytes that `fn` stores, other than
@@ -291,6 +291,22 @@ void check_args_of(const ir::Function& fn, const AsmContext& ctx, const SymbolAd
                                 .local_prefix = local_prefix,
                                 .address_taken = &taken,
                                 .call_writes = &summaries};
+  // A pointer can hold the address of a parameter byte of a function
+  // that another unit defines when that function takes the address,
+  // which is valid only while it runs, or when `fn` takes it. The callee
+  // isn't running while `fn` stores its arguments, since the linker
+  // rejects a cycle of calls between units, so a store through a
+  // pointer leaves those bytes alone unless `fn` takes their address.
+  // The pointer proof covers the slots of the functions this unit
+  // defines (`unreachable_by_pointer`).
+  const auto out_of_reach = [&](const MemLoc& w, const std::string& byte) {
+    if (w.kind != MemLoc::Kind::kOperand ||
+        !isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY>(w.op) || taken.contains(byte)) {
+      return false;
+    }
+    return std::none_of(defined.begin(), defined.end(),
+                        [&](const std::string& f) { return byte.starts_with(zpabi_slot_prefix(f)); });
+  };
   // What each instruction stores and what it may change, by byte.
   std::vector<std::vector<bool>> stores(instrs.size(), std::vector<bool>(n));
   std::vector<std::vector<bool>> changes(instrs.size(), std::vector<bool>(n));
@@ -300,7 +316,8 @@ void check_args_of(const ir::Function& fn, const AsmContext& ctx, const SymbolAd
       for (std::size_t b = 0; b < n; ++b) {
         if (d != nullptr && d->offset == 0 && d->name == bytes[b]) {
           stores[k][b] = true;
-        } else if (may_alias(w, ir::Data{.name = bytes[b], .offset = 0}, ctx, options)) {
+        } else if (!out_of_reach(w, bytes[b]) &&
+                   may_alias(w, ir::Data{.name = bytes[b], .offset = 0}, ctx, options)) {
           changes[k][b] = true;
         }
       }
@@ -426,9 +443,13 @@ void check_call_args(const ir::Program& prog, const AsmContext& ctx,
   // A store through a pointer reaches no slot whose address the unit
   // never takes.
   const AsmContext proven = ctx.with_pointer_proof_of(prog);
+  NameSet defined;
+  for (const auto& tl : prog.top_level) {
+    if (const auto* fn = as<ir::Function>(tl)) defined.insert(fn->name);
+  }
   for (const auto& tl : prog.top_level) {
     if (const auto* fn = as<ir::Function>(tl)) {
-      check_args_of(*fn, proven, slot_symbols, summaries);
+      check_args_of(*fn, proven, slot_symbols, summaries, defined);
     }
   }
 }

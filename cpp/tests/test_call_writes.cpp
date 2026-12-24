@@ -202,3 +202,23 @@ TEST_CASE("call_writes: an argument stored before a jump table reaches a case's 
   ctx.reaches = std::make_shared<const Reaches>(Reaches{{"main", {"mix"}}, {"mix", {}}});
   CHECK_NOTHROW(check_call_args(prog, ctx, slots, {}));
 }
+
+TEST_CASE("call_writes: a store through a pointer before a call of another unit's function") {
+  // f2 stores f1's v, then stores through its own pointer p, which
+  // can't hold the address of f1's v, since f1, which another unit
+  // defines, doesn't run before the call. A pointer that f2 makes from
+  // v's address can.
+  const ir::Type_operand v = ir::Data{.name = "__zpabi_f1__v", .offset = 0};
+  const SymbolAddrs slots{{"__zpabi_f1__v", 0x80}, {"__zpabi_f2__p", 0x82}};
+  const ir::Type_operand through_p = ir::IndirectZpY{.address = 0x82};
+  const auto program = [&](std::vector<ir::Type_instruction> before) {
+    std::vector<ir::Type_instruction> body = std::move(before);
+    body.insert(body.end(), {store(v), store(through_p), ir::Call{.name = "f1"}, ir::Return{}});
+    return ir::Program{.top_level = {function_of("f2", std::move(body))}};
+  };
+  AsmContext ctx;
+  ctx.reaches = std::make_shared<const Reaches>(Reaches{{"f2", {"f1"}}});
+  CHECK_NOTHROW(check_call_args(program({}), ctx, slots, {}));
+  const ir::Type_instruction take = ir::LoadAddress{.src = v, .dst = ir::Data{.name = "__zpabi_f2__p", .offset = 0}};
+  CHECK_THROWS_AS(check_call_args(program({take}), ctx, slots, {}), c6502::InternalError);
+}

@@ -1182,7 +1182,13 @@ call `__zp_init` before `main`.
 
 With `-O`, the compiler also moves the busiest scalar globals
 into the zero-page bytes left below `$80`, without the attribute. The attribute
-is still the way to be sure a variable gets one of them.
+is still the way to be sure a variable gets one of them. The compiler
+leaves an object with an alignment above 1
+([language.md](language.md#alignas-and-alignof)) where it is, since
+the linker places zero-page objects without aligning them. For the
+same reason, `zeropage` with no address on such an object is an error,
+and `zeropage(addr)` takes it only at an address that's a multiple of
+its alignment.
 
 A program in several source files declares a shared object in a
 header and defines it in one file, as with any global:
@@ -1229,7 +1235,8 @@ that memory. An object below `$100` is treated like an `extern`
 `zeropage(addr)` object, so its bytes are kept out of the compiler's
 pool. Declare memory that the hardware changes, such as `KBD`, as
 `volatile`, so that every read in the source becomes a read in the
-output.
+output. An object with an alignment above 1 takes `address` only at a
+multiple of its alignment.
 
 ### `preserves_x` and `preserves_y`
 
@@ -1373,7 +1380,10 @@ uint8_t buffer [[c6502::section(".page")]][256];
 
 Every declaration that names a section has to name the same one, and
 the attribute can't go with `zeropage` or `address`. Without `-T` it
-has no effect. [linker_scripts.md](linker_scripts.md) describes
+has no effect. An object keeps its alignment in a section of its own,
+so `alignas(256) uint8_t buffer [[c6502::section(".page")]][256];`
+starts a page wherever the script puts `.page`.
+[linker_scripts.md](linker_scripts.md) describes
 sections and scripts.
 
 ## Statement attributes

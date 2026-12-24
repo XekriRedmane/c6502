@@ -206,6 +206,61 @@ constants. When it is 0, the compile fails with "static assertion
 failed" and the message as written in the source. An assertion
 leaves nothing in the program.
 
+## `alignas` and `alignof`
+
+Every type c6502 has is aligned to 1 byte, `max_align_t` included, so
+`alignof` gives 1 for every type that no alignment specifier changes,
+and every alignment above 1 is what C23 calls an extended alignment.
+`alignof(T)` is an integer constant of type `size_t`, and for an array
+type it gives the element's alignment. It rejects a function type and
+an incomplete type, as C23 specifies. It also rejects an expression as
+its operand, which is a GNU extension, and `alignof(typeof(e))` gives
+the alignment of an expression's type instead.
+
+`alignas(T)` and `alignas(n)` give an alignment to an object with
+static storage duration, which the linker then places at a multiple
+of it, or to a member of a struct or union. The constant n is 0, which
+has no effect, or a power of two up to 32768. Of several specifiers on
+one declaration, the strictest counts, and a specifier weaker than the
+type's alignment is an error. A member's offset is a multiple of its
+alignment, a struct or union takes the strictest alignment of its
+members, and its size is rounded up to a multiple of that alignment.
+So this struct has the size 256 and the alignment 128.
+
+```c
+struct data { char x; alignas(128) char cacheline[128]; };
+```
+
+A static object of such a type is aligned to the type's alignment,
+and its padding reads as zero. A struct with no alignment specifier
+among its members keeps the layout it has without one.
+
+The soft stack and the zero-page slots that hold automatic objects,
+parameters, and return values aren't aligned. So an alignment above 1
+is an error on an automatic object and on a compound literal, and so
+is a parameter or return value whose type has one. A pointer to such a
+type works everywhere, and so does a copy between static objects or
+through pointers. `alignas(0)` and `alignas(1)` are accepted wherever
+C23 allows a specifier, which leaves out a typedef, a function, a
+parameter, a `register` object, and any type name other than a
+compound literal's.
+
+Every declaration of an object that gives an alignment has to give the
+same one, and the definition has to give it when any declaration does
+(C23 §6.7.6p8). An `extern` declaration's alignment goes in the unit's
+link metadata, and the linker stops when the definition in another
+unit has a weaker alignment.
+
+`<stdalign.h>` is C23's, which defines nothing, since `alignas` and
+`alignof` are keywords. C11's spellings `_Alignas` and `_Alignof` work
+too. A struct or union definition can't go in the type name of
+`alignof`, `sizeof`, a cast, or `typeof`, so `alignof(struct {char c;
+int n;})` is an error.
+[linker_scripts.md](linker_scripts.md#aligned-objects) describes how
+the linker places an aligned object, and
+[attributes.md](attributes.md) how an alignment works with `address`,
+`zeropage`, and `section`.
+
 ## Storage classes on a compound literal
 
 C23's storage-class specifiers on a compound literal work. `(static

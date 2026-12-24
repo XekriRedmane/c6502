@@ -1434,12 +1434,7 @@ void TypeChecker::check_for_init(ir::Type_for_init& init) {
     }
     check_well_formed(vd.data_type, "for-init " + pyrepr::string(vd.name),
                       asdl::isa<ir::Structure, ir::Union, ir::Array>(vd.data_type));
-    const bool is_register = vd.storage_class && asdl::isa<ir::Register>(*vd.storage_class);
-    if (is_register) {
-      check_register_object(vd.data_type, 1, "register local " + pyrepr::string(vd.name));
-    }
-    symbols.insert_or_assign(
-        vd.name, Symbol{.type = vd.data_type, .attrs = LocalAttr{.register_ = is_register}});
+    declare_automatic(vd, vd.data_type);
     if (!vd.init) {
       continue;
     }

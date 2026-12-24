@@ -254,6 +254,13 @@ TEST_CASE("alignas: an object c6502 can't align is an error") {
       "struct s { alignas(2) char c; };\n"
       "int main(void) { struct s l; l.c = 1; return l.c; }\n",
       automatic("l", 2));
+  // The first clause of a `for` declares automatic objects too.
+  rejects("int main(void) { for (alignas(16) char i[3] = {0}; i[0] < 3; i[0]++) {} return 0; }\n",
+          automatic("i", 16));
+  rejects(
+      "struct s { alignas(2) char c; };\nstruct s g;\n"
+      "int main(void) { for (struct s l = g; l.c < 3; l.c++) {} return 0; }\n",
+      automatic("l", 2));
   const std::string slots =
       ", whose alignment is 2, and c6502 doesn't align the soft stack or the zero-page slots, "
       "which hold parameters, return values, and automatic objects, so it takes an alignment "

@@ -347,6 +347,10 @@ class TypeChecker {
   Exp normalize_init(Exp init, const Type& t, const std::optional<std::string>& name);
   void check_block_var(c99_ast::Type_var_decl& vd);
   void check_block_var_body(c99_ast::Type_var_decl& vd);
+  // Adds the automatic object `vd` declares to the scope with the type
+  // `t`, and checks the rules that every automatic object follows, in a
+  // block and in the first clause of a `for` alike.
+  void declare_automatic(const c99_ast::Type_var_decl& vd, const Type& t);
   // Returns the type and value of the named constant `exp`, a
   // `constexpr` object, a compound literal constant, or a `.` member of
   // one, or none. Throws ConstantExpressionError for a member of a union

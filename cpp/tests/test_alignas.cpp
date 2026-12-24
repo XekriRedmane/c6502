@@ -287,6 +287,24 @@ TEST_CASE("alignas: an object c6502 can't align is an error") {
       "'a' has the alignment 4, and its address $2002 isn't a multiple of it");
 }
 
+TEST_CASE("alignas: a pointer into an aligned temporary is an error") {
+  const std::string decls =
+      "struct s { char c; alignas(4) char a[5]; };\n"
+      "struct s g = {1, {2, 3, 4, 5, 6}}, h = {7, {8, 9, 10, 11, 12}};\n"
+      "struct s *p = &g;\n";
+  const std::string expected =
+      "an array member of a value of type struct s decays here to a pointer into the temporary "
+      "that holds the value, and the alignment of struct s is 4, but c6502 doesn't align the "
+      "soft stack or the zero-page slots that hold temporaries and automatic objects, so it "
+      "takes an alignment above 1 only on an object with static storage duration; copy the "
+      "value to a `static` object and use that object's member";
+  rejects(decls + "int main(void) { char *q = (p->c ? g : h).a; return q[0]; }\n", expected);
+  rejects(decls + "int main(void) { char *q = &(p->c ? g : h).a[1]; return q[0]; }\n", expected);
+  rejects(decls + "int main(void) { char *q = (0, p->c ? g : h).a; return q[0]; }\n", expected);
+  // The value of an assignment through a pointer is a copy.
+  rejects(decls + "int main(void) { char *q = (*p = h).a; return q[0]; }\n", expected);
+}
+
 TEST_CASE("alignas: -O leaves an aligned object in its place and whole") {
   // `warm` moves to zero page and `plain` splits into a table of low
   // bytes and one of high bytes, while their aligned twins stay where

@@ -67,5 +67,39 @@ TEST_CASE("alignas: aligned objects in both pipelines and on the TAC interpreter
   }
 }
 
+// Struct rvalues of an aligned type whose temporaries' addresses the
+// program never sees. A subscript or `*` of an array member reads the
+// temporary, and `,` and an assignment to a variable give the variable.
+const std::string kRvalues = R"c(#include <stdint.h>
+struct s { char c; alignas(4) char a[5]; };
+struct s g = {1, {2, 3, 4, 5, 6}}, h = {7, {8, 9, 10, 11, 12}};
+struct s *p = &g;
+
+static int low_bits(const void *q, unsigned mask) { return (int)((uintptr_t)q & mask); }
+
+int main(void) {
+    if ((p->c ? g : h).c != 1) return 1;
+    if ((p->c ? g : h).a[1] != 3) return 2;
+    if (*(p->c == 7 ? g : h).a != 8) return 3;
+    if (low_bits((0, g).a, 3)) return 4;
+    if (low_bits((g = h).a, 3) || g.a[4] != 12) return 5;
+    g.a[0] = 2;
+    g = p->c == 7 ? h : g;
+    return g.a[0] - 8;
+}
+)c";
+
+TEST_CASE("alignas: struct rvalues of an aligned type") {
+  const auto tac = run_program(kRvalues);
+  REQUIRE(tac.has_value());
+  CHECK(static_cast<long long>(*tac) == 0);
+  for (const Pipeline pipeline : kBothPipelines) {
+    INFO(pipeline);
+    const sim::SimResult result = build_sim(kRvalues, pipeline).run(2'000'000);
+    CHECK_FALSE(result.timed_out);
+    CHECK(result.return_int_signed() == 0);
+  }
+}
+
 }  // namespace
 }  // namespace c6502::suite

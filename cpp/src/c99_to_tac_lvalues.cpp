@@ -7,6 +7,7 @@
 
 #include "c99_to_tac_translator.h"
 #include "errors.h"
+#include "passes/type_checker.h"
 #include "pyrepr.h"
 
 namespace c6502::c99_to_tac {
@@ -671,6 +672,7 @@ Val Translator::translate_lvalue_address(const Exp& lval_in, Instrs& instrs) {
   std::optional<Exp> holder;
   const Exp* lval = &lval_in;
   if (const auto* cl = std::get_if<c99::CompoundLiteral>(lval)) {
+    const FlagScope init(address_seen, false);
     holder = materialize_compound_literal(*cl, instrs);
     lval = &*holder;
   }
@@ -682,7 +684,7 @@ Val Translator::translate_lvalue_address(const Exp& lval_in, Instrs& instrs) {
       return base;
     }
     case EK::Dereference:
-      return translate_value(*std::get<c99::Dereference>(*lval).exp, instrs);
+      return translate_base_pointer(*std::get<c99::Dereference>(*lval).exp, instrs);
     case EK::Subscript: {
       const auto& s = std::get<c99::Subscript>(*lval);
       return translate_subscript_address(*s.array, *s.index, instrs);
@@ -700,9 +702,16 @@ Val Translator::translate_lvalue_address(const Exp& lval_in, Instrs& instrs) {
   }
   const std::optional<Type>& t = data_type_of(*lval);
   if (t && asdl::isa<c99::Structure, c99::Union>(*t)) {
-    const Val val = translate_value(*lval, instrs);
+    const bool seen = address_seen;
+    const Val val = [&] {
+      const FlagScope operands(address_seen, false);
+      return translate_value(*lval, instrs);
+    }();
     if (!std::holds_alternative<tac::Var>(val)) {
       throw InternalError("struct rvalue translation didn't produce a Var");
+    }
+    if (seen) {
+      check_seen_temporary(std::get<tac::Var>(val), *t);
     }
     tac::Var base = temp_var(Type{c99::Pointer{.referenced_type = *t}});
     instrs.push_back(tac::GetAddress{.operand = val, .dst = base});
@@ -731,7 +740,7 @@ Val Translator::translate_arrow_address(const Exp& operand, std::string_view mem
     throw InternalError("the operand of -> isn't a pointer");
   }
   const Type struct_type = unqualified(*p->referenced_type);
-  const Val ptr_val = translate_value(operand, instrs);
+  const Val ptr_val = translate_base_pointer(operand, instrs);
   const asdl::Int offset = member_offset(struct_type, member);
   const Type m_type = member_type(struct_type, member);
   return add_offset(ptr_val, offset, m_type, instrs);
@@ -981,8 +990,11 @@ bool Translator::try_indexed_store_subscript(const Exp& array, const Exp& index,
 // alone, since a struct's last `[1]` member is often indexed past its
 // end.
 Val Translator::translate_subscript_address(const Exp& array, const Exp& index, Instrs& instrs) {
-  const Val arr_val = translate_value(array, instrs);
-  const Val idx_val = translate_value(index, instrs);
+  const Val arr_val = translate_base_pointer(array, instrs);
+  const Val idx_val = [&] {
+    const FlagScope operand(address_seen, false);
+    return translate_value(index, instrs);
+  }();
   const auto scale = byte_offset_scale(array, types);
   if (scale && !std::holds_alternative<tac::Constant>(idx_val)) {
     const Type uchar = c99::UChar{};
@@ -1015,7 +1027,46 @@ Val Translator::translate_deref_address(const Exp& ptr, Instrs& instrs) {
       return translate_subscript_address(sub->first, sub->second, instrs);
     }
   }
+  return translate_base_pointer(ptr, instrs);
+}
+
+// Translates the pointer `ptr` that a subscript, `*`, or `->` goes
+// through. When `ptr` is the decay of an array, the program sees its
+// address only when it sees the address that the caller computes from
+// it, so `(c ? g : h).a[1]` reads an element of the temporary without
+// showing where the temporary is.
+Val Translator::translate_base_pointer(const Exp& ptr, Instrs& instrs) {
+  if (std::holds_alternative<c99::AddressOf>(ptr)) {
+    decay_inherits = true;
+    return translate_value(ptr, instrs);
+  }
+  const FlagScope operand(address_seen, false);
   return translate_value(ptr, instrs);
+}
+
+// Throws when the struct or union `v` of type `t` is a temporary, such
+// as the result of `?:`, whose address the program sees, and `t`'s
+// alignment is above 1. c6502 doesn't align the soft stack or the
+// zero-page slots that hold a function's temporaries.
+void Translator::check_seen_temporary(const tac::Var& v, const Type& t) const {
+  if (!v.name.starts_with('%')) {
+    return;
+  }
+  namespace tc = passes::type_checking;
+  const asdl::Int align = tc::alignof_type(t, types);
+  if (align <= 1) {
+    return;
+  }
+  const std::string type = tc::c_type(t);
+  throw CompileError(
+      "TypeCheckError",
+      "an array member of a value of type " + type +
+          " decays here to a pointer into the temporary that holds the value, and the alignment "
+          "of " +
+          type + " is " + asdl::int_to_string(align) +
+          ", but c6502 doesn't align the soft stack or the zero-page slots that hold temporaries "
+          "and automatic objects, so it takes an alignment above 1 only on an object with static "
+          "storage duration; copy the value to a `static` object and use that object's member");
 }
 
 }  // namespace c6502::c99_to_tac

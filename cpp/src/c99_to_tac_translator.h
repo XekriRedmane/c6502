@@ -281,6 +281,29 @@ struct Translator {
   Val translate_subscript_address(const Exp& array, const Exp& index, Instrs& instrs);
   Val translate_deref_address(const Exp& ptr, Instrs& instrs);
 
+  // Whether the program sees the address that the lvalue being
+  // translated gives, as it sees the decay of an array member of a
+  // struct rvalue in `p = (c ? g : h).a`. A subscript, `*`, or `->`
+  // through such a decay uses the address without the program seeing
+  // it, unless the program sees the address it gives in turn, as in
+  // `&(c ? g : h).a[1]`.
+  bool address_seen = false;
+  // Set by `translate_base_pointer` just before it translates an
+  // `AddressOf`, whose address is then seen only when `address_seen`
+  // says the enclosing address is. `translate_exp` clears it on entry.
+  bool decay_inherits = false;
+  // Sets the flag `flag` to `value` for the life of the scope.
+  struct FlagScope {
+    bool& flag;
+    bool saved;
+    FlagScope(bool& flag, bool value) : flag(flag), saved(std::exchange(flag, value)) {}
+    ~FlagScope() { flag = saved; }
+    FlagScope(const FlagScope&) = delete;
+    FlagScope& operator=(const FlagScope&) = delete;
+  };
+  Val translate_base_pointer(const Exp& ptr, Instrs& instrs);
+  void check_seen_temporary(const tac::Var& v, const Type& t) const;
+
   // --- Struct copies (src/c99_to_tac_lvalues.cpp) ---
   // One side of a struct copy: the bytes from `offset` in the object
   // `name`, or from the address in `ptr`.

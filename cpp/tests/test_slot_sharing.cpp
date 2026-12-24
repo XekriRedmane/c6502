@@ -101,20 +101,22 @@ Equs equs(const std::string& asm_text) {
 
 TEST_CASE("slot_sharing: a global forwarder is dropped before its share") {
   // `store` passes its parameter on to `push` with it live across
-  // `next_byte`, in another unit, which might call `store` (rule 3), so
-  // `store` can't keep it in `push`'s bytes. `peek` can keep the value
-  // it pops there across `push(7, v)`, since `push` is static. It had
-  // been dropped along with `store`, whose external linkage made the
-  // share's owners global.
+  // `next_byte`, in another unit, which might call `peek`, which writes
+  // the bytes (rule 3), so `store` can't keep it in `push`'s bytes.
+  // `peek` can keep the value it pops there across `push(7, v)`, since
+  // `push` is static and calls nothing outside the unit. It had been
+  // dropped along with `store`, whose external linkage made the share's
+  // owners global. A call out of the unit in `push` would drop it too,
+  // since it could reach `store`, which then writes the bytes.
   const std::string asm_text = codegen(R"(
         #include <stdint.h>
         uint8_t next_byte(void);
-        void fail(void);
         uint16_t stack[8];
         uint8_t sp;
+        uint8_t overflows;
         static void push(uint8_t top [[c6502::in_a]], uint16_t value) {
             stack[sp++] = value;
-            if (sp > top) fail();
+            if (sp > top) overflows++;
         }
         static uint16_t pop(void) { return stack[--sp]; }
         void store(uint8_t top [[c6502::in_a]], uint16_t value) {

@@ -423,6 +423,66 @@ Annotations annotation_map(const c99::Program& c99_prog) {
   return out;
 }
 
+void add_block_decls(const c99::Type_block& block, Decls& out);
+
+// Adds the function declarations in `s` and the statements it holds to
+// `out`, for names that `out` doesn't have.
+void add_statement_decls(const c99::Type_statement& s, Decls& out) {
+  switch (c99::kind(s)) {
+    case c99::Kind_statement::IfStmt: {
+      const auto& x = std::get<c99::IfStmt>(s);
+      add_statement_decls(*x.then_clause, out);
+      if (x.else_clause) {
+        add_statement_decls(**x.else_clause, out);
+      }
+      return;
+    }
+    case c99::Kind_statement::Compound:
+      add_block_decls(*std::get<c99::Compound>(s).block, out);
+      return;
+    case c99::Kind_statement::WhileStmt:
+      add_statement_decls(*std::get<c99::WhileStmt>(s).body, out);
+      return;
+    case c99::Kind_statement::DoWhileStmt:
+      add_statement_decls(*std::get<c99::DoWhileStmt>(s).body, out);
+      return;
+    case c99::Kind_statement::ForStmt:
+      add_statement_decls(*std::get<c99::ForStmt>(s).body, out);
+      return;
+    case c99::Kind_statement::SwitchStmt:
+      add_statement_decls(*std::get<c99::SwitchStmt>(s).body, out);
+      return;
+    case c99::Kind_statement::CaseStmt:
+      add_statement_decls(*std::get<c99::CaseStmt>(s).body, out);
+      return;
+    case c99::Kind_statement::DefaultStmt:
+      add_statement_decls(*std::get<c99::DefaultStmt>(s).body, out);
+      return;
+    case c99::Kind_statement::LabeledStmt:
+      add_statement_decls(*std::get<c99::LabeledStmt>(s).statement, out);
+      return;
+    default:
+      return;
+  }
+}
+
+void add_block_decls(const c99::Type_block& block, Decls& out) {
+  for (const auto& item : std::get<c99::Block>(block).block_item) {
+    if (const auto* s = std::get_if<c99::S>(&item)) {
+      add_statement_decls(*s->statement, out);
+    } else if (const auto* f = std::get_if<c99::FunctionDecl>(
+                   &*std::get<c99::D>(item).declaration)) {
+      if (!out.contains(f->function_decl->name)) {
+        out.insert_or_assign(f->function_decl->name, &*f->function_decl);
+      }
+    }
+  }
+}
+
+// Returns each function's declaration by name, its definition where the
+// unit has one. A function that the unit declares only inside a body
+// has that declaration, so that the unit gives it the convention that a
+// declaration at file scope would give it, as every other unit does.
 Decls function_decls_by_name(const c99::Program& c99_prog) {
   Decls out;
   for (const auto& d : c99_prog.declaration) {
@@ -433,6 +493,12 @@ Decls function_decls_by_name(const c99::Program& c99_prog) {
     const c99::Type_function_decl& fn = *fd->function_decl;
     if (!out.contains(fn.name) || fn.body) {
       out.insert_or_assign(fn.name, &fn);
+    }
+  }
+  for (const auto& d : c99_prog.declaration) {
+    const auto* fd = std::get_if<c99::FunctionDecl>(&d);
+    if (fd != nullptr && fd->function_decl->body) {
+      add_block_decls(**fd->function_decl->body, out);
     }
   }
   return out;

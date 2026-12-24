@@ -88,6 +88,25 @@ uint32_t f2(uint8_t a, uint32_t b) {
 )c"}) == 1221);
 }
 
+TEST_CASE("link alias: a function declared inside a body has the convention of one at file scope") {
+  // The first unit declares f0 only inside f1. It has to give the call
+  // of f0, and so f1 itself, the convention that the second unit gives
+  // them from its declarations at file scope.
+  CHECK(run_units({R"c(
+#include <stdint.h>
+uint16_t f1(uint16_t a) {
+    extern uint16_t f0(uint16_t a, uint16_t b);
+    return f0(a, (uint16_t)(a + 1000));
+}
+)c",
+                   R"c(
+#include <stdint.h>
+uint16_t f1(uint16_t a);
+uint16_t f0(uint16_t a, uint16_t b) { return (uint16_t)(a + b); }
+int main(void) { return f1(7); }
+)c"}) == 1014);
+}
+
 TEST_CASE("link alias: a callee's argument bytes across a call of another function") {
   // main passes g16 to f as c twice, with a call of mix between. f and
   // mix never run at once, so the linker may give mix's v the bytes of

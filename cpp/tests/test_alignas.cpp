@@ -279,3 +279,27 @@ TEST_CASE("alignas: an object c6502 can't align is an error") {
       "int main(void) { return a.c; }\n",
       "'a' has the alignment 4, and its address $2002 isn't a multiple of it");
 }
+
+TEST_CASE("alignas: -O leaves an aligned object in its place and whole") {
+  // `warm` moves to zero page and `plain` splits into a table of low
+  // bytes and one of high bytes, while their aligned twins stay where
+  // the linker aligns them.
+  const std::string text = suite::codegen(R"(#include <stdint.h>
+alignas(2) uint8_t hot;
+uint8_t warm;
+alignas(256) const uint16_t wide[4] = {0x1234, 0x5678, 0x9ABC, 0xDEF0};
+const uint16_t plain[4] = {0x1234, 0x5678, 0x9ABC, 0xDEF0};
+uint16_t f(uint8_t i) {
+    for (uint8_t k = 0; k < 10; k++) {
+        hot++;
+        warm++;
+    }
+    return wide[i & 3] + plain[i & 3];
+}
+)",
+                                          suite::Pipeline::kOptimized);
+  CHECK(suite::contains(text, "; zp warm size=1"));
+  CHECK_FALSE(suite::contains(text, "; zp hot "));
+  CHECK(suite::contains(text, "; split plain@split table=plain"));
+  CHECK_FALSE(suite::contains(text, "wide@split"));
+}

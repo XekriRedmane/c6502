@@ -94,7 +94,9 @@ std::vector<Candidate> promotion_order(const SymbolTable& symbols, const TypeTab
   }
   for (const auto& [name, sym] : symbols) {
     const auto* attrs = std::get_if<StaticAttr>(&sym.attrs);
-    if (attrs == nullptr || attrs->zeropage || attrs->address) {
+    // The linker doesn't align zero-page objects, so an object with an
+    // alignment above 1 stays in its section, where the linker aligns it.
+    if (attrs == nullptr || attrs->zeropage || attrs->address || attrs->align > 1) {
       continue;
     }
     if (std::holds_alternative<NoInitializer>(attrs->initial_value)) {

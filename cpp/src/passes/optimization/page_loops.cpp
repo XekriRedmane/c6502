@@ -202,7 +202,8 @@ struct Form {
 // A counted loop: a header whose one Phi is a counter `iv` that starts
 // at 0 and steps by 1 on each pass, and whose test, the header's last
 // instruction, leaves the loop for `exit` once the counter reaches the
-// trip count. The header's other instructions only compute the test.
+// trip count. The header's other instructions are pure
+// (`PageLoops::pure`).
 struct Counted {
   int header = 0;
   int pre = 0;
@@ -378,10 +379,11 @@ class PageLoops {
 };
 
 // Returns whether `instr` computes an SSA name from constants, SSA
-// names, and statics that never change, so that it can run fewer or more
-// times, or elsewhere in the loop, with the same result. A static or a
-// local whose address is taken isn't an SSA name, so `h++` in a loop's
-// test isn't pure.
+// names, `const` statics (`fixed_static`), and objects' addresses. Its
+// result then depends on the values of its SSA operands alone, and its
+// one effect is to set its dst. A global, a `volatile` local, or a local
+// whose address is taken isn't an SSA name, so `h++` on one of them
+// isn't pure.
 bool PageLoops::pure(const ir::Type_instruction& instr) const {
   if (!asdl::isa<ir::ZeroExtend, ir::SignExtend, ir::Truncate, ir::Copy, ir::Unary, ir::Binary,
                  ir::GetAddress>(instr)) {

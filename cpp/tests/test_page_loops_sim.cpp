@@ -615,9 +615,9 @@ int main(void) { return f0() + gc; }
 }
 
 TEST_CASE("page loops sim: a global read or written beside the counter") {
-  // Each program has an instruction on a global where the pass takes
-  // instructions that it may run a different number of times or in
-  // another order, and the global's value shows whether it did.
+  // Each program reads or writes a global in a loop's test, in the outer
+  // loop of a nest, or in or between two loops in a row. Its result
+  // differs when the pass drops that read or write.
   struct Case {
     const char* source;
     int expected;
@@ -634,7 +634,7 @@ int main(void) { unsigned m = 0; while (h++, m < 1) { h = 0; m++; } return h; }
 static unsigned char f(void) { h++; return 1; }
 int main(void) { for (unsigned m = 0; f() && m < 3; m++) ; return h; }
 )c", 4},
-      // The value that the last test read is wanted after the loop.
+      // The value that the last test read is returned after the loop.
       {R"c(unsigned char h;
 int main(void) {
   unsigned char t = 0;
@@ -666,8 +666,7 @@ int main(void) {
   return last + a[0] + a[511];
 }
 )c", 257},
-      // Between two such loops, a global is written, or read after the
-      // first loop has stored into it.
+      // A global is written between two such loops.
       {R"c(#include <stdint.h>
 uint8_t a[512];
 uint8_t g;

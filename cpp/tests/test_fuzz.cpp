@@ -236,6 +236,53 @@ TEST_CASE("fuzz: a program is over the limit when only timeouts disagree and -O 
   CHECK_FALSE(over(fuzz::Results{{timeout, frame, five}}, std::nullopt));
 }
 
+TEST_CASE("fuzz: a worker stopped in the unoptimized compile leaves a result that is wrong") {
+  using fuzz::Result;
+  // `progress` receives the results before the unoptimized compile and
+  // again before the unoptimized run, so that a worker stopped in the
+  // compile leaves `kCompileTimeout`, and one stopped in the run leaves
+  // `TIMEOUT`.
+  std::vector<fuzz::Results> seen;
+  const fuzz::Results done = runner().run_all(
+      "int main(void) { return 7; }\n", [&](const fuzz::Results& r) { seen.push_back(r); });
+  const Result seven(std::int64_t{7});
+  const Result compiling{std::string(fuzz::kCompileTimeout)};
+  const Result timeout(std::string("TIMEOUT"));
+  CHECK(done == fuzz::Results{{seven, seven, seven}});
+  REQUIRE(seen.size() == 2);
+  CHECK(seen[0] == fuzz::Results{{seven, compiling, seven}});
+  CHECK(seen[1] == fuzz::Results{{seven, timeout, seven}});
+  const auto bad = fuzz::disagreements(seen[0], std::nullopt);
+  CHECK(bad_paths(bad) == "unopt");
+  CHECK_FALSE(fuzz::over_limit(seen[0], bad));
+  CHECK(fuzz::over_limit(seen[1], fuzz::disagreements(seen[1], std::nullopt)));
+}
+
+TEST_CASE("fuzz: the summary counts the programs over the limit by the limits they reached") {
+  using fuzz::Result;
+  const Result five(std::int64_t{5});
+  const Result timeout(std::string("TIMEOUT"));
+  const Result frame(std::string("ERR AssemblerError: local_bytes 399 out of range 0..253"));
+  const auto limits = [](const fuzz::Results& r, bool stopped) {
+    return fuzz::limits_reached(r, fuzz::disagreements(r, std::nullopt), stopped);
+  };
+  CHECK(limits(fuzz::Results{{five, timeout, five}}, false) == "unopt past the cycle limit");
+  CHECK(limits(fuzz::Results{{five, timeout, five}}, true) == "unopt past the time limit");
+  CHECK(limits(fuzz::Results{{timeout, timeout, timeout}}, false) ==
+        "tac past the step limit and unopt past the cycle limit and opt past the cycle limit");
+  CHECK(limits(fuzz::Results{{timeout, frame, timeout}}, false) ==
+        "tac past the step limit and unopt past the frame limit and opt past the cycle limit");
+  fuzz::Tally tally;
+  CHECK(tally.text(10) == "0 wrong, 0 over the limit, 0 rejected, of 10 programs");
+  tally.add_over_limit("unopt past the cycle limit");
+  tally.add_over_limit("unopt past the cycle limit");
+  tally.add_over_limit("tac past the step limit and opt past the cycle limit");
+  tally.wrong = 1;
+  CHECK(tally.text(10) ==
+        "1 wrong, 3 over the limit (1 with tac past the step limit and opt past the cycle limit, 2 "
+        "with unopt past the cycle limit), 0 rejected, of 10 programs");
+}
+
 TEST_CASE("fuzz: expected_of reads the first // expect: line as a signed 16-bit int") {
   CHECK(fuzz::expected_of("int main(void) { return 0; }\n") == std::nullopt);
   CHECK(fuzz::expected_of("//expect:7\n// expect: 8\n") == 7);

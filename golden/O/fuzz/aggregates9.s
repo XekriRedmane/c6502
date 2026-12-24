@@ -209,9 +209,9 @@ f0:
    LDA   #$02
    STA   $81
 .f0@rot@0:
-   LDA   vb+1
+   LDA   g0
    CLC
-   ADC   g0
+   ADC   vb+1
    STA   g0
    LDA   vb+1
    CLC

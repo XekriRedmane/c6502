@@ -3965,7 +3965,7 @@ TEST_CASE("parse: test_constexpr.py::TestRules::test_rejected (call 109)") {
       "input-json\n"
       "\"typedef int ptrdiff_t;\\ntypedef unsigned int size_t;\\ntypedef char max_align_t;\\ntypedef int wchar_t;\\ntypedef typeof_unqual(nullptr) nullptr_t;\\nconstexpr int A[3] = {1, 2, 3}; int arr[A[1]];\\n\"\n"
       "output-error\n"
-      "{\"type\": \"NotImplementedError\", \"message\": \"array size must be an integer constant expression: undeclared identifier 'A'\"}\n");
+      "{\"type\": \"NotImplementedError\", \"message\": \"array size must be an integer constant expression: 'A' is an object, and c6502 takes an object in an integer constant expression only in the operand of `sizeof`, or as a `constexpr` object of arithmetic type\"}\n");
 }
 
 TEST_CASE("parse: test_constexpr.py::TestRules::test_rejected (call 110)") {
@@ -4583,7 +4583,7 @@ TEST_CASE("parse: test_constexpr.py::TestNamedConstants::test_where_the_parser_f
       "args {\"args\": [], \"kwargs\": {}}\n"
       "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
       "input-json\n"
-      "\"typedef int ptrdiff_t;\\ntypedef unsigned int size_t;\\ntypedef char max_align_t;\\ntypedef int wchar_t;\\ntypedef typeof_unqual(nullptr) nullptr_t;\\nconstexpr int N = 3;struct s { int n; }; constexpr struct s S = {4};enum e { A = N + 1 };int a[A][S.n];_BitInt(N + 2) x;void f(void) { int N = 5; int b[N]; }\\n\"\n"
+      "\"typedef int ptrdiff_t;\\ntypedef unsigned int size_t;\\ntypedef char max_align_t;\\ntypedef int wchar_t;\\ntypedef typeof_unqual(nullptr) nullptr_t;\\nconstexpr int N = 3;struct s { int n; }; constexpr struct s S = {4};enum e { A = N + 1 };int a[A][S.n];_BitInt(N + 2) x;void f(void) { int b[N]; int N = 5; }\\n\"\n"
       "output\n"
       "Program([\n"
       "  VarDecl(var_decl(\"N\" Constant(ConstInt(3) None) Const(Int) None None None None true))\n"
@@ -4592,8 +4592,8 @@ TEST_CASE("parse: test_constexpr.py::TestNamedConstants::test_where_the_parser_f
       "  VarDecl(var_decl(\"a\" None Array(Array(Int 4) 4) None None None None false))\n"
       "  VarDecl(var_decl(\"x\" None BitInt(5 true) None None None None false))\n"
       "  FunctionDecl(function_decl(\"f\" [] Block([\n"
-      "    D(VarDecl(var_decl(\"N\" Constant(ConstInt(5) None) Int None None None None false)))\n"
       "    D(VarDecl(var_decl(\"b\" None Array(Int 3) None None None None false)))\n"
+      "    D(VarDecl(var_decl(\"N\" Constant(ConstInt(5) None) Int None None None None false)))\n"
       "  ]) FunType([] Void) None None [] false None [] None false))\n"
       "])\n");
 }

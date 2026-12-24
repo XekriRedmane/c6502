@@ -2,9 +2,11 @@
 
 #include <algorithm>
 #include <cctype>
+#include <functional>
 #include <iostream>
 #include <iterator>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -97,7 +99,8 @@ Result Runner::run_tac(const std::string& src) const {
   return s16(static_cast<std::int64_t>(*o.value & 0xFFFF));
 }
 
-Result Runner::run_asm(const std::string& src, bool optimize) const {
+Result Runner::run_asm(const std::string& src, bool optimize,
+                       const std::function<void()>& compiled) const {
   sim::SourceOptions options;
   options.include_dir = include_dir_;
   options.optimize = optimize;
@@ -108,6 +111,7 @@ Result Runner::run_asm(const std::string& src, bool optimize) const {
     sim::Simulation s = sim::build_source_sim(src, options, err);
     std::cerr << err;
     err.clear();
+    if (compiled) compiled();
     result = s.run(kMaxCycles, sim::AtLimit::kReturn);
   } catch (const CompileError& e) {
     std::cerr << err;
@@ -131,11 +135,21 @@ Result Runner::run_asm(const std::string& src, bool optimize) const {
   return result.return_int_signed();
 }
 
-Results Runner::run_all(const std::string& src) const {
+Results Runner::run_all(const std::string& src,
+                        const std::function<void(const Results&)>& progress) const {
   Results r;
   r[Mode::kTac] = run_tac(src);
-  r[Mode::kUnopt] = run_asm(src, false);
   r[Mode::kOpt] = run_asm(src, true);
+  if (!progress) {
+    r[Mode::kUnopt] = run_asm(src, false);
+    return r;
+  }
+  r[Mode::kUnopt] = std::string(kCompileTimeout);
+  progress(r);
+  r[Mode::kUnopt] = run_asm(src, false, [&] {
+    r[Mode::kUnopt] = std::string("TIMEOUT");
+    progress(r);
+  });
   return r;
 }
 
@@ -172,6 +186,38 @@ bool over_limit(const Results& res, const std::vector<Mode>& bad) {
          std::all_of(bad.begin(), bad.end(), [&](Mode m) {
            return res[m] == timeout || (m == Mode::kUnopt && is_backend_limit(res[m]));
          });
+}
+
+std::string limits_reached(const Results& res, const std::vector<Mode>& bad, bool stopped) {
+  std::string out;
+  for (Mode m : bad) {
+    std::string limit;
+    if (res[m] == Result(std::string("TIMEOUT"))) {
+      limit = m == Mode::kTac ? "step" : m == Mode::kUnopt && stopped ? "time" : "cycle";
+    } else if (is_backend_limit(res[m])) {
+      limit = "frame";
+    } else {
+      continue;
+    }
+    out += std::string(out.empty() ? "" : " and ") + mode_name(m) + " past the " + limit + " limit";
+  }
+  return out;
+}
+
+void Tally::add_over_limit(const std::string& limits_text) {
+  ++over_limit;
+  ++limits[limits_text];
+}
+
+std::string Tally::text(std::int64_t count) const {
+  std::string kinds;
+  for (const auto& [what, n] : limits) {
+    kinds += (kinds.empty() ? " (" : ", ") + std::to_string(n) + " with " + what;
+  }
+  if (!kinds.empty()) kinds += ")";
+  return std::to_string(wrong) + " wrong, " + std::to_string(over_limit) + " over the limit" +
+         kinds + ", " + std::to_string(rejected) + " rejected, of " + std::to_string(count) +
+         " programs";
 }
 
 std::string format_result(const Results& res) {

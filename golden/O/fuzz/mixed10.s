@@ -100,10 +100,9 @@ f0:
    LDA   g0
    AND   #$0F
    TAX
-   LDA   vg
-   EOR   #$FF
+   LDA   a0,X
    SEC
-   ADC   a0,X
+   SBC   vg
    ORA   __local_f0__p1_0
    BEQ   .case@1
    CMP   #$01

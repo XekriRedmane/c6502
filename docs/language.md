@@ -16,6 +16,15 @@ literals, `static` and `extern` across source files, `const`, and
 `volatile`. Plain `char` is unsigned. A scalar's initializer may be in
 braces, as in `int x = {5};`.
 
+A static object's initializer may convert the address of an object or
+a function to an integer of 16 bits, which holds the whole address,
+or of 8 bits, which holds its low byte, as in `unsigned char lo =
+(unsigned char)&x;`. The integer may be an element, a member of a
+struct or union, or a `_BitInt(16)` or `_BitInt(8)`. Only the linker
+knows the address, so a
+conversion of an address to any other integer or floating type there
+is an error.
+
 ## Attributes
 
 C23's attribute syntax, `[[...]]`, is accepted, with the standard
@@ -176,7 +185,10 @@ is `const`, and its name is a constant, so after `constexpr int N =
 initializer. So can a member of a `constexpr` structure, such as
 `S.n`. The initializer must be a constant whose value the object's
 type holds exactly, so `constexpr unsigned u = -1;` and `constexpr
-float f = 0.1;` are errors, and a pointer must be null. A `constexpr`
+float f = 0.1;` are errors, and a pointer must be null. The
+initializer may name the object only in the operand of `sizeof`, as
+in `constexpr int x = sizeof x;`, since its value isn't known until
+the initializer ends. A `constexpr`
 object at file scope has internal linkage, and c6502 takes its
 `constexpr` declaration only as the one declaration of its name.
 `restrict` isn't checked, since c6502 drops it. A static initializer
@@ -225,10 +237,13 @@ makes `p` a `double *`. The initializer's qualifiers go, an array or a
 function becomes a pointer, and the declaration's own qualifiers
 apply, as in `const auto k = 5;`. It works with `static`, `register`,
 and `constexpr`, at file scope and in a block. The name can't be used
-in its own initializer. c6502 takes one plain name per such
-declaration, and not `auto *p` or a function, which C23 leaves to the
-implementation. With a type specifier, `auto` is C99's storage class,
-as in `auto int x;`, in a block only.
+in its own initializer. The name may be one that a typedef in an
+outer scope declares, as in `auto const T = 5;` or `auto T
+[[maybe_unused]] = 5;`, and the declaration then declares an object
+named T. c6502 takes one plain name per such declaration, and not
+`auto *p` or a function, which C23 leaves to the implementation.
+With a type specifier, `auto` is C99's storage class, as in `auto int
+x;`, in a block only.
 
 ## Enumerations with a fixed type
 

@@ -62,7 +62,7 @@ TEST_CASE("parse: test_designated_init.py::TestParse::test_index_errors (call 2)
       "input-json\n"
       "\"int n; int a[3] = {[n] = 1};\\n\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"an array designator's index must be an integer constant expression (C23 \\u00a76.7.11p6): undeclared identifier 'n'\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"an array designator's index must be an integer constant expression (C23 \\u00a76.7.11p6): 'n' is an object, and c6502 takes an object in an integer constant expression only in the operand of `sizeof`, or as a `constexpr` object of arithmetic type\"}\n");
 }
 
 TEST_CASE("parse: test_designated_init.py::TestParse::test_index_errors (call 3)") {

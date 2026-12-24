@@ -212,10 +212,9 @@ f8:
    INC   ga6+5
 .carry_inc@0:
    STX   gs7+1
-   LDA   g1
-   EOR   #$FF
+   LDA   #$00
    SEC
-   ADC   #$00
+   SBC   g1
    STA   g1
    AND   #$07
    BEQ   .switch@0_break

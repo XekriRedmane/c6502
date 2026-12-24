@@ -171,8 +171,8 @@ f0:
    BPL   .if_else@6
    LDA   vg
    STA   __local_f0__2
-   LDA   vg
-   ORA   e0+8
+   LDA   e0+8
+   ORA   vg
    CLC
    ADC   __local_f0__2
    LDX   #$FF

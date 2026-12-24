@@ -83,6 +83,56 @@ TEST_CASE("late_volatile_fold folds only a volatile load of a byte the program o
     CHECK(late(lda_v(data("WNDWDTH")) + sta(tmp) + "Pop(Reg(A)) " + cmp(tmp)) ==
           expect("Pop(Reg(A)) " + cmp(data("WNDWDTH"))));
   }
+  SUBCASE("a volatile byte copied through X or Y into a temporary") {
+    // copy_through_index's `LDX v; STX tmp`, which leaves `x` in A, in
+    // `if (x < v)` and in `x - v`.
+    const std::string tmp = data("__local_f__0");
+    const std::string v = data("v");
+    const auto copy = [&](const char* reg) {
+      return "Mov(" + v + " Reg(" + reg + ") true) Mov(Reg(" + reg + ") " + tmp + " false) ";
+    };
+    CHECK(late(copy("X") + cmp(tmp) + kRet) == expect(cmp(v) + kRet));
+    CHECK(late(copy("Y") + "SetCarry Sub(" + tmp + " Reg(A)) " + kRetA) ==
+          expect("SetCarry Sub(" + v + " Reg(A)) " + kRetA));
+    CHECK(late(copy("X") + "ClearCarry Add(" + tmp + " Reg(A)) " + kRetA) ==
+          expect("ClearCarry Add(" + v + " Reg(A)) " + kRetA));
+    // X is read after the compare, or the temporary is.
+    const std::string ret_x = "Return(false true false false) ";
+    const std::string keeps_x = copy("X") + cmp(tmp) + ret_x;
+    CHECK(late(keeps_x) == expect(keeps_x));
+    const std::string reads_tmp = copy("X") + cmp(tmp) + lda(tmp) + kRetA;
+    CHECK(late(reads_tmp) == expect(reads_tmp));
+    // A plain load and a volatile local stay.
+    const std::string plain = "Mov(" + v + " Reg(X) false) Mov(Reg(X) " + tmp + " false) " +
+                              cmp(tmp) + kRet;
+    CHECK(late(plain) == expect(plain));
+    const std::string local = "Mov(" + data("__local_f__v") + " Reg(X) true) Mov(Reg(X) " +
+                              tmp + " false) " + cmp(tmp) + kRet;
+    CHECK(late(local) == expect(local));
+  }
+  SUBCASE("a volatile byte compared with X or Y through a temporary") {
+    // `i < v` with the counter i in X, which cpx_cpy leaves to this run.
+    const std::string tmp = data("__local_f__0");
+    const std::string v = data("v");
+    const auto cpx = [&](const char* reg) { return "Compare(Reg(" + std::string(reg) + ") "; };
+    const std::string tail = "Branch(CS \".l\") Label(\".l\") " + kRet;
+    CHECK(late(lda_v(v) + sta(tmp) + cpx("X") + tmp + ") " + tail) ==
+          expect(cpx("X") + v + ") " + tail));
+    CHECK(late("Mov(" + v + " Reg(Y) true) Mov(Reg(Y) " + tmp + " false) " + cpx("X") + tmp +
+               ") " + tail) == expect(cpx("X") + v + ") " + tail));
+    CHECK(late(lda_v(v) + sta(tmp) + cpx("Y") + tmp + ") " + tail) ==
+          expect(cpx("Y") + v + ") " + tail));
+    // A is read after the compare, X compares the byte it was loaded
+    // with, or the byte is a volatile local.
+    const std::string keeps_a = lda_v(v) + sta(tmp) + cpx("X") + tmp + ") " + kRetA;
+    CHECK(late(keeps_a) == expect(keeps_a));
+    const std::string same = "Mov(" + v + " Reg(X) true) Mov(Reg(X) " + tmp + " false) " +
+                             cpx("X") + tmp + ") " + tail;
+    CHECK(late(same) == expect(same));
+    const std::string local =
+        lda_v(data("__local_f__v")) + sta(tmp) + cpx("X") + tmp + ") " + tail;
+    CHECK(late(local) == expect(local));
+  }
   SUBCASE("a copy of A in X as the other load") {
     // `TAX; STA o; LDA v; STA tmp; TXA; CMP tmp` keeps A from the copy, so
     // with X dead after the compare the copy goes with the `TXA`.

@@ -184,6 +184,7 @@ void TypeChecker::check_program(ir::Program& prog) {
       check_file_scope_declaration(d);
     }
   }
+  align_completed_objects();
   for (const std::string& name : library) {
     Symbol* sym = symbols.find(name);
     auto* f = sym != nullptr ? std::get_if<FunAttr>(&sym->attrs) : nullptr;
@@ -547,19 +548,42 @@ void TypeChecker::check_object_alignment(const ir::Type_var_decl& vd) {
     declared.unaligned_definition = true;
   }
   attr->align = std::max(attr->align, align);
-  if (attr->align == 1) {
+  check_placed_alignment(name, *attr);
+}
+
+void TypeChecker::check_placed_alignment(const std::string& name, const StaticAttr& attr) const {
+  if (attr.align == 1) {
     return;
   }
-  const std::optional<Int> fixed = attr->address ? attr->address : attr->zp_address;
-  if (fixed && *fixed % attr->align != 0) {
-    fail(name + " has the alignment " + asdl::int_to_string(attr->align) + ", and its address $" +
+  const std::optional<Int> fixed = attr.address ? attr.address : attr.zp_address;
+  if (fixed && *fixed % attr.align != 0) {
+    fail(name + " has the alignment " + asdl::int_to_string(attr.align) + ", and its address $" +
          pyrepr::hex(*fixed, *fixed < 0x100 ? 2 : 4) + " isn't a multiple of it");
   }
-  if (attr->zeropage && !fixed) {
-    fail(name + " has the alignment " + asdl::int_to_string(attr->align) +
+  if (attr.zeropage && !fixed) {
+    fail(name + " has the alignment " + asdl::int_to_string(attr.align) +
          ", and c6502 doesn't align the zero-page objects the linker places, so give `" +
          "[[c6502::zeropage(addr)]]` an address that's a multiple of " +
-         asdl::int_to_string(attr->align));
+         asdl::int_to_string(attr.align));
+  }
+}
+
+void TypeChecker::align_completed_objects() {
+  for (auto& [name, sym] : symbols) {
+    auto* attr = std::get_if<StaticAttr>(&sym.attrs);
+    if (attr == nullptr) {
+      continue;
+    }
+    Int align = 1;
+    try {
+      align = alignof_type(sym.type, &types);
+    } catch (const TypeCheckError&) {
+      continue;
+    }
+    if (align > attr->align) {
+      attr->align = align;
+      check_placed_alignment(pyrepr::string(display_name(name)), *attr);
+    }
   }
 }
 

@@ -102,6 +102,26 @@ TEST_CASE("alignas link: a definition weaker than its extern declaration fails t
   }
 }
 
+TEST_CASE("alignas link: an extern's type completed after it gives the extern its alignment") {
+  for (const bool optimize : {false, true}) {
+    CAPTURE(optimize);
+    const suite::TempDir tmp;
+    REQUIRE(suite::compile_object(
+                "#include <stdint.h>\nextern struct z zz;\nstruct z { alignas(64) char c; };\n"
+                "int main(void) { return (int)((uintptr_t)&zz & 63); }\n",
+                tmp.file("user.o"), optimize) == 0);
+    REQUIRE(suite::compile_object("struct z { char c; };\nchar p = 1;\nstruct z zz = {1};\n",
+                                  tmp.file("weak.o"), optimize) == 0);
+    const auto o = suite::link({tmp.file("user.o"), tmp.file("weak.o")}, tmp.file("prog"));
+    CHECK(o.status.value_or(0) != 0);
+    CHECK(o.err() ==
+          "c6502: link error: `zz` is declared in " + tmp.file("user.o") +
+              " with the alignment 64, and its definition in " + tmp.file("weak.o") +
+              " has the alignment 1. Give the definition the declaration's alignment (C23 "
+              "§6.7.6p8)\n");
+  }
+}
+
 TEST_CASE("alignas link: a script's sections pad in front of aligned objects") {
   // .rodata starts one byte into a page, at the origin of its region,
   // and its load address is in another region. The run address is the one

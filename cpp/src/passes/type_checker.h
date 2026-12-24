@@ -313,6 +313,16 @@ class TypeChecker {
   // object, one that disagrees with another declaration's, and one that
   // its fixed address isn't a multiple of.
   void check_object_alignment(const c99_ast::Type_var_decl& vd);
+  // Throws when the static object `name`, whose attributes are `attr`,
+  // has a fixed address that isn't a multiple of its alignment, or goes
+  // in zero page with an alignment above 1 and no address.
+  void check_placed_alignment(const std::string& name, const StaticAttr& attr) const;
+  // Gives each static object the alignment of its type, for an object
+  // whose struct or union type the unit completes after every
+  // declaration of the object, as in `extern struct z zz; struct z
+  // {...};`. An `extern` object's alignment goes in the link metadata,
+  // and the linker checks the definition against it.
+  void align_completed_objects();
   // Throws when the type `t` of `what`, a parameter, an argument, or a
   // return value, has an alignment above 1, which c6502 doesn't give the
   // soft stack or the zero-page slots.

@@ -285,6 +285,11 @@ TEST_CASE("alignas: an object c6502 can't align is an error") {
       "struct w { alignas(4) char c; };\n[[c6502::address(0x2002)]] extern struct w a;\n"
       "int main(void) { return a.c; }\n",
       "'a' has the alignment 4, and its address $2002 isn't a multiple of it");
+  // The type is completed after the declaration.
+  rejects(
+      "[[c6502::address(0x2002)]] extern struct w a;\nstruct w { alignas(4) char c; };\n"
+      "int main(void) { return a.c; }\n",
+      "'a' has the alignment 4, and its address $2002 isn't a multiple of it");
 }
 
 TEST_CASE("alignas: a pointer into an aligned temporary is an error") {

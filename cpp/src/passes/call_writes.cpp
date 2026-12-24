@@ -297,6 +297,9 @@ void check_args_of(const ir::Function& fn, const AsmContext& ctx, const SymbolAd
   // isn't running while `fn` stores its arguments, since the linker
   // rejects a cycle of calls between units, so a store through a
   // pointer leaves those bytes alone unless `fn` takes their address.
+  // A cycle through hand-written assembly is outside the linker's call
+  // graph, the limit that docs/calling_conventions.md gives under
+  // Limits.
   // The pointer proof covers the slots of the functions this unit
   // defines (`unreachable_by_pointer`).
   const auto out_of_reach = [&](const MemLoc& w, const std::string& byte) {

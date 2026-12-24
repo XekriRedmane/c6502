@@ -57,7 +57,9 @@
 //    an *entry*, a function with external linkage or whose address is
 //    taken, that is a member's owner or reaches a writer other than
 //    `F`. An entry that reaches `F` doesn't count, since calling it
-//    while `F` runs makes a cycle, which the linker rejects.
+//    while `F` runs makes a cycle, which the linker rejects. A cycle
+//    through hand-written assembly is outside the linker's call graph,
+//    the limit that docs/calling_conventions.md gives under Limits.
 //
 // A binding that breaks a condition is dropped, and the check is
 // repeated, since dropping an alias can make its function a writer. When

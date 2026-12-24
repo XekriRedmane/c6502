@@ -1016,48 +1016,6 @@ call. So a value in one set of such a pair isn't kept across a call
 that passes another value to a parameter in the other set, and it isn't
 passed as an argument of such a call.
 
-An assembly file without link metadata, such as a hand-written one,
-gives the linker no record of what its routines call. The linker reads
-it from the relocations instead. A routine runs from its function
-symbol (a label with `SUBROUTINE`) to the next one, and a label
-without `SUBROUTINE` is a piece of its own. The operand of a `JSR`, a
-`JMP`, or a branch is a call or jump from the piece that holds it, and
-a call of a routine counts as a call of every compiled function that
-it calls or jumps to, and of what the pieces it calls or jumps to reach
-in turn, in its own file or in another such file. An address with an
-addend, such as `JSR r-4`, is the piece at that place among the
-pieces of the file that go in the same section.
-Every other relocation takes an address, such as `LDA #<g`, `DC.W g`,
-or `STA cb+1`, which a routine may later store in a vector or in an
-instruction's operand and call through, so what it refers to counts for
-a call of any routine of the program. A piece may also run on into the
-file's next piece in the same section, and reaches it unless its last
-instruction is an `RTS`, an `RTI`, or a `JMP`. The linker finds that
-instruction, and
-the operands of the calls and jumps, by decoding the piece from its
-start, and a piece whose decoding doesn't end at its end, because it
-holds data, keeps the edge to the next piece and counts every
-relocation it holds as taking an address. A compiled function that
-calls a routine that calls back into C keeps its zero-page bytes apart
-from those of the function called back.
-
-A call of the program's `main` counts only when the routine that C
-calls reaches it without passing through an address that a relocation
-takes. A table of vectors that names the start of the program takes
-the start's address, which would otherwise make every routine reach
-`main`. The linker doesn't find a call of `main` through such an
-address. A file may then hold both the start, which
-calls `main`, and a routine that C calls, in either order and with such
-a table. A routine that C calls and that calls `main` itself, and any
-other pair of a routine that calls C and a routine that C calls, make a
-cycle of calls, which the linker rejects, when the routine that C calls
-reaches the other one by the rules above.
-
-A routine that runs without a call from C, such as an interrupt
-handler, isn't covered, and neither is a call of a compiled function by
-an address written as a number. A compiled function that such a call
-runs may be given the bytes of a function that is still running.
-
 Every unit of a program has to be compiled with `-O`, or every one
 without it, because a unit compiled without `-O` passes every call's
 arguments on the soft stack. The linker rejects a program that mixes
@@ -1116,6 +1074,25 @@ uses the hardware stack, however much room the soft stack has. A call
 marked `[[c6502::save_hardware_stack]]` also keeps the bytes
 it saved there until it returns, so a call that saves 7 bytes uses 9
 per level.
+
+**Calls back from assembly.** An assembly file without link
+metadata, such as a hand-written one, gives the linker no record of
+what its routines call, so the linker's call graph has no edge from a
+routine into C. A C function `f` that calls an assembly routine,
+which calls a C function `g` back, then looks to the linker like a
+function that never runs at the same time as `g`. The linker may give
+`g`'s parameters and locals the zero-page bytes that `f` keeps a value
+in across the call, and `g` overwrites the value. The same holds for a
+value that `f` keeps in a callee's parameter bytes, as the section on
+sharing them above describes. A cycle of calls through assembly isn't
+reported as recursion either, and the rules that let a value stay in
+shared bytes, and the bytes of a function's result, take every cycle
+to be one that the linker rejects. No attribute keeps
+the bytes apart. `save_hardware_stack` marks only a call that recurses
+within one source file, and a `zeropage(addr)` parameter fixes only
+that parameter's bytes. A program whose assembly calls back into C can
+be compiled without `-O`, which keeps every call's values in a frame
+of its own on the soft stack.
 
 **Zero page runs out.** zp_abi parameters come from the 64 bytes at
 `$80`-`$BF`. When a long chain of calls uses more than that, the

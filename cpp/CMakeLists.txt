@@ -119,12 +119,29 @@ target_include_directories(c6502_tests PRIVATE
 target_compile_definitions(c6502_tests PRIVATE C6502_SOURCE_ROOT="${C6502_ROOT}")
 
 enable_testing()
-# The slow simulator cases are named "shard: <name>", and each runs as
-# a ctest entry of its own, so that `ctest -j` spreads them over the
-# cores. The names are
-# read from the test files when CMake runs, so a new shard needs CMake
-# run again.
-add_test(NAME c6502_tests COMMAND c6502_tests "-tce=shard: *")
+# `ctest -j` spreads the doctest cases over the cores. The slow cases are
+# named "shard: <name>", and each runs as a ctest entry of its own. The
+# names are read from the test files when CMake runs, so a full build
+# after a change to a test file runs CMake again. doctest passes when no
+# case matches its filter, so a shard's entry fails when doctest's summary
+# counts no cases. A block that starts past the last case still passes,
+# since the summary also counts the cases outside `--first` and `--last`.
+# The other cases run in blocks of `cases_per_block`, by their place in
+# doctest's order. The last block has no end, so it runs every case past
+# the others. Raise `case_blocks` when that block becomes the slowest.
+set(cases_per_block 300)
+set(case_blocks 40)
+set(no_case_run "test cases: +0 ")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${C6502_TEST_SOURCES})
+foreach(block RANGE 1 ${case_blocks})
+  math(EXPR first "(${block} - 1) * ${cases_per_block} + 1")
+  math(EXPR last "${block} * ${cases_per_block}")
+  if(block EQUAL case_blocks)
+    set(last 1000000)
+  endif()
+  add_test(NAME "c6502_tests_${block}"
+           COMMAND c6502_tests "-tce=shard: *" "--first=${first}" "--last=${last}")
+endforeach()
 foreach(test_source ${C6502_TEST_SOURCES})
   file(STRINGS "${test_source}" shard_lines REGEX "TEST_CASE\\(\"shard: [^\"]*\"")
   # A line with a semicolon comes back as several items of the list.
@@ -133,6 +150,7 @@ foreach(test_source ${C6502_TEST_SOURCES})
       set(shard "${CMAKE_MATCH_1}")
       string(REGEX REPLACE "[^A-Za-z0-9]+" "_" shard_name "${shard}")
       add_test(NAME "shard_${shard_name}" COMMAND c6502_tests "-tc=shard: ${shard}")
+      set_tests_properties("shard_${shard_name}" PROPERTIES FAIL_REGULAR_EXPRESSION "${no_case_run}")
     endif()
   endforeach()
 endforeach()
@@ -140,7 +158,10 @@ endforeach()
 # frozen captures.
 add_test(NAME check_golden COMMAND c6502cpp check-golden --root "${C6502_ROOT}" -j 12
          WORKING_DIRECTORY "${C6502_ROOT}")
-set_tests_properties(check_golden PROPERTIES FAIL_REGULAR_EXPRESSION " [1-9][0-9]* differ")
+# check_golden runs 12 processes, which `ctest -j` counts through
+# PROCESSORS, and COST starts it first, since it takes the longest.
+set_tests_properties(check_golden PROPERTIES FAIL_REGULAR_EXPRESSION " [1-9][0-9]* differ"
+                     PROCESSORS 12 COST 1000)
 add_test(NAME check_frozen COMMAND c6502cpp check-frozen "${C6502_ROOT}/cpp/tests/frozen"
          WORKING_DIRECTORY "${C6502_ROOT}")
 set_tests_properties(check_frozen PROPERTIES FAIL_REGULAR_EXPRESSION "MISMATCH|DIFFER")

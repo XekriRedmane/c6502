@@ -270,6 +270,10 @@ Type Descent::expression_type(const Exp& exp, std::string_view keyword,
   Exp copy = exp;
   name_literals(copy);
   tc::TypeChecker checker = checker_with_named_constants(copy);
+  // The operand of `typeof` isn't evaluated (C23 §6.7.3.6p4), and the
+  // initializer of an `auto` object is checked again with its
+  // declaration, so neither makes an object here.
+  checker.unevaluated = 1;
   for (const std::string& name : names_in(copy)) {
     const Binding* binding = ctx_.lookup(name);
     if (binding == nullptr || !binding->object_type) {

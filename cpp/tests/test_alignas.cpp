@@ -334,6 +334,21 @@ TEST_CASE("alignas: a pointer into an aligned temporary is an error") {
   rejects(decls + "int main(void) { char *q = (*p = h).a; return q[0]; }\n", expected);
 }
 
+TEST_CASE("alignas: the operand of sizeof or typeof makes no automatic object") {
+  // C23 §6.5.4.4p2 leaves the operand of `sizeof` unevaluated, so its
+  // compound literal and its call need no aligned storage.
+  compiles(R"(struct s { char c; alignas(4) char a[5]; };
+struct s (*fp)(void);
+static typeof((struct s){1}) g;
+int main(void) {
+    typeof((struct s){1}) *p = &g;
+    typeof(fp()) *q = &g;
+    return sizeof((struct s){1}) - 12 + sizeof(fp()) - 12 + sizeof(sizeof((struct s){1})) - 2 +
+           (p != q);
+}
+)");
+}
+
 TEST_CASE("alignas: -O leaves an aligned object in its place and whole") {
   // `warm` moves to zero page and `plain` splits into a table of low
   // bytes and one of high bytes, while their aligned twins stay where

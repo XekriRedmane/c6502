@@ -519,7 +519,7 @@ void TypeChecker::check_object_alignment(const ir::Type_var_decl& vd) {
   }
   auto* attr = std::get_if<StaticAttr>(&symbol->attrs);
   if (attr == nullptr) {
-    if (align > 1) {
+    if (align > 1 && unevaluated == 0) {
       fail(name + " is an automatic object of alignment " + asdl::int_to_string(align) +
            ", and c6502 doesn't align the soft stack or the zero-page slots that hold automatic "
            "objects, so it takes an alignment above 1 only on an object with static storage "
@@ -866,11 +866,13 @@ Type TypeChecker::check_call_args(std::optional<Type>& call_type, std::string_vi
   // A prototype seen while a struct was incomplete, or a pointer to a
   // function, gives a type whose alignment `check_function_decl` didn't
   // see, so the call checks it too.
-  for (std::size_t i = 0; i < fn_type.params.size(); ++i) {
+  for (std::size_t i = 0; i < fn_type.params.size() && unevaluated == 0; ++i) {
     no_automatic_alignment(fn_type.params[i],
                            "argument " + std::to_string(i + 1) + " of the call to " + l);
   }
-  no_automatic_alignment(*fn_type.ret, "the return value of the call to " + l);
+  if (unevaluated == 0) {
+    no_automatic_alignment(*fn_type.ret, "the return value of the call to " + l);
+  }
   if (asdl::isa<ir::Structure, ir::Union>(*fn_type.ret)) {
     const std::string& tag = tag_of(*fn_type.ret);
     const StructLayout* layout = types.find(tag);

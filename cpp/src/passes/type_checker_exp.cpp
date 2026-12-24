@@ -588,7 +588,16 @@ Type check_dereference(TypeChecker& tc, ir::Dereference& e) {
 }
 
 Type check_sizeof_exp(TypeChecker& tc, ir::SizeOfExp& e) {
-  tc.check_exp(*e.exp);
+  {
+    struct Unevaluated {
+      int& depth;
+      explicit Unevaluated(int& d) : depth(d) { ++depth; }
+      ~Unevaluated() { --depth; }
+      Unevaluated(const Unevaluated&) = delete;
+      Unevaluated& operator=(const Unevaluated&) = delete;
+    } scope(tc.unevaluated);
+    tc.check_exp(*e.exp);
+  }
   const std::optional<Type> inner_t = checked_type(*e.exp);
   if (!inner_t) {
     fail("sizeof: inner expression has no type");

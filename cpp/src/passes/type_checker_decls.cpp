@@ -1380,9 +1380,9 @@ void TypeChecker::check_switch(ir::SwitchStmt& stmt) {
 // Checks a `case` label's value and stores it, converted to the promoted
 // type of the controlling expression, in the entry for the label in the
 // switch's `cases`. A label can use what the body declares before it, so
-// it's checked at its place in the body. Loop labeling names each label
-// and makes the entries, and a recorded call of this pass alone may be
-// of a program that loop labeling hasn't seen, which has neither.
+// it's checked at its place in the body. A label without a name isn't
+// checked, since loop labeling, which names the labels and makes the
+// entries, hasn't run in some recorded calls of this pass alone.
 void TypeChecker::check_case_value(ir::CaseStmt& stmt) {
   if (stmt.label.empty()) {
     return;

@@ -84,7 +84,8 @@ Sized Generator::members() {
     out.text += " " + t.text + " b[2];";
     out.value += 2 * t.value;
   }
-  // No deeper than this, so that a type stays under a few hundred bytes.
+  // This is rare because the size can define another type, whose members
+  // can hold a size in turn.
   if (chance(.2)) {
     const Sized n = size();
     out.text += " uint8_t c[" + n.text + "];";
@@ -238,7 +239,6 @@ void Generator::statement() {
     block(randint(1, 3));
     return;
   }
-  // The condition's scope holds the scopes of the statements under it.
   const std::string k = "k" + std::to_string(++names_);
   if (form == 9 || form == 10) {
     line("uint16_t " + k + " = 0;");
@@ -257,6 +257,7 @@ void Generator::statement() {
     line("} while (" + k + " < " + n.text + ");");
     return;
   }
+  // The condition's scope holds the scopes of the statements under it.
   scopes_.emplace_back();
   if (form == 7 || form == 8) {
     const Sized n = sum();

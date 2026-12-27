@@ -290,8 +290,8 @@ class ParseContext {
   // ParserError otherwise.
   void declare(const std::string& name, Binding binding, ScopePtr scope = nullptr);
   // Declares the struct/union tag `tag` in `scope` (the current one when
-  // null), unless `scope` declares it already, and returns its name in
-  // the AST.
+  // null), unless `scope` declares it already or is a parameter list that
+  // introduced it (`Scope::introduced`), and returns its name in the AST.
   //
   // That is the source's name, except that a tag that hides one of an
   // outer scope gets the name `@tagN.tag`. So no two tags in scope at one

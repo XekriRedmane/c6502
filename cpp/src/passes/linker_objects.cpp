@@ -7,22 +7,23 @@
 // 2. `runtime_library` adds the object of the runtime's helpers the
 //    objects call, which no object defines and no `--defsym` gives, as
 //    one more unit, `runtime.o`.
-// 3. `rename_locals` gives the internal names two units share names of
-//    their own, with `apply_renames` on each object's symbols.
+// 3. `rename_locals` gives the internal names that two units share, and
+//    those in the initial values of zero-page objects, names of their
+//    own, with `apply_renames` on each object's symbols.
 // 4. `pointer_names` tells the placement of the zero-page objects which
 //    of them a unit reaches as a pointer.
 // 5. `reassemble` assembles a unit again from its `.c6502.asm` text
 //    when a name it reached with zero-page addressing lands above $FF.
-// 6. `ld::relax` runs on every section, and then `merge_identical`
+// 6. `share_init_names` makes the internal items that `__zp_init` names
+//    global. It runs after `reassemble`, since the internal symbols of a
+//    unit that `reassemble` rebuilds from its text are local again.
+//    `ld::relax` runs on every section, and then `merge_identical`
 //    keeps one copy of each table of row addresses, and of each stub
 //    of an inline string (passes/string_stubs.h), that several units
 //    make with the same bytes. `make_split_tables` then makes each
 //    table, or its copy in byte planes, that a unit names and no object
-//    defines from the other. It runs after `reassemble`, since
-//    `reassemble` rebuilds a unit from its text and would drop a
-//    section that `make_split_tables` added. `share_init_names` runs
-//    after `reassemble` for the same reason, since the rebuilt unit's
-//    internal symbols are local again.
+//    defines from the other. It runs after `reassemble` too, since
+//    `reassemble` would drop a section that `make_split_tables` added.
 // 7. `unit` builds the layout's unit of each object, and `jump_targets`
 //    gives the layout the pointers that `JMP (addr)` instructions read,
 //    which the layout keeps off $xxFF. After the layout

@@ -369,7 +369,7 @@ class Descent {
   // §6.8.1p3).
   c99_ast::Type_statement parse_secondary_block();
   // Ends `scope`, the scope of a statement whose last token has been
-  // taken, which was pushed after the statement's keyword.
+  // taken, and retypes the lookahead when it's a typedef name again.
   void end_statement_scope(const ScopePtr& scope);
   // `for_stmt`, at its `for`.
   c99_ast::Type_statement parse_for_statement();

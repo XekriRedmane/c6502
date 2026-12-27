@@ -1538,7 +1538,9 @@ InitDecl Declarations::begin_declarator(Declarator d) {
     // on. The declarator's array sizes are folded here too, where the
     // name is still the outer one, as in `int x[x];`. A typedef also
     // lists the tags of its type that live in this scope, which
-    // `typedef_declaration` makes forward declarations of.
+    // `var_decl_action` makes forward declarations of. A tag that the
+    // function's parameter list defines isn't among them, because its
+    // `StructDecl` is at file scope (`Scope::parameter_tags`).
     InitDecl out{.declarator = d, .postfix = declarator_attributes(d), .scope = ctx_.scopes.back()};
     if (ctx_.decl_specs.empty()) {
       throw InternalError("parser: a declarator without specifiers");
@@ -1832,8 +1834,6 @@ Type Declarations::type_name(TypeNameAlign* align) {
     adecl = declarator(Mode::kAbstract);
   }
   return p_.action("type_name", [&] {
-    // The type of a cast, `sizeof (T)`, `typeof (T)`, or a compound
-    // literal.
     const auto [type_specs, qualifiers, alignment, align_keyword] =
         split_specifier_qualifiers(leaves);
     const TypeNameAlign found{.alignment = alignment, .keyword = align_keyword};

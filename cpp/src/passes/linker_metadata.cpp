@@ -5,7 +5,8 @@
 // then calls these functions in this order:
 //
 //   1. `rename_locals`, which gives an internal name that another unit
-//      also uses, or that names something else in the program, the
+//      also uses, that names something else in the program, or that the
+//      initial value of a zero-page object holds the address of, the
 //      spelling `name.k` in unit `k`, with `rename_meta` for the unit's
 //      metadata.
 //   2. `merge`, which unions the units' metadata into the program's,
@@ -40,10 +41,12 @@
 // An internal name (a `static`, or a string literal `str@N`) that
 // another unit also defines, or that names something else in the
 // program, is renamed `name.k` in unit `k`, so that every item has a
-// name of its own in the executable. A renamed function's zero-page
-// slots, which each unit spells after the function, are renamed with
-// it, so the allocators place two functions. Two units defining one
-// external name is an error.
+// name of its own in the executable. So is one whose address a
+// zero-page object starts with, since the linker's own code names it
+// (`rename_locals`). A renamed function's zero-page slots, which each
+// unit spells after the function, are renamed with it, so the
+// allocators place two functions. Two units defining one external name
+// is an error.
 //
 // The runtime's block and the zero-page objects
 //

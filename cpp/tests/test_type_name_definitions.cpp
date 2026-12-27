@@ -1,8 +1,8 @@
 // Tests of a struct or union defined in a type name, as in `sizeof(struct
-// s {int x;})` (C23 §6.7.3.3, §6.7.8). The chapter program
+// s {int x;})` (C23 §6.7.3.2, §6.7.8). The chapter program
 // other_features/type_name_definitions.c runs one in every place a type
 // name can appear, and these cases cover the scope of its tag, the
-// errors, and what needs a target of its own.
+// errors, and the sizes and alignments that depend on the target.
 #include <string>
 #include <vector>
 

@@ -324,10 +324,10 @@ class TypeChecker {
   };
   std::map<std::string, DeclaredAlignment, std::less<>> declared_alignments;
 
-  // Records the alignment of the static object `vd` declares, whose
-  // symbol is in the table, and throws for an alignment the declaration
-  // can't have: one weaker than its type's, one that disagrees with
-  // another declaration's, and one that its fixed address isn't a
+  // Throws when the alignment specifier of `vd` is weaker than its
+  // type's alignment. For a static object, whose symbol is in the table,
+  // it also records the alignment, and throws for one that disagrees
+  // with another declaration's or that its fixed address isn't a
   // multiple of. c99_to_tac reads an automatic object's alignment from
   // its declaration and its type.
   void check_object_alignment(const c99_ast::Type_var_decl& vd);

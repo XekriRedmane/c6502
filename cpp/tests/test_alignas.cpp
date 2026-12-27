@@ -112,8 +112,7 @@ int main(void) { return 0; }
 }
 
 TEST_CASE("alignas: cppreference's _Alignas example") {
-  // With its printf calls made checks. `d` is static, since the
-  // simulator's stack has too few addresses that are a multiple of 2048.
+  // With its printf calls made checks.
   const auto value = suite::run_program(R"(#include <stdalign.h>
 struct sse_t { alignas(16) float sse_data[4]; };
 struct data { char x; alignas(128) char cacheline[128]; };

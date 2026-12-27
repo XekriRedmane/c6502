@@ -161,9 +161,11 @@ struct Translator {
   // The function being translated, or none outside one.
   std::optional<std::string> current_fn_name;
   // Whether the function being translated is certain to have an epilogue
-  // that sets SSP from FP. An unoptimized function's does. Under `-O`,
-  // one that takes arguments on the soft stack has a frame for them, and
-  // `Options::framed` names the others that are known to have one.
+  // that sets SSP from FP, given that it has an aligned area. An
+  // unoptimized function has one, since the area's address is a local in
+  // its frame. Under `-O`, one that takes arguments on the soft stack has
+  // a frame for them, and `Options::framed` names the others that are
+  // known to have one.
   bool epilogue_sets_ssp = false;
   // The bindings of the function being translated, whose variables
   // become their slots' `Data` operands once it's translated.

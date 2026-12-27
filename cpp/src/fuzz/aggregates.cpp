@@ -26,7 +26,8 @@ using Fields = std::vector<std::pair<std::string, std::string>>;
 // the order of a call's arguments and of an operator's operands
 // unspecified, and a seed has to keep naming the same program.
 
-// The checksum.
+// The checksum `h`, whose low 15 bits `main` returns, and the function
+// that folds a word into it.
 const char* const kMix =
     "uint16_t h;\nstatic void mix(uint16_t v) { h = (uint16_t)((h << 5 | h >> 11) ^ v) + 1; }\n";
 

@@ -52,7 +52,6 @@ const std::string* named_object(const tac::Type_instruction& ins) {
   return nullptr;
 }
 
-// Returns whether `ins` is a call that never returns.
 bool never_returns(const tac::Type_instruction& ins) {
   const auto* call = std::get_if<tac::FunctionCall>(&ins);
   return call != nullptr && call->noreturn;
@@ -62,7 +61,7 @@ bool never_returns(const tac::Type_instruction& ins) {
 
 // Records the automatic object `name` of type `t`, whose declaration has
 // the alignment specifier `specified`, or 0 for none, when its alignment
-// is above 1. `is_param` is true for a parameter.
+// is above 1.
 //
 // An array, a struct, or a union goes in the aligned area. A scalar goes
 // there only if the program sees its address (`note_seen`), since
@@ -112,8 +111,10 @@ bool Translator::in_aligned_area(std::string_view name) const {
 // allocation in front of it and with every access to one of them made
 // through the area's address. Returns `body` itself when it uses none.
 //
-// The objects are in the order the program declares them, the
-// parameters first, each at the next multiple of its alignment.
+// The objects are in the order `note_aligned` recorded them, each at the
+// next multiple of its alignment. That's the parameters, then the
+// declared objects in the order of their declarations, with a temporary
+// where the program first sees its address.
 Instrs Translator::place_aligned_objects(const std::string& fn, Instrs body) {
   std::set<std::string_view> used;
   for (const tac::Type_instruction& ins : body) {
@@ -207,8 +208,9 @@ Instrs Translator::place_aligned_objects(const std::string& fn, Instrs body) {
     if (const std::string* name = named_object(ins)) {
       const auto it = places.find(*name);
       if (it != places.end()) {
-        // `read_volatile_var` and `write_volatile_var` access a volatile
-        // scalar whole.
+        // The index is 0, since the only accesses by name of an automatic
+        // object are those of a whole volatile scalar
+        // (`read_volatile_var`, `write_volatile_var`).
         const Val at = address(it->second);
         if (const auto* l = std::get_if<tac::IndexedLoad>(&ins)) {
           ins = tac::Load{.src_ptr = at, .dst = Val(l->dst), .is_volatile = l->is_volatile};
@@ -218,8 +220,6 @@ Instrs Translator::place_aligned_objects(const std::string& fn, Instrs body) {
         }
       }
     }
-    // Read each object that the instruction reads into a temporary, and
-    // write the one it defines from a temporary.
     std::map<std::string, tac::Var, std::less<>> read;
     if (auto rewritten = passes::rewrite_uses_in(ins, [&](const Val& v) -> std::optional<Val> {
           const Place* place = place_of(v);
@@ -249,7 +249,7 @@ Instrs Translator::place_aligned_objects(const std::string& fn, Instrs body) {
     if (std::holds_alternative<tac::Ret>(ins) && !never_returns(out.back())) {
       out.push_back(tac::RestoreStackPointer{.src = saved});
     }
-    // `x = e` stores the value itself.
+    // `x = e` stores the value itself, with no temporary.
     const auto* copy = std::get_if<tac::Copy>(&ins);
     if (copy != nullptr && written) {
       store(copy->src, *written->second);

@@ -15,7 +15,8 @@
 namespace c6502::suite {
 namespace {
 
-// The start of every program: `at` tests an address, and `fail` counts.
+// The start of every program. `at` returns whether `p` is a multiple of
+// `a`, a power of two.
 const std::string kHead = R"c(#include <stddef.h>
 #include <stdint.h>
 static _Bool at(const volatile void *p, unsigned a) { return ((uintptr_t)p & (a - 1)) == 0; }
@@ -241,8 +242,8 @@ static uint8_t depth(P(uint8_t)) {
     uint8_t below = CALL(depth, n - 1);
     return OK && at(a, 64) && a[0] == n + 1 && a[1] == 5 ? below + 1 : 99;
 }
-/* Nothing but the saved SSP would be live across this function's call of
-   itself, without anything after the call. */
+/* Nothing comes after this function's call of itself, so only the saved
+   SSP would be live across it. */
 static void drop(P(uint8_t)) {
     TAKE(uint8_t)
     alignas(64) uint8_t a[4] = {n};
@@ -251,7 +252,7 @@ static void drop(P(uint8_t)) {
     if (!OK) return;
     CALL(drop, n - 1);
 }
-/* This one calls nothing when it isn't on a cycle. */
+/* This one calls nothing when CYCLE is empty. */
 static uint8_t leaf(P(uint8_t)) {
     TAKE(uint8_t)
     alignas(64) uint8_t a[4] = {n, 5};
@@ -312,7 +313,7 @@ int main(void) { return all(); }
 }
 
 TEST_CASE("aligned automatic objects: the area is given back in a loop of calls") {
-  // 200 calls that each kept their area would lower SSP by 100 KB.
+  // 200 calls that each kept their area would lower SSP by 50 KB.
   returns_zero(R"c(
 static uint8_t f(uint8_t n) { alignas(256) uint8_t a[256]; a[n] = n; return a[n]; }
 int main(void) {

@@ -63,8 +63,9 @@ constexpr asdl::Int kAlignSeeds = 1'000'000'000;
 // The first seed whose programs have the functions of
 // fuzz/aligned_automatic.h, whose locals, parameters, results, compound
 // literals, and temporaries have alignments above 1. They have none of
-// the other functions, most of which take more than the 253 bytes that a
-// frame of the unoptimized build can address.
+// the functions described above, since most programs that hold those
+// have a frame larger than the 253 bytes the unoptimized build can
+// address. `c6502cpp fuzz aggregates --start 2000000000` reaches them.
 constexpr asdl::Int kAutoAlignSeeds = 2'000'000'000;
 
 // The first seed whose programs are those of struct_tags.h. They hold

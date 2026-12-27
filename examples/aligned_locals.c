@@ -18,9 +18,9 @@ static bool aligned(const void *p, unsigned alignment) {
 }
 
 /*
-    Returns the number of bits set in the n bytes at p. A table that
-    starts a page takes the same 4 cycles for every lookup, so the time
-    depends only on n.
+    Returns the number of bits set in the n bytes at p. The table starts
+    a page, so no lookup in it crosses one, and with -O each load from it
+    takes the same 5 cycles.
 */
 unsigned count_bits(const uint8_t *p, uint8_t n) {
     alignas(256) uint8_t ones[256];
@@ -48,7 +48,7 @@ struct sprite moved(struct sprite s, uint8_t dx) {
     Descends n levels. Each one passes 3 bytes and puts objects of
     three alignments on the stack, next to a buffer with none, and
     checks after the levels below it have returned that nothing wrote
-    to them. Returns the number of levels that found a fault.
+    to them. Returns the number of checks that failed in all the levels.
 */
 uint8_t descend(uint8_t n, uint16_t seed) {
     char before[2] = {1, 2};

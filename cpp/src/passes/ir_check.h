@@ -16,6 +16,10 @@
 //   * An automatic object at a variable index is only read, one byte
 //     of an integer of 2 to 8 bytes at an offset inside the integer, as
 //     tac.asdl gives for `IndexedLoad`.
+//   * A function has at most one `AllocateAligned`, which each call runs
+//     once. That is, no jump or return comes before it, and no jump goes
+//     back to a label in front of it. A `RestoreStackPointer` needs one,
+//     with a `SaveStackPointer` before it.
 //
 // Asm (`check_asm`):
 //

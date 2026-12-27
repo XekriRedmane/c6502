@@ -267,10 +267,9 @@ std::vector<std::string> automatic_index_problems(const tac::Function& fn,
   return problems;
 }
 
-// Returns what's wrong with the aligned area of `fn`. A function
-// allocates at most one, where every call runs it once: before any jump,
-// and with no jump back to a label in front of it. A function that
-// changes SSP this way saves it first, except one that never restores it.
+// Returns what's wrong with the aligned area of `fn`. An allocation
+// without a save is right in a function that never returns, whose
+// restores and then its save the TAC passes drop.
 std::vector<std::string> aligned_area_problems(const tac::Function& fn) {
   std::vector<std::string> problems;
   const auto& instrs = fn.instructions;

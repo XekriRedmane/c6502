@@ -41,8 +41,8 @@ int occurrences(const std::string& text, const std::string& token) {
   return n;
 }
 
-// A local or a parameter, with the alignment its address has, or 0 when
-// the program doesn't take its address.
+// The expression for the address of a local or a parameter, and the
+// alignment that address has.
 struct Object {
   std::string name;
   int align = 0;
@@ -121,7 +121,7 @@ class Generator {
   // of `text` take in an unoptimized frame, where each has bytes of its
   // own. The weights come from a least-squares fit to the frames of
   // about 400 functions, whose errors had a standard deviation of 20
-  // bytes. A struct counts by its size.
+  // bytes.
   int weight(const std::string& text) const {
     int n = 0;
     for (const char* op : {" + ", " - ", " ^ ", " & ", " | ", " * ", " >> ", " ? "}) {
@@ -470,7 +470,6 @@ class Generator {
     const std::size_t callable = functions_.size();
     functions_.push_back(f);
     if (c(.45)) {
-      // The function calls itself, one level less deep each time.
       std::string args = "(uint8_t)(n - 1)";
       for (const std::string& t : f.params) {
         args += ", " + argument(t);

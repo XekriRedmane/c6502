@@ -213,9 +213,35 @@ TEST_CASE("alignas: an alignment that isn't valid is an error") {
   rejects("struct w { alignas(4) char c; };\nalignas(2) struct w g[2][3];\n",
           "'g' has the alignment specifier 2, which is weaker than the alignment 4 of its type "
           "struct w[2][3] (C23 §6.7.6p5)");
-  rejects("struct w { alignas(4) char c; };\nint f(void) { alignas(2) struct w l = {}; return l.c; }\n",
-          "'l' has the alignment specifier 2, which is weaker than the alignment 4 of its type "
-          "struct w (C23 §6.7.6p5)");
+}
+
+TEST_CASE("alignas: a specifier weaker than the type is an error on an automatic object") {
+  const std::string type = "struct w { alignas(4) char c; };\n";
+  const auto weaker = [](const std::string& name, const std::string& of = "struct w") {
+    return "'" + name + "' has the alignment specifier 2, which is weaker than the alignment 4 of " +
+           "its type " + of + " (C23 §6.7.6p5)";
+  };
+  rejects(type + "int f(void) { alignas(2) struct w l = {}; return l.c; }\n", weaker("l"));
+  rejects(type + "int f(void) { alignas(2) struct w l[3] = {}; return l[1].c; }\n",
+          weaker("l", "struct w[3]"));
+  rejects(type + "int f(void) { for (alignas(2) struct w l = {}; l.c < 3; l.c++) {} return 0; }\n",
+          weaker("l"));
+  // The second declarator of the clause.
+  rejects(type + "int f(void) { for (alignas(2) struct w *p = 0, l = {}; l.c < 3; l.c++) p = &l; "
+                 "return 0; }\n",
+          weaker("l"));
+  rejects(type + "int f(void) { return ((alignas(2) struct w){3}).c; }\n",
+          weaker("(compound literal)"));
+  rejects(type + "void g(struct w *);\nvoid f(void) { g(&(alignas(2) struct w){3}); }\n",
+          weaker("(compound literal)"));
+  // An equal or a stricter one is fine, and 0 has no effect.
+  for (const char* align : {"0", "4", "8"}) {
+    CAPTURE(align);
+    const std::string spec = "alignas(" + std::string(align) + ") struct w";
+    compiles(type + "int f(void) { " + spec + " l = {}; return l.c; }\n");
+    compiles(type + "int f(void) { for (" + spec + " l = {}; l.c < 3; l.c++) {} return 0; }\n");
+    compiles(type + "int f(void) { return ((" + spec + "){3}).c; }\n");
+  }
 }
 
 TEST_CASE("alignas: a specifier where C23 forbids one is an error") {

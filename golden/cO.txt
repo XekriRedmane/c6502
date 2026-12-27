@@ -6709,6 +6709,19 @@ file prog_t sha256 baa6f775d8afdf434f7a60a0f2a5b5060220e9a38a1674366f7c3f7c158a9
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 17854ff7e935ed5c8274de5eed11c8314708955eecee0f348574bad47b48089b 2052
 end
+job tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c
+run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c", "-c", "-O", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 0
+file prog sha256 e174f9dd155f14589dc5438d50eadd4095643a85c2148730695dbfecc265715b 10980
+file prog_t sha256 c9e216f59ed5b473ef2b4012fbe689f9e11b9664f3c6602259bcc060bf86c28c 12636
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 d31b4d394b58adf2e595919926313b14642541252f9904a2c7e6d34418d9076f 34020
+end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c", "-c", "-O", "-o", "unit.o"]
 status 0

@@ -3965,6 +3965,11 @@ run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/struct_decl_in
 status 0
 file out.txt sha256 aa722b0b4cffdb1f58a407763333dc62113b88aab90098549a12838c17b70398 15331
 end
+job tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c
+run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c", "--resolve", "-o", "out.txt"]
+status 0
+file out.txt sha256 f1ab00a7fd0312e28c9389702d00705c0fd3d2cc6f8ecb611cb3f86654df4e7b 269866
+end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c", "--resolve", "-o", "out.txt"]
 status 0

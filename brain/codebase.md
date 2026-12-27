@@ -25,6 +25,7 @@
 - [[codebase/msvc-int128-alignment]]
 - [[codebase/object-sizes]]
 - [[codebase/parallel-agents]]
+- [[codebase/parser-scopes]]
 - [[codebase/partial-commits]]
 - [[codebase/placement-of-statics]]
 - [[codebase/peephole-convergence]]

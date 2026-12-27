@@ -756,7 +756,19 @@ Type size_from_initializer(const Type& t, const Exp* init, std::string_view what
            " has unknown size, so it can't be initialized by the empty initializer `{}`, which "
            "has no elements to give it a size (C23 §6.7.11p4)");
     }
-    size = as_int(list->items.size());
+    // The parser sizes an array before its designators are rewritten, so
+    // an item goes at the index its designator gives, or after the item
+    // before it, and the largest index gives the size (C23 §6.7.11p25).
+    Int next = 0;
+    for (const Exp& item : list->items) {
+      if (const auto* d = std::get_if<ir::Designation>(&item)) {
+        if (const auto* at = std::get_if<ir::IndexDesignator>(&d->designators.front())) {
+          next = at->index;
+        }
+      }
+      next += Int(1);
+      size = std::max(size, next);
+    }
   } else {
     return t;
   }

@@ -184,6 +184,75 @@ TEST_CASE("zp_globals: a unit indexes through an extern zero-page pointer in pla
   CHECK_FALSE(contains(text, "src\tEQU"));
 }
 
+// `-O` moves each pointer below into zero page, where the linker's own
+// `__zp_init` sets it to the address of an object or a function that only
+// the pointer's unit can name.
+TEST_CASE("zp_globals: a pointer starts with the address of an internal object") {
+  sim_runs::both(R"c(static int x[3] = {5, 6, 7};
+int *p = x + 1;
+char *s = "abc";
+int *lit = (int[2]){8, 9};
+int main(void) {
+    p++;
+    s++;
+    lit++;
+    return *p * 1000 + *lit * 100 + (*s == 'b');
+}
+)c",
+       7901);
+}
+
+TEST_CASE("zp_globals: a pointer starts with the address of a static function") {
+  sim_runs::both(R"c(static void f(void) {}
+void (*fp)(void) = f;
+int main(void) {
+    int same = fp == f;
+    fp = 0;
+    return same * 2 + (fp == 0);
+}
+)c",
+       3);
+}
+
+const std::string kStaticX = R"c(static int x[2] = {5, 6};
+int *p = x;
+char *s = "abc";
+int other(void);
+int main(void) {
+    p++;
+    s++;
+    return *p * 1000 + *s + other();
+}
+)c";
+
+TEST_CASE("zp_globals: a pointer to a static object beside another unit's object of its name") {
+  // The two units also share the names of their string literals.
+  CHECK(link_and_run({kStaticX, R"c(int x[2] = {70, 80};
+char *t = "xyz";
+int other(void) { t++; return x[1] + *t; }
+)c"}) == 6000 + 'b' + 80 + 'y');
+  CHECK(link_and_run({kStaticX, R"c(static int x[2] = {70, 80};
+int *q = x;
+char *t = "xyz";
+int other(void) { q++; t++; return *q + *t; }
+)c"}) == 6000 + 'b' + 80 + 'y');
+}
+
+TEST_CASE("zp_globals: a pointer to another unit's object beside a static object of its name") {
+  TempDir tmp;
+  const std::string a = tmp.file("a.o");
+  const std::string b = tmp.file("b.o");
+  REQUIRE(compile_object(kStaticX, a) == 0);
+  REQUIRE(compile_object(R"c(extern int x[2];
+int *q = x;
+int other(void) { q++; return *q; }
+)c",
+                         b) == 0);
+  const auto o = link({a, b}, tmp.file("out"));
+  CHECK(o.status != 0);
+  CHECK(contains(o.err(), "undefined symbol `x`"));
+}
+
 // Unit A leaves 4 bytes below $80; unit B promotes three busy
 // 2-byte counters, so one goes back in the data segment.
 const std::string kFull = R"c(#include <stdint.h>

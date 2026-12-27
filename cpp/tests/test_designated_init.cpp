@@ -158,3 +158,24 @@ int main(void) {
   REQUIRE(value.has_value());
   CHECK(static_cast<long long>(*value) == 0);
 }
+
+TEST_CASE("designated_init: a constant expression has the size the designators give an array") {
+  const auto value = suite::run_program(R"(int a[] = {[3] = 1};
+int b[] = {[3] = 1, 2};
+int c[] = {[3] = 1, [1] = 2, 3};
+struct { char x, y; } d[] = {[2].x = 1, [2].y = 2, [0].x = 3};
+static_assert(sizeof a == 4 * sizeof(int));
+static_assert(sizeof b == 5 * sizeof(int));
+static_assert(sizeof c == 4 * sizeof(int));
+static_assert(sizeof d == 3 * 2);
+enum { N = sizeof b / sizeof b[0] };
+int main(void) {
+    int e[] = {[4] = 1, 2};
+    static_assert(sizeof e == 6 * sizeof(int));
+    char f[sizeof e];
+    return N * 100 + sizeof f + (sizeof b == N * sizeof(int));
+}
+)");
+  REQUIRE(value.has_value());
+  CHECK(static_cast<long long>(*value) == 513);
+}

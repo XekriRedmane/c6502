@@ -139,12 +139,14 @@ struct Attributes {
 };
 
 // The value of a `declaration` or a `var_decl`: the c99 declarations it
-// gives, an inline struct or union body's `StructDecl` first, and
-// whether `[[c6502::save_hardware_stack]]` came before it. A block
-// marks the calls in such a declaration, and the file scope and a `for`
-// statement's first clause reject it.
+// gives, apart from the `StructDecl` of each body in it, which goes in
+// `ParseContext::struct_decls`, whether its specifiers define a struct or
+// union, and whether `[[c6502::save_hardware_stack]]` came before it. A
+// block marks the calls in such a declaration, and the file scope and a
+// `for` statement's first clause reject it.
 struct DeclList {
   std::vector<c99_ast::Type_declaration> decls;
+  bool defines_struct = false;
   bool hw_stack_save = false;
 };
 
@@ -258,9 +260,7 @@ class Descent {
   // `exp` names (`Binding::constant`), as objects of their types with
   // their values, the types of the other objects in the operands of its
   // `sizeof` expressions, and the layouts of the struct and union bodies
-  // visible at this point of the parse. Throws ParserError when the type
-  // of one of those other objects names a tag that an inner declaration
-  // hides at this point.
+  // whose tags' scopes haven't ended at this point of the parse.
   passes::type_checking::TypeChecker checker_with_named_constants(const Exp& exp);
 
   // Returns the type of the expression `exp` for `keyword` (`typeof`,
@@ -269,12 +269,6 @@ class Descent {
   // in an error, by default as the keyword's operand.
   Type expression_type(const Exp& exp, std::string_view keyword,
                        const std::optional<std::string>& what = std::nullopt);
-
-  // Throws ParserError when a struct/union tag in the type of `name`,
-  // which `binding` gives, is hidden here by an inner declaration of
-  // the tag.
-  void check_typeof_tags(const Binding& binding, std::string_view keyword,
-                         std::string_view name) const;
 
   // Returns `(type, value)` of an object declared `constexpr` with the
   // type `data_type` and the initializer `init`, or nothing when the
@@ -370,6 +364,13 @@ class Descent {
   c99_ast::Type_statement parse_statement_after(std::optional<Attributes> attrs);
   // The `unlabeled_stmt` alternatives.
   c99_ast::Type_statement parse_unlabeled_statement();
+  // `statement` as the substatement of an `if`, a `switch`, or a loop,
+  // which is a block with a scope of its own even without braces (C23
+  // §6.8.1p3).
+  c99_ast::Type_statement parse_secondary_block();
+  // Ends `scope`, the scope of a statement whose last token has been
+  // taken, and retypes the lookahead when it's a typedef name again.
+  void end_statement_scope(const ScopePtr& scope);
   // `for_stmt`, at its `for`.
   c99_ast::Type_statement parse_for_statement();
   // One `block_item`, with the action of `stmt_item` or `decl_item`,

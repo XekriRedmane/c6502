@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "fuzz/bit_precise_types.h"
+#include "fuzz/struct_tags.h"
 #include "py_random.h"
 
 namespace c6502::fuzz::aggregates {
@@ -1221,6 +1222,11 @@ std::string Generator::prog() {
 
 }  // namespace
 
-GeneratedProgram make_program(asdl::Int seed) { return {Generator(seed).prog(), std::nullopt}; }
+GeneratedProgram make_program(asdl::Int seed) {
+  if (seed >= kTagSeeds) {
+    return {struct_tags::program(seed), std::nullopt};
+  }
+  return {Generator(seed).prog(), std::nullopt};
+}
 
 }  // namespace c6502::fuzz::aggregates

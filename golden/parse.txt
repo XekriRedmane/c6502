@@ -3153,7 +3153,7 @@ end
 job tests/chapter_18/invalid_struct_tags/for_loop_scope_2.c
 run ["c6502", "tests/chapter_18/invalid_struct_tags/for_loop_scope_2.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 4c45d1ab25ecd4ee8c341e20e55aa11941be7868a89572f2baf108fe72fb02dd 4189
+file out.txt sha256 be6cf03d8320c587872ec4a75482be30910b1eaad0a0894674bda1d8a8eecdf9 4207
 end
 job tests/chapter_18/invalid_struct_tags/member_type_undeclared.c
 run ["c6502", "tests/chapter_18/invalid_struct_tags/member_type_undeclared.c", "--parse", "-o", "out.txt"]
@@ -3208,7 +3208,7 @@ end
 job tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/return_type_mismatch.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/return_type_mismatch.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 82297a618a38b612aac18085142e79d747bfbb60f19a26c2b7a8443d6ceb7835 2168
+file out.txt sha256 849e3d701df63511b10a51fda9a7798c1e3c3745a0a4bb46042f4e9845bf22da 2180
 end
 job tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/union_branch_mismatch.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/union_branch_mismatch.c", "--parse", "-o", "out.txt"]
@@ -3393,7 +3393,7 @@ end
 job tests/chapter_18/invalid_types/extra_credit/union_struct_conflicts/struct_shadowed_by_union.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_struct_conflicts/struct_shadowed_by_union.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 dcac0bfb738d7092f371e84fe617af8033d8c02597a7b82f3eaecb045263f774 2507
+file out.txt sha256 5ce594e3bd81cec0657a5d99513259bb151d900599f5ffc34080ae00b3dff79d 2519
 end
 job tests/chapter_18/invalid_types/extra_credit/union_struct_conflicts/tag_decl_conflicts_with_def.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_struct_conflicts/tag_decl_conflicts_with_def.c", "--parse", "-o", "out.txt"]
@@ -3408,22 +3408,22 @@ end
 job tests/chapter_18/invalid_types/extra_credit/union_struct_conflicts/union_shadowed_by_incomplete_struct.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_struct_conflicts/union_shadowed_by_incomplete_struct.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 453ba8cc2d391001fd9e75e38c0b83e0623dc090658399613f323b1497acf6bb 2311
+file out.txt sha256 b24f6a2e55014bb751b7fa0332ed6de5dbdf23b12c66245fecfc3ddc083968fc 2323
 end
 job tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/address_of_wrong_union_type.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/address_of_wrong_union_type.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 b0f5973b5182bd2600046247c02dda5ec6267d4fe0ca5eaf33369489e47a91cf 2880
+file out.txt sha256 f38590a4d60b339d1599359ac7872dcae9077de21b580d0180122eca44b4bfd5 2892
 end
 job tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/compare_struct_and_union_ptrs.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/compare_struct_and_union_ptrs.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 10dd844fb0b3ae642b7c57974aa791bbe77bd9b8736c60508d8faec4d9b1bd74 3379
+file out.txt sha256 60d6997ba4d2d21b6e27587d1d9fd86174d077455ceca4ebb76689594d705fc6 3391
 end
 job tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/conflicting_param_union_types.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/conflicting_param_union_types.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 5e7f7f64fdb0e33f11a422376a770ff8f9129663107b7f4d0ba413f0f0bec15b 2487
+file out.txt sha256 0c7c234018b5ab04c66a6fe0bc930bc5455d7d6202cb458963b2890032fce347 2499
 end
 job tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/distinct_union_types.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/distinct_union_types.c", "--parse", "-o", "out.txt"]
@@ -3433,12 +3433,12 @@ end
 job tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/union_type_shadows_struct.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/union_type_shadows_struct.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 5fe215ac2521f21e3cf63b992eb5c0b19be7c87d2cea8d2f210c4bacc9432380 1683
+file out.txt sha256 717badcdb3c8072750631ea88accb4f2e17aadaae7ca9cea94cfc4cd33f89a76 1695
 end
 job tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/union_wrong_member.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/union_wrong_member.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 b288c6488a7ee14ed8cbc1330a390ffc81095fb943049cb6d3091aa9717d27aa 2239
+file out.txt sha256 588a67a84b34d8f351d29574cb76f2c5ca4e4c32cabd794db18adb9c9c4d04a6 2245
 end
 job tests/chapter_18/invalid_types/extra_credit/union_type_declarations/array_of_incomplete_union_type.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_type_declarations/array_of_incomplete_union_type.c", "--parse", "-o", "out.txt"]
@@ -3808,17 +3808,17 @@ end
 job tests/chapter_18/invalid_types/tag_resolution/address_of_wrong_type.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/address_of_wrong_type.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 079643760222adcca38c68c78c816d72e5a4087fd6d163a1b69abfd1f7f8a94f 2664
+file out.txt sha256 2421c3a35f96b12ae2c7c35f4d3a7ef4ab870501aea225608d29fd6f5648f504 2676
 end
 job tests/chapter_18/invalid_types/tag_resolution/conflicting_fun_param_types.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/conflicting_fun_param_types.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 3be675d175f9348d8b7090c69876ab1057a4dfccff7ca908998e668dbbe1781b 2492
+file out.txt sha256 5b247ad8f73adcd409f45288941270a11a3c41242ed8adb1ec836e2d29d34da4 2504
 end
 job tests/chapter_18/invalid_types/tag_resolution/conflicting_fun_ret_types.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/conflicting_fun_ret_types.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 cc599017e02a5928046ea3ac88ad6a3b01491892505559636c85b4b92c8bcc21 2270
+file out.txt sha256 e9453d92e1b9c31cd30b67f026f1e2bc3d9b5d328011f77400ff77728540ce1c 2282
 end
 job tests/chapter_18/invalid_types/tag_resolution/distinct_struct_types.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/distinct_struct_types.c", "--parse", "-o", "out.txt"]
@@ -3828,42 +3828,42 @@ end
 job tests/chapter_18/invalid_types/tag_resolution/incomplete_shadows_complete.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/incomplete_shadows_complete.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 1398e2b917cd10689891805b40ed14286848ad869beff971bedcc2011fd6108e 2345
+file out.txt sha256 126d062ff95e76adc1e53299bf064985fde333d190e2afc2ff4b8567c73075f7 2357
 end
 job tests/chapter_18/invalid_types/tag_resolution/incomplete_shadows_complete_cast.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/incomplete_shadows_complete_cast.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 1d1891d917752b8dd0f265ed0dc2e7f5173d39b9f472a82a3d7768cbf2a49504 3522
+file out.txt sha256 fc1eab61c7776e80c81c8d200a71db08e1dd4bfd90acbd1db6827b93646f5cc0 3534
 end
 job tests/chapter_18/invalid_types/tag_resolution/invalid_shadow_self_reference.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/invalid_shadow_self_reference.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 038054b408ee61c6097d6d4d120441568e92236d8ecb5448d0c552f39bab18e2 1431
+file out.txt sha256 cbf2bd818a5b4149a9fbad46d4e14a6ef275f21af289c32d1fef9260a5d88257 1443
 end
 job tests/chapter_18/invalid_types/tag_resolution/member_name_wrong_scope.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/member_name_wrong_scope.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 ea9d128bbd1d3a4c958ff61b76555c176b0bd221bb1c56c7c8666569508864fc 2245
+file out.txt sha256 aa8188749765462f872c2d11ea48e04e27729a771b72630b107a92679693517d 2251
 end
 job tests/chapter_18/invalid_types/tag_resolution/member_name_wrong_scope_nested.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/member_name_wrong_scope_nested.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 544e40d8bd137427241c0d82d2895207b875d9561500cc5dd33bebb1e6be974f 3798
+file out.txt sha256 56ff5e7ca45b5ffc5a20100d0a644f6bfecbf6a21c6ef1342e6ce9933ccb7474 3804
 end
 job tests/chapter_18/invalid_types/tag_resolution/mismatched_return_type.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/mismatched_return_type.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 e5c09f2c16f7bff4bbe1a9228f60652405a0a3a63b96d525bc7a146129762432 2601
+file out.txt sha256 8c1f8362b8f028e8474552b8dcf38bdd964f21acf15965015ef1fc0d8d18b835 2613
 end
 job tests/chapter_18/invalid_types/tag_resolution/shadow_struct.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/shadow_struct.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 3a3aacb2addc32e1ef0032e88fe29fe5f68154c3b8a135914671c337b4d67c41 2425
+file out.txt sha256 015afdb771b10a0f8207a1eb28216716d33f4e8b85e880002ce551903e5c1a76 2437
 end
 job tests/chapter_18/invalid_types/tag_resolution/shadowed_tag_branch_mismatch.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/shadowed_tag_branch_mismatch.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 716be9ed82aa2e90e92ebf55ef7d68fda12839b59f62d69fa3248d6e124642c6 4399
+file out.txt sha256 4d43f012f03495b86bacf784324415b9398b6764591fd30c7ee2de9db9b9ff8e 4411
 end
 job tests/chapter_18/valid/extra_credit/libraries/classify_unions.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/classify_unions.c", "--parse", "-o", "out.txt"]
@@ -3963,7 +3963,12 @@ end
 job tests/chapter_18/valid/extra_credit/other_features/struct_decl_in_switch_statement.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/struct_decl_in_switch_statement.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 db7db57948283e7393402d12a371355d9de02341a3b791f50b8a8341655887a2 14615
+file out.txt sha256 72a20885ca01260aa35053a9570335e50afb579c69989a8cf8fa603c17e2f02e 14627
+end
+job tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c
+run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 5a15a4aa3968488984c324b259fb893a448ec597d88020400c841536f9ffea7c 266620
 end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c", "--parse", "-o", "out.txt"]
@@ -3973,7 +3978,7 @@ end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/decl_shadows_decl.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/semantic_analysis/decl_shadows_decl.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 1c4880973bc9d7c324a1cb1cf28dfaf7f0909103205cff942e13d0b4d1557281 4316
+file out.txt sha256 8c2961302ac6ad4d678c8a82631479f13491ede6aa93e4ebeb4c23beef0d8335 4328
 end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/incomplete_union_types.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/semantic_analysis/incomplete_union_types.c", "--parse", "-o", "out.txt"]
@@ -4008,7 +4013,7 @@ end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/union_shadows_struct.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/semantic_analysis/union_shadows_struct.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 ba041f22e23710a416e71b6c4cffdd4a6be5b556f97927b57a3a88bd9f9ace1b 5459
+file out.txt sha256 b9f4b4f1f67693f8c0d7788ac27997656762017335999f2e9f2b64ace08695de 5471
 end
 job tests/chapter_18/valid/extra_credit/size_and_offset/compare_union_pointers.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/size_and_offset/compare_union_pointers.c", "--parse", "-o", "out.txt"]
@@ -4193,7 +4198,7 @@ end
 job tests/chapter_18/valid/no_structure_parameters/semantic_analysis/resolve_tags.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/semantic_analysis/resolve_tags.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 d6efa5c321cb9b293e8a64715e743fa604ba5e25d66985832994e83af0bfcb3b 75080
+file out.txt sha256 ba088154b995a0dd1a35caa160f4bd0d314f0430585266420b8ad9fb02413572 75206
 end
 job tests/chapter_18/valid/no_structure_parameters/size_and_offset_calculations/member_comparisons.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/size_and_offset_calculations/member_comparisons.c", "--parse", "-o", "out.txt"]

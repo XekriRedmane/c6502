@@ -94,16 +94,11 @@ std::string normalized_attribute_name(const std::string& name) {
 // The binding of an object, function, or parameter of type `data_type`
 // (none when the parser couldn't work it out), with its value when it's
 // a named constant.
-Binding object_binding(const ParseContext& ctx, const std::optional<Type>& data_type,
+Binding object_binding(const std::optional<Type>& data_type,
                        std::optional<std::pair<Type, passes::ValueTree>> constant = std::nullopt) {
   Binding b;
   if (!data_type && !constant) {
     return b;
-  }
-  if (data_type) {
-    for (const auto& [tag, is_union] : type_tags(*data_type)) {
-      b.tag_scopes.insert_or_assign(tag, ctx.tag_scope(tag));
-    }
   }
   b.constant = std::move(constant);
   b.object_type = data_type;
@@ -149,26 +144,11 @@ void note_function(ParseContext& ctx, const std::string& name, const SplitSpecs&
   f.defined = f.defined || definition;
 }
 
-// The inline struct and union bodies in `specs`, as StructDecls, each
-// added to the bodies the folds read, and its specifier emptied so the
-// list can still give the type.
-std::vector<ir::Type_declaration> drain_inline_struct_bodies(ParseContext& ctx,
-                                                             std::vector<Spec>& specs) {
-  std::vector<ir::Type_declaration> out;
-  for (Spec& s : specs) {
-    if (s.kind != Spec::Kind::kTag || !s.body) {
-      continue;
-    }
-    ir::Type_struct_decl sd{.tag = s.tag, .is_union = s.is_union};
-    for (const MemberSpec& m : *s.body) {
-      sd.members.push_back(
-          ir::Type_member_decl{.name = m.name, .data_type = m.type, .alignment = m.alignment});
-    }
-    out.push_back(ir::StructDecl{.struct_decl = sd});
-    ctx.struct_bodies.emplace_back(ctx.tag_scope(s.tag), sd);
-    s.body.reset();
-  }
-  return out;
+// Returns whether `specs` define a struct or a union.
+bool defines_struct(const std::vector<Spec>& specs) {
+  return std::any_of(specs.begin(), specs.end(), [](const Spec& s) {
+    return s.kind == Spec::Kind::kTag && s.defines;
+  });
 }
 
 // Pops the specifiers of the declaration whose action runs, which its
@@ -287,7 +267,11 @@ class Declarations {
 
  private:
   // --- Specifiers ---
-  std::vector<Spec> specifier_list(bool storage, std::optional<Spec> first,
+  // The specifier list of a declaration, a parameter among them, or the
+  // specifier-qualifier list of a member or a type name, neither of which
+  // takes storage-class specifiers.
+  enum class ListOf { kDeclaration, kMember, kTypeName };
+  std::vector<Spec> specifier_list(ListOf list, std::optional<Spec> first,
                                    std::optional<lark::Token> first_token);
   std::shared_ptr<DeclSpecs> decl_specs(std::optional<Spec> first,
                                         std::optional<lark::Token> first_token);
@@ -295,7 +279,8 @@ class Declarations {
   Spec typeof_specifier();
   Spec bitint_specifier();
   Spec alignment_specifier();
-  Spec struct_or_union_specifier();
+  Spec struct_or_union_specifier(bool in_type_name);
+  void check_struct_decl(const ir::Type_struct_decl& sd);
   std::optional<Spec> enum_specifier(bool allow_tag_decl);
   Type enum_type_specifier();
   void enumerator_list();
@@ -330,7 +315,7 @@ class Declarations {
 
 // --- Specifiers ---
 
-std::vector<Spec> Declarations::specifier_list(bool storage, std::optional<Spec> first,
+std::vector<Spec> Declarations::specifier_list(ListOf list, std::optional<Spec> first,
                                                std::optional<lark::Token> first_token) {
   std::vector<Spec> specs;
   if (first_token) {
@@ -342,14 +327,14 @@ std::vector<Spec> Declarations::specifier_list(bool storage, std::optional<Spec>
   while (true) {
     const int k = p_.kind();
     if (is_type_qualifier_type(k) || is_simple_type_keyword(t_, k) ||
-        (storage && is_storage_keyword(t_, k))) {
+        (list == ListOf::kDeclaration && is_storage_keyword(t_, k))) {
       specs.push_back(token_spec(p_.take()));
     } else if (k == t_.BITINT) {
       specs.push_back(bitint_specifier());
     } else if (k == t_.ALIGNAS || k == t_.ALT_ALIGNAS) {
       specs.push_back(alignment_specifier());
     } else if (k == t_.STRUCT || k == t_.UNION) {
-      specs.push_back(struct_or_union_specifier());
+      specs.push_back(struct_or_union_specifier(list == ListOf::kTypeName));
     } else if (k == t_.ENUM) {
       specs.push_back(*enum_specifier(false));
     } else if (k == t_.TYPEDEF_NAME) {
@@ -369,15 +354,21 @@ std::vector<Spec> Declarations::specifier_list(bool storage, std::optional<Spec>
 std::shared_ptr<DeclSpecs> Declarations::decl_specs(std::optional<Spec> first,
                                                     std::optional<lark::Token> first_token) {
   auto specs = std::make_shared<DeclSpecs>();
-  specs->specs = specifier_list(true, std::move(first), std::move(first_token));
+  specs->specs =
+      specifier_list(ListOf::kDeclaration, std::move(first), std::move(first_token));
   // The specifiers of a declaration go on the parser's stack, so
   // `init_declarator` sees them, and the declaration that consumes them
   // pops them. `struct foo;` declares the tag foo in this scope, even if
   // an outer scope declares one too (C99 §6.7.2.3p7). The parser reduces
   // `decl_specs` when it sees the `;`.
   if (ctx_.recent.second == t_.SEMICOLON && specs->specs.size() == 1 &&
-      specs->specs[0].kind == Spec::Kind::kTag && !specs->specs[0].body) {
-    ctx_.scopes.back()->tags.insert(specs->specs[0].tag);
+      specs->specs[0].kind == Spec::Kind::kTag && !specs->specs[0].defines) {
+    Spec& s = specs->specs[0];
+    s.tag = ctx_.declare_tag(source_tag(s.tag));
+    if (ctx_.scopes.back()->parameter_tags.contains(s.tag)) {
+      s.parameter_tag = true;
+      check_struct_decl(ir::Type_struct_decl{.tag = s.tag, .is_union = s.is_union});
+    }
   }
   ctx_.decl_specs.push_back(specs);
   return specs;
@@ -392,14 +383,6 @@ Spec Declarations::typedef_name() {
     const Binding* binding = ctx_.lookup(name);
     if (binding == nullptr || !binding->is_typedef()) {
       throw InternalError("parser: " + name + " isn't a typedef name");
-    }
-    for (const auto& [tag, scope] : binding->tag_scopes) {
-      if (ctx_.tag_scope(tag) != scope) {
-        throw ParserError("typedef " + repr(name) + " refers to the struct or union " + repr(tag) +
-                          " declared in an outer scope, which a declaration of " + repr(tag) +
-                          " in an inner scope hides here; c6502 can't express that type here, "
-                          "so give the inner struct or union another tag");
-      }
     }
     Spec s;
     s.kind = Spec::Kind::kTypedef;
@@ -527,7 +510,23 @@ Spec Declarations::alignment_specifier() {
   });
 }
 
-Spec Declarations::struct_or_union_specifier() {
+// Checks `sd` with the type checker's rules for a declaration of a
+// struct or a union. The type checker checks what's in the AST again
+// later, but the parser may fold the expression around a type name before
+// that, and it would then report the fold's error, that the type is
+// incomplete, and never the body's.
+void Declarations::check_struct_decl(const ir::Type_struct_decl& sd) {
+  tct::TypeChecker checker =
+      p_.checker_with_named_constants(ir::Constant{.const_ = ir::ConstInt{}});
+  ir::Type_struct_decl copy = sd;
+  try {
+    checker.check_struct_decl(copy);
+  } catch (const CompileError& e) {
+    throw CompileError(e.python_type(), with_source_tags(e.what()));
+  }
+}
+
+Spec Declarations::struct_or_union_specifier(bool in_type_name) {
   const lark::Token kw = p_.take();
   const bool is_union = kw.type == t_.UNION;
   std::optional<Attributes> attrs;
@@ -538,8 +537,24 @@ Spec Declarations::struct_or_union_specifier() {
   if (p_.at(t_.IDENTIFIER)) {
     tag_token = p_.take();
   }
+  const std::string kind = is_union ? "union" : "struct";
+  std::string tag;
+  std::string ast_tag;
   std::optional<std::vector<std::vector<MemberSpec>>> members;
+  if (tag_token) {
+    tag = tag_token->value;
+  }
   if (p_.at(t_.LBRACE)) {
+    // The tag is missing only with a body: `struct { ... }` gets a tag
+    // of its own that no source tag can spell, so it's a distinct type.
+    if (!tag_token) {
+      ctx_.anonymous_tags += 1;
+      tag = "__anonymous_" + kind + "_" + std::to_string(ctx_.anonymous_tags);
+    }
+    // A body declares the tag in this scope, hiding any outer declaration
+    // of it, from just after the tag on (C23 §6.2.1p7), so the members
+    // can point to the new type.
+    ast_tag = ctx_.declare_tag(tag);
     p_.take();
     members.emplace();
     do {
@@ -550,17 +565,7 @@ Spec Declarations::struct_or_union_specifier() {
     p_.unexpected("a struct or union specifier");
   }
   return p_.action(is_union ? "union_specifier" : "struct_specifier", [&] {
-    // The tag is missing only with a body: `struct { ... }` gets a tag
-    // of its own that no source tag can spell, so it's a distinct type.
-    const std::string kind = is_union ? "union" : "struct";
     no_c6502_attributes(attrs, "tag", is_union ? "a union" : "a struct");
-    std::string tag;
-    if (tag_token) {
-      tag = tag_token->value;
-    } else {
-      ctx_.anonymous_tags += 1;
-      tag = "__anonymous_" + kind + "_" + std::to_string(ctx_.anonymous_tags);
-    }
     if (!members && ctx_.tag_is_enum(tag).value_or(false)) {
       throw ParserError(repr(tag) + " is an enum tag, not a " + kind + " tag");
     }
@@ -571,16 +576,13 @@ Spec Declarations::struct_or_union_specifier() {
     Spec s;
     s.kind = Spec::Kind::kTag;
     s.type = kw.type;
-    s.tag = tag;
+    s.tag = members ? ast_tag : ctx_.introduce_tag(tag);
     s.is_union = is_union;
     if (!members) {
-      ctx_.introduce_tag(tag);
       return s;
     }
-    // A body declares the tag in this scope, hiding any outer
-    // declaration of it.
-    ctx_.scopes.back()->tags.insert(tag);
-    std::vector<MemberSpec> body;
+    s.defines = true;
+    ir::Type_struct_decl body{.tag = ast_tag, .is_union = is_union};
     std::set<std::string> seen;
     for (const auto& decl : *members) {
       for (const MemberSpec& m : decl) {
@@ -588,14 +590,23 @@ Spec Declarations::struct_or_union_specifier() {
           throw ParserError("duplicate member " + repr(m.name) + " in struct/union " + repr(tag));
         }
         seen.insert(m.name);
-        body.push_back(m);
+        body.members.push_back(ir::Type_member_decl{
+            .name = m.name, .data_type = m.type, .alignment = m.alignment});
       }
     }
-    if (body.empty()) {
+    if (body.members.empty()) {
       throw ParserError("struct/union " + repr(tag) +
                         " body is empty (C99 §6.7.2.1.7 — at least one member required)");
     }
-    s.body = std::move(body);
+    // The type is complete from its `}` on (C23 §6.7.3.4p3), so the rest
+    // of the specifiers and the declarator can use its size. A body in a
+    // member's or a parameter's own type gets this far, and the action of
+    // the member's or the parameter's declaration reports it.
+    if (in_type_name || ctx_.scopes.back()->parameter_tags.contains(ast_tag)) {
+      check_struct_decl(body);
+    }
+    ctx_.struct_bodies.emplace_back(ctx_.tag_scope(ast_tag), body);
+    ctx_.struct_decls.push_back(ir::StructDecl{.struct_decl = std::move(body)});
     return s;
   });
 }
@@ -611,7 +622,8 @@ std::vector<MemberSpec> Declarations::struct_declaration() {
     static_assert_decl();
     return {};
   }
-  const std::vector<Spec> leaves = specifier_list(false, std::nullopt, std::nullopt);
+  const std::vector<Spec> leaves =
+      specifier_list(ListOf::kMember, std::nullopt, std::nullopt);
   std::vector<Declarator> decls;
   decls.push_back(declarator(Mode::kNamed));
   while (p_.at(t_.COMMA)) {
@@ -627,14 +639,11 @@ std::vector<MemberSpec> Declarations::struct_declaration() {
     const auto [type_specs, qualifiers, alignment, align_keyword] =
         split_specifier_qualifiers(leaves);
     // A struct or union defined inside a member's type is legal C99 but
-    // rarely used, and the inner StructDecl would have nowhere to go in
-    // the outer one's members.
-    for (const Spec& s : type_specs) {
-      if (s.kind == Spec::Kind::kTag && s.body) {
-        throw ParserError(
-            "nested struct/union definition inside a member isn't supported — declare the "
-            "inner type at outer scope first");
-      }
+    // rarely used.
+    if (defines_struct(type_specs)) {
+      throw ParserError(
+          "nested struct/union definition inside a member isn't supported — declare the "
+          "inner type at outer scope first");
     }
     const Type base = apply_qualifiers(resolve_data_type(type_specs), qualifiers);
     // A member's type has to be a complete object type (C99
@@ -990,7 +999,7 @@ void Declarations::parameter_type_list(FunctionSuffix& f, std::optional<lark::To
   std::vector<Param>& params = f.params;
   const auto declare = [&](Param param) {
     if (param.name && scope->names.find(*param.name) == nullptr) {
-      ctx_.declare(*param.name, object_binding(ctx_, param.type), scope);
+      ctx_.declare(*param.name, object_binding(param.type), scope);
     }
     params.push_back(std::move(param));
   };
@@ -1033,10 +1042,8 @@ Param Declarations::parameter_declaration(std::optional<lark::Token> first) {
     const std::optional<AttrList> param_specs = c6502_attributes(all, "parameter", where);
     // A struct or union defined in a parameter declaration is legal C99
     // but obscure, since the tag's scope would be the prototype's only.
-    for (const Spec& s : specs) {
-      if (s.kind == Spec::Kind::kTag && s.body) {
-        throw ParserError("struct/union definition isn't permitted in a parameter declaration");
-      }
+    if (defines_struct(specs)) {
+      throw ParserError("struct/union definition isn't permitted in a parameter declaration");
     }
     if (has_constexpr(specs) || has_auto(specs)) {
       const std::string keyword = has_constexpr(specs) ? "constexpr" : "auto";
@@ -1164,6 +1171,20 @@ void Declarations::declarator_action(const Declarator& d) {
     }
     ctx_.body_scope = nullptr;
     const Applied f = apply_declarator(p_, d, ir::Int{});
+    // The tags defined in type names in the parameter list, like the
+    // enumeration constants below, are in scope to the end of the body
+    // (C23 §6.2.1p4).
+    if (f.param_scope) {
+      scope->tags = f.param_scope->tags;
+      for (const auto& [tag, ast_tag] : scope->tags) {
+        scope->parameter_tags.insert(ast_tag);
+      }
+      for (std::size_t i = 0, n = ctx_.struct_bodies.size(); i < n; ++i) {
+        if (ctx_.struct_bodies[i].first == f.param_scope) {
+          ctx_.struct_bodies.emplace_back(scope, ctx_.struct_bodies[i].second);
+        }
+      }
+    }
     // The function's name is in scope from the end of its declarator
     // (C99 §6.2.1p7), so its body can name it, as in `typeof(f)`. The
     // function definition declares it again when its body ends.
@@ -1173,7 +1194,7 @@ void Declarations::declarator_action(const Declarator& d) {
         if (split.type) {
           Applied own = apply_declarator(p_, d, *split.type);
           if (std::holds_alternative<ir::FunType>(own.type)) {
-            ctx_.declare(own.name, object_binding(ctx_, own.type), ctx_.scopes.front());
+            ctx_.declare(own.name, object_binding(own.type), ctx_.scopes.front());
           }
         }
       }
@@ -1194,14 +1215,15 @@ void Declarations::declarator_action(const Declarator& d) {
           if (i < param_types.size()) {
             type = param_types[i];
           }
-          ctx_.declare(*param, object_binding(ctx_, type), scope);
+          ctx_.declare(*param, object_binding(type), scope);
         }
       }
     }
     // The enumeration constants and enum tags that the parameters' types
     // declare are in scope to the end of the body (C23 §6.2.1p4), as
-    // the parameters are. Struct and union tags are already in the
-    // scope around the list (`ParseContext::introduce_tag`).
+    // the parameters are. A struct or union tag that a parameter's type
+    // introduces is already in the scope around the list
+    // (`ParseContext::introduce_tag`).
     if (f.param_scope) {
       for (const auto& [name, binding] : f.param_scope->names) {
         if (binding.is_enumerator()) {
@@ -1236,7 +1258,12 @@ void Declarations::static_assert_decl() {
     } while (p_.at(t_.STRING_LITERAL));
   }
   p_.expect(t_.RPAREN);
-  p_.expect(t_.SEMICOLON);
+  if (!p_.at(t_.SEMICOLON)) {
+    p_.unexpected("a static assertion");
+  }
+  // The condition is folded before the `;` is taken, since the lexer
+  // then reads the next token, and a `}` there ends the scope of the
+  // names in the condition.
   p_.action("static_assert_decl", [&] {
     asdl::Int value = 0;
     try {
@@ -1253,6 +1280,7 @@ void Declarations::static_assert_decl() {
                         (message ? ": \"" + *message + "\"" : std::string()));
     }
   });
+  p_.take();
 }
 
 DeclList Declarations::declaration(std::optional<Attributes> prefix) {
@@ -1333,7 +1361,7 @@ DeclList Declarations::tag_only_decl(const std::optional<Attributes>& prefix) {
     }
     std::vector<Spec> specs = consume_specifiers(ctx_);
     DeclList out;
-    out.decls = drain_inline_struct_bodies(ctx_, specs);
+    out.defines_struct = defines_struct(specs);
     if (std::any_of(specs.begin(), specs.end(), [&](const Spec& s) { return s.type == t_.TYPEDEF; })) {
       throw ParserError("typedef declaration declares no name");
     }
@@ -1379,14 +1407,15 @@ DeclList Declarations::tag_only_decl(const std::optional<Attributes>& prefix) {
           "object/function)");
     }
     const std::string& tag = st != nullptr ? st->tag : un->tag;
-    if (!out.decls.empty() &&
-        std::get<ir::StructDecl>(out.decls.back()).struct_decl.tag == tag) {
-      // The drained body is the declaration.
+    if (out.defines_struct) {
+      // The body's StructDecl is the declaration.
       return out;
     }
     // A forward declaration, `struct foo;`.
-    out.decls.push_back(ir::StructDecl{
-        .struct_decl = ir::Type_struct_decl{.tag = tag, .is_union = un != nullptr}});
+    if (!non_storage.front().parameter_tag) {
+      out.decls.push_back(ir::StructDecl{
+          .struct_decl = ir::Type_struct_decl{.tag = tag, .is_union = un != nullptr}});
+    }
     return out;
   });
 }
@@ -1399,7 +1428,6 @@ DeclList Declarations::function_decl(const std::optional<Attributes>& prefix,
     // must compose to a FunType here too.
     std::vector<Spec> specs = consume_specifiers(ctx_);
     DeclList out;
-    out.decls = drain_inline_struct_bodies(ctx_, specs);
     const SplitSpecs split = split_specifiers(specs);
     if (has_auto(specs)) {
       throw ParserError("`auto` can't go on function definition " + repr(declarator_name(d)) +
@@ -1434,7 +1462,7 @@ DeclList Declarations::function_decl(const std::optional<Attributes>& prefix,
                         " has to list its parameters in its declarator; its type can't come from "
                         "a typedef (C99 §6.9.1.2)");
     }
-    ctx_.declare(a.name, object_binding(ctx_, a.type), ctx_.scopes.front());
+    ctx_.declare(a.name, object_binding(a.type), ctx_.scopes.front());
     note_function(ctx_, a.name, split, true);
     if (fa.address) {
       throw ParserError("function " + repr(a.name) +
@@ -1510,7 +1538,9 @@ InitDecl Declarations::begin_declarator(Declarator d) {
     // on. The declarator's array sizes are folded here too, where the
     // name is still the outer one, as in `int x[x];`. A typedef also
     // lists the tags of its type that live in this scope, which
-    // `typedef_declaration` makes forward declarations of.
+    // `var_decl_action` makes forward declarations of. A tag that the
+    // function's parameter list defines isn't among them, because its
+    // `StructDecl` is at file scope (`Scope::parameter_tags`).
     InitDecl out{.declarator = d, .postfix = declarator_attributes(d), .scope = ctx_.scopes.back()};
     if (ctx_.decl_specs.empty()) {
       throw InternalError("parser: a declarator without specifiers");
@@ -1523,7 +1553,7 @@ InitDecl Declarations::begin_declarator(Declarator d) {
       // A type `auto` infers isn't known until the initializer ends, and
       // until then the name has no type (`init_declarator`).
       if (split.inferred) {
-        ctx_.declare(name, object_binding(ctx_, std::nullopt));
+        ctx_.declare(name, object_binding(std::nullopt));
         return out;
       }
       std::optional<Type> composed;
@@ -1539,15 +1569,12 @@ InitDecl Declarations::begin_declarator(Declarator d) {
       if (composed && has_constexpr(specs.specs)) {
         composed = p_.constexpr_type(*composed);
       }
-      ctx_.declare(name, object_binding(ctx_, composed));
+      ctx_.declare(name, object_binding(composed));
       return out;
     }
     const Applied a = apply_declarator(p_, d, *split.type);
     Binding b;
     b.data_type = a.type;
-    for (const auto& [tag, is_union] : type_tags(a.type)) {
-      b.tag_scopes.insert_or_assign(tag, ctx_.tag_scope(tag));
-    }
     // The typedef names an enumerated type when its type comes from an
     // enum specifier, or another such typedef name, with no pointer,
     // array, or function declarator around it.
@@ -1556,8 +1583,8 @@ InitDecl Declarations::begin_declarator(Declarator d) {
     });
     b.enumerated = from_enum && unqualified(a.type) == unqualified(*split.type);
     for (const auto& [tag, is_union] : type_tags(a.type)) {
-      const ScopePtr* scope = b.tag_scopes.find(tag);
-      if (*scope == ctx_.scopes.back()) {
+      const ScopePtr& scope = ctx_.scopes.back();
+      if (ctx_.tag_scope(tag) == scope && !scope->parameter_tags.contains(tag)) {
         out.forward_tags.emplace_back(tag, is_union);
       }
     }
@@ -1589,7 +1616,7 @@ void Declarations::init_declarator(InitDecl& id, std::optional<Exp> init) {
       if (constexpr_) {
         constant = p_.fold_named_constant(inferred, *value);
       }
-      ctx_.declare(name, object_binding(ctx_, inferred, std::move(constant)), id.scope);
+      ctx_.declare(name, object_binding(inferred, std::move(constant)), id.scope);
       id.inferred = std::move(inferred);
       return;
     }
@@ -1610,7 +1637,7 @@ void Declarations::init_declarator(InitDecl& id, std::optional<Exp> init) {
         constant = p_.fold_named_constant(*composed, *value);
       }
     }
-    ctx_.declare(name, object_binding(ctx_, composed, std::move(constant)), id.scope);
+    ctx_.declare(name, object_binding(composed, std::move(constant)), id.scope);
   });
 }
 
@@ -1621,11 +1648,10 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
     // it with its pointer, array, and function modifiers and names the
     // identifier. A declarator that composes to a FunType is a function
     // declaration without a body (`int foo(int);`), which can't have an
-    // initializer. An inline struct or union body in the specifiers
-    // comes first in the list, then one declaration per declarator.
+    // initializer.
     std::vector<Spec> specs = consume_specifiers(ctx_);
     DeclList out;
-    std::vector<ir::Type_declaration> struct_decls = drain_inline_struct_bodies(ctx_, specs);
+    out.defines_struct = defines_struct(specs);
     const SplitSpecs split = split_specifiers(specs);
     const bool is_constexpr = has_constexpr(specs);
     if (has_auto(specs) && !split.inferred && ctx_.scopes.size() == 1) {
@@ -1657,10 +1683,9 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
       // forward declaration stands in for each, so identifier resolution
       // introduces the tag in the same scope.
       std::set<std::string> declared;
-      for (const auto& sd : struct_decls) {
+      for (const auto& sd : ctx_.struct_decls) {
         declared.insert(std::get<ir::StructDecl>(sd).struct_decl.tag);
       }
-      out.decls = std::move(struct_decls);
       for (const InitDecl& id : inits) {
         const std::string name = declarator_name(id.declarator);
         if (id.init) {
@@ -1683,7 +1708,6 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
           "an `auto` declaration that infers its type declares one name, and c6502 doesn't take "
           "more (C23 §6.7.1p12 leaves it to the implementation)");
     }
-    out.decls = std::move(struct_decls);
     for (InitDecl& id : inits) {
       std::string name;
       Type composed;
@@ -1803,17 +1827,13 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
 }
 
 Type Declarations::type_name(TypeNameAlign* align) {
-  const std::vector<Spec> leaves = specifier_list(false, std::nullopt, std::nullopt);
+  const std::vector<Spec> leaves =
+      specifier_list(ListOf::kTypeName, std::nullopt, std::nullopt);
   std::optional<Declarator> adecl;
   if (p_.at(t_.STAR) || p_.at(t_.LPAREN) || p_.at(t_.LBRACKET)) {
     adecl = declarator(Mode::kAbstract);
   }
   return p_.action("type_name", [&] {
-    // The type of a cast, `sizeof (T)`, `typeof (T)`, or a compound
-    // literal. A struct or union definition in one is legal C99 but
-    // obscure, since the tag escapes to the scope around it, and a cast
-    // or `sizeof` has no place to put the StructDecl, so c6502 rejects
-    // it.
     const auto [type_specs, qualifiers, alignment, align_keyword] =
         split_specifier_qualifiers(leaves);
     const TypeNameAlign found{.alignment = alignment, .keyword = align_keyword};
@@ -1821,14 +1841,6 @@ Type Declarations::type_name(TypeNameAlign* align) {
       Descent::no_type_name_alignment(found);
     } else {
       *align = found;
-    }
-    for (const Spec& s : type_specs) {
-      if (s.kind == Spec::Kind::kTag && s.body) {
-        throw ParserError(
-            "a struct or union definition can't go in a type name, such as that of a cast, "
-            "`sizeof`, `alignof`, or `typeof`, because c6502 can't place a definition inside an "
-            "expression, so define the type in a declaration of its own first");
-      }
     }
     const Type base = apply_qualifiers(resolve_data_type(type_specs), qualifiers);
     if (!adecl) {

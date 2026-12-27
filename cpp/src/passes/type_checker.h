@@ -289,6 +289,13 @@ class TypeChecker {
   // Whether the body being checked is a `return_bool_in_carry`
   // function's, whose `return e;` returns `e != 0`.
   bool carry_return = false;
+  // The innermost `switch` whose body is being checked: its `cases`, and
+  // the values of the labels checked so far.
+  struct OpenSwitch {
+    c99_ast::SwitchStmt& stmt;
+    std::set<Int> seen_values;
+  };
+  OpenSwitch* open_switch = nullptr;
   std::vector<std::set<std::string, std::less<>>> tag_scopes{1};
   // Each `constexpr` object checked so far, by name, with its type and
   // its value tree in the form of `Initial.value`, which
@@ -461,6 +468,7 @@ class TypeChecker {
                              bool noreturn = false);
   void check_statement(c99_ast::Type_statement& stmt);
   void check_switch(c99_ast::SwitchStmt& stmt);
+  void check_case_value(c99_ast::CaseStmt& stmt);
   void check_for_init(c99_ast::Type_for_init& init);
 
   Type pointer_equality_common_type(Exp& lhs, Exp& rhs, const Type& tl, const Type& tr);

@@ -56,19 +56,6 @@ TEST_CASE("parse: test_typeof.py::TestTypes::test_errors (call 4)") {
       "{\"type\": \"ParserError\", \"message\": \"line 1, column 19: `typeof_unqual` is a keyword in C23 (\\u00a76.4.1), so it can't be the name of a variable, function, parameter, type, tag, member, or label\"}\n");
 }
 
-TEST_CASE("parse: test_typeof.py::TestTypes::test_errors (call 5)") {
-  c6502::testing::check_record(
-      "c6502-capture 2\n"
-      "pass parse\n"
-      "source tests/test_typeof.py::TestTypes::test_errors\n"
-      "args {\"args\": [], \"kwargs\": {}}\n"
-      "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
-      "input-json\n"
-      "\"struct s { int a; } x; void f(void) { struct s { char c; }; typeof(x) y; }\\n\"\n"
-      "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"`typeof` of 'x' would name the struct or union 's' declared in an outer scope, which a declaration of 's' in an inner scope hides here; c6502 can't express that type here, so give the inner struct or union another tag\"}\n");
-}
-
 TEST_CASE("parse: test_typeof.py::TestTypes::test_functions_and_type_names (call 1)") {
   c6502::testing::check_record(
       "c6502-capture 2\n"

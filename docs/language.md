@@ -270,9 +270,9 @@ unit has a weaker alignment.
 
 `<stdalign.h>` is C23's, which defines nothing, since `alignas` and
 `alignof` are keywords. C11's spellings `_Alignas` and `_Alignof` work
-too. A struct or union definition can't go in the type name of
-`alignof`, `sizeof`, a cast, or `typeof`, so `alignof(struct {char c;
-int n;})` is an error.
+too. A type name can define a struct or union, as in `alignof(struct s
+{char c; int n;})`, and its tag is in scope from there to the end of the
+scope around the expression.
 [linker_scripts.md](linker_scripts.md#aligned-objects) describes how
 the linker places an aligned object, and
 [attributes.md](attributes.md) how an alignment works with `address`,

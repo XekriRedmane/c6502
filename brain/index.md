@@ -26,6 +26,7 @@
 - [[codebase/new-tac-instruction]]
 - [[codebase/object-sizes]]
 - [[codebase/parallel-agents]]
+- [[codebase/parser-scopes]]
 - [[codebase/partial-commits]]
 - [[codebase/peephole-convergence]]
 - [[codebase/placement-of-statics]]

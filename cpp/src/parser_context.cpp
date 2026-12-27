@@ -3,6 +3,7 @@
 #include "parser_context.h"
 
 #include <algorithm>
+#include <utility>
 
 #include "lexer.h"
 #include "pyrepr.h"
@@ -18,6 +19,10 @@ int terminal(const lark_table::Table& table, std::string_view name) {
   }
   return s;
 }
+
+// The start of the names `declare_tag` makes up, which go on with a
+// number, a `.`, and the source's name.
+constexpr std::string_view kRenamedTag = "@tag";
 
 }  // namespace
 
@@ -107,6 +112,24 @@ ScopePtr ParseContext::push_scope() {
   return scope;
 }
 
+ScopePtr ParseContext::push_statement_scope() {
+  ScopePtr scope = push_scope();
+  scope->statement = true;
+  return scope;
+}
+
+std::vector<c99_ast::Type_declaration> ParseContext::take_struct_decls() {
+  return std::exchange(struct_decls, {});
+}
+
+void ParseContext::brace_opens_no_scope() {
+  if (brace_scopes.back() != nullptr) {
+    remove_scope(brace_scopes.back());
+    brace_scopes.back() = nullptr;
+  }
+  body_scope = nullptr;
+}
+
 void ParseContext::remove_scope(const ScopePtr& scope) {
   for (std::size_t i = scopes.size() - 1; i > 0; --i) {
     if (scopes[i] == scope) {
@@ -125,9 +148,11 @@ const Binding* ParseContext::lookup(std::string_view name) const {
   return nullptr;
 }
 
-ScopePtr ParseContext::tag_scope(std::string_view tag) const {
+ScopePtr ParseContext::tag_scope(std::string_view ast_tag) const {
+  const std::string tag = source_tag(ast_tag);
   for (auto it = scopes.rbegin(); it != scopes.rend(); ++it) {
-    if ((*it)->tags.contains(std::string(tag))) {
+    const auto found = (*it)->tags.find(tag);
+    if (found != (*it)->tags.end() && found->second == ast_tag) {
       return *it;
     }
   }
@@ -139,7 +164,7 @@ std::optional<bool> ParseContext::tag_is_enum(std::string_view tag) const {
     if ((*it)->enum_tags.contains(tag)) {
       return true;
     }
-    if ((*it)->tags.contains(std::string(tag))) {
+    if ((*it)->tags.contains(tag)) {
       return false;
     }
   }
@@ -178,14 +203,61 @@ void ParseContext::declare(const std::string& name, Binding binding, ScopePtr sc
   scope->names.insert_or_assign(name, std::move(binding));
 }
 
-void ParseContext::introduce_tag(const std::string& tag) {
-  if (tag_scope(tag) == nullptr) {
-    auto it = scopes.rbegin();
-    while ((*it)->prototype) {
-      ++it;
-    }
-    (*it)->tags.insert(tag);
+std::string ParseContext::declare_tag(const std::string& tag, ScopePtr scope) {
+  if (scope == nullptr) {
+    scope = scopes.back();
   }
+  if (const auto it = scope->tags.find(tag); it != scope->tags.end()) {
+    return it->second;
+  }
+  if (scope->introduced.contains(tag)) {
+    return introduce_tag(tag);
+  }
+  const bool hides = std::any_of(scopes.begin(), scopes.end(),
+                                 [&](const ScopePtr& s) { return s->tags.contains(tag); });
+  std::string name = tag;
+  if (hides || scope->statement || scope->prototype) {
+    ++renamed_tags;
+    name = std::string(kRenamedTag) + std::to_string(renamed_tags) + "." + tag;
+  }
+  scope->tags.emplace(tag, name);
+  return name;
+}
+
+std::string ParseContext::introduce_tag(const std::string& tag) {
+  for (auto it = scopes.rbegin(); it != scopes.rend(); ++it) {
+    if (const auto found = (*it)->tags.find(tag); found != (*it)->tags.end()) {
+      return found->second;
+    }
+  }
+  auto it = scopes.rbegin();
+  while ((*it)->prototype) {
+    (*it)->introduced.insert(tag);
+    ++it;
+  }
+  return declare_tag(tag, *it);
+}
+
+std::string source_tag(std::string_view ast_tag) {
+  if (ast_tag.starts_with(kRenamedTag)) {
+    ast_tag.remove_prefix(ast_tag.find('.') + 1);
+  }
+  return std::string(ast_tag);
+}
+
+std::string with_source_tags(std::string message) {
+  for (std::size_t at = 0; (at = message.find(kRenamedTag, at)) != std::string::npos;) {
+    std::size_t end = at + kRenamedTag.size();
+    while (end < message.size() && message[end] >= '0' && message[end] <= '9') {
+      ++end;
+    }
+    if (end < message.size() && message[end] == '.') {
+      message.erase(at, end + 1 - at);
+    } else {
+      at = end;
+    }
+  }
+  return message;
 }
 
 // --- TokenStream ---
@@ -308,7 +380,7 @@ void TokenStream::lex_next() {
       }
     }
   } else if (kind == for_) {
-    ctx_.for_scopes.push_back(ctx_.push_scope());
+    ctx_.for_scopes.push_back(ctx_.push_statement_scope());
   }
   ctx_.recent = {ctx_.recent.second, kind};
   after_auto_ = kind == auto_ || (after_auto_ && std::find(after_auto_kinds_.begin(),
@@ -353,9 +425,26 @@ void TokenStream::retype_lookahead(int rule_origin, const std::vector<std::uint1
   }
 }
 
+void TokenStream::retype_after_scope() {
+  if (at_end_ || lookahead_.type != identifier_ ||
+      !hooks_.typedef_query(*this, lookahead_.value, true) ||
+      !recognizer_.can_shift(typedef_name_) || names_label(lookahead_)) {
+    return;
+  }
+  lookahead_.type = typedef_name_;
+  lexer_.set_last_token_type(typedef_name_);
+}
+
+void TokenStream::pop_for_scope() {
+  // When another `for` follows the loop, the lexer has already pushed
+  // the scope of that one.
+  const auto ended = ctx_.for_scopes.end() - (lookahead_.type == for_ ? 2 : 1);
+  ctx_.remove_scope(*ended);
+  ctx_.for_scopes.erase(ended);
+}
+
 void TokenStream::end_for_scope() {
-  ctx_.remove_scope(ctx_.for_scopes.back());
-  ctx_.for_scopes.pop_back();
+  pop_for_scope();
   if (at_end_) {
     return;
   }

@@ -353,9 +353,16 @@ void TokenStream::retype_lookahead(int rule_origin, const std::vector<std::uint1
   }
 }
 
+void TokenStream::pop_for_scope() {
+  // When another `for` follows the loop, the lexer has already pushed
+  // the scope of that one.
+  const auto ended = ctx_.for_scopes.end() - (lookahead_.type == for_ ? 2 : 1);
+  ctx_.remove_scope(*ended);
+  ctx_.for_scopes.erase(ended);
+}
+
 void TokenStream::end_for_scope() {
-  ctx_.remove_scope(ctx_.for_scopes.back());
-  ctx_.for_scopes.pop_back();
+  pop_for_scope();
   if (at_end_) {
     return;
   }

@@ -314,6 +314,8 @@ class TokenStream {
   // retyped there (`retype_lookahead`). The rest of its reductions
   // happen when it is taken.
   void end_for_scope();
+  // Pops the scope of the `for` statement that the lookahead follows.
+  void pop_for_scope();
 
   // Lexes the lookahead again as a rule that reduces on seeing it, and
   // makes the nonterminal `rule_origin`, ends a scope. The recognizer's

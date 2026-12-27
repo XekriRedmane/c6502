@@ -1236,7 +1236,12 @@ void Declarations::static_assert_decl() {
     } while (p_.at(t_.STRING_LITERAL));
   }
   p_.expect(t_.RPAREN);
-  p_.expect(t_.SEMICOLON);
+  if (!p_.at(t_.SEMICOLON)) {
+    p_.unexpected("a static assertion");
+  }
+  // The condition is folded before the `;` is taken, since the lexer
+  // then reads the next token, and a `}` there ends the scope of the
+  // names in the condition.
   p_.action("static_assert_decl", [&] {
     asdl::Int value = 0;
     try {
@@ -1253,6 +1258,7 @@ void Declarations::static_assert_decl() {
                         (message ? ": \"" + *message + "\"" : std::string()));
     }
   });
+  p_.take();
 }
 
 DeclList Declarations::declaration(std::optional<Attributes> prefix) {

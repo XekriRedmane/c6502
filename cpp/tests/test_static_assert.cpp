@@ -83,3 +83,27 @@ TEST_CASE("static_assert: C23 makes it a keyword") {
   const suite::Error e = suite::compile_error(suite::Stage::kParse, "int static_assert = 1;\n");
   CHECK(e.message.find("`static_assert` is a keyword in C23") != std::string::npos);
 }
+
+TEST_CASE("static_assert: the last item of a block sees the block's names") {
+  const auto value = suite::run_program(R"(struct s { char c[4]; };
+char object[4];
+int main(void) {
+    { struct s { char c; }; static_assert(sizeof(struct s) == 1); }
+    { char object[3]; static_assert(sizeof object == 3); }
+    { constexpr int k = 3; static_assert(k == 3); }
+    { enum { E = 3 }; static_assert(E == 3); }
+    return 5;
+}
+)");
+  REQUIRE(value.has_value());
+  CHECK(static_cast<long long>(*value) == 5);
+  for (const std::string block : {
+           "struct s { char c; }; static_assert(sizeof(struct s) == 4);",
+           "char object[3]; static_assert(sizeof object == 4);",
+       }) {
+    const suite::Error e = suite::compile_error(
+        suite::Stage::kParse,
+        "struct s { char c[4]; };\nchar object[4];\nint main(void) { " + block + " }\n");
+    CHECK(e.message == "static assertion failed");
+  }
+}

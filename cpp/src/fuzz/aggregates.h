@@ -60,6 +60,12 @@ namespace c6502::fuzz::aggregates {
 // --start 1000000000` reaches them.
 constexpr asdl::Int kAlignSeeds = 1'000'000'000;
 
+// The first seed whose programs are those of struct_tags.h. They hold
+// none of the functions and objects described above, so that they stay
+// small enough to compile without -O. `c6502cpp fuzz aggregates --start
+// 3000000000` reaches them.
+constexpr asdl::Int kTagSeeds = 3'000'000'000;
+
 // Returns the program for `seed`, with no expected return.
 GeneratedProgram make_program(asdl::Int seed);
 

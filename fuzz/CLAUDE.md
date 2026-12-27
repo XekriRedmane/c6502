@@ -24,7 +24,10 @@ register allocator.
   `loops::kCountdownSeeds` on, and `fuzz loops --start 1000000000`
   runs them. The aligned objects and members of `aggregates` are drawn
   from `aggregates::kAlignSeeds` on, and `fuzz aggregates --start
-  1000000000` runs them.
+  1000000000` runs them. From `aggregates::kTagSeeds` on, a program
+  holds only functions that define struct tags again in type names and
+  nested scopes (cpp/src/fuzz/struct_tags.h), and `--start 3000000000`
+  runs those.
 - `calls` puts `register` only on the functions that
   `soft_stack_functions` (cpp/src/fuzz/calls.cpp) leaves off the soft
   stack, which it computes from the compiler's zp_abi rules. If the

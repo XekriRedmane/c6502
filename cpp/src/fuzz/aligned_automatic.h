@@ -1,4 +1,4 @@
-// The functions that the programs of `aggregates` have from
+// The functions of the programs that `aggregates` writes from
 // `aggregates::kAutoAlignSeeds` on, whose automatic objects have
 // alignments above 1.
 //
@@ -10,6 +10,11 @@
 // them by value, and calls the functions before it and itself. Then it
 // folds the bytes of each local into the checksum with the low bits of
 // its address, which are 0 on an aligned object.
+//
+// An unoptimized frame holds at most 253 bytes, and every temporary has
+// bytes of its own there. So a function stops adding statements at an
+// estimate of its frame's size, and about 1 program in 20 still has a
+// frame that's too large.
 #pragma once
 
 #include <string>
@@ -23,11 +28,6 @@ struct AlignedAutomatic {
   std::string functions;
   // The statements of `main` that call them.
   std::string calls;
-  // Whether the program has nothing else. The functions are then short
-  // enough that the unoptimized frames of most, which hold at most 253
-  // bytes, have room for their locals and temporaries. The functions
-  // that `aggregates` writes mostly take more.
-  bool alone = false;
 };
 
 // Returns the functions for `seed`, from a random stream of their own.

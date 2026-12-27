@@ -144,7 +144,7 @@ struct Mark {
 class Generator {
  public:
   explicit Generator(Int seed)
-      : r_(seed), seed_(seed), with_align_(seed >= kAlignSeeds), align_r_(seed * 104723 + 7) {}
+      : r_(seed), with_align_(seed >= kAlignSeeds), align_r_(seed * 104723 + 7) {}
 
   std::string prog();
 
@@ -185,7 +185,6 @@ class Generator {
   std::string aligned_part();
 
   py_random::Random r_;
-  Int seed_;
   // Whether the program has the aligned objects of `kAlignSeeds`, and
   // the stream they draw from.
   bool with_align_;
@@ -1204,11 +1203,6 @@ std::string Generator::prog() {
   if (with_align_) {
     o += aligned_part();
   }
-  AlignedAutomatic automatic;
-  if (seed_ >= kAutoAlignSeeds) {
-    automatic = aligned_automatic(seed_);
-    o += automatic.functions;
-  }
   o += "int main(void) {\n";
   Strings ks;
   for (int round = 0; round < 2; ++round) {
@@ -1226,7 +1220,6 @@ std::string Generator::prog() {
   if (with_align_) {
     o += "  for (uint8_t k = 0; k < 5; k++) touch_aligned(k);\n  sum_aligned();\n";
   }
-  o += automatic.calls;
   o += "  sum_scalars(); sum_rest();\n  return h & 0x7FFF;\n}\n";
   return o;
 }
@@ -1236,11 +1229,9 @@ std::string Generator::prog() {
 GeneratedProgram make_program(asdl::Int seed) {
   if (seed >= kAutoAlignSeeds) {
     const AlignedAutomatic automatic = aligned_automatic(seed);
-    if (automatic.alone) {
-      return {std::string(kHeader) + kMix + automatic.functions + "int main(void) {\n" +
-                  automatic.calls + "  return h & 0x7FFF;\n}\n",
-              std::nullopt};
-    }
+    return {std::string(kHeader) + kMix + automatic.functions + "int main(void) {\n" +
+                automatic.calls + "  return h & 0x7FFF;\n}\n",
+            std::nullopt};
   }
   return {Generator(seed).prog(), std::nullopt};
 }

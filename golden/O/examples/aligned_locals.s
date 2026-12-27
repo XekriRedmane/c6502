@@ -305,16 +305,16 @@ moved:
 descend:
    SUBROUTINE
 
-   ; prologue: 3 arg bytes, 27 local bytes, 11 callee-saved bytes
+   ; prologue: 3 arg bytes, 25 local bytes, 9 callee-saved bytes
    SEC
    LDA   SSP
-   SBC   #$1D
+   SBC   #$1B
    STA   SSP
    LDA   SSP+1
    SBC   #$00
    STA   SSP+1
    LDA   FP
-   LDY   #$1C
+   LDY   #$1A
    STA   (SSP),Y
    LDA   FP+1
    INY
@@ -350,17 +350,7 @@ descend:
    LDA   $C8
    INY
    STA   (FP),Y
-   LDA   $C9
-   INY
-   STA   (FP),Y
-   LDA   $CA
-   INY
-   STA   (FP),Y
 
-   LDA   SSP
-   STA   $CA
-   LDA   SSP+1
-   STA   $C9
    SEC
    LDA   SSP
    SBC   #$5F
@@ -380,7 +370,7 @@ descend:
    STA   $C6
    LDA   #$02
    STA   $C5
-   LDY   #$1F
+   LDY   #$1D
    LDA   (FP),Y
    LDY   #$00
    STA   ($C7),Y
@@ -397,11 +387,11 @@ descend:
    LDA   $C8
    ADC   #$00
    STA   $91
-   LDY   #$1F
+   LDY   #$1D
    LDA   (FP),Y
    LDY   #$00
    STA   ($90),Y
-   LDY   #$20
+   LDY   #$1E
    LDA   (FP),Y
    LDY   #$01
    STA   ($90),Y
@@ -435,7 +425,7 @@ descend:
    STA   ($C3),Y
    DEY
    BPL   .clear@5
-   LDY   #$1E
+   LDY   #$1C
    LDA   (FP),Y
    LDY   #$0E
    STA   ($C3),Y
@@ -451,7 +441,7 @@ descend:
    STA   $C2
    LDX   #$00
 .descend@rot@2:
-   LDY   #$1E
+   LDY   #$1C
    LDA   (FP),Y
    STX   DPTR
    LDY   DPTR
@@ -459,7 +449,7 @@ descend:
    INX
    CPX   #$0E
    BCC   .descend@rot@2
-   LDY   #$1E
+   LDY   #$1C
    LDA   (FP),Y
    BEQ   .if_end@6
 .descend@ssa_block@3:
@@ -509,7 +499,7 @@ descend:
    STA   $C0
    CLC
    LDA   FP
-   ADC   #$0C
+   ADC   #$0A
    STA   $90
    LDA   FP+1
    ADC   #$00
@@ -566,67 +556,67 @@ descend:
    LDX   $91
    LDY   #$01
    JSR   moved
-   LDY   #$0C
+   LDY   #$0A
    LDA   (FP),Y
    LDY   #$00
    STA   ($C3),Y
-   LDY   #$0D
+   LDY   #$0B
    LDA   (FP),Y
    LDY   #$01
    STA   ($C3),Y
-   LDY   #$0E
+   LDY   #$0C
    LDA   (FP),Y
    LDY   #$02
    STA   ($C3),Y
-   LDY   #$0F
+   LDY   #$0D
    LDA   (FP),Y
    LDY   #$03
    STA   ($C3),Y
-   LDY   #$10
+   LDY   #$0E
    LDA   (FP),Y
    LDY   #$04
    STA   ($C3),Y
-   LDY   #$11
+   LDY   #$0F
    LDA   (FP),Y
    LDY   #$05
    STA   ($C3),Y
-   LDY   #$12
+   LDY   #$10
    LDA   (FP),Y
    LDY   #$06
    STA   ($C3),Y
-   LDY   #$13
+   LDY   #$11
    LDA   (FP),Y
    LDY   #$07
    STA   ($C3),Y
-   LDY   #$14
+   LDY   #$12
    LDA   (FP),Y
    LDY   #$08
    STA   ($C3),Y
-   LDY   #$15
+   LDY   #$13
    LDA   (FP),Y
    LDY   #$09
    STA   ($C3),Y
-   LDY   #$16
+   LDY   #$14
    LDA   (FP),Y
    LDY   #$0A
    STA   ($C3),Y
-   LDY   #$17
+   LDY   #$15
    LDA   (FP),Y
    LDY   #$0B
    STA   ($C3),Y
-   LDY   #$18
+   LDY   #$16
    LDA   (FP),Y
    LDY   #$0C
    STA   ($C3),Y
-   LDY   #$19
+   LDY   #$17
    LDA   (FP),Y
    LDY   #$0D
    STA   ($C3),Y
-   LDY   #$1A
+   LDY   #$18
    LDA   (FP),Y
    LDY   #$0E
    STA   ($C3),Y
-   LDY   #$1B
+   LDY   #$19
    LDA   (FP),Y
    LDY   #$0F
    STA   ($C3),Y
@@ -638,7 +628,7 @@ descend:
    BNE   .descend@ssa_block@18
    LDY   #$00
    LDA   ($C7),Y
-   LDY   #$1F
+   LDY   #$1D
    CMP   (FP),Y
    BNE   .descend@ssa_block@18
    LDY   #$02
@@ -650,7 +640,7 @@ descend:
    STA   $91
    INY
    LDA   ($C7),Y
-   LDY   #$20
+   LDY   #$1E
    CMP   (FP),Y
    BNE   .descend@ssa_block@18
    LDA   $91
@@ -664,13 +654,13 @@ descend:
    BNE   .descend@ssa_block@18
    LDY   #$5D
    LDA   ($C7),Y
-   LDY   #$1E
+   LDY   #$1C
    CMP   (FP),Y
    BNE   .descend@ssa_block@18
    LDY   #$5E
    LDA   ($C7),Y
    STA   $92
-   LDY   #$1E
+   LDY   #$1C
    LDA   (FP),Y
    CLC
    ADC   #$01
@@ -700,10 +690,6 @@ descend:
 .descend@ssa_block@23:
    INC   $C0
 .if_end@26:
-   LDA   $CA
-   STA   SSP
-   LDA   $C9
-   STA   SSP+1
    LDA   $C0
 
    ; epilogue
@@ -735,20 +721,14 @@ descend:
    INY
    LDA   (FP),Y
    STA   $C8
-   INY
-   LDA   (FP),Y
-   STA   $C9
-   INY
-   LDA   (FP),Y
-   STA   $CA
    CLC
    LDA   FP
-   ADC   #$20
+   ADC   #$1E
    STA   SSP
    LDA   FP+1
    ADC   #$00
    STA   SSP+1
-   LDY   #$1C
+   LDY   #$1A
    LDA   (FP),Y
    TAX
    INY

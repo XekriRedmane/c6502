@@ -11,7 +11,7 @@ run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
 status 1
 stderr "c6502: link error: function(s) on a cycle in their own TU's call graph (recursion is supported only when every call in the cycle is marked `[[c6502::save_hardware_stack]]`): ['descend']\n"
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
-file unit.o sha256 99623b9632ecc378e12b54a5b6411a21ded38f5ca7693896deac3b64542b1d48 24144
+file unit.o sha256 20f33cc603e8c615fb2dc79e84271ac0e8d32838ba53005623bff657d65c61a2 23756
 end
 job examples/apply_bobble.c
 run ["c6502", "examples/apply_bobble.c", "-c", "-O", "-o", "unit.o"]

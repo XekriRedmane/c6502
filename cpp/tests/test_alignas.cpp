@@ -2,7 +2,9 @@
 // no simulator: the values `alignof` gives, the layouts of structs and
 // unions with aligned members against clang's, the rules for where an
 // alignment specifier goes and what it may give, and each message.
+#include <cstddef>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "compile_case.h"
@@ -357,6 +359,42 @@ TEST_CASE("alignas: the code that makes an aligned area") {
     CHECK_FALSE(suite::contains(leaf, "STA SSP"));
     CHECK_FALSE(suite::contains(leaf, "STX SSP"));
   }
+}
+
+TEST_CASE("alignas: a function with a frame doesn't save SSP around its aligned area") {
+  // Returns how many times `f` reads and writes SSP's low byte.
+  const auto uses = [](const std::string& f) {
+    std::string body;
+    for (const std::string& line : suite::function_body(
+             suite::codegen("void fill(unsigned char *p);\nextern unsigned char g;\n" + f,
+                            suite::Pipeline::kOptimized),
+             "f")) {
+      body += line + "\n";
+    }
+    std::size_t writes = 0;
+    for (const char* reg : {"STA", "STX", "STY"}) {
+      writes += suite::count(body, std::string(reg) + " SSP\n");
+    }
+    return std::pair{suite::count(body, "LDA SSP\n"), writes};
+  };
+  using Uses = std::pair<std::size_t, std::size_t>;
+  // The save and the allocation read SSP, and the allocation and the
+  // restore write it.
+  CHECK(uses("void f(void) { alignas(16) unsigned char a[4] = {g}; fill(a); }\n") == Uses{2, 2});
+  // The prologue reads SSP twice and the allocation once, and each of
+  // them and the epilogue write it. The saved SSP would be the only
+  // value in the frame of the first function.
+  const Uses framed{3, 3};
+  CHECK(uses("void f(void) { alignas(16) unsigned char a[4] = {g}; fill(a); if (--g) f(); }\n") ==
+        framed);
+  CHECK(uses("void f(void) { alignas(16) unsigned char a[4] = {g}; unsigned char b[4]; fill(a); "
+             "fill(b); if (--g) f(); g = b[1]; }\n") == framed);
+  // The call's argument lowers SSP once more.
+  CHECK(uses("void f(unsigned char n) { alignas(16) unsigned char a[4] = {n}; fill(a); "
+             "if (n) f(n - 1); }\n") == Uses{4, 4});
+  // A framed function that calls nothing doesn't lower SSP for the area.
+  CHECK(uses("static unsigned char f(unsigned char n) { alignas(16) unsigned char a[4] = {n}; "
+             "a[n & 3]++; return a[1]; }\nunsigned char (*p)(unsigned char) = f;\n") == Uses{3, 2});
 }
 
 TEST_CASE("alignas: automatic objects that no memory can hold are an error") {

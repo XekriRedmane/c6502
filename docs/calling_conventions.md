@@ -559,19 +559,21 @@ A call in the body pushes its arguments below `SSP` as usual, and the
 callee's frame goes below them. The function gives the area back when it
 returns:
 
-- An unoptimized function has a frame, and so does one that takes
-  arguments on the soft stack. The epilogue sets `SSP` from `FP`, which
-  frees the area with the frame.
-- Any other function saves `SSP` before it makes the area, and puts it
-  back before each return. So a zp_abi function can have an area without
-  a frame, and its result comes back in the same place as without one.
+- The epilogue of a function that has a frame sets `SSP` from `FP`,
+  which frees the area with the frame. An unoptimized function has a
+  frame. With `-O`, a function that doesn't qualify for zp_abi has one
+  when it takes arguments, or keeps a local or a saved byte there.
+- A function without a frame saves `SSP` before it makes the area, and
+  puts it back before each return. So a zp_abi function can have an area
+  without a frame, and its result comes back in the same place as without
+  an area.
 
-With `-O`, `SSP` isn't lowered in a function that calls nothing, not
-even a runtime helper, since no other code uses the soft stack while it
-runs, and then it isn't saved either. In any program, an interrupt
-handler that runs compiled code has to point `SSP` at a stack of its own
-first, because a prologue and an epilogue write `SSP` one byte at a
-time.
+With `-O`, `SSP` isn't lowered for the area in a function that calls
+nothing, not even a runtime helper, and whose locals fit in zero page.
+No other code uses the soft stack while it runs, so `SSP` isn't saved
+either. In any program, an interrupt handler that runs compiled code has
+to point `SSP` at a stack of its own first, because a prologue and an
+epilogue write `SSP` one byte at a time.
 
 A parameter that goes in the area arrives where the convention puts it,
 and the function copies it into the area at its entry. A result with an
@@ -586,7 +588,7 @@ keeps the address and the saved `SSP` in zero page.
 |---|---|---|---|
 | `-O`, calling nothing | 15 bytes, 20 cycles | 14 bytes, 18 cycles | 16 bytes, 20 cycles |
 | `-O` | 28 bytes, 38 cycles | 23 bytes, 30 cycles | 25 bytes, 32 cycles |
-| `-O`, saving and restoring `SSP` | 16 bytes, 24 cycles more | 16 bytes, 24 cycles more | 16 bytes, 24 cycles more |
+| `-O` without a frame, to save and restore `SSP` | 16 bytes, 24 cycles more | 16 bytes, 24 cycles more | 16 bytes, 24 cycles more |
 | without `-O` | 33 bytes, 56 cycles | 26 bytes, 40 cycles | 28 bytes, 42 cycles |
 
 With `-O`, reading a byte of an array in the area is an `LDA (area),Y`,

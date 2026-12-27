@@ -585,6 +585,7 @@ Translator::Translator(passes::SymbolTable* symbols_, const passes::TypeTable* t
       types(types_),
       ctx(ctx_),
       bare_exit(options.bare_exit),
+      framed(options.framed),
       abi(options.abi != nullptr ? *options.abi : kNoAbi),
       recursion_saves(options.recursion_saves != nullptr ? *options.recursion_saves : kNoCycles),
       bindings(options.bindings != nullptr ? *options.bindings : kNoBindings),
@@ -1285,9 +1286,10 @@ ir::Function Translator::translate_function(const tac::Function& fn) {
   const std::optional<std::string> prior_fn = current_fn_name;
   current_fn_name = fn.name;
   const std::string& name = fn.name;
+  const passes::ParamLayout* layout = abi.find(name);
   epilogue_sets_ssp =
-      !bare_exit ||
-      (abi.find(name) == nullptr &&
+      !bare_exit || (framed != nullptr && framed->contains(name)) ||
+      ((layout == nullptr || std::holds_alternative<passes::SoftStackLayout>(*layout)) &&
        std::any_of(fn.params.begin(), fn.params.end(),
                    [&](const std::string& p) { return size_of(tac::Var{.name = p}) > 0; }));
   Instrs out;

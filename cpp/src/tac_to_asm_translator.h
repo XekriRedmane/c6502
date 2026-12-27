@@ -142,6 +142,7 @@ struct Translator {
   const passes::TypeTable* types;
   const passes::AsmContext& ctx;
   bool bare_exit;
+  const passes::NameSet* framed;
   // The tables of `Options`, each an empty one where it was null.
   const passes::Abi& abi;
   const passes::Cycles& recursion_saves;
@@ -162,7 +163,7 @@ struct Translator {
   // Whether the function being translated is certain to have an epilogue
   // that sets SSP from FP. An unoptimized function's does. Under `-O`,
   // one that takes arguments on the soft stack has a frame for them, and
-  // whether another has one is known only after register allocation.
+  // `Options::framed` names the others that are known to have one.
   bool epilogue_sets_ssp = false;
   // The bindings of the function being translated, whose variables
   // become their slots' `Data` operands once it's translated.

@@ -179,6 +179,138 @@ int main(void) {
                64);
 }
 
+TEST_CASE("aligned automatic objects: functions with and without a frame of their own") {
+  // Under `-O`, a zp_abi function has no frame, and it restores SSP
+  // before each return. A function on a cycle of calls can't use zp_abi,
+  // and it has a frame, whose epilogue sets SSP. Its argument is on the
+  // soft stack, or in a global when it has no parameters. Every function
+  // has three returns.
+  const std::string body = R"c(
+struct pair { uint8_t lo, hi; };
+static int all(void);
+static volatile uint8_t never;
+static unsigned long given;
+static void sink(uint8_t *p) { p[0]++; }
+static uint8_t in_a(P(uint8_t)) {
+    TAKE(uint8_t)
+    alignas(32) uint8_t a[4] = {n};
+    sink(a);
+    if (n == 3) return a[0];
+    if (n == 4) return a[1] + 40;
+    return OK && at(a, 32) ? n : 99;
+}
+static unsigned in_ax(P(unsigned)) {
+    TAKE(unsigned)
+    alignas(256) unsigned a[4] = {n};
+    sink((uint8_t *)a);
+    if (n == 0x1203) return a[0];
+    if (n == 0x1204) return n + 0x100;
+    return OK && at(a, 256) ? n : 99;
+}
+static struct pair pair_out(P(uint8_t)) {
+    TAKE(uint8_t)
+    alignas(16) struct pair a = {n, 9};
+    sink(&a.lo);
+    if (n == 3) return a;
+    if (n == 4) return (struct pair){a.hi, n};
+    a.hi = OK && at(&a, 16);
+    return a;
+}
+static unsigned long in_hargs(P(unsigned long)) {
+    TAKE(unsigned long)
+    alignas(32) unsigned long a[2] = {n};
+    sink((uint8_t *)a);
+    if (n == 0x01020303) return a[0];
+    if (n == 0x01020304) return ~n;
+    return OK && at(a, 32) ? n : 99;
+}
+[[c6502::return_bool_in_carry]] static _Bool in_carry(P(uint8_t)) {
+    TAKE(uint8_t)
+    alignas(512) uint8_t a[4] = {n};
+    sink(a);
+    if (n == 3) return a[0] == 4;
+    if (n == 4) return a[0] == 4;
+    return OK && at(a, 512);
+}
+static uint8_t depth(P(uint8_t)) {
+    TAKE(uint8_t)
+    alignas(64) uint8_t a[4] = {n, 5};
+    sink(a);
+    if (n == 0) return a[1];
+    if (n == 200) return 0;
+    uint8_t below = CALL(depth, n - 1);
+    return OK && at(a, 64) && a[0] == n + 1 && a[1] == 5 ? below + 1 : 99;
+}
+/* Nothing but the saved SSP would be live across this function's call of
+   itself, without anything after the call. */
+static void drop(P(uint8_t)) {
+    TAKE(uint8_t)
+    alignas(64) uint8_t a[4] = {n};
+    sink(a);
+    if (n == 0) return;
+    if (!OK) return;
+    CALL(drop, n - 1);
+}
+/* This one calls nothing when it isn't on a cycle. */
+static uint8_t leaf(P(uint8_t)) {
+    TAKE(uint8_t)
+    alignas(64) uint8_t a[4] = {n, 5};
+    a[n & 3]++;
+    if (n == 3) return a[3];
+    if (n == 4) return a[0];
+    return a[1] + OK;
+}
+static int wide_results(void) {
+    volatile uint8_t zero = 0;
+    volatile unsigned long wide = 0x01020300;
+    struct pair p = CALL(pair_out, zero + 3);
+    if (p.lo != 4 || p.hi != 9) return 4;
+    p = CALL(pair_out, zero + 4);
+    if (p.lo != 9 || p.hi != 4) return 5;
+    p = CALL(pair_out, zero + 5);
+    if (p.lo != 6 || p.hi != 1) return 6;
+    if (CALL(in_hargs, wide + 3) != 0x01020304 || CALL(in_hargs, wide + 4) != ~0x01020304UL) return 7;
+    if (CALL(in_hargs, wide + 5) != 0x01020305) return 8;
+    return 0;
+}
+static int all(void) {
+    volatile uint8_t zero = 0;
+    if (CALL(in_a, zero + 3) != 4 || CALL(in_a, zero + 4) != 40 || CALL(in_a, zero + 9) != 9) return 1;
+    if (CALL(in_ax, zero + 0x1203) != 0x1204 || CALL(in_ax, zero + 0x1204) != 0x1304) return 2;
+    if (CALL(in_ax, zero + 0x1205) != 0x1205) return 3;
+    if (!CALL(in_carry, zero + 3) || CALL(in_carry, zero + 4) || !CALL(in_carry, zero + 5)) return 9;
+    if (CALL(depth, zero + 3) != 8) return 10;
+    CALL(drop, zero + 3);
+    if (CALL(leaf, zero + 3) != 1 || CALL(leaf, zero + 4) != 5 || CALL(leaf, zero + 5) != 7) return 11;
+    return wide_results();
+}
+int main(void) { return all(); }
+)c";
+  const std::string arguments =
+      "#define P(type) type n\n#define CALL(f, value) f(value)\n#define TAKE(type) CYCLE\n";
+  const std::string global =
+      "#define P(type) void\n#define CALL(f, value) (given = (value), f())\n"
+      "#define TAKE(type) type n = (type)given; CYCLE\n";
+  const std::string cycle = "#define OK 1\n#define CYCLE if (never) (void)all();\n";
+  const std::string none = "#define OK 1\n#define CYCLE\n";
+  // Zero page has no room for this array.
+  const std::string array =
+      "#define CYCLE uint8_t pad[150]; pad[149] = 3; sink(&pad[149]);\n#define OK (pad[149] == 4)\n";
+  const auto frames = [&](const std::string& head, const std::string& args) {
+    return count(codegen(kHead + head + body, Pipeline::kOptimized), "prologue: " + args + " arg bytes");
+  };
+  returns_zero(none + arguments + body, 64);
+  returns_zero(array + arguments + body, 64);
+  returns_zero(cycle + arguments + body, 64);
+  returns_zero(cycle + global + body, 64);
+  // `depth`, `drop`, and `all`, which calls them.
+  CHECK(frames(none + global, "0") == 3);
+  // `all` and `wide_results` may have frames too.
+  CHECK(frames(cycle + arguments, "0") <= 2);
+  CHECK(frames(cycle + arguments, "1") == 6);
+  CHECK(frames(cycle + global, "0") >= 8);
+}
+
 TEST_CASE("aligned automatic objects: the area is given back in a loop of calls") {
   // 200 calls that each kept their area would lower SSP by 100 KB.
   returns_zero(R"c(

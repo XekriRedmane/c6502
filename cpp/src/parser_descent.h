@@ -362,6 +362,13 @@ class Descent {
   c99_ast::Type_statement parse_statement_after(std::optional<Attributes> attrs);
   // The `unlabeled_stmt` alternatives.
   c99_ast::Type_statement parse_unlabeled_statement();
+  // `statement` as the substatement of an `if`, a `switch`, or a loop,
+  // which is a block with a scope of its own even without braces (C23
+  // §6.8.1p3).
+  c99_ast::Type_statement parse_secondary_block();
+  // Ends `scope`, the scope of a statement whose last token has been
+  // taken, which was pushed after the statement's keyword.
+  void end_statement_scope(const ScopePtr& scope);
   // `for_stmt`, at its `for`.
   c99_ast::Type_statement parse_for_statement();
   // One `block_item`, with the action of `stmt_item` or `decl_item`,

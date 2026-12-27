@@ -166,7 +166,11 @@ class TagHead {
 // typedef name to TYPEDEF_NAME. The parser's actions declare names: a
 // typedef name, or an object, function, or parameter that hides one.
 // The end of a `for` statement pops the scope of its `for`
-// (`TokenStream::end_for_scope`).
+// (`TokenStream::end_for_scope`). The parser pushes and pops the scopes
+// of the other statements that are blocks (C23 §6.8.1p3), an `if`, a
+// `switch`, a `while`, a `do`, and each substatement of these and of a
+// `for` that has no braces, since only a type name in an expression can
+// declare anything in one, and no declaration can start there.
 //
 // Enumeration constants never reach the AST. The parser declares each
 // one in its scope with its value, and puts a constant in place of each
@@ -193,7 +197,7 @@ class ParseContext {
 
   std::vector<ScopePtr> scopes;
   // One entry per open `{`: the scope it pushed, or null for a
-  // struct/union/enum body, which isn't a scope.
+  // struct/union/enum body or an initializer's list, which isn't a scope.
   std::vector<ScopePtr> brace_scopes;
   std::vector<ScopePtr> for_scopes;
   // The terminals of the last two tokens lexed, most recent last, or -1
@@ -234,6 +238,10 @@ class ParseContext {
   OrderedMap<std::string, FunctionSpecs> function_specs;
 
   ScopePtr push_scope();
+  // Drops the scope that the `{` lexed last pushed. The parser calls this
+  // when that `{` opens the list of an initializer or a compound literal,
+  // which the lexer can't tell from a block's.
+  void brace_opens_no_scope();
   // Removes `scope` from the stack, searching from the innermost scope
   // and never removing the file scope.
   void remove_scope(const ScopePtr& scope);
@@ -342,6 +350,10 @@ class TokenStream {
   // becomes a typedef name can need it: a scope that ends can hide a
   // typedef name but can't declare one the token could be.
   void retype_lookahead(int rule_origin, const std::vector<std::uint16_t>& stack);
+
+  // Retypes the lookahead, an identifier lexed before the parser popped a
+  // scope that ended ahead of it, when it's a typedef name again.
+  void retype_after_scope();
 
   // The number of tokens lexed, the lookahead among them and `$END`
   // not.

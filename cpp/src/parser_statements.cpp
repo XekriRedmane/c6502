@@ -121,6 +121,22 @@ c99_ast::Type_statement Descent::parse_statement_after(std::optional<Attributes>
   return stmt;
 }
 
+c99_ast::Type_statement Descent::parse_secondary_block() {
+  // The lexer has pushed the scope of a `{` or a `for` already.
+  if (at(t.LBRACE) || at(t.FOR)) {
+    return parse_statement();
+  }
+  const ScopePtr scope = ctx_.push_scope();
+  ir::Type_statement stmt = parse_statement();
+  end_statement_scope(scope);
+  return stmt;
+}
+
+void Descent::end_statement_scope(const ScopePtr& scope) {
+  ctx_.remove_scope(scope);
+  stream_.retype_after_scope();
+}
+
 c99_ast::Type_statement Descent::parse_unlabeled_statement() {
   const int k = pending_primary ? t.IDENTIFIER : kind();
   if (k == t.RETURN) {
@@ -136,16 +152,18 @@ c99_ast::Type_statement Descent::parse_unlabeled_statement() {
   }
   if (k == t.IF) {
     take();
+    const ScopePtr scope = ctx_.push_scope();
     expect(t.LPAREN);
     Exp condition = parse_exp();
     expect(t.RPAREN);
-    ir::Type_statement then_clause = parse_statement();
+    ir::Type_statement then_clause = parse_secondary_block();
     // A dangling `else` binds to the nearest `if`, as Lark's shift does.
     std::optional<asdl::Box<ir::Type_statement>> else_clause;
     if (at(t.ELSE)) {
       take();
-      else_clause = asdl::Box<ir::Type_statement>(parse_statement());
+      else_clause = asdl::Box<ir::Type_statement>(parse_secondary_block());
     }
+    end_statement_scope(scope);
     return ir::IfStmt{.condition = std::move(condition),
                       .then_clause = std::move(then_clause),
                       .else_clause = std::move(else_clause)};
@@ -171,20 +189,27 @@ c99_ast::Type_statement Descent::parse_unlabeled_statement() {
   }
   if (k == t.WHILE) {
     take();
+    const ScopePtr scope = ctx_.push_scope();
     expect(t.LPAREN);
     Exp condition = parse_exp();
     expect(t.RPAREN);
-    ir::Type_statement body = parse_statement();
+    ir::Type_statement body = parse_secondary_block();
+    end_statement_scope(scope);
     return ir::WhileStmt{.condition = std::move(condition), .body = std::move(body), .label = ""};
   }
   if (k == t.DO) {
+    // The loop's scope is pushed after its body, since the scope of a
+    // body in braces is on the stack once `do` is taken. Nothing can
+    // declare a name in the loop's scope before the condition.
     take();
-    ir::Type_statement body = parse_statement();
+    ir::Type_statement body = parse_secondary_block();
+    const ScopePtr scope = ctx_.push_scope();
     expect(t.WHILE);
     expect(t.LPAREN);
     Exp condition = parse_exp();
     expect(t.RPAREN);
     expect(t.SEMICOLON);
+    end_statement_scope(scope);
     return ir::DoWhileStmt{.body = std::move(body), .condition = std::move(condition),
                            .label = ""};
   }
@@ -194,10 +219,12 @@ c99_ast::Type_statement Descent::parse_unlabeled_statement() {
   if (k == t.SWITCH) {
     // The controlling expression is a full `exp` (C99 §6.8.4.2p1).
     take();
+    const ScopePtr scope = ctx_.push_scope();
     expect(t.LPAREN);
     Exp control = parse_exp();
     expect(t.RPAREN);
-    ir::Type_statement body = parse_statement();
+    ir::Type_statement body = parse_secondary_block();
+    end_statement_scope(scope);
     return ir::SwitchStmt{.control = std::move(control), .body = std::move(body), .label = ""};
   }
   Exp e = parse_exp();
@@ -277,7 +304,7 @@ c99_ast::Type_statement Descent::parse_for_statement() {
     post_clause = parse_exp();
   }
   expect(t.RPAREN);
-  ir::Type_statement body = parse_statement();
+  ir::Type_statement body = parse_secondary_block();
   // `for_stmt`. The loop is over, so its scope ends, after the lexer has
   // already lexed the token that follows, which is retyped if the end
   // of the scope uncovers a typedef name.
@@ -303,6 +330,11 @@ Exp Descent::parse_initializer() {
 }
 
 std::vector<Exp> Descent::parse_braced_items() {
+  // A type name in the list declares its tags and enumeration constants
+  // in the scope around the initializer.
+  if (at(t.LBRACE)) {
+    ctx_.brace_opens_no_scope();
+  }
   expect(t.LBRACE);
   std::vector<Exp> items;
   if (!at(t.RBRACE)) {

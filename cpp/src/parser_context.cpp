@@ -111,6 +111,14 @@ ScopePtr ParseContext::push_scope() {
   return scope;
 }
 
+void ParseContext::brace_opens_no_scope() {
+  if (brace_scopes.back() != nullptr) {
+    remove_scope(brace_scopes.back());
+    brace_scopes.back() = nullptr;
+  }
+  body_scope = nullptr;
+}
+
 void ParseContext::remove_scope(const ScopePtr& scope) {
   for (std::size_t i = scopes.size() - 1; i > 0; --i) {
     if (scopes[i] == scope) {
@@ -400,6 +408,16 @@ void TokenStream::retype_lookahead(int rule_origin, const std::vector<std::uint1
     // since it wasn't retyped when it was lexed.
     lexer_.set_last_token_type(typedef_name_);
   }
+}
+
+void TokenStream::retype_after_scope() {
+  if (at_end_ || lookahead_.type != identifier_ ||
+      !hooks_.typedef_query(*this, lookahead_.value, true) ||
+      !recognizer_.can_shift(typedef_name_) || names_label(lookahead_)) {
+    return;
+  }
+  lookahead_.type = typedef_name_;
+  lexer_.set_last_token_type(typedef_name_);
 }
 
 void TokenStream::pop_for_scope() {

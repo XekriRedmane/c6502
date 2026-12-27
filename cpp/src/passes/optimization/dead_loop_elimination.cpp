@@ -38,6 +38,9 @@ bool has_effect(const ir::Type_instruction& instr) {
     case K::Ret:
     case K::PullReturnAddress:
     case K::PushReturnAddress:
+    case K::AllocateAligned:
+    case K::SaveStackPointer:
+    case K::RestoreStackPointer:
       return true;
     case K::Load:
       return std::get<ir::Load>(instr).is_volatile;

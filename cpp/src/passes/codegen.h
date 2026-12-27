@@ -67,22 +67,22 @@ struct OptimizedProgram {
   std::vector<NewFunction> new_functions;
   FallThroughs falls;
   std::vector<ZpObjectMeta> zp_records;
-  // What `moves_ssp` returns for `prog`.
+  // What `uses_soft_stack` returns for `prog`.
   bool soft_stack = false;
 };
 
-// Returns whether a function of `prog` moves SSP, which a frame or
-// arguments passed on the soft stack do.
-bool moves_ssp(const asm_ast::Program& prog);
+// Returns whether a function of `prog` uses the soft stack, which one
+// does that has a frame or an aligned area, or passes arguments there.
+bool uses_soft_stack(const asm_ast::Program& prog);
 
 // Returns `prog` with a `ResetStack` first in each function of `resets`,
 // the functions whose bodies start with `__c6502_reset_stack()`. It runs
 // after every pass, so that none meets the reset or moves code ahead of
 // it. The reset sets SSP too when `soft_stack` is set. Without -O
-// `soft_stack` is always set. With -O it is set when the unit moves SSP,
-// and the link metadata names the functions whose reset leaves SSP
-// alone, so that the linker can reject a program in which another unit
-// moves SSP.
+// `soft_stack` is always set. With -O it is set when the unit uses the
+// soft stack, and the link metadata names the functions whose reset
+// leaves SSP alone, so that the linker can reject a program in which
+// another unit uses it.
 asm_ast::Program apply_stack_resets(asm_ast::Program prog, const NameSet& resets, bool soft_stack);
 
 // Runs the end of `optimized_asm` on `prog`, the program after

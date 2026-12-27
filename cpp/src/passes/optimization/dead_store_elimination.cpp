@@ -63,6 +63,9 @@ const ir::Type_val* pure_def_dst(const ir::Type_instruction& instr) {
       return &std::get<ir::IndexedLoad>(instr).dst;
     case K::Phi:
       return &std::get<ir::Phi>(instr).dst;
+    // A function that never returns restores no SSP.
+    case K::SaveStackPointer:
+      return &std::get<ir::SaveStackPointer>(instr).dst;
     default:
       return nullptr;
   }

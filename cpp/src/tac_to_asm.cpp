@@ -1269,6 +1269,9 @@ void append(Instrs& out, Instrs more) {
   out.insert(out.end(), std::make_move_iterator(more.begin()), std::make_move_iterator(more.end()));
 }
 
+// Returns byte `k` of the soft-stack pointer.
+ir::Type_operand ssp(int k) { return ir::Data{.name = "SSP", .offset = k}; }
+
 }  // namespace
 
 ir::Function Translator::translate_function(const tac::Function& fn) {
@@ -1282,6 +1285,11 @@ ir::Function Translator::translate_function(const tac::Function& fn) {
   const std::optional<std::string> prior_fn = current_fn_name;
   current_fn_name = fn.name;
   const std::string& name = fn.name;
+  epilogue_sets_ssp =
+      !bare_exit ||
+      (abi.find(name) == nullptr &&
+       std::any_of(fn.params.begin(), fn.params.end(),
+                   [&](const std::string& p) { return size_of(tac::Var{.name = p}) > 0; }));
   Instrs out;
   Renames renames;
   // A parameter that arrives in a register is copied at entry into a
@@ -1535,10 +1543,111 @@ Instrs Translator::translate_instruction(const tac::Type_instruction& instr) {
       return {ir::Mov{.src = byte_at(src, 1), .dst = reg_a()}, ir::Push{.src = reg_a()},
               ir::Mov{.src = byte_at(src, 0), .dst = reg_a()}, ir::Push{.src = reg_a()}};
     }
+    case K::AllocateAligned:
+      return translate_allocate_aligned(std::get<tac::AllocateAligned>(instr));
+    case K::SaveStackPointer: {
+      if (epilogue_sets_ssp) {
+        return {};
+      }
+      const ir::Type_operand dst = translate_val(std::get<tac::SaveStackPointer>(instr).dst);
+      return {ir::Mov{.src = ssp(0), .dst = reg_a()}, ir::Mov{.src = reg_a(), .dst = byte_at(dst, 0)},
+              ir::Mov{.src = ssp(1), .dst = reg_a()}, ir::Mov{.src = reg_a(), .dst = byte_at(dst, 1)}};
+    }
+    case K::RestoreStackPointer: {
+      if (epilogue_sets_ssp) {
+        return {};
+      }
+      const ir::Type_operand src = translate_val(std::get<tac::RestoreStackPointer>(instr).src);
+      return {ir::Mov{.src = byte_at(src, 0), .dst = reg_a()}, ir::Mov{.src = reg_a(), .dst = ssp(0)},
+              ir::Mov{.src = byte_at(src, 1), .dst = reg_a()}, ir::Mov{.src = reg_a(), .dst = ssp(1)}};
+    }
     case K::Phi:
       break;
   }
   throw InternalError("unexpected instruction node: " + asdl::dump(instr));
+}
+
+// Lowers SSP for the function's aligned area of `n` bytes and puts the
+// area's address, SSP+1, in `dst`. With the alignment `a`, the address is
+// the greatest multiple of `a` that's at most SSP + 1 - n, so that the
+// area ends at or below the old SSP.
+//
+// SSP is written from the address and isn't read again, so that under
+// `-O`, `asm_dead_store` can leave its new value out of a function that
+// calls nothing.
+//
+// Below 256, the AND clears bits of the low byte only, and it leaves the
+// carry of the subtraction for the high byte.
+//
+//       SEC
+//       LDA SSP
+//       SBC #<(n-1)
+//       AND #-a
+//       STA dst
+//       LDA SSP+1
+//       SBC #>(n-1)
+//       STA dst+1
+//       SEC
+//       LDA dst
+//       SBC #1
+//       STA SSP
+//       LDA dst+1
+//       SBC #0
+//       STA SSP+1
+//
+// From 256 up, the address's low byte is 0, and only the borrow of
+// SSP - (n - 1) comes out of the low bytes. The AND is left out when `a`
+// is 256.
+//
+//       LDA SSP
+//       CMP #<(n-1)
+//       LDA SSP+1
+//       SBC #>(n-1)
+//       AND #-(a/256)
+//       STA dst+1
+//       SEC
+//       SBC #1
+//       STA SSP+1
+//       LDA #$FF
+//       STA SSP
+//       LDA #0
+//       STA dst
+Instrs Translator::translate_allocate_aligned(const tac::AllocateAligned& i) {
+  const int n = static_cast<int>(i.bytes);
+  const int a = static_cast<int>(i.alignment);
+  const ir::Type_operand dst = translate_val(i.dst);
+  const auto low = [](int v) { return ir::Imm{v & 0xFF}; };
+  const auto high = [](int v) { return ir::Imm{(v >> 8) & 0xFF}; };
+  if (a < 256) {
+    return {ir::SetCarry{},
+            ir::Mov{.src = ssp(0), .dst = reg_a()},
+            ir::Sub{.src = low(n - 1), .dst = reg_a()},
+            ir::And{.src = low(-a), .dst = reg_a()},
+            ir::Mov{.src = reg_a(), .dst = byte_at(dst, 0)},
+            ir::Mov{.src = ssp(1), .dst = reg_a()},
+            ir::Sub{.src = high(n - 1), .dst = reg_a()},
+            ir::Mov{.src = reg_a(), .dst = byte_at(dst, 1)},
+            ir::SetCarry{},
+            ir::Mov{.src = byte_at(dst, 0), .dst = reg_a()},
+            ir::Sub{.src = low(1), .dst = reg_a()},
+            ir::Mov{.src = reg_a(), .dst = ssp(0)},
+            ir::Mov{.src = byte_at(dst, 1), .dst = reg_a()},
+            ir::Sub{.src = low(0), .dst = reg_a()},
+            ir::Mov{.src = reg_a(), .dst = ssp(1)}};
+  }
+  Instrs out{ir::Mov{.src = ssp(0), .dst = reg_a()},
+             ir::Compare{.left = reg_a(), .right = low(n - 1)},
+             ir::Mov{.src = ssp(1), .dst = reg_a()},
+             ir::Sub{.src = high(n - 1), .dst = reg_a()}};
+  if (a > 256) {
+    out.push_back(ir::And{.src = high(-a), .dst = reg_a()});
+  }
+  append(out, {ir::Mov{.src = reg_a(), .dst = byte_at(dst, 1)}, ir::SetCarry{},
+               ir::Sub{.src = low(1), .dst = reg_a()}, ir::Mov{.src = reg_a(), .dst = ssp(1)},
+               ir::Mov{.src = low(0xFF), .dst = reg_a()}, ir::Mov{.src = reg_a(), .dst = ssp(0)},
+               ir::Mov{.src = low(0), .dst = reg_a()},
+               ir::Mov{.src = reg_a(), .dst = byte_at(dst, 0)}});
+  return out;
 }
 
 // Stages the return value, then exits. By the declared return type, a

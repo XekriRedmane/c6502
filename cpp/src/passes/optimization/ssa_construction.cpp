@@ -367,6 +367,15 @@ struct Renamer {
       case K::PushReturnAddress:
         use(std::get<ir::PushReturnAddress>(instr).src);
         break;
+      case K::AllocateAligned:
+        def(std::get<ir::AllocateAligned>(instr).dst, pushed);
+        break;
+      case K::SaveStackPointer:
+        def(std::get<ir::SaveStackPointer>(instr).dst, pushed);
+        break;
+      case K::RestoreStackPointer:
+        use(std::get<ir::RestoreStackPointer>(instr).src);
+        break;
       case K::Binary: {
         auto& x = std::get<ir::Binary>(instr);
         use(x.src1);

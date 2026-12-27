@@ -42,6 +42,8 @@ std::optional<std::string_view> dst_name(const ir::Type_instruction& instr) {
     C6502_DST(Copy)
     C6502_DST(Phi)
     C6502_DST(PullReturnAddress)
+    C6502_DST(AllocateAligned)
+    C6502_DST(SaveStackPointer)
 #undef C6502_DST
     case K::FunctionCall: {
       const auto& d = std::get<ir::FunctionCall>(instr).dst;

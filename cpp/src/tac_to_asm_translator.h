@@ -159,6 +159,11 @@ struct Translator {
 
   // The function being translated, or none outside one.
   std::optional<std::string> current_fn_name;
+  // Whether the function being translated is certain to have an epilogue
+  // that sets SSP from FP. An unoptimized function's does. Under `-O`,
+  // one that takes arguments on the soft stack has a frame for them, and
+  // whether another has one is known only after register allocation.
+  bool epilogue_sets_ssp = false;
   // The bindings of the function being translated, whose variables
   // become their slots' `Data` operands once it's translated.
   const OrderedMap<std::string, std::vector<std::string>>* current_bindings = nullptr;
@@ -276,6 +281,7 @@ struct Translator {
   ir::Function translate_function(const tac::Function& fn);
   Instrs translate_instruction(const tac::Type_instruction& instr);
   Instrs translate_ret(const std::optional<tac::Type_val>& val);
+  Instrs translate_allocate_aligned(const tac::AllocateAligned& i);
   Instrs translate_copy(const tac::Type_val& src, const tac::Type_val& dst) const;
 
   // --- Part C1, calls and memory (src/tac_to_asm_calls.cpp) ---

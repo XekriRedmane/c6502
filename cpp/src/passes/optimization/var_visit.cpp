@@ -159,6 +159,15 @@ std::vector<const ir::Type_val*> vals_in(const ir::Type_instruction& instr) {
     case K::PushReturnAddress:
       out = {&std::get<ir::PushReturnAddress>(instr).src};
       break;
+    case K::AllocateAligned:
+      out = {&std::get<ir::AllocateAligned>(instr).dst};
+      break;
+    case K::SaveStackPointer:
+      out = {&std::get<ir::SaveStackPointer>(instr).dst};
+      break;
+    case K::RestoreStackPointer:
+      out = {&std::get<ir::RestoreStackPointer>(instr).src};
+      break;
     default:
       break;
   }
@@ -191,6 +200,12 @@ std::vector<std::string_view> defs_in(const ir::Type_instruction& instr) {
       break;
     case K::Phi:
       add_var(out, std::get<ir::Phi>(instr).dst);
+      break;
+    case K::AllocateAligned:
+      add_var(out, std::get<ir::AllocateAligned>(instr).dst);
+      break;
+    case K::SaveStackPointer:
+      add_var(out, std::get<ir::SaveStackPointer>(instr).dst);
       break;
     case K::FunctionCall: {
       const auto& d = std::get<ir::FunctionCall>(instr).dst;
@@ -311,6 +326,9 @@ std::vector<std::string_view> uses_in(const ir::Type_instruction& instr) {
     case K::PushReturnAddress:
       add_var(out, std::get<ir::PushReturnAddress>(instr).src);
       break;
+    case K::RestoreStackPointer:
+      add_var(out, std::get<ir::RestoreStackPointer>(instr).src);
+      break;
     default:
       break;
   }
@@ -350,6 +368,7 @@ void for_each_use(Instr& instr, F f) {
     C6502_SRC(Copy)
     C6502_SRC(PullReturnAddress)
     C6502_SRC(PushReturnAddress)
+    C6502_SRC(RestoreStackPointer)
 #undef C6502_SRC
     case K::Binary: {
       auto& i = std::get<ir::Binary>(instr);

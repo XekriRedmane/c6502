@@ -3999,6 +3999,132 @@ PushReturnAddress read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<PushReturnAd
   return read_body_PushReturnAddress(r);
 }
 
+void write(::c6502::asdl::Writer& w, const AllocateAligned& v) {
+  w.write_name("AllocateAligned");
+  w.open();
+  w.write_int(v.bytes);
+  w.space();
+  w.write_int(v.alignment);
+  w.space();
+  write(w, v.dst);
+  w.close();
+}
+
+static AllocateAligned read_body_AllocateAligned(::c6502::asdl::Reader& r) {
+  r.open();
+  ::c6502::asdl::Int f0 = r.read_int();
+  ::c6502::asdl::Int f1 = r.read_int();
+  Type_val f2 = read(r, ::c6502::asdl::Tag<Type_val>{});
+  r.close();
+  return AllocateAligned{std::move(f0), std::move(f1), std::move(f2)};
+}
+
+void repr(std::string& out, const AllocateAligned& v) {
+  out += "AllocateAligned(";
+  out += "bytes=";
+  out += ::c6502::asdl::int_to_string(v.bytes);
+  out += ", alignment=";
+  out += ::c6502::asdl::int_to_string(v.alignment);
+  out += ", dst=";
+  repr(out, v.dst);
+  out += ")";
+}
+
+void pretty(std::string& out, const AllocateAligned& v, int depth) {
+  out += "AllocateAligned(";
+  newline(out, depth + 1);
+  out += "bytes=";
+  out += ::c6502::asdl::int_to_string(v.bytes);
+  out += ',';
+  newline(out, depth + 1);
+  out += "alignment=";
+  out += ::c6502::asdl::int_to_string(v.alignment);
+  out += ',';
+  newline(out, depth + 1);
+  out += "dst=";
+  pretty(out, v.dst, depth + 1);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+AllocateAligned read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<AllocateAligned>) {
+  r.expect_name("AllocateAligned");
+  return read_body_AllocateAligned(r);
+}
+
+void write(::c6502::asdl::Writer& w, const SaveStackPointer& v) {
+  w.write_name("SaveStackPointer");
+  w.open();
+  write(w, v.dst);
+  w.close();
+}
+
+static SaveStackPointer read_body_SaveStackPointer(::c6502::asdl::Reader& r) {
+  r.open();
+  Type_val f0 = read(r, ::c6502::asdl::Tag<Type_val>{});
+  r.close();
+  return SaveStackPointer{std::move(f0)};
+}
+
+void repr(std::string& out, const SaveStackPointer& v) {
+  out += "SaveStackPointer(";
+  out += "dst=";
+  repr(out, v.dst);
+  out += ")";
+}
+
+void pretty(std::string& out, const SaveStackPointer& v, int depth) {
+  out += "SaveStackPointer(";
+  newline(out, depth + 1);
+  out += "dst=";
+  pretty(out, v.dst, depth + 1);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+SaveStackPointer read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<SaveStackPointer>) {
+  r.expect_name("SaveStackPointer");
+  return read_body_SaveStackPointer(r);
+}
+
+void write(::c6502::asdl::Writer& w, const RestoreStackPointer& v) {
+  w.write_name("RestoreStackPointer");
+  w.open();
+  write(w, v.src);
+  w.close();
+}
+
+static RestoreStackPointer read_body_RestoreStackPointer(::c6502::asdl::Reader& r) {
+  r.open();
+  Type_val f0 = read(r, ::c6502::asdl::Tag<Type_val>{});
+  r.close();
+  return RestoreStackPointer{std::move(f0)};
+}
+
+void repr(std::string& out, const RestoreStackPointer& v) {
+  out += "RestoreStackPointer(";
+  out += "src=";
+  repr(out, v.src);
+  out += ")";
+}
+
+void pretty(std::string& out, const RestoreStackPointer& v, int depth) {
+  out += "RestoreStackPointer(";
+  newline(out, depth + 1);
+  out += "src=";
+  pretty(out, v.src, depth + 1);
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+RestoreStackPointer read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<RestoreStackPointer>) {
+  r.expect_name("RestoreStackPointer");
+  return read_body_RestoreStackPointer(r);
+}
+
 void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
   switch (v.index()) {
     case 0:
@@ -4099,6 +4225,15 @@ void write(::c6502::asdl::Writer& w, const Type_instruction& v) {
       return;
     case 32:
       write(w, *std::get_if<32>(&v));
+      return;
+    case 33:
+      write(w, *std::get_if<33>(&v));
+      return;
+    case 34:
+      write(w, *std::get_if<34>(&v));
+      return;
+    case 35:
+      write(w, *std::get_if<35>(&v));
       return;
   }
 }
@@ -4204,6 +4339,15 @@ void repr(std::string& out, const Type_instruction& v) {
     case 32:
       repr(out, *std::get_if<32>(&v));
       return;
+    case 33:
+      repr(out, *std::get_if<33>(&v));
+      return;
+    case 34:
+      repr(out, *std::get_if<34>(&v));
+      return;
+    case 35:
+      repr(out, *std::get_if<35>(&v));
+      return;
   }
 }
 
@@ -4307,6 +4451,15 @@ void pretty(std::string& out, const Type_instruction& v, int depth) {
       return;
     case 32:
       pretty(out, *std::get_if<32>(&v), depth);
+      return;
+    case 33:
+      pretty(out, *std::get_if<33>(&v), depth);
+      return;
+    case 34:
+      pretty(out, *std::get_if<34>(&v), depth);
+      return;
+    case 35:
+      pretty(out, *std::get_if<35>(&v), depth);
       return;
   }
 }
@@ -4415,9 +4568,17 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
         return read_body_DoubleToFloat(r);
       }
       break;
+    case 15:
+      if (name == "AllocateAligned") {
+        return read_body_AllocateAligned(r);
+      }
+      break;
     case 16:
       if (name == "IndexedConstLoad") {
         return read_body_IndexedConstLoad(r);
+      }
+      if (name == "SaveStackPointer") {
+        return read_body_SaveStackPointer(r);
       }
       break;
     case 17:
@@ -4436,6 +4597,9 @@ Type_instruction read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_instruct
     case 19:
       if (name == "IndirectIndexedLoad") {
         return read_body_IndirectIndexedLoad(r);
+      }
+      if (name == "RestoreStackPointer") {
+        return read_body_RestoreStackPointer(r);
       }
       break;
     case 20:

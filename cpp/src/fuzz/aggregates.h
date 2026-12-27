@@ -60,6 +60,12 @@ namespace c6502::fuzz::aggregates {
 // --start 1000000000` reaches them.
 constexpr asdl::Int kAlignSeeds = 1'000'000'000;
 
+// The first seed whose programs also have the functions of
+// fuzz/aligned_automatic.h, whose locals, parameters, results, compound
+// literals, and temporaries have alignments above 1. About 7 in 10 have
+// only those functions.
+constexpr asdl::Int kAutoAlignSeeds = 2'000'000'000;
+
 // Returns the program for `seed`, with no expected return.
 GeneratedProgram make_program(asdl::Int seed);
 

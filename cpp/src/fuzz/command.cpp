@@ -60,7 +60,8 @@ constexpr const char* kUsage =
     "a few bits of a wide value at a variable shift, and those from 2000000000\n"
     "on also sum bit fields of a byte. The loops seeds from 1000000000 on also\n"
     "count down through 0, and the aggregates seeds from 1000000000 on also\n"
-    "declare aligned objects and struct members.\n";
+    "declare aligned objects and struct members, and those from 2000000000 on\n"
+    "also have functions with aligned automatic objects.\n";
 
 enum class Generator { kExprs, kCalls, kStmts, kLoops, kMixed, kAggregates, kSplit, kYarpgen };
 

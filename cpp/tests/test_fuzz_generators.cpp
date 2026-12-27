@@ -93,6 +93,33 @@ TEST_CASE("fuzz: the aggregates generator writes golden/fuzz/'s programs") {
   CHECK(fuzz::aggregates::make_program(7) == fuzz::aggregates::make_program(7));
 }
 
+TEST_CASE("fuzz: aggregates aligns automatic objects only from kAutoAlignSeeds on") {
+  // A local array, a parameter, a result, a compound literal, and a
+  // temporary whose address the program sees.
+  const std::vector<std::string> forms = {R"(alignas\(\d+\) uint8_t a\d+\[)",
+                                          R"(struct Q a\d+_[,)])", R"(struct Q au\d+\()",
+                                          R"(\(alignas\(\d+\) uint8_t\[8\]\)\{)",
+                                          R"( : qg\[\d\]\)\.b)"};
+  std::vector<int> found(forms.size());
+  std::vector<int> below(forms.size());
+  for (int i = 0; i < 100; ++i) {
+    const std::string high =
+        fuzz::aggregates::make_program(fuzz::aggregates::kAutoAlignSeeds + i).source;
+    const std::string low =
+        fuzz::aggregates::make_program(fuzz::aggregates::kAutoAlignSeeds - 1 - i).source;
+    for (std::size_t f = 0; f < forms.size(); ++f) {
+      const std::regex form(forms[f]);
+      found[f] += std::regex_search(high, form) ? 1 : 0;
+      below[f] += std::regex_search(low, form) ? 1 : 0;
+    }
+  }
+  for (std::size_t f = 0; f < forms.size(); ++f) {
+    INFO(forms[f]);
+    CHECK(found[f] > 0);
+    CHECK(below[f] == 0);
+  }
+}
+
 TEST_CASE("fuzz: the mixed generator writes golden/fuzz/'s programs") {
   for (int seed = 0; seed < 20; ++seed) {
     INFO("seed " << seed);

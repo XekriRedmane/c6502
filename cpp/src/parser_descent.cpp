@@ -2,6 +2,7 @@
 // descent (parser_descent.h), and `parse` (parser.h).
 #include "parser_descent.h"
 
+#include <iterator>
 #include <memory>
 #include <set>
 #include <string>
@@ -55,7 +56,11 @@ c99_ast::Program Descent::parse_start() {
     if (at(t.ATTR_OPEN)) {
       prefix = parse_attribute_specifier_seq();
     }
-    items.push_back(parse_declaration(std::move(prefix)));
+    DeclList item = parse_declaration(std::move(prefix));
+    std::vector<c99_ast::Type_declaration> structs = ctx_.take_struct_decls();
+    item.decls.insert(item.decls.begin(), std::make_move_iterator(structs.begin()),
+                      std::make_move_iterator(structs.end()));
+    items.push_back(std::move(item));
   }
   c99_ast::Program program = action("start", [&] {
     // `start: declaration*`. Each declaration's value is a list of

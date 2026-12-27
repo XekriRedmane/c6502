@@ -3966,6 +3966,11 @@ run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/struct_decl_in
 status 0
 file out.s text O/tests/chapter_18/valid/extra_credit/other_features/struct_decl_in_switch_statement.s
 end
+job tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c
+run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c", "-S", "-o", "out.s", "-O"]
+status 0
+file out.s text O/tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.s
+end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c", "-S", "-o", "out.s", "-O"]
 status 0

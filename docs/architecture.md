@@ -238,7 +238,7 @@ have, usually `@`, so they never collide with the program's names.
 | Name | Example | Made by |
 |---|---|---|
 | `@N.name` | `@0.total` | identifier resolution, for every variable and parameter without linkage, including a block-scope `static` |
-| `@tagN.name` | `@tag1.node` | the parser, for a struct or union tag that hides one of an outer scope. Identifier resolution then gives the tags of a block the form `@N.name` of a variable. |
+| `@tagN.name` | `@tag1.node` | the parser, for a struct or union tag that hides one of an outer scope, or that a type name defines in the scope of a statement or a parameter list. Identifier resolution then gives the tags of a block the form `@N.name` of a variable. |
 | `%N` | `%4` | `c99_to_tac`, for each temporary, entered in the symbol table with its type |
 | `str@N` | `str@0` | string lifting, for a string literal made into a static array |
 | `.fn@label` | `.sum@done` | label resolution, for a `goto` label |

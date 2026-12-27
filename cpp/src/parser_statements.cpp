@@ -6,6 +6,7 @@
 // identifier resolution, so the parser leaves them empty, and a
 // `switch` statement's cases, its default label, and its promoted type
 // are filled in by loop_labeling and the type checker.
+#include <algorithm>
 #include <string>
 #include <tuple>
 #include <utility>
@@ -22,13 +23,15 @@ namespace ir = c99_ast;
 
 c99_ast::Block Descent::parse_block() {
   // `block: LBRACE block_item* RBRACE`. A block item gives one item, or
-  // several when a declaration defines a struct body inline.
+  // several when it defines a struct body or declares several names.
+  std::vector<ir::Type_declaration> outer = ctx_.take_struct_decls();
   expect(t.LBRACE);
   std::vector<ir::Type_block_item> items;
   while (!at(t.RBRACE)) {
     parse_block_item(items);
   }
   expect(t.RBRACE);
+  ctx_.struct_decls = std::move(outer);
   return ir::Block{.block_item = std::move(items)};
 }
 
@@ -43,6 +46,9 @@ void Descent::parse_block_item(std::vector<ir::Type_block_item>& items) {
   }
   if (!at_declaration_specifier() && !at_static_assert() && !(attrs && at(t.SEMICOLON))) {
     ir::Type_statement stmt = parse_statement_after(std::move(attrs));
+    for (ir::Type_declaration& d : ctx_.take_struct_decls()) {
+      items.push_back(ir::D{.declaration = std::move(d)});
+    }
     items.push_back(ir::S{.statement = std::move(stmt)});
     return;
   }
@@ -62,6 +68,9 @@ void Descent::parse_block_item(std::vector<ir::Type_block_item>& items) {
       }
     }
   });
+  for (ir::Type_declaration& d : ctx_.take_struct_decls()) {
+    items.push_back(ir::D{.declaration = std::move(d)});
+  }
   for (ir::Type_declaration& d : decls.decls) {
     items.push_back(ir::D{.declaration = std::move(d)});
   }
@@ -126,7 +135,7 @@ c99_ast::Type_statement Descent::parse_secondary_block() {
   if (at(t.LBRACE) || at(t.FOR)) {
     return parse_statement();
   }
-  const ScopePtr scope = ctx_.push_scope();
+  const ScopePtr scope = ctx_.push_statement_scope();
   ir::Type_statement stmt = parse_statement();
   end_statement_scope(scope);
   return stmt;
@@ -152,7 +161,7 @@ c99_ast::Type_statement Descent::parse_unlabeled_statement() {
   }
   if (k == t.IF) {
     take();
-    const ScopePtr scope = ctx_.push_scope();
+    const ScopePtr scope = ctx_.push_statement_scope();
     expect(t.LPAREN);
     Exp condition = parse_exp();
     expect(t.RPAREN);
@@ -189,7 +198,7 @@ c99_ast::Type_statement Descent::parse_unlabeled_statement() {
   }
   if (k == t.WHILE) {
     take();
-    const ScopePtr scope = ctx_.push_scope();
+    const ScopePtr scope = ctx_.push_statement_scope();
     expect(t.LPAREN);
     Exp condition = parse_exp();
     expect(t.RPAREN);
@@ -203,7 +212,7 @@ c99_ast::Type_statement Descent::parse_unlabeled_statement() {
     // declare a name in the loop's scope before the condition.
     take();
     ir::Type_statement body = parse_secondary_block();
-    const ScopePtr scope = ctx_.push_scope();
+    const ScopePtr scope = ctx_.push_statement_scope();
     expect(t.WHILE);
     expect(t.LPAREN);
     Exp condition = parse_exp();
@@ -219,7 +228,7 @@ c99_ast::Type_statement Descent::parse_unlabeled_statement() {
   if (k == t.SWITCH) {
     // The controlling expression is a full `exp` (C99 §6.8.4.2p1).
     take();
-    const ScopePtr scope = ctx_.push_scope();
+    const ScopePtr scope = ctx_.push_statement_scope();
     expect(t.LPAREN);
     Exp control = parse_exp();
     expect(t.RPAREN);
@@ -245,11 +254,10 @@ c99_ast::Type_statement Descent::parse_for_statement() {
     }
     DeclList decls = parse_var_decl(std::move(attrs));
     // `for_init: var_decl`. None of the declarations may define a
-    // struct body inline, which would bring the tag into the loop's
-    // scope, or declare a function, and none may have a storage class
-    // other than `register` (C99 §6.8.5.3 permits only `auto` and
-    // `register`). Checking keeps a function declaration from being
-    // dropped and the loop parsed with an empty first clause.
+    // struct in its own specifiers or declare a function, and none may
+    // have a storage class other than `register` (C99 §6.8.5.3 permits
+    // only `auto` and `register`). Checking keeps a function declaration
+    // from being dropped and the loop parsed with an empty first clause.
     init = action("for_init", [&]() -> ir::Type_for_init {
       if (decls.hw_stack_save) {
         throw ParserError(
@@ -257,10 +265,11 @@ c99_ast::Type_statement Descent::parse_for_statement() {
             "statement's first clause. It goes before an expression statement, a `return` "
             "statement, or a declaration in a block");
       }
-      for (const ir::Type_declaration& d : decls.decls) {
-        if (std::holds_alternative<ir::StructDecl>(d)) {
-          throw ParserError("struct/union definition isn't permitted in a for-loop initializer");
-        }
+      if (decls.defines_struct ||
+          std::any_of(decls.decls.begin(), decls.decls.end(), [](const ir::Type_declaration& d) {
+            return std::holds_alternative<ir::StructDecl>(d);
+          })) {
+        throw ParserError("struct/union definition isn't permitted in a for-loop initializer");
       }
       if (decls.decls.empty()) {
         throw ParserError(

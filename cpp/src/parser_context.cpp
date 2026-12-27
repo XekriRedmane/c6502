@@ -3,6 +3,7 @@
 #include "parser_context.h"
 
 #include <algorithm>
+#include <utility>
 
 #include "lexer.h"
 #include "pyrepr.h"
@@ -19,8 +20,8 @@ int terminal(const lark_table::Table& table, std::string_view name) {
   return s;
 }
 
-// The start of the name in the AST of a tag that hides another, which
-// goes on with a number and a `.`.
+// The start of the names `declare_tag` makes up, which go on with a
+// number, a `.`, and the source's name.
 constexpr std::string_view kRenamedTag = "@tag";
 
 }  // namespace
@@ -111,6 +112,16 @@ ScopePtr ParseContext::push_scope() {
   return scope;
 }
 
+ScopePtr ParseContext::push_statement_scope() {
+  ScopePtr scope = push_scope();
+  scope->statement = true;
+  return scope;
+}
+
+std::vector<c99_ast::Type_declaration> ParseContext::take_struct_decls() {
+  return std::exchange(struct_decls, {});
+}
+
 void ParseContext::brace_opens_no_scope() {
   if (brace_scopes.back() != nullptr) {
     remove_scope(brace_scopes.back());
@@ -199,10 +210,13 @@ std::string ParseContext::declare_tag(const std::string& tag, ScopePtr scope) {
   if (const auto it = scope->tags.find(tag); it != scope->tags.end()) {
     return it->second;
   }
+  if (scope->introduced.contains(tag)) {
+    return introduce_tag(tag);
+  }
   const bool hides = std::any_of(scopes.begin(), scopes.end(),
                                  [&](const ScopePtr& s) { return s->tags.contains(tag); });
   std::string name = tag;
-  if (hides) {
+  if (hides || scope->statement || scope->prototype) {
     ++renamed_tags;
     name = std::string(kRenamedTag) + std::to_string(renamed_tags) + "." + tag;
   }
@@ -218,6 +232,7 @@ std::string ParseContext::introduce_tag(const std::string& tag) {
   }
   auto it = scopes.rbegin();
   while ((*it)->prototype) {
+    (*it)->introduced.insert(tag);
     ++it;
   }
   return declare_tag(tag, *it);
@@ -365,7 +380,7 @@ void TokenStream::lex_next() {
       }
     }
   } else if (kind == for_) {
-    ctx_.for_scopes.push_back(ctx_.push_scope());
+    ctx_.for_scopes.push_back(ctx_.push_statement_scope());
   }
   ctx_.recent = {ctx_.recent.second, kind};
   after_auto_ = kind == auto_ || (after_auto_ && std::find(after_auto_kinds_.begin(),

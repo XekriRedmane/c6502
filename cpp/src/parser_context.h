@@ -116,8 +116,21 @@ struct Scope {
   // prototype scope), which holds the parameters declared so far, so
   // that a later parameter's declarator can name them. A struct or union
   // tag that a parameter's type introduces goes in the scope around the
-  // list, where identifier resolution places it too.
+  // list, where identifier resolution places it too, and `introduced`
+  // lists those tags. A tag defined in a type name in the list, as in
+  // `int a[sizeof(struct s {int x;})]`, goes in this scope unless it
+  // completes one of them.
   bool prototype = false;
+  std::set<std::string, std::less<>> introduced;
+  // The names in the AST of the tags that a function definition's
+  // parameter list defines, in the scope of the function's body, where
+  // they are in scope too. The function's type can name them, so their
+  // `StructDecl`s are at file scope, and one in the body would make
+  // another type.
+  std::set<std::string, std::less<>> parameter_tags;
+  // True for the scope of a statement other than a block in braces. The
+  // AST has no such scope, apart from a `for`'s.
+  bool statement = false;
 };
 
 // Follows the tokens from `struct`, `union`, or `enum` to the `{` of its
@@ -167,10 +180,11 @@ class TagHead {
 // typedef name, or an object, function, or parameter that hides one.
 // The end of a `for` statement pops the scope of its `for`
 // (`TokenStream::end_for_scope`). The parser pushes and pops the scopes
-// of the other statements that are blocks (C23 §6.8.1p3), an `if`, a
-// `switch`, a `while`, a `do`, and each substatement of these and of a
-// `for` that has no braces, since only a type name in an expression can
-// declare anything in one, and no declaration can start there.
+// of the other statements that are blocks (C23 §6.8.1p3), which are an
+// `if`, a `switch`, a `while`, a `do`, and each substatement of these and
+// of a `for` that has no braces. No declaration can start in one of these
+// scopes, so the tags and enumeration constants of the type names in its
+// expressions are all that it declares.
 //
 // Enumeration constants never reach the AST. The parser declares each
 // one in its scope with its value, and puts a constant in place of each
@@ -219,6 +233,16 @@ class ParseContext {
   // the size of a structure, and use a member of a `constexpr` one, from
   // the body that is visible where the expression is.
   std::vector<std::pair<ScopePtr, c99_ast::Type_struct_decl>> struct_bodies;
+  // The `StructDecl`s of the bodies parsed since the block item, or the
+  // declaration at file scope, that is being parsed began, in the order
+  // of their `}`. The parser puts them before that item. A body in a type
+  // name has no place of its own in an expression, and it does nothing
+  // when the program runs, so all that its place in the source decides is
+  // which type each use of its tag means, and `declare_tag`'s names keep
+  // that.
+  std::vector<c99_ast::Type_declaration> struct_decls;
+  // Returns `struct_decls` and empties it.
+  std::vector<c99_ast::Type_declaration> take_struct_decls();
   // The specifiers of each declaration whose `decl_specs` has ended and
   // whose own action hasn't run yet, so `init_declarator` can tell, as
   // soon as a declarator ends, whether it declared a typedef name and
@@ -238,6 +262,8 @@ class ParseContext {
   OrderedMap<std::string, FunctionSpecs> function_specs;
 
   ScopePtr push_scope();
+  // Pushes the scope of a statement that is a block without braces.
+  ScopePtr push_statement_scope();
   // Drops the scope that the `{` lexed last pushed. The parser calls this
   // when that `{` opens the list of an initializer or a compound literal,
   // which the lexer can't tell from a block's.
@@ -270,7 +296,9 @@ class ParseContext {
   // That is the source's name, except that a tag that hides one of an
   // outer scope gets the name `@tagN.tag`. So no two tags in scope at one
   // place have the same name in the AST, and a type there can name each
-  // of them.
+  // of them. A tag in the scope of a statement or a parameter list gets
+  // such a name too, because its `StructDecl` goes in the scope around
+  // the item it's in, where a later tag may have the same source name.
   std::string declare_tag(const std::string& tag, ScopePtr scope = nullptr);
   // A struct/union specifier without a body names `tag`. Returns the
   // visible tag's name in the AST. A tag that no declaration has

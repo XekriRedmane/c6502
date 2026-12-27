@@ -522,6 +522,7 @@ const std::vector<std::pair<std::string_view, std::int64_t>>& expected_returns()
     {"chapter_18/valid/extra_credit/other_features/decr_arrow_lexing.c", 0},
     {"chapter_18/valid/extra_credit/other_features/label_tag_member_namespace.c", 10},
     {"chapter_18/valid/extra_credit/other_features/struct_decl_in_switch_statement.c", 50},
+    {"chapter_18/valid/extra_credit/other_features/type_name_definitions.c", 0},
     {"chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c", 0},
     {"chapter_18/valid/extra_credit/semantic_analysis/decl_shadows_decl.c", 0},
     {"chapter_18/valid/extra_credit/semantic_analysis/redeclare_union.c", 1},

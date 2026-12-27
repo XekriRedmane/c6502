@@ -3153,7 +3153,7 @@ end
 job tests/chapter_18/invalid_struct_tags/for_loop_scope_2.c
 run ["c6502", "tests/chapter_18/invalid_struct_tags/for_loop_scope_2.c", "--parse", "-o", "out.txt"]
 status 0
-file out.txt sha256 4cee11afd01239a1e7d641bcfb15b6fd1e03abaf38a4bee32ff96cf6e2e39c51 4201
+file out.txt sha256 be6cf03d8320c587872ec4a75482be30910b1eaad0a0894674bda1d8a8eecdf9 4207
 end
 job tests/chapter_18/invalid_struct_tags/member_type_undeclared.c
 run ["c6502", "tests/chapter_18/invalid_struct_tags/member_type_undeclared.c", "--parse", "-o", "out.txt"]
@@ -3964,6 +3964,11 @@ job tests/chapter_18/valid/extra_credit/other_features/struct_decl_in_switch_sta
 run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/struct_decl_in_switch_statement.c", "--parse", "-o", "out.txt"]
 status 0
 file out.txt sha256 72a20885ca01260aa35053a9570335e50afb579c69989a8cf8fa603c17e2f02e 14627
+end
+job tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c
+run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c", "--parse", "-o", "out.txt"]
+status 0
+file out.txt sha256 5a15a4aa3968488984c324b259fb893a448ec597d88020400c841536f9ffea7c 266620
 end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c", "--parse", "-o", "out.txt"]

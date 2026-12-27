@@ -139,12 +139,14 @@ struct Attributes {
 };
 
 // The value of a `declaration` or a `var_decl`: the c99 declarations it
-// gives, an inline struct or union body's `StructDecl` first, and
-// whether `[[c6502::save_hardware_stack]]` came before it. A block
-// marks the calls in such a declaration, and the file scope and a `for`
-// statement's first clause reject it.
+// gives, apart from the `StructDecl` of each body in it, which goes in
+// `ParseContext::struct_decls`, whether its specifiers define a struct or
+// union, and whether `[[c6502::save_hardware_stack]]` came before it. A
+// block marks the calls in such a declaration, and the file scope and a
+// `for` statement's first clause reject it.
 struct DeclList {
   std::vector<c99_ast::Type_declaration> decls;
+  bool defines_struct = false;
   bool hw_stack_save = false;
 };
 

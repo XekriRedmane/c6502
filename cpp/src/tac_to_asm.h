@@ -51,6 +51,10 @@ struct Options {
   const PinnedCopies* pinned_copies = nullptr;
   const SlotAliases* slot_aliases = nullptr;
   const ReturnOrders* return_orders = nullptr;
+  // The functions that are given a frame though nothing in the TAC shows
+  // that they get one. The epilogue sets SSP from FP, so
+  // `SaveStackPointer` and `RestoreStackPointer` become no code in them.
+  const passes::NameSet* framed = nullptr;
 };
 
 // Returns the asm program of `prog`. `symbols` is the symbol table

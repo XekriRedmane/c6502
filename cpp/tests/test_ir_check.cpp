@@ -171,6 +171,32 @@ TEST_CASE("ir_check: a read of an automatic integer at a variable index starts i
         "after test, function 'f': a store to the automatic object x at a variable index");
 }
 
+TEST_CASE("ir_check: a function allocates its aligned area once, at its entry") {
+  const auto check = [](const std::string& body) {
+    const auto fn = std::get<c6502::tac_ast::Function>(asdl::load<c6502::tac_ast::Type_top_level>(
+        "Function(\"f\" true [] [" + body + "])"));
+    return message_of([&] { ir_check::check_tac(fn, "test"); });
+  };
+  const ir_check::Enabled on(true);
+  const std::string save = "SaveStackPointer(Var(\"s\")) ";
+  const std::string allocate = "AllocateAligned(40 16 Var(\"p\")) ";
+  const std::string restore = "RestoreStackPointer(Var(\"s\")) Ret(None)";
+  const std::string head = "after test, function 'f': ";
+  CHECK(check(save + allocate + restore).empty());
+  CHECK(check(save + allocate + "Label(\"top\") Jump(\"top\") " + restore).empty());
+  // A pass can leave out the restores that no return reaches, and the
+  // save with them.
+  CHECK(check(allocate + "Label(\"top\") Jump(\"top\")").empty());
+  CHECK(check(save + allocate + allocate + restore) == head + "more than one AllocateAligned");
+  CHECK(check("Label(\"top\") " + save + allocate + "Jump(\"top\") " + restore) ==
+        head + "a jump to top runs the AllocateAligned again");
+  CHECK(check("Jump(\"in\") Label(\"in\") " + save + allocate + restore) ==
+        head + "Jump before the AllocateAligned; a jump to in runs the AllocateAligned again");
+  CHECK(check(allocate + save + restore) ==
+        head + "RestoreStackPointer without a SaveStackPointer before the AllocateAligned");
+  CHECK(check(save + restore) == head + "RestoreStackPointer without an AllocateAligned");
+}
+
 TEST_CASE("ir_check: test_element_rmw.py::TestCheckIr::test_element_indexed_by_y_rejected") {
   // `INC tab,Y` has no 6502 addressing mode.
   const auto prog = asdl::load<c6502::asm_ast::Program>(

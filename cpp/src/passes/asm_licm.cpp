@@ -67,17 +67,20 @@ std::optional<ir::Type_operand> written_key(const MemLoc& w) {
 }
 
 // Returns the key under which the writes of the byte `key` are counted.
-// A slot's name in `zp_slot_symbols` becomes the `ZP` byte at its
-// address, since the zero-page plan gives slots of functions that never
-// run at once the same bytes, and one function can name such a byte by
-// two slots, such as the parameters it passes to two callees.
+// A slot's name in `zp_slot_symbols` becomes a `ZP` byte at its address,
+// since one function can name one byte by two slots. The zero-page plan
+// gives slots of functions that never run at once the same bytes, such
+// as the parameters the function passes to two callees, and the register
+// allocator gives locals that aren't live at once the same byte. A slot
+// above zero page is counted by its address too, though no operand of
+// the code is a `ZP` byte there.
 ir::Type_operand count_key(const ir::Type_operand& key, const SymbolAddrs* zp_slot_symbols) {
   const auto* d = as<ir::Data>(key);
   if (d == nullptr || zp_slot_symbols == nullptr) {
     return key;
   }
   const auto it = zp_slot_symbols->find(d->name);
-  if (it == zp_slot_symbols->end() || it->second + d->offset >= 0x100) {
+  if (it == zp_slot_symbols->end()) {
     return key;
   }
   return ir::ZP{.address = it->second + d->offset, .offset = 0};

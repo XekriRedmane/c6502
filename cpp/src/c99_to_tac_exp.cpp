@@ -358,6 +358,7 @@ void Translator::translate_statement(const c99::Type_statement& stmt, Instrs& in
 void Translator::translate_for_init(const c99::Type_for_init& init, Instrs& instrs) {
   if (const auto* d = std::get_if<c99::InitDecl>(&init)) {
     for (const c99::Type_var_decl& vd : d->var_decls) {
+      note_aligned(vd.name, vd.data_type, vd.alignment, false);
       if (vd.init) {
         translate_var_init(vd, instrs);
       }
@@ -388,6 +389,7 @@ c99::Var Translator::materialize_compound_literal(const c99::CompoundLiteral& cl
                                                         .data_type = cl.target_type,
                                                         .storage_class = cl.storage_class,
                                                         .is_constexpr = cl.is_constexpr,
+                                                        .alignment = cl.alignment,
                                                     }};
     translate_declaration(decl, instrs);
   }
@@ -821,9 +823,12 @@ std::optional<Val> Translator::translate_exp(const Exp& exp_in, Instrs& instrs) 
           // `&x` is a `GetAddress` of the variable, for a local, a
           // parameter, or a static alike, since the asm `LoadAddress`
           // dispatches on the storage class.
+          const std::string& name = std::get<c99::Var>(inner).name;
+          if (address_seen) {
+            note_seen(name);
+          }
           tac::Var dst = temp_var(a.data_type);
-          instrs.push_back(
-              tac::GetAddress{.operand = tac::Var{.name = std::get<c99::Var>(inner).name}, .dst = dst});
+          instrs.push_back(tac::GetAddress{.operand = tac::Var{.name = name}, .dst = dst});
           return dst;
         }
         case EK::Dereference:

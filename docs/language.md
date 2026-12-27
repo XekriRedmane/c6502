@@ -213,10 +213,9 @@ Every type c6502 has is aligned to 1 byte, `max_align_t` included, so
 and every alignment above 1 is what C23 calls an extended alignment.
 C23 §6.2.8 leaves it to the implementation which extended alignments
 are valid, and for objects of which storage durations. In c6502 they
-are the powers of two from 2 to 32768, for objects with static storage
-duration and for members of structs and unions. No extended alignment
-is supported for an object with automatic storage duration, and c6502
-has no thread storage duration, since it rejects `thread_local`.
+are the powers of two from 2 to 32768, for objects with static or
+automatic storage duration and for members of structs and unions.
+c6502 has no thread storage duration, since it rejects `thread_local`.
 
 `alignof(T)` is an integer constant of type `size_t`, and for an array
 type it gives the element's alignment. It rejects a function type and
@@ -224,39 +223,69 @@ an incomplete type, as C23 specifies. It also rejects an expression as
 its operand, which is a GNU extension, and `alignof(typeof(e))` gives
 the alignment of an expression's type instead.
 
-`alignas(T)` and `alignas(n)` give an alignment to an object with
-static storage duration, which the linker then places at a multiple
-of it, or to a member of a struct or union. The constant n is 0, which
-has no effect, or a power of two up to 32768, the largest alignment
-that more than one address in the 6502's 64K meets. Of several
-specifiers on one declaration, the strictest counts, and a specifier
-weaker than the type's alignment is an error. A member's offset is a
-multiple of its alignment, a struct or union takes the strictest
-alignment of its members, and its size is rounded up to a multiple of
-that alignment. So this struct has the size 256 and the alignment 128.
+`alignas(T)` and `alignas(n)` give an alignment to an object, whose
+address is then a multiple of it, or to a member of a struct or union.
+The constant n is 0, which has no effect, or a power of two up to
+32768, the largest alignment that more than one address in the 6502's
+64K meets. Of several specifiers on one declaration, the strictest
+counts, and a specifier weaker than the type's alignment is an error.
+A member's offset is a multiple of its alignment, a struct or union
+takes the strictest alignment of its members, and its size is rounded
+up to a multiple of that alignment. So this struct has the size 256 and
+the alignment 128.
 
 ```c
 struct data { char x; alignas(128) char cacheline[128]; };
 ```
 
-A static object of such a type is aligned to the type's alignment,
-and its padding reads as zero until something writes it. A struct has
-no padding when none of its members has an alignment above 1.
+An object of such a type is aligned to the type's alignment. A struct
+has no padding when none of its members has an alignment above 1. The
+padding of a static object, and of a struct or a member that an
+initializer such as `{}` leaves to be zeroed, reads as zero until
+something writes it.
 
-The soft stack and the zero-page slots that hold automatic objects,
-parameters, and return values aren't aligned. So an alignment above 1
-is an error on an automatic object, which a compound literal in a
-function is unless it's `static`, and on a parameter or return value
-whose type has one. The operand of `sizeof` or `typeof` isn't
-evaluated, so a compound literal or a call in it can have such a type.
-A compound literal's own specifier can't be above 1 wherever the
-literal is, while a compound literal with static storage duration is
-aligned to its type's alignment. A pointer to a type with an alignment
-above 1 works everywhere, and so does a copy between static objects or
-through pointers. The value of `c ? g : h` is in a temporary, so when
-its type has an alignment above 1, `(c ? g : h).a[1]` reads an array
-member, and `char *q = (c ? g : h).a;`, which would point into the
-temporary, is an error.
+The amount of padding depends on the order of the members. When only
+one member is aligned, declaring it first leaves no padding in front of
+it, and the members after it take bytes that could otherwise be padding
+at the end.
+
+```c
+struct late  { char x; alignas(4) char y[2]; char z; };  // 8 bytes
+struct first { alignas(4) char y[2]; char x; char z; };  // 4 bytes
+```
+
+The linker places the static objects. The automatic objects with an
+alignment above 1 go on the soft stack, in one *aligned area* that the
+function makes when it's called and gives back when it returns
+([calling_conventions.md](calling_conventions.md#the-aligned-area)
+describes it). So each call of a recursive function has its own, and a
+declaration in a loop takes no more room each time around. The objects
+are in the order of their declarations, each at the next multiple of its
+alignment, and c6502 doesn't reorder them to save padding.
+
+These go in the area too:
+
+- a compound literal in a function that isn't `static`, when its type or
+  its own specifier has an alignment above 1,
+- a parameter whose type has one, when the program takes its address,
+- the temporary that holds a struct or union value, such as that of
+  `c ? g : h` or `f()`, when the program sees its address, as in
+  `sum((c ? g : h).a)`. As C23 §6.2.4p8 says, the temporary lasts until
+  the end of the full expression.
+
+A scalar under `alignas` goes in the area only when the program takes its
+address. Otherwise the program can't tell where it is, and it's kept
+wherever it would be without the specifier, such as in zero page.
+Returning a struct with an alignment above 1 works like returning any
+other struct, and so does passing one.
+
+An area that can't be anywhere between the end of the hardware stack and
+the end of memory is an error. For example, an area with the alignment
+32768 can take at most 32768 bytes. Nothing checks when the program runs
+that the soft stack has room for the area, which is also so for every
+other use of the soft stack. The rounding can take up to one byte less
+than the strictest alignment, so an object with `alignas(256)` lowers the
+soft stack pointer by up to 255 bytes more than its size.
 
 `alignas(0)` and `alignas(1)` are accepted wherever C23 allows a
 specifier, which leaves out a typedef, a function, a parameter, a

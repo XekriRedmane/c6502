@@ -278,7 +278,10 @@ struct IndirectCall;
 struct Phi;
 struct PullReturnAddress;
 struct PushReturnAddress;
-using Type_instruction = std::variant<Ret, SignExtend, ZeroExtend, Truncate, IntToFloat, IntToDouble, FloatToInt, DoubleToInt, FloatToDouble, DoubleToFloat, GetAddress, Load, Store, IndexedLoad, IndexedStore, IndexedSymbolStore, IndexedConstLoad, IndirectIndexedLoad, IndirectIndexedStore, Unary, Binary, Copy, Jump, JumpIfTrue, JumpIfFalse, JumpIfCmp, JumpIfMasked, Label, FunctionCall, IndirectCall, Phi, PullReturnAddress, PushReturnAddress>;
+struct AllocateAligned;
+struct SaveStackPointer;
+struct RestoreStackPointer;
+using Type_instruction = std::variant<Ret, SignExtend, ZeroExtend, Truncate, IntToFloat, IntToDouble, FloatToInt, DoubleToInt, FloatToDouble, DoubleToFloat, GetAddress, Load, Store, IndexedLoad, IndexedStore, IndexedSymbolStore, IndexedConstLoad, IndirectIndexedLoad, IndirectIndexedStore, Unary, Binary, Copy, Jump, JumpIfTrue, JumpIfFalse, JumpIfCmp, JumpIfMasked, Label, FunctionCall, IndirectCall, Phi, PullReturnAddress, PushReturnAddress, AllocateAligned, SaveStackPointer, RestoreStackPointer>;
 struct Ret {
   std::optional<Type_val> val;
   bool operator==(const Ret& other) const;
@@ -467,6 +470,20 @@ struct PullReturnAddress {
 struct PushReturnAddress {
   Type_val src;
   bool operator==(const PushReturnAddress& other) const;
+};
+struct AllocateAligned {
+  ::c6502::asdl::Int bytes = 0;
+  ::c6502::asdl::Int alignment = 0;
+  Type_val dst;
+  bool operator==(const AllocateAligned& other) const;
+};
+struct SaveStackPointer {
+  Type_val dst;
+  bool operator==(const SaveStackPointer& other) const;
+};
+struct RestoreStackPointer {
+  Type_val src;
+  bool operator==(const RestoreStackPointer& other) const;
 };
 
 // data_type
@@ -671,6 +688,9 @@ enum class Kind_instruction : std::uint8_t {
   Phi,
   PullReturnAddress,
   PushReturnAddress,
+  AllocateAligned,
+  SaveStackPointer,
+  RestoreStackPointer,
 };
 inline Kind_instruction kind(const Type_instruction& v) noexcept {
   return static_cast<Kind_instruction>(v.index());
@@ -1089,6 +1109,17 @@ inline bool PullReturnAddress::operator==(const PullReturnAddress& other) const 
 inline bool PushReturnAddress::operator==(const PushReturnAddress& other) const {
   return src == other.src;
 }
+inline bool AllocateAligned::operator==(const AllocateAligned& other) const {
+  return bytes == other.bytes
+      && alignment == other.alignment
+      && dst == other.dst;
+}
+inline bool SaveStackPointer::operator==(const SaveStackPointer& other) const {
+  return dst == other.dst;
+}
+inline bool RestoreStackPointer::operator==(const RestoreStackPointer& other) const {
+  return src == other.src;
+}
 inline bool Int::operator==(const Int&) const {
   return true;
 }
@@ -1265,6 +1296,12 @@ void write(::c6502::asdl::Writer& w, const PullReturnAddress& v);
 PullReturnAddress read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<PullReturnAddress>);
 void write(::c6502::asdl::Writer& w, const PushReturnAddress& v);
 PushReturnAddress read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<PushReturnAddress>);
+void write(::c6502::asdl::Writer& w, const AllocateAligned& v);
+AllocateAligned read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<AllocateAligned>);
+void write(::c6502::asdl::Writer& w, const SaveStackPointer& v);
+SaveStackPointer read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<SaveStackPointer>);
+void write(::c6502::asdl::Writer& w, const RestoreStackPointer& v);
+RestoreStackPointer read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<RestoreStackPointer>);
 void write(::c6502::asdl::Writer& w, const Type_phi_arg& v);
 Type_phi_arg read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_phi_arg>);
 void write(::c6502::asdl::Writer& w, const PhiArg& v);
@@ -1469,6 +1506,9 @@ void repr(std::string& out, const IndirectCall& v);
 void repr(std::string& out, const Phi& v);
 void repr(std::string& out, const PullReturnAddress& v);
 void repr(std::string& out, const PushReturnAddress& v);
+void repr(std::string& out, const AllocateAligned& v);
+void repr(std::string& out, const SaveStackPointer& v);
+void repr(std::string& out, const RestoreStackPointer& v);
 void repr(std::string& out, const Type_phi_arg& v);
 void repr(std::string& out, const PhiArg& v);
 void repr(std::string& out, const Type_val& v);
@@ -1594,6 +1634,9 @@ void pretty(std::string& out, const IndirectCall& v, int depth);
 void pretty(std::string& out, const Phi& v, int depth);
 void pretty(std::string& out, const PullReturnAddress& v, int depth);
 void pretty(std::string& out, const PushReturnAddress& v, int depth);
+void pretty(std::string& out, const AllocateAligned& v, int depth);
+void pretty(std::string& out, const SaveStackPointer& v, int depth);
+void pretty(std::string& out, const RestoreStackPointer& v, int depth);
 void pretty(std::string& out, const Type_phi_arg& v, int depth);
 void pretty(std::string& out, const PhiArg& v, int depth);
 void pretty(std::string& out, const Type_val& v, int depth);

@@ -1263,6 +1263,16 @@ std::optional<Simulator::Return> Simulator::step(Frame& frame, const ir::Type_in
       return std::nullopt;
     }
     case K::PushReturnAddress:
+    case K::RestoreStackPointer:
+      return std::nullopt;
+    case K::AllocateAligned: {
+      // The return gives the memory back with the rest of the frame's.
+      const auto& a = std::get<ir::AllocateAligned>(ins);
+      write(frame, a.dst, memory_.allocate(address(a.bytes), address(a.alignment)));
+      return std::nullopt;
+    }
+    case K::SaveStackPointer:
+      write(frame, std::get<ir::SaveStackPointer>(ins).dst, 0);
       return std::nullopt;
     case K::Unary: {
       const auto& u = std::get<ir::Unary>(ins);

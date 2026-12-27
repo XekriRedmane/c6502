@@ -545,6 +545,10 @@ class Inliner {
       if (std::holds_alternative<ir::IndirectCall>(ins)) {
         return false;
       }
+      // A copy of the allocation in a loop would lower SSP on every pass.
+      if (std::holds_alternative<ir::AllocateAligned>(ins)) {
+        return false;
+      }
       if (const auto* call = std::get_if<ir::FunctionCall>(&ins); call != nullptr && call->hw_stack_save) {
         return false;
       }

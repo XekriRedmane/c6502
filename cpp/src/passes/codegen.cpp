@@ -29,7 +29,11 @@ OrderedSymbolAddrs merged_symbol_addrs(OrderedSymbolAddrs first, const OrderedSy
   return first;
 }
 
-bool moves_ssp(const asm_ast::Program& prog) {
+bool uses_soft_stack(const asm_ast::Program& prog) {
+  const auto is_ssp = [](const asm_ast::Type_operand& op) {
+    const auto* data = std::get_if<asm_ast::Data>(&op);
+    return data != nullptr && data->name == "SSP";
+  };
   for (const auto& tl : prog.top_level) {
     const auto* fn = std::get_if<asm_ast::Function>(&tl);
     if (fn == nullptr) {
@@ -39,6 +43,13 @@ bool moves_ssp(const asm_ast::Program& prog) {
       const auto* p = std::get_if<asm_ast::FunctionPrologue>(&instr);
       if ((p != nullptr && p->arg_bytes + p->local_bytes != 0) ||
           std::holds_alternative<asm_ast::AllocateStack>(instr)) {
+        return true;
+      }
+      // A function with an aligned area takes the area's address from SSP
+      // (tac_to_asm's `AllocateAligned`). One that calls nothing leaves
+      // SSP as it was, but SSP has to be set for it too.
+      const auto* mov = std::get_if<asm_ast::Mov>(&instr);
+      if (mov != nullptr && (is_ssp(mov->src) || is_ssp(mov->dst))) {
         return true;
       }
     }
@@ -66,7 +77,7 @@ OptimizedProgram optimized_program(asm_ast::Program prog, const AsmContext& ctx,
   out.falls = std::move(r.falls);
   out.zp_records = link_records(r.prog, zp);
   out.prog = place_zp_globals(std::move(r.prog), zp, footprints);
-  out.soft_stack = moves_ssp(out.prog);
+  out.soft_stack = uses_soft_stack(out.prog);
   out.prog = apply_stack_resets(std::move(out.prog), region.stack_resets, out.soft_stack);
   ir_check::check_asm(out.prog, "the -O pipeline");
   check_shares(out.prog, region.shares);
@@ -159,7 +170,7 @@ EmitResult unoptimized_text(asm_ast::Program prog, const AsmContext& ctx,
     meta.items = section_items(out.asm_prog, args.sections);
     meta.zp_objects = link_records(unplaced, args.zp);
     meta.hargs_need = hargs_need(out.asm_prog, args.footprints);
-    meta.soft_stack = moves_ssp(out.asm_prog);
+    meta.soft_stack = uses_soft_stack(out.asm_prog);
     options.link_metadata_lines = format_metadata(meta);
   }
   out.text = asm_emit::emit_program(out.asm2_prog, ctx.layout, options);

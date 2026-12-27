@@ -1,10 +1,42 @@
 // Calls of `asm_dead_store`, each with the program given to the pass,
 // the call's arguments, the compile's context, and the program the pass
 // returns.
+#include <algorithm>
+#include <utility>
+#include <vector>
+
+#include "asm_ast.h"
 #include "doctest.h"
 #include "pass_case.h"
+#include "passes/asm_dead_store.h"
 
 using c6502::testing::check_pass_case;
+
+TEST_CASE("asm_dead_store: a store to SSP is dead where a frame's teardown sets it") {
+  namespace ir = c6502::asm_ast;
+  const ir::Type_operand a = ir::Reg{.reg = ir::A{}};
+  const auto kept = [&](ir::Type_instruction exit, std::vector<ir::Type_instruction> between = {}) {
+    std::vector<ir::Type_instruction> body = {
+        ir::Mov{.src = ir::Data{.name = "p", .offset = 1}, .dst = a},
+        ir::Mov{.src = a, .dst = ir::Data{.name = "SSP", .offset = 1}}};
+    body.insert(body.end(), between.begin(), between.end());
+    body.push_back(std::move(exit));
+    ir::Program prog{.top_level = {ir::Function{
+                         .name = "f", .is_global = true, .instructions = std::move(body)}}};
+    prog = c6502::passes::apply_asm_dead_store(std::move(prog), c6502::passes::AsmContext{}, nullptr);
+    const auto& out = std::get<ir::Function>(prog.top_level[0]).instructions;
+    return std::any_of(out.begin(), out.end(), [&](const ir::Type_instruction& ins) {
+      const auto* mov = std::get_if<ir::Mov>(&ins);
+      return mov != nullptr && mov->src == a;
+    });
+  };
+  CHECK_FALSE(kept(ir::Ret{.arg_bytes = 0, .local_bytes = 3}));
+  // Without a frame, the caller gets SSP as the function leaves it.
+  CHECK(kept(ir::Ret{.arg_bytes = 0, .local_bytes = 0}));
+  CHECK(kept(ir::Return{}));
+  // A callee's frame goes below SSP.
+  CHECK(kept(ir::Ret{.arg_bytes = 0, .local_bytes = 3}, {ir::Call{.name = "g"}}));
+}
 
 TEST_CASE("asm_dead_store: TestCallTransparentForNonAddressTakenLocal.test_call_not_transparent_for_address_taken_local") {
   check_pass_case(

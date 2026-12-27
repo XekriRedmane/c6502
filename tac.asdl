@@ -244,6 +244,31 @@ module TAC {
         -- tac_to_asm lowers the two as a copy of `src` and nothing.
         | PullReturnAddress(val src, val dst)
         | PushReturnAddress(val src)
+        -- The aligned area of a function that has automatic objects of
+        -- an alignment above 1 (src/c99_to_tac_aligned.cpp,
+        -- docs/calling_conventions.md). `AllocateAligned` lowers SSP by
+        -- `bytes` and then down to where SSP+1 is a multiple of
+        -- `alignment`, a power of two from 2 to 32768, and puts SSP+1,
+        -- the area's address, in the pointer `dst`. It's in the
+        -- function's entry block, so that it runs once in a call, and a
+        -- function has at most one. No pass copies it or moves it, and
+        -- `inline_functions` leaves a function that has one alone.
+        --
+        -- `SaveStackPointer` puts SSP in the 2-byte `dst` before the
+        -- allocation, and `RestoreStackPointer` sets SSP to `src`
+        -- before each `Ret`. Under `-O` a function may have no frame,
+        -- and then nothing else gives the area back. The epilogue of a
+        -- function that has a frame sets SSP from FP, so tac_to_asm
+        -- writes no code for either there. An unoptimized function has
+        -- one, since the area's address is a local in it, and so does
+        -- one that takes arguments on the soft stack. Which others do is
+        -- known after register allocation, and passes/optimized_front.h
+        -- then lowers the program again. The TAC interpreter allocates
+        -- the area in the memory of the call's frame, and
+        -- `RestoreStackPointer` does nothing there.
+        | AllocateAligned(int bytes, int alignment, val dst)
+        | SaveStackPointer(val dst)
+        | RestoreStackPointer(val src)
     phi_arg = PhiArg(identifier pred_label, val source)
     val = Constant(const) | Var(identifier name)
     -- `BinToBcd` is `__c6502_bin_to_bcd`: `src` is an `unsigned int`,

@@ -157,9 +157,10 @@ struct LinkMetadata {
   std::vector<SplitMeta> splits;
   std::vector<KeepMeta> keeps;
   std::vector<BranchMeta> branches;
-  // Whether the unit's code moves SSP, and the functions whose stack
-  // reset leaves SSP alone because the unit's code doesn't move it. The
-  // linker rejects a program that has both, in any of its units.
+  // Whether the unit's code uses the soft stack (`uses_soft_stack` in
+  // codegen.h), and the functions whose stack reset leaves SSP alone
+  // because the unit's code doesn't use it. The linker rejects a program
+  // that has both, in any of its units.
   bool soft_stack = false;
   std::vector<std::string> hardware_resets;
   // Whether the unit was compiled without -O, so that it calls every

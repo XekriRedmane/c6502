@@ -4,6 +4,7 @@
 // definition in another unit, and the `.s` text, whose link metadata
 // carries the alignment through assembling it. The linked programs run
 // on the simulator and read the low bits of their objects' addresses.
+// One passes structs of an aligned type between two units.
 #include <cstdint>
 #include <map>
 #include <string>
@@ -193,6 +194,57 @@ TEST_CASE("alignas link: an aligned object where the script fixes the address fa
         "where it starts output section .data or follows an assignment, to a multiple of 16. "
         "Give the section an aligned address, or put something else in front of it in the "
         "script\n");
+}
+
+TEST_CASE("alignas link: units pass and return structs of an aligned type") {
+  // Each unit aligns its own copies, and the argument and the result
+  // travel between them as those of an unaligned struct do.
+  const std::string decls = R"c(#include <stdint.h>
+struct s { uint8_t c; alignas(32) uint8_t a[5]; };
+struct small { alignas(2) uint8_t v; };
+struct s turned(uint8_t skew, struct s p);
+struct small next(struct small v);
+uint8_t sum(const struct s *p);
+)c";
+  const std::string lib = decls + R"c(
+struct s turned(uint8_t skew, struct s p) {
+    struct s r = {.c = p.c + skew};
+    uint8_t *from = p.a;
+    for (uint8_t i = 0; i < 5; i++) r.a[i] = from[4 - i];
+    if ((uintptr_t)from % 32 || (uintptr_t)&r % 32) r.c = 0;
+    return r;
+}
+struct small next(struct small v) {
+    struct small *p = &v;
+    p->v += 1 + (uintptr_t)p % 2;
+    return v;
+}
+uint8_t sum(const struct s *p) {
+    uint8_t t = (uintptr_t)p % 32;
+    for (uint8_t i = 0; i < 5; i++) t += p->a[i];
+    return t;
+}
+)c";
+  const std::string user = decls + R"c(
+int main(void) {
+    uint8_t before = 9;
+    struct s x = {1, {2, 3, 4, 5, 6}};
+    x = turned(before, x);
+    if (x.c != 10 || x.a[0] != 6 || x.a[4] != 2 || sum(&x) != 20) return 1;
+    struct small v = next(next((struct small){5}));
+    return v.v - 7 + (before != 9);
+}
+)c";
+  for (const bool optimize : {false, true}) {
+    CAPTURE(optimize);
+    const suite::TempDir tmp;
+    REQUIRE(suite::compile_object(lib, tmp.file("lib.o"), optimize) == 0);
+    REQUIRE(suite::compile_object(user, tmp.file("user.o"), optimize) == 0);
+    const auto o = suite::link({tmp.file("lib.o"), tmp.file("user.o")}, tmp.file("prog"));
+    INFO(o.err());
+    REQUIRE(o.status.value_or(-1) == 0);
+    CHECK(run(tmp.file("prog")) == 0);
+  }
 }
 
 TEST_CASE("alignas link: objdump gives an aligned object's section its alignment") {

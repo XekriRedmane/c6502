@@ -2091,14 +2091,4 @@ void Descent::no_type_name_alignment(const TypeNameAlign& align) {
   }
 }
 
-void Descent::check_compound_literal_alignment(const TypeNameAlign& align) {
-  if (align.alignment.value_or(0) > 1) {
-    throw ParserError("`" + align.keyword + "` gives this compound literal the alignment " +
-                      pyrepr::integer(*align.alignment) +
-                      ", and c6502 takes an alignment above 1 only on a declaration of an "
-                      "object with static storage duration or a struct or union member, so "
-                      "declare a `static` object with the alignment and use it instead");
-  }
-}
-
 }  // namespace c6502::parser

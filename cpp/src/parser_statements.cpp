@@ -429,7 +429,6 @@ Exp Descent::parse_compound_literal_rest(Type target, const std::vector<lark::To
     if (align.alignment && storage_class && std::holds_alternative<ir::Register>(*storage_class)) {
       throw ParserError("`" + align.keyword + "` can't go with `register` (C23 §6.7.6p2)");
     }
-    check_compound_literal_alignment(align);
     const Type& core = unqualified(target);
     if (std::holds_alternative<ir::FunType>(core) || std::holds_alternative<ir::Void>(core)) {
       throw ParserError("a compound literal's type must be an object type (C99 §6.5.2.5.1)");
@@ -458,7 +457,8 @@ Exp Descent::parse_compound_literal_rest(Type target, const std::vector<lark::To
     return ir::CompoundLiteral{.target_type = std::move(target),
                                .init = std::move(*init),
                                .storage_class = std::move(storage_class),
-                               .is_constexpr = is_constexpr};
+                               .is_constexpr = is_constexpr,
+                               .alignment = align.alignment.value_or(0)};
   });
 }
 

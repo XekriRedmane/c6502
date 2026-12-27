@@ -1,5 +1,5 @@
 // The `Translator` of the `c99_to_tac` stage and the helpers its
-// lowerings share. The lowering is split over four files:
+// lowerings share. The lowering is split over five files:
 //
 // - src/c99_to_tac.cpp: the stage's free functions (the erasure of
 //   `short`, `nullptr_t`, `bool`, and the bit-precise types, the TAC
@@ -11,7 +11,9 @@
 // - src/c99_to_tac_lvalues.cpp: initializers, lvalues, and subscripts;
 // - src/c99_to_tac_conversions.cpp: increments, compound assignments,
 //   casts, the bit-precise padding, conversions to `bool`, the
-//   short-circuit operators, and the maps of the operators.
+//   short-circuit operators, and the maps of the operators;
+// - src/c99_to_tac_aligned.cpp: the automatic objects that have an
+//   alignment above 1.
 //
 // The struct declares every lowering, since the parts call each other
 // throughout.
@@ -302,7 +304,24 @@ struct Translator {
     FlagScope& operator=(const FlagScope&) = delete;
   };
   Val translate_base_pointer(const Exp& ptr, Instrs& instrs);
-  void check_seen_temporary(const tac::Var& v, const Type& t) const;
+
+  // --- Aligned automatic objects (src/c99_to_tac_aligned.cpp) ---
+  // An automatic object of the function being translated that has an
+  // alignment above 1. `in_area` is whether it goes in the function's
+  // aligned area.
+  struct AlignedObject {
+    std::string name;
+    Type type;
+    asdl::Int align = 1;
+    bool in_area = false;
+    bool is_param = false;
+  };
+  std::vector<AlignedObject> aligned_objects;
+  void note_aligned(const std::string& name, const Type& t, asdl::Int specified, bool is_param);
+  void note_seen(const std::string& name);
+  AlignedObject* find_aligned(std::string_view name);
+  bool in_aligned_area(std::string_view name) const;
+  Instrs place_aligned_objects(const std::string& fn, Instrs body);
 
   // --- Struct copies (src/c99_to_tac_lvalues.cpp) ---
   // One side of a struct copy: the bytes from `offset` in the object

@@ -120,6 +120,55 @@ int main(void) {
   CHECK(contains(function_text(zp, "deeper"), "JMP again\n"));
 }
 
+TEST_CASE("reset_stack: an aligned area counts as a use of the soft stack") {
+  // Neither function has a frame with -O. The leaf only reads SSP, which
+  // has to be set for it, and `again` allocates its area after the reset,
+  // so each lap finds SSP and the area where the first one did.
+  const std::string leaf = R"(
+unsigned char get(unsigned char i) {
+    alignas(8) unsigned char a[8];
+    for (unsigned char k = 0; k < 8; k++)
+        a[k] = k ^ i;
+    return a[i & 7];
+}
+)";
+  CHECK(contains(codegen(leaf, Pipeline::kOptimized), "\n; soft_stack\n"));
+  const std::string laps = R"(
+unsigned char laps, faults;
+unsigned char *volatile area;
+void bump(unsigned char *p) { p[1] += laps; }
+[[noreturn]] void again(void) {
+    __c6502_reset_stack();
+    alignas(64) unsigned char a[3] = {laps, 1};
+    if (laps != 0 && area != a)
+        faults++;
+    if ((unsigned)a & 63)
+        faults++;
+    area = a;
+    bump(a);
+    if (a[0] != laps || a[1] != laps + 1)
+        faults++;
+    if (++laps < 5)
+        again();
+    for (;;) {
+    }
+}
+int main(void) {
+    again();
+}
+)";
+  for (const Pipeline pipeline : kBothPipelines) {
+    INFO(pipeline);
+    CHECK(function_text(codegen(laps, pipeline), "again")
+              .starts_with("LDX #$FF\nTXS\nLDA #<__ssp_init\nSTA SSP\nLDA #>__ssp_init\nSTA SSP+1\n"));
+    sim::Simulation s = build_sim(laps, pipeline);
+    const sim::SimResult r = s.run(200000, sim::AtLimit::kReturn);
+    REQUIRE(r.timed_out);
+    CHECK(r.memory[s.symbol("laps")] == 5);
+    CHECK(r.memory[s.symbol("faults")] == 0);
+  }
+}
+
 TEST_CASE("reset_stack: a reset that leaves SSP alone doesn't link with a unit that moves SSP") {
   const TempDir tmp;
   const std::string reset = tmp.file("reset.o");

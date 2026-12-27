@@ -267,6 +267,46 @@ std::vector<std::string> automatic_index_problems(const tac::Function& fn,
   return problems;
 }
 
+// Returns what's wrong with the aligned area of `fn`. An allocation
+// without a save is right in a function that never returns, whose
+// restores and then its save the TAC passes drop.
+std::vector<std::string> aligned_area_problems(const tac::Function& fn) {
+  std::vector<std::string> problems;
+  const auto& instrs = fn.instructions;
+  const auto is_allocation = [](const auto& i) { return isa<tac::AllocateAligned>(i); };
+  const auto at = std::find_if(instrs.begin(), instrs.end(), is_allocation);
+  const bool restores = std::any_of(instrs.begin(), instrs.end(),
+                                    [](const auto& i) { return isa<tac::RestoreStackPointer>(i); });
+  if (at == instrs.end()) {
+    if (restores) {
+      problems.push_back("RestoreStackPointer without an AllocateAligned");
+    }
+    return problems;
+  }
+  if (std::any_of(at + 1, instrs.end(), is_allocation)) {
+    problems.push_back("more than one AllocateAligned");
+  }
+  bool saved = false;
+  std::set<std::string_view, std::less<>> before;
+  for (auto it = instrs.begin(); it != at; ++it) {
+    if (const auto* label = std::get_if<tac::Label>(&*it)) {
+      before.insert(label->name);
+    } else if (jump_target(*it) != nullptr || isa<tac::Ret>(*it)) {
+      problems.push_back(constructor_name(*it) + " before the AllocateAligned");
+    }
+    saved = saved || isa<tac::SaveStackPointer>(*it);
+  }
+  for (const auto& instr : instrs) {
+    if (const std::string* target = jump_target(instr); target != nullptr && before.contains(*target)) {
+      problems.push_back("a jump to " + *target + " runs the AllocateAligned again");
+    }
+  }
+  if (restores && !saved) {
+    problems.push_back("RestoreStackPointer without a SaveStackPointer before the AllocateAligned");
+  }
+  return problems;
+}
+
 std::vector<std::string> temp_problems(const tac::Function& fn, const Names& uses,
                                        const Names& defs) {
   std::set<std::string_view, std::less<>> defined(fn.params.begin(), fn.params.end());
@@ -359,6 +399,9 @@ std::vector<std::string> tac_problems(const tac::Function& fn, const SymbolTable
                                                          !labels.contains(*target)) {
       problems.push_back("jump to missing label " + *target);
     }
+  }
+  for (std::string& problem : aligned_area_problems(fn)) {
+    problems.push_back(std::move(problem));
   }
   Names uses;
   Names defs;

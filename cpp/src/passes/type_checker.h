@@ -323,18 +323,13 @@ class TypeChecker {
     bool unaligned_definition = false;
   };
   std::map<std::string, DeclaredAlignment, std::less<>> declared_alignments;
-  // The depth of `sizeof` operands around the expression being checked,
-  // plus one when the parser checks the operand of a `typeof` or the
-  // initializer of an `auto` object for its type alone. The expression
-  // isn't evaluated there (C23 §6.5.4.4p2), so a compound literal or a
-  // call in it makes no object, and its alignment doesn't matter.
-  int unevaluated = 0;
 
-  // Records the alignment of the object `vd` declares, whose symbol is
-  // in the table, and throws for an alignment the declaration can't
-  // have: one weaker than its type's, one above 1 on an automatic
-  // object, one that disagrees with another declaration's, and one that
-  // its fixed address isn't a multiple of.
+  // Throws when the alignment specifier of `vd` is weaker than its
+  // type's alignment. For a static object, whose symbol is in the table,
+  // it also records the alignment, and throws for one that disagrees
+  // with another declaration's or that its fixed address isn't a
+  // multiple of. c99_to_tac reads an automatic object's alignment from
+  // its declaration and its type.
   void check_object_alignment(const c99_ast::Type_var_decl& vd);
   // Throws when the static object `name`, whose attributes are `attr`,
   // has a fixed address that isn't a multiple of its alignment, or goes
@@ -346,10 +341,6 @@ class TypeChecker {
   // {...};`. An `extern` object's alignment goes in the link metadata,
   // and the linker checks the definition against it.
   void align_completed_objects();
-  // Throws when the type `t` of `what`, a parameter, an argument, or a
-  // return value, has an alignment above 1, which c6502 doesn't give the
-  // soft stack or the zero-page slots.
-  void no_automatic_alignment(const Type& t, std::string_view what) const;
 
   void push_tag_scope();
   void pop_tag_scope();

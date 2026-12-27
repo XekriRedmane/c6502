@@ -24,6 +24,18 @@ bool starts_with(std::string_view s, std::string_view prefix) {
   return s.substr(0, prefix.size()) == prefix;
 }
 
+bool is_ssp(const ir::Type_operand& op) {
+  const auto* d = as<ir::Data>(op);
+  return d != nullptr && d->name == "SSP";
+}
+
+// Returns whether the return `ins` tears down a frame, which sets SSP
+// from FP and doesn't read it.
+bool sets_ssp(const ir::Type_instruction& ins) {
+  const auto* ret = as<ir::Ret>(ins);
+  return ret != nullptr && ret->arg_bytes + ret->local_bytes != 0;
+}
+
 }  // namespace
 
 bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
@@ -71,6 +83,9 @@ bool is_dead_cfg(Instrs instrs, std::size_t start, const LabelMap& labels,
       }
     }
     if (isa<ir::Ret, ir::Return>(next)) {
+      if (sets_ssp(next) && is_ssp(target)) {
+        continue;
+      }
       if (!is_dead_at_exit(target, zp_slot_symbols)) {
         return false;
       }

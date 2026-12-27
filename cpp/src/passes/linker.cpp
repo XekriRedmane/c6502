@@ -61,8 +61,8 @@ using asdl::Int;
 CompileError link_error(const std::string& message) { return CompileError("LinkError", message); }
 
 // Throws when a unit's function resets only the hardware stack, which
-// `-O` chooses when the unit's own code never moves SSP, and another
-// unit's code moves SSP. Each restart would then leave SSP where the
+// `-O` chooses when the unit's own code doesn't use the soft stack, and
+// another unit's code does. Each restart would then leave SSP where the
 // abandoned calls had moved it, and the soft stack would run down
 // through memory. `metas[i]` is the metadata of `inputs[i]`.
 void check_stack_resets(const ld::Objects& inputs, const std::vector<LinkMetadata>& metas) {
@@ -86,8 +86,8 @@ void check_stack_resets(const ld::Objects& inputs, const std::vector<LinkMetadat
                      " uses the soft stack, whose pointer a restart has to reset too. Make "
                      "every function of " +
                      inputs[*soft_unit].first +
-                     " qualify for zp_abi, or compile every unit without -O, where the reset "
-                     "sets SSP as well");
+                     " qualify for zp_abi, without automatic objects of an alignment above 1, "
+                     "or compile every unit without -O, where the reset sets SSP as well");
   }
 }
 

@@ -105,17 +105,24 @@ struct Synthesized {
 // the metadata, and each def's number of local bytes.
 Synthesized synthesize(const LinkMetadata& merged);
 
+// Returns the names whose addresses the initial values of the
+// zero-page objects `meta` defines hold.
+NameSet init_names(const LinkMetadata& meta);
+
 // Gives each internal item and internal zero-page object whose name
 // another unit also uses, or that `taken` holds, the name `name.k` in
 // unit `k`, in the unit's metadata and its object's symbols, with the
-// slots of a renamed function, and returns each unit's renames.
+// slots of a renamed function, and returns each unit's renames. An
+// internal item in the unit's `init_names` is always renamed, since the
+// linker's own code names it, and a name with the unit's number can't
+// be taken for a name that another unit leaves undefined.
 // `objects` and `metas` are in the order of the link, one metadata for
 // each object. Throws LinkError when two units define one external name.
 std::vector<Renames> rename_locals(Objects& objects, std::vector<LinkMetadata>& metas,
                                    const NameSet& taken);
 
 // Applies `renames` to every function, slot, item, and zero-page object
-// name in `meta`.
+// name in `meta`, and to the names in initial values.
 void rename_meta(LinkMetadata& meta, const Renames& renames);
 
 // Returns every unit's records of each zero-page object. Throws

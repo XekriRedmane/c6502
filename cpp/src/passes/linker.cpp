@@ -16,8 +16,8 @@
 //     `build_local_slot_symbols`, and `bind_extern_params`.
 //  8. `reassemble`, which assembles a unit again from its `.c6502.asm`
 //     when a name it reached in zero page lands above $FF.
-//  9. `ld::relax` on every section, `merge_identical`, and
-//     `make_split_tables`.
+//  9. `share_init_names`, `ld::relax` on every section,
+//     `merge_identical`, and `make_split_tables`.
 // 10. The assembly of the linker's own code (`init_lines` for `__zp_init`
 //     and for each OVERLAY member's `__init_` routine, `__spill`,
 //     and `data_lines` for a promoted object put back in the data
@@ -531,6 +531,7 @@ elf::ElfFile link_objects(ld::Objects inputs, const std::optional<link_script::S
   NameSet outside(demoted.begin(), demoted.end());
   for (const auto& [name, _] : spilled) outside.insert(name);
   reassemble(objects, renames, to_names(placed_names), outside);
+  share_init_names(objects, metas);
 
   {
     const ld::Definitions definitions = ld::global_definitions(objects);

@@ -20,7 +20,9 @@
 //    table, or its copy in byte planes, that a unit names and no object
 //    defines from the other. It runs after `reassemble`, since
 //    `reassemble` rebuilds a unit from its text and would drop a
-//    section that `make_split_tables` added.
+//    section that `make_split_tables` added. `share_init_names` runs
+//    after `reassemble` for the same reason, since the rebuilt unit's
+//    internal symbols are local again.
 // 7. `unit` builds the layout's unit of each object, and `jump_targets`
 //    gives the layout the pointers that `JMP (addr)` instructions read,
 //    which the layout keeps off $xxFF. After the layout
@@ -40,6 +42,7 @@
 #include "errors.h"
 #include "passes/branch_weights.h"
 #include "passes/keep_loops.h"
+#include "passes/linker_metadata.h"
 #include "passes/runtime_library.h"
 #include "passes/zp_globals.h"
 #include "pyrepr.h"
@@ -430,6 +433,16 @@ std::vector<ld::OutputSymbol> output_symbols(
   return out;
 }
 
+void share_init_names(ld::Objects& objects, const std::vector<LinkMetadata>& metas) {
+  const std::size_t n = std::min(objects.size(), metas.size());
+  for (std::size_t k = 0; k < n; ++k) {
+    const NameSet names = init_names(metas[k]);
+    for (const elf::SymbolPtr& s : objects[k].second.symbols) {
+      if (is_item_label(*s) && names.contains(s->name)) s->bind = elf::STB_GLOBAL;
+    }
+  }
+}
+
 void merge_identical(ld::Objects& objects, std::vector<LinkMetadata>& metas,
                      const ItemResidence& residence) {
   std::map<Contents, std::vector<std::pair<link_script::Residence, elf::SymbolPtr>>, ContentsLess>
@@ -615,6 +628,9 @@ void make_split_tables(ld::Objects& objects, std::vector<LinkMetadata>& metas) {
   }
   if (splits.empty()) return;
   NameSet named;
+  for (const LinkMetadata& m : metas) {
+    for (const std::string& name : init_names(m)) named.insert(name);
+  }
   for (const auto& [_, obj] : objects) {
     for (const elf::SectionPtr& sec : obj.sections) {
       for (const elf::Reloc& r : sec->relocs) {

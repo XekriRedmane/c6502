@@ -557,7 +557,7 @@ discards.
 | A function that returns a value | It has no caller to give the value to. |
 | A function with parameters | Its callers can pass the arguments on the soft stack, which the reset discards before the function reads them. |
 | A path through the function that reaches a `return` or the end of its body | The reset discarded the return address that the `RTS` would pop, so the `RTS` would continue after whatever address the bytes at `$0100` and `$0101` hold. Each path has to end in an endless loop or in a call of a `[[noreturn]]` function. A loop counts as endless only when its condition is a constant, such as `for (;;)` or `while (1)`. |
-| A link of a unit whose reset leaves SSP alone with a unit that moves SSP | See below. |
+| A link of a unit whose reset leaves SSP alone with a unit that uses the soft stack | See below. |
 
 The last rule is checked by the linker, and the others by the
 compiler.
@@ -577,15 +577,16 @@ reset sets SSP depends on the unit that holds the function.
 - Without `-O`, the reset always sets SSP, since every function with
   a frame or arguments keeps them on the soft stack.
 - With `-O`, the reset sets SSP when a function of the unit has a
-  frame on the soft stack or passes arguments on it ("Which functions
+  frame on the soft stack, passes arguments on it ("Which functions
   qualify" in [calling_conventions.md](calling_conventions.md) lists
-  when a function does). A program whose functions all use zp_abi never
-  moves SSP, so its reset is the two instructions, and the program
-  needn't define `__ssp_init`. The unit's link metadata names each
-  function whose reset leaves SSP alone, and the linker rejects a
-  program in which another unit compiled by c6502 moves SSP. A
-  hand-written assembly file that moves SSP carries no metadata, so
-  the linker's check doesn't cover it.
+  when a function does), or has an automatic object of an alignment
+  above 1 there ("The aligned area" in the same file). The code of a
+  program without any of these never uses SSP, so its reset is the two
+  instructions, and the program needn't define `__ssp_init`. The unit's
+  link metadata names each function whose reset leaves SSP alone, and
+  the linker rejects a program in which another unit compiled by c6502
+  uses the soft stack. A hand-written assembly file that moves SSP
+  carries no metadata, so the linker's check doesn't cover it.
 
 FP isn't set. A function with a frame saves FP and sets it in its
 prologue, which runs after the reset, and that's the only state of FP

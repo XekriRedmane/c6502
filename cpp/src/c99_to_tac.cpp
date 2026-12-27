@@ -2445,6 +2445,12 @@ tac::Function Translator::translate_function_decl(const c99::Type_function_decl&
   std::optional<std::string> prior = std::move(sret_param);
   sret_param = sret;
   copy_temps = OrderedMap<std::string, tac::Var>{};
+  aligned_objects.clear();
+  if (const auto* ft = std::get_if<c99::FunType>(&fd.data_type)) {
+    for (std::size_t i = 0; i < std::min(fd.params.size(), ft->params.size()); ++i) {
+      note_aligned(fd.params[i], ft->params[i], 0, true);
+    }
+  }
   keep_count = 0;
   Instrs instrs;
   translate_block(**fd.body, instrs);
@@ -2464,6 +2470,7 @@ tac::Function Translator::translate_function_decl(const c99::Type_function_decl&
       instrs.push_back(tac::Ret{.val = tac_const_val(ret_type, 0)});
     }
   }
+  instrs = place_aligned_objects(fd.name, std::move(instrs));
   // Function names aren't renamed by identifier resolution, since
   // linkage needs the source spelling, so the symbol table is keyed by
   // `fd.name`. A function missing from the table, which only the unit
@@ -2559,6 +2566,7 @@ void Translator::translate_declaration(const c99::Type_declaration& decl, Instrs
   if (vd.storage_class && asdl::isa<c99::Static, c99::Extern>(*vd.storage_class)) {
     return;
   }
+  note_aligned(vd.name, vd.data_type, vd.alignment, false);
   if (vd.init) {
     translate_var_init(vd, instrs);
   }

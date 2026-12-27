@@ -1475,6 +1475,7 @@ Type TypeChecker::check_compound_literal(ir::CompoundLiteral& exp) {
   vd.data_type = t;
   vd.storage_class = storage;
   vd.is_constexpr = exp.is_constexpr;
+  vd.alignment = exp.alignment;
   try {
     check_block_var(vd);
   } catch (const TypeCheckError& e) {

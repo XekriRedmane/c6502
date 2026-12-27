@@ -303,7 +303,9 @@ module C99 {
         -- one it's static, with a constant initializer. An array of
         -- unknown size (`(int[]){1, 2}`) takes its size from the
         -- initializer in the type checker.
-        | CompoundLiteral(identifier name, data_type target_type, exp init, data_type?, storage_class? storage_class, bool is_constexpr)
+        | CompoundLiteral(identifier name, data_type target_type, exp init, data_type?, storage_class? storage_class, bool is_constexpr, int alignment = 0)
+        -- `alignment` is what the type name's alignment specifiers
+        -- give, as in var_decl.
 
     -- `Plus` is unary `+`, which only applies the integer promotions.
     -- One step of a designation. The parser folds an array

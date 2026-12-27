@@ -491,6 +491,7 @@ struct CompoundLiteral {
   std::optional<Type_data_type> data_type;
   std::optional<Type_storage_class> storage_class;
   bool is_constexpr = false;
+  ::c6502::asdl::Int alignment = 0;
   bool operator==(const CompoundLiteral& other) const;
 };
 
@@ -1246,7 +1247,8 @@ inline bool CompoundLiteral::operator==(const CompoundLiteral& other) const {
       && init == other.init
       && data_type == other.data_type
       && storage_class == other.storage_class
-      && is_constexpr == other.is_constexpr;
+      && is_constexpr == other.is_constexpr
+      && alignment == other.alignment;
 }
 inline bool ZeroPage::operator==(const ZeroPage& other) const {
   return address == other.address;

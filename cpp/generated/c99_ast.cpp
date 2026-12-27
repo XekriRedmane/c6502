@@ -4597,6 +4597,10 @@ void write(::c6502::asdl::Writer& w, const CompoundLiteral& v) {
   }
   w.space();
   w.write_bool(v.is_constexpr);
+  if (v.alignment != 0) {
+    w.space();
+    w.write_int(v.alignment);
+  }
   w.close();
 }
 
@@ -4614,8 +4618,12 @@ static CompoundLiteral read_body_CompoundLiteral(::c6502::asdl::Reader& r) {
     f4 = read(r, ::c6502::asdl::Tag<Type_storage_class>{});
   }
   bool f5 = r.read_bool();
+  ::c6502::asdl::Int f6 = 0;
+  if (!r.at_close()) {
+    f6 = r.read_int();
+  }
   r.close();
-  return CompoundLiteral{std::move(f0), std::move(f1), std::move(f2), std::move(f3), std::move(f4), std::move(f5)};
+  return CompoundLiteral{std::move(f0), std::move(f1), std::move(f2), std::move(f3), std::move(f4), std::move(f5), std::move(f6)};
 }
 
 void repr(std::string& out, const CompoundLiteral& v) {
@@ -4640,6 +4648,10 @@ void repr(std::string& out, const CompoundLiteral& v) {
   }
   out += ", is_constexpr=";
   out += v.is_constexpr ? "True" : "False";
+  if (v.alignment != 0) {
+    out += ", alignment=";
+    out += ::c6502::asdl::int_to_string(v.alignment);
+  }
   out += ")";
 }
 
@@ -4677,6 +4689,12 @@ void pretty(std::string& out, const CompoundLiteral& v, int depth) {
   out += "is_constexpr=";
   out += v.is_constexpr ? "True" : "False";
   out += ',';
+  if (v.alignment != 0) {
+    newline(out, depth + 1);
+    out += "alignment=";
+    out += ::c6502::asdl::int_to_string(v.alignment);
+    out += ',';
+  }
   newline(out, depth);
   out += ')';
 }

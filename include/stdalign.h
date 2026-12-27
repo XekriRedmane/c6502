@@ -8,8 +8,8 @@
  *
  * Every type is aligned to 1 byte, `max_align_t` included, except a
  * struct or union with a member of a stricter alignment. An alignment
- * above 1 can be given to an object with static storage duration, or
- * to a struct or union member (docs/language.md).
+ * above 1 can be given to an object, a compound literal, or a struct or
+ * union member (docs/language.md).
  */
 #ifndef _STDALIGN_H
 #define _STDALIGN_H

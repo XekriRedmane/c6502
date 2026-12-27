@@ -480,6 +480,119 @@ unsigned int fact(unsigned char n) {
 }
 ```
 
+### The aligned area
+
+`FP` can have any value, so the address of an object at a constant
+offset from it can be odd, and `-O` gives out zero-page bytes without
+regard to alignment. So a function with automatic objects of an alignment
+above 1 ([language.md](language.md#alignas-and-alignof)) puts them in
+its *aligned area*, a block of the soft stack below its frame. The
+area's address is a multiple of the strictest alignment among them, and
+each object is at a constant offset from it. In this function, `pair` is
+at offset 0 and `row` at offset 16, the next multiple of 16 after the 3
+bytes of `pair`.
+
+```c
+#include <stdint.h>
+
+void fill(uint8_t *p, uint8_t *q);
+
+uint8_t f(uint8_t i) {
+    alignas(2) uint8_t pair[3];
+    alignas(16) uint8_t row[5];
+    fill(pair, row);
+    return row[i];
+}
+```
+
+Once, at its entry, the function takes the 21 bytes of the area from
+`SSP`, and goes on down to an address that's a multiple of 16. It keeps
+that address in a local, and leaves `SSP` one below it. This is the
+code with `-O`, with the local's bytes named `area` here.
+
+```
+   SEC                  ; area = (SSP + 1 - 21) rounded down to 16
+   LDA   SSP
+   SBC   #$14
+   AND   #$F0
+   STA   area
+   LDA   SSP+1
+   SBC   #$00
+   STA   area+1
+   SEC                  ; SSP = area - 1
+   LDA   area
+   SBC   #$01
+   STA   SSP
+   LDA   area+1
+   SBC   #$00
+   STA   SSP+1
+```
+
+The body reaches the objects through that address, as it reaches any
+object through a pointer. The stack looks like this in the body, with
+higher addresses at the top.
+
+```
+            +---------------------------+
+            | f's frame, when it has    |
+            | one, and its callers'     |
+            +---------------------------+
+            | 0 to 15 unused bytes      |  that the rounding takes
+            +---------------------------+
+   area+20  |                           |  \
+     ...    | row[0] to row[4]          |   |  at a multiple of 16
+   area+16  |                           |  /
+            +---------------------------+
+   area+15  |                           |
+     ...    | padding, 13 bytes         |
+   area+3   |                           |
+            +---------------------------+
+   area+2   |                           |  \
+     ...    | pair[0] to pair[2]        |   |  at the area's address
+   area     |                           |  /
+            +---------------------------+
+   area-1   | next free byte            |  <- SSP
+            +---------------------------+
+```
+
+A call in the body pushes its arguments below `SSP` as usual, and the
+callee's frame goes below them. The function gives the area back when it
+returns:
+
+- An unoptimized function has a frame, and so does one that takes
+  arguments on the soft stack. The epilogue sets `SSP` from `FP`, which
+  frees the area with the frame.
+- Any other function saves `SSP` before it makes the area, and puts it
+  back before each return. So a zp_abi function can have an area without
+  a frame, and its result comes back in the same place as without one.
+
+With `-O`, `SSP` isn't lowered in a function that calls nothing, not
+even a runtime helper, since no other code uses the soft stack while it
+runs, and then it isn't saved either. In any program, an interrupt
+handler that runs compiled code has to point `SSP` at a stack of its own
+first, because a prologue and an epilogue write `SSP` one byte at a
+time.
+
+A parameter that goes in the area arrives where the convention puts it,
+and the function copies it into the area at its entry. A result with an
+alignment above 1 is returned like any other, and a caller that gives a
+function an address for its result needn't give an aligned one.
+
+Making the area takes these bytes of code and cycles for an alignment A,
+whatever the size of the area. The `-O` figures are for a function that
+keeps the address and the saved `SSP` in zero page.
+
+| | A from 2 to 128 | A = 256 | A from 512 |
+|---|---|---|---|
+| `-O`, calling nothing | 15 bytes, 20 cycles | 14 bytes, 18 cycles | 16 bytes, 20 cycles |
+| `-O` | 28 bytes, 38 cycles | 23 bytes, 30 cycles | 25 bytes, 32 cycles |
+| `-O`, saving and restoring `SSP` | 16 bytes, 24 cycles more | 16 bytes, 24 cycles more | 16 bytes, 24 cycles more |
+| without `-O` | 33 bytes, 56 cycles | 26 bytes, 40 cycles | 28 bytes, 42 cycles |
+
+With `-O`, reading a byte of an array in the area is an `LDA (area),Y`,
+which takes 5 cycles, or 6 when it crosses a page. An array that starts
+at a multiple of 256 and has at most 256 bytes crosses none.
+
 ## The zp_abi convention
 
 With `-O`, a function that qualifies gets its arguments in
@@ -1059,12 +1172,16 @@ soft-stack frame has to fit in 255 bytes. A function's locals can
 take at most 253 bytes, counting the temporaries the unoptimized
 compiler makes, and a larger frame stops the compile with an error
 such as "local_bytes 310 out of range 0..253". A large array is
-better off as a `static` or a global.
+better off as a `static` or a global. The aligned area isn't part of the
+frame, so its objects don't count toward this limit.
 
 **No overflow check.** The soft stack grows down toward whatever is
 below it, which in the simulator is the program's code and data, and
 nothing checks that it stays clear. Deep recursion, or large frames
-many calls deep, can overwrite them.
+many calls deep, can overwrite them. An aligned area takes up to A - 1
+bytes more than its objects for an alignment A, and an area with the
+alignment 32768 starts at `$8000`, so `SSP` has to be above it. The
+compile stops only for an area that no address leaves room for.
 
 **The hardware stack still counts.** Each call that's in progress
 keeps a 2-byte return address on the 256-byte hardware stack, and a

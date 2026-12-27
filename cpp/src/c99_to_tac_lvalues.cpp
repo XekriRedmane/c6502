@@ -243,12 +243,13 @@ Val Translator::base_address(const std::string& name, std::optional<Val>& base, 
 // §6.7.11p11).
 //
 // A volatile scalar is always a store of its own, so that its access
-// stays one `Store` marked volatile. Structs have no padding in c6502,
-// since nothing is aligned, but a union is as big as its biggest member.
-// A default-initialized union is zero in all its bytes, since
-// §6.7.11p11 zeroes its padding. A union initialized by a list without a
-// designator leaves the bytes past its first member alone, since their
-// value is unspecified then. A union whose list has a designator
+// stays one `Store` marked volatile. A struct has padding only around
+// its aligned members, and a union is as big as its biggest member. A
+// default-initialized struct or union is zero in all its bytes, since
+// §6.7.11p11 zeroes its padding, and a struct initialized by a list that
+// isn't empty leaves its own padding alone. A union initialized by a list
+// without a designator leaves the bytes past its first member alone,
+// since their value is unspecified then. A union whose list has a designator
 // (`InitList.union_member`) gets zero in the bytes past the member it
 // initializes, as a static one does.
 void Translator::init_leaves(const Type& t, const Exp* init, asdl::Int offset,
@@ -306,10 +307,19 @@ void Translator::init_leaves(const Type& t, const Exp* init, asdl::Int offset,
         }
       }
     }
+    asdl::Int end = 0;
+    const auto pad_to = [&](asdl::Int next) {
+      if (!is_union && items.empty() && next > end) {
+        out.push_back(InitLeaf{.zero = true, .offset = offset + end, .n = next - end});
+      }
+    };
     for (std::size_t i = 0; i < members.size(); ++i) {
+      pad_to(members[i]->byte_offset);
       init_leaves(members[i]->type, i < items.size() ? &items[i] : nullptr,
                   offset + members[i]->byte_offset, out);
+      end = members[i]->byte_offset + sizeof_c99(members[i]->type, types);
     }
+    pad_to(layout->size);
     if (is_union && (items.empty() || chosen)) {
       const asdl::Int first = members.empty() ? 0 : sizeof_c99(members[0]->type, types);
       if (layout->size > first) {
@@ -419,11 +429,13 @@ bool Translator::copy_by_loop(const std::optional<Type>& t, bool dst_automatic,
 // a local or a parameter, a member of one at any depth (`s.a.b`), and
 // any expression other than `*p`, `a[i]`, `x.m`, and `p->m`, since the
 // value of such an expression is in a temporary of its own. Any other
-// lvalue is reached through a pointer.
+// lvalue is reached through a pointer, and so is an object in the
+// function's aligned area.
 bool Translator::held_automatically(const Exp& e) const {
   if (std::optional<CopyPlace> place = named_place(e)) {
     const passes::Symbol* sym = symbols.find(*place->name);
-    return sym == nullptr || !std::holds_alternative<passes::StaticAttr>(sym->attrs);
+    return (sym == nullptr || !std::holds_alternative<passes::StaticAttr>(sym->attrs)) &&
+           !in_aligned_area(*place->name);
   }
   return !asdl::isa<c99::Dereference, c99::Subscript, c99::Dot, c99::Arrow>(e);
 }
@@ -679,6 +691,9 @@ Val Translator::translate_lvalue_address(const Exp& lval_in, Instrs& instrs) {
   switch (c99::kind(*lval)) {
     case EK::Var: {
       const auto& v = std::get<c99::Var>(*lval);
+      if (address_seen) {
+        note_seen(v.name);
+      }
       tac::Var base = temp_var(Type{c99::Pointer{.referenced_type = need_type(v.data_type)}});
       instrs.push_back(tac::GetAddress{.operand = tac::Var{.name = v.name}, .dst = base});
       return base;
@@ -711,7 +726,7 @@ Val Translator::translate_lvalue_address(const Exp& lval_in, Instrs& instrs) {
       throw InternalError("struct rvalue translation didn't produce a Var");
     }
     if (seen) {
-      check_seen_temporary(std::get<tac::Var>(val), *t);
+      note_seen(std::get<tac::Var>(val).name);
     }
     tac::Var base = temp_var(Type{c99::Pointer{.referenced_type = *t}});
     instrs.push_back(tac::GetAddress{.operand = val, .dst = base});
@@ -1042,31 +1057,6 @@ Val Translator::translate_base_pointer(const Exp& ptr, Instrs& instrs) {
   }
   const FlagScope operand(address_seen, false);
   return translate_value(ptr, instrs);
-}
-
-// Throws when the struct or union `v` of type `t` is a temporary, such
-// as the result of `?:`, whose address the program sees, and `t`'s
-// alignment is above 1. c6502 doesn't align the soft stack or the
-// zero-page slots that hold a function's temporaries.
-void Translator::check_seen_temporary(const tac::Var& v, const Type& t) const {
-  if (!v.name.starts_with('%')) {
-    return;
-  }
-  namespace tc = passes::type_checking;
-  const asdl::Int align = tc::alignof_type(t, types);
-  if (align <= 1) {
-    return;
-  }
-  const std::string type = tc::c_type(t);
-  throw CompileError(
-      "TypeCheckError",
-      "an array member of a value of type " + type +
-          " decays here to a pointer into the temporary that holds the value, and the alignment "
-          "of " +
-          type + " is " + asdl::int_to_string(align) +
-          ", but c6502 doesn't align the soft stack or the zero-page slots that hold temporaries "
-          "and automatic objects, so it takes an alignment above 1 only on an object with static "
-          "storage duration; copy the value to a `static` object and use that object's member");
 }
 
 }  // namespace c6502::c99_to_tac

@@ -479,23 +479,6 @@ void TypeChecker::check_file_scope_var_body(ir::Type_var_decl& vd) {
   check_object_alignment(vd);
 }
 
-void TypeChecker::no_automatic_alignment(const Type& t, std::string_view what) const {
-  Int align = 1;
-  try {
-    align = alignof_type(t, &types);
-  } catch (const TypeCheckError&) {
-    return;
-  }
-  if (align > 1) {
-    fail(std::string(what) + " has the type " + c_type(t) + ", whose alignment is " +
-         asdl::int_to_string(align) +
-         ", and c6502 doesn't align the soft stack or the zero-page slots, which hold "
-         "parameters, return values, and automatic objects, so it takes an alignment above 1 "
-         "only on an object with static storage duration; pass a pointer to a `static` object "
-         "instead");
-  }
-}
-
 void TypeChecker::check_object_alignment(const ir::Type_var_decl& vd) {
   const std::string name = pyrepr::string(display_name(vd.name));
   // An incomplete type, as an `extern` declaration may have, has no
@@ -518,13 +501,6 @@ void TypeChecker::check_object_alignment(const ir::Type_var_decl& vd) {
   }
   auto* attr = std::get_if<StaticAttr>(&symbol->attrs);
   if (attr == nullptr) {
-    if (align > 1 && unevaluated == 0) {
-      fail(name + " is an automatic object of alignment " + asdl::int_to_string(align) +
-           ", and c6502 doesn't align the soft stack or the zero-page slots that hold automatic "
-           "objects, so it takes an alignment above 1 only on an object with static storage "
-           "duration; declare " +
-           name + " `static`");
-    }
     return;
   }
   // C23 §6.7.6p8: a declaration with an alignment specifier gives the
@@ -624,15 +600,11 @@ void TypeChecker::check_function_decl(ir::Type_function_decl& fd) {
     const bool require_complete = asdl::isa<ir::Array>(p_type) ||
                                   (defined && asdl::isa<ir::Structure, ir::Union>(p_type));
     check_well_formed(p_type, where_param, require_complete);
-    no_automatic_alignment(p_type, "a " + where_param);
   }
   const Type& ret_t = *ftype.ret;
   const bool require_ret_complete = defined && asdl::isa<ir::Structure, ir::Union>(ret_t);
   check_well_formed(ret_t, "return type of function " + pyrepr::string(fd.name),
                     require_ret_complete);
-  if (!is_void(ret_t)) {
-    no_automatic_alignment(ret_t, "the return value of function " + pyrepr::string(fd.name));
-  }
   // A caller sets the carry from the declaration it sees, so an
   // `in_carry` parameter is checked on every declaration.
   for (std::size_t i = 0; i < std::min(fd.param_registers.size(), ftype.params.size()); ++i) {
@@ -861,16 +833,6 @@ Type TypeChecker::check_call_args(std::optional<Type>& call_type, std::string_vi
   if (args.size() != fn_type.params.size()) {
     fail("function " + l + " called with " + std::to_string(args.size()) + " argument" +
          (args.size() != 1 ? "s" : "") + ", expected " + std::to_string(fn_type.params.size()));
-  }
-  // A prototype seen while a struct was incomplete, or a pointer to a
-  // function, gives a type whose alignment `check_function_decl` didn't
-  // see, so the call checks it too.
-  for (std::size_t i = 0; i < fn_type.params.size() && unevaluated == 0; ++i) {
-    no_automatic_alignment(fn_type.params[i],
-                           "argument " + std::to_string(i + 1) + " of the call to " + l);
-  }
-  if (unevaluated == 0) {
-    no_automatic_alignment(*fn_type.ret, "the return value of the call to " + l);
   }
   if (asdl::isa<ir::Structure, ir::Union>(*fn_type.ret)) {
     const std::string& tag = tag_of(*fn_type.ret);

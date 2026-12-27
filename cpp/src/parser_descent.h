@@ -312,9 +312,6 @@ class Descent {
   // Throws ParserError when `align` holds an alignment specifier, which
   // a type name has outside a compound literal.
   static void no_type_name_alignment(const TypeNameAlign& align);
-  // Throws ParserError when a compound literal's alignment specifiers
-  // give an alignment above 1.
-  static void check_compound_literal_alignment(const TypeNameAlign& align);
   // `alignof ( type-name )`'s value, the alignment of `target` (C23
   // §6.5.4.4), which throws ParserError for a function type and an
   // incomplete type.

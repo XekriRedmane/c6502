@@ -39,15 +39,6 @@ void rejects(const std::string& source, const std::string& expected) {
   }
 }
 
-// The message for an automatic object `name` of alignment `align`.
-std::string automatic(const std::string& name, int align) {
-  return "'" + name + "' is an automatic object of alignment " + std::to_string(align) +
-         ", and c6502 doesn't align the soft stack or the zero-page slots that hold automatic "
-         "objects, so it takes an alignment above 1 only on an object with static storage "
-         "duration; declare '" +
-         name + "' `static`";
-}
-
 }  // namespace
 
 TEST_CASE("alignas: alignof gives 1 for every type without a specifier") {
@@ -119,16 +110,16 @@ int main(void) { return 0; }
 }
 
 TEST_CASE("alignas: cppreference's _Alignas example") {
-  // With its printf calls made checks. `d` is static, since c6502
-  // aligns only objects with static storage duration.
+  // With its printf calls made checks. `d` is static, since the
+  // simulator's stack has too few addresses that are a multiple of 2048.
   const auto value = suite::run_program(R"(#include <stdalign.h>
 struct sse_t { alignas(16) float sse_data[4]; };
 struct data { char x; alignas(128) char cacheline[128]; };
 int main(void) {
     if (sizeof(struct data) != 256) return 1;
     if (alignof(struct sse_t) != 16) return 2;
-    static alignas(2048) struct data d;
-    (void)d;
+    alignas(2048) struct data d;
+    if ((unsigned)&d % 2048) return 3;
     return 0;
 }
 )");
@@ -173,6 +164,10 @@ TEST_CASE("alignas: the specifiers c6502 takes") {
   compiles("struct w { alignas(4) char c; };\nalignas(8) struct w g;\n");
   compiles("struct w { alignas(4) char c; };\nstruct w *p(struct w *q) { return q; }\n");
   compiles("int f(void) { char *p = (alignas(1) char[2]){1, 2}; return p[0]; }\n");
+  compiles("int f(void) { char *p = (alignas(2) char[2]){1, 2}; return p[0]; }\n");
+  compiles("int f(void) { alignas(2) char a = 0; return a; }\n");
+  compiles("struct s { alignas(2) char c; };\nstruct s f(struct s p) { return p; }\n");
+  compiles("int f(void) { for (alignas(16) char i[3] = {0}; i[0] < 3; i[0]++) {} return 0; }\n");
   compiles("[[c6502::zeropage(0x80)]] alignas(16) char z;\n");
   compiles("[[c6502::address(0x2000)]] extern alignas(256) char screen[256];\n");
   compiles("[[c6502::section(\".page\")]] alignas(256) char page[256];\n");
@@ -218,6 +213,9 @@ TEST_CASE("alignas: an alignment that isn't valid is an error") {
   rejects("struct w { alignas(4) char c; };\nalignas(2) struct w g[2][3];\n",
           "'g' has the alignment specifier 2, which is weaker than the alignment 4 of its type "
           "struct w[2][3] (C23 §6.7.6p5)");
+  rejects("struct w { alignas(4) char c; };\nint f(void) { alignas(2) struct w l = {}; return l.c; }\n",
+          "'l' has the alignment specifier 2, which is weaker than the alignment 4 of its type "
+          "struct w (C23 §6.7.6p5)");
 }
 
 TEST_CASE("alignas: a specifier where C23 forbids one is an error") {
@@ -284,32 +282,7 @@ TEST_CASE("alignas: alignof of a type it can't measure is an error") {
           "expression, so define the type in a declaration of its own first");
 }
 
-TEST_CASE("alignas: an object c6502 can't align is an error") {
-  rejects("int main(void) { alignas(2) char a = 0; return a; }\n", automatic("a", 2));
-  rejects(
-      "struct s { alignas(2) char c; };\n"
-      "int main(void) { struct s l; l.c = 1; return l.c; }\n",
-      automatic("l", 2));
-  // The first clause of a `for` declares automatic objects too.
-  rejects("int main(void) { for (alignas(16) char i[3] = {0}; i[0] < 3; i[0]++) {} return 0; }\n",
-          automatic("i", 16));
-  rejects(
-      "struct s { alignas(2) char c; };\nstruct s g;\n"
-      "int main(void) { for (struct s l = g; l.c < 3; l.c++) {} return 0; }\n",
-      automatic("l", 2));
-  const std::string slots =
-      ", whose alignment is 2, and c6502 doesn't align the soft stack or the zero-page slots, "
-      "which hold parameters, return values, and automatic objects, so it takes an alignment "
-      "above 1 only on an object with static storage duration; pass a pointer to a `static` "
-      "object instead";
-  rejects("struct s { alignas(2) char c; };\nvoid f(struct s p);\n",
-          "a parameter of function 'f' has the type struct s" + slots);
-  rejects("struct s { alignas(2) char c; };\nstruct s f(void);\n",
-          "the return value of function 'f' has the type struct s" + slots);
-  rejects("int main(void) { char *p = (alignas(2) char[2]){1, 2}; return p[0]; }\n",
-          "`alignas` gives this compound literal the alignment 2, and c6502 takes an alignment "
-          "above 1 only on a declaration of an object with static storage duration or a struct "
-          "or union member, so declare a `static` object with the alignment and use it instead");
+TEST_CASE("alignas: an object that can't have its alignment is an error") {
   rejects("[[c6502::zeropage]] alignas(4) char a;\n",
           "'a' has the alignment 4, and c6502 doesn't align the zero-page objects the linker "
           "places, so give `[[c6502::zeropage(addr)]]` an address that's a multiple of 4");
@@ -328,27 +301,65 @@ TEST_CASE("alignas: an object c6502 can't align is an error") {
       "'a' has the alignment 4, and its address $2002 isn't a multiple of it");
 }
 
-TEST_CASE("alignas: a pointer into an aligned temporary is an error") {
-  const std::string decls =
-      "struct s { char c; alignas(4) char a[5]; };\n"
-      "struct s g = {1, {2, 3, 4, 5, 6}}, h = {7, {8, 9, 10, 11, 12}};\n"
-      "struct s *p = &g;\n";
-  const std::string expected =
-      "an array member of a value of type struct s decays here to a pointer into the temporary "
-      "that holds the value, and the alignment of struct s is 4, but c6502 doesn't align the "
-      "soft stack or the zero-page slots that hold temporaries and automatic objects, so it "
-      "takes an alignment above 1 only on an object with static storage duration; copy the "
-      "value to a `static` object and use that object's member";
-  rejects(decls + "int main(void) { char *q = (p->c ? g : h).a; return q[0]; }\n", expected);
-  rejects(decls + "int main(void) { char *q = &(p->c ? g : h).a[1]; return q[0]; }\n", expected);
-  rejects(decls + "int main(void) { char *q = (0, p->c ? g : h).a; return q[0]; }\n", expected);
-  // The value of an assignment through a pointer is a copy.
-  rejects(decls + "int main(void) { char *q = (*p = h).a; return q[0]; }\n", expected);
+TEST_CASE("alignas: the code that makes an aligned area") {
+  // docs/calling_conventions.md gives this code and its cost.
+  const auto body = [](const std::string& align, const std::string& use) {
+    std::string out;
+    for (const std::string& line : suite::function_body(
+             suite::codegen("void fill(unsigned char *p);\n"
+                            "unsigned char f(unsigned char i) {\n    alignas(" + align +
+                                ") unsigned char a[16];\n    " + use + "\n    return a[i];\n}\n",
+                            suite::Pipeline::kOptimized),
+             "f")) {
+      out += line + "\n";
+    }
+    return out;
+  };
+  const std::string calls = body("16", "fill(a);");
+  CHECK(suite::contains(calls, "SEC\nLDA SSP\nSBC #$0F\nAND #$F0\n"));
+  CHECK(suite::count(calls, "STA SSP\n") + suite::count(calls, "STX SSP\n") == 2);
+  // The low byte of a page's address is 0, so only its borrow counts.
+  const std::string page = body("256", "fill(a);");
+  CHECK(suite::contains(page, "LDA SSP\nCMP #$0F\nLDA SSP+1\nSBC #$00\n"));
+  CHECK_FALSE(suite::contains(page, "AND"));
+  CHECK(suite::contains(body("1024", "fill(a);"), "SBC #$00\nAND #$FC\n"));
+  // Nothing else uses the soft stack while a function that calls nothing
+  // runs, so SSP keeps its value.
+  for (const char* align : {"2", "256", "512"}) {
+    const std::string leaf = body(align, "a[i] = 5;");
+    CHECK(suite::contains(leaf, "LDA SSP\n"));
+    CHECK_FALSE(suite::contains(leaf, "STA SSP"));
+    CHECK_FALSE(suite::contains(leaf, "STX SSP"));
+  }
+}
+
+TEST_CASE("alignas: automatic objects that no memory can hold are an error") {
+  // The area is above zero page and the hardware stack, at a multiple of
+  // the strictest alignment.
+  const auto taken = [](const std::string& bytes, const std::string& align) {
+    return "the automatic objects of 'f' that have an alignment above 1 take " + bytes +
+           " bytes, and the strictest alignment among them is " + align +
+           ". No address in the 6502's 64K that is a multiple of it, and above the zero page and "
+           "the hardware stack, has that many bytes from it to the end of memory. Make the "
+           "objects smaller or their alignments weaker";
+  };
+  const auto local = [](const std::string& align, const std::string& bytes) {
+    return "int f(void) { alignas(" + align + ") char a[" + bytes + "]; a[0] = 1; return a[0]; }\n";
+  };
+  compiles(local("32768", "32768"));
+  rejects(local("32768", "32769"), taken("32769", "32768"));
+  compiles(local("2", "65024"));
+  rejects(local("2", "65025"), taken("65025", "2"));
+  // Two objects that each fit don't fit together.
+  rejects("int f(void) {\n"
+          "    alignas(16384) char a[30000];\n    alignas(16384) char b[20000];\n"
+          "    a[0] = b[0] = 1;\n    return a[0] + b[0];\n}\n",
+          taken("52768", "16384"));
 }
 
 TEST_CASE("alignas: the operand of sizeof or typeof makes no automatic object") {
   // C23 §6.5.4.4p2 leaves the operand of `sizeof` unevaluated, so its
-  // compound literal and its call need no aligned storage.
+  // compound literal and its call take no aligned storage.
   compiles(R"(struct s { char c; alignas(4) char a[5]; };
 struct s (*fp)(void);
 static typeof((struct s){1}) g;

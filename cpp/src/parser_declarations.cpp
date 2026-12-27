@@ -94,16 +94,11 @@ std::string normalized_attribute_name(const std::string& name) {
 // The binding of an object, function, or parameter of type `data_type`
 // (none when the parser couldn't work it out), with its value when it's
 // a named constant.
-Binding object_binding(const ParseContext& ctx, const std::optional<Type>& data_type,
+Binding object_binding(const std::optional<Type>& data_type,
                        std::optional<std::pair<Type, passes::ValueTree>> constant = std::nullopt) {
   Binding b;
   if (!data_type && !constant) {
     return b;
-  }
-  if (data_type) {
-    for (const auto& [tag, is_union] : type_tags(*data_type)) {
-      b.tag_scopes.insert_or_assign(tag, ctx.tag_scope(tag));
-    }
   }
   b.constant = std::move(constant);
   b.object_type = data_type;
@@ -377,7 +372,7 @@ std::shared_ptr<DeclSpecs> Declarations::decl_specs(std::optional<Spec> first,
   // `decl_specs` when it sees the `;`.
   if (ctx_.recent.second == t_.SEMICOLON && specs->specs.size() == 1 &&
       specs->specs[0].kind == Spec::Kind::kTag && !specs->specs[0].body) {
-    ctx_.scopes.back()->tags.insert(specs->specs[0].tag);
+    specs->specs[0].tag = ctx_.declare_tag(source_tag(specs->specs[0].tag));
   }
   ctx_.decl_specs.push_back(specs);
   return specs;
@@ -392,14 +387,6 @@ Spec Declarations::typedef_name() {
     const Binding* binding = ctx_.lookup(name);
     if (binding == nullptr || !binding->is_typedef()) {
       throw InternalError("parser: " + name + " isn't a typedef name");
-    }
-    for (const auto& [tag, scope] : binding->tag_scopes) {
-      if (ctx_.tag_scope(tag) != scope) {
-        throw ParserError("typedef " + repr(name) + " refers to the struct or union " + repr(tag) +
-                          " declared in an outer scope, which a declaration of " + repr(tag) +
-                          " in an inner scope hides here; c6502 can't express that type here, "
-                          "so give the inner struct or union another tag");
-      }
     }
     Spec s;
     s.kind = Spec::Kind::kTypedef;
@@ -538,8 +525,24 @@ Spec Declarations::struct_or_union_specifier() {
   if (p_.at(t_.IDENTIFIER)) {
     tag_token = p_.take();
   }
+  const std::string kind = is_union ? "union" : "struct";
+  std::string tag;
+  std::string ast_tag;
   std::optional<std::vector<std::vector<MemberSpec>>> members;
+  if (tag_token) {
+    tag = tag_token->value;
+  }
   if (p_.at(t_.LBRACE)) {
+    // The tag is missing only with a body: `struct { ... }` gets a tag
+    // of its own that no source tag can spell, so it's a distinct type.
+    if (!tag_token) {
+      ctx_.anonymous_tags += 1;
+      tag = "__anonymous_" + kind + "_" + std::to_string(ctx_.anonymous_tags);
+    }
+    // A body declares the tag in this scope, hiding any outer declaration
+    // of it, from just after the tag on (C23 §6.2.1p7), so the members
+    // can point to the new type.
+    ast_tag = ctx_.declare_tag(tag);
     p_.take();
     members.emplace();
     do {
@@ -550,17 +553,7 @@ Spec Declarations::struct_or_union_specifier() {
     p_.unexpected("a struct or union specifier");
   }
   return p_.action(is_union ? "union_specifier" : "struct_specifier", [&] {
-    // The tag is missing only with a body: `struct { ... }` gets a tag
-    // of its own that no source tag can spell, so it's a distinct type.
-    const std::string kind = is_union ? "union" : "struct";
     no_c6502_attributes(attrs, "tag", is_union ? "a union" : "a struct");
-    std::string tag;
-    if (tag_token) {
-      tag = tag_token->value;
-    } else {
-      ctx_.anonymous_tags += 1;
-      tag = "__anonymous_" + kind + "_" + std::to_string(ctx_.anonymous_tags);
-    }
     if (!members && ctx_.tag_is_enum(tag).value_or(false)) {
       throw ParserError(repr(tag) + " is an enum tag, not a " + kind + " tag");
     }
@@ -571,15 +564,11 @@ Spec Declarations::struct_or_union_specifier() {
     Spec s;
     s.kind = Spec::Kind::kTag;
     s.type = kw.type;
-    s.tag = tag;
+    s.tag = members ? ast_tag : ctx_.introduce_tag(tag);
     s.is_union = is_union;
     if (!members) {
-      ctx_.introduce_tag(tag);
       return s;
     }
-    // A body declares the tag in this scope, hiding any outer
-    // declaration of it.
-    ctx_.scopes.back()->tags.insert(tag);
     std::vector<MemberSpec> body;
     std::set<std::string> seen;
     for (const auto& decl : *members) {
@@ -990,7 +979,7 @@ void Declarations::parameter_type_list(FunctionSuffix& f, std::optional<lark::To
   std::vector<Param>& params = f.params;
   const auto declare = [&](Param param) {
     if (param.name && scope->names.find(*param.name) == nullptr) {
-      ctx_.declare(*param.name, object_binding(ctx_, param.type), scope);
+      ctx_.declare(*param.name, object_binding(param.type), scope);
     }
     params.push_back(std::move(param));
   };
@@ -1173,7 +1162,7 @@ void Declarations::declarator_action(const Declarator& d) {
         if (split.type) {
           Applied own = apply_declarator(p_, d, *split.type);
           if (std::holds_alternative<ir::FunType>(own.type)) {
-            ctx_.declare(own.name, object_binding(ctx_, own.type), ctx_.scopes.front());
+            ctx_.declare(own.name, object_binding(own.type), ctx_.scopes.front());
           }
         }
       }
@@ -1194,7 +1183,7 @@ void Declarations::declarator_action(const Declarator& d) {
           if (i < param_types.size()) {
             type = param_types[i];
           }
-          ctx_.declare(*param, object_binding(ctx_, type), scope);
+          ctx_.declare(*param, object_binding(type), scope);
         }
       }
     }
@@ -1440,7 +1429,7 @@ DeclList Declarations::function_decl(const std::optional<Attributes>& prefix,
                         " has to list its parameters in its declarator; its type can't come from "
                         "a typedef (C99 §6.9.1.2)");
     }
-    ctx_.declare(a.name, object_binding(ctx_, a.type), ctx_.scopes.front());
+    ctx_.declare(a.name, object_binding(a.type), ctx_.scopes.front());
     note_function(ctx_, a.name, split, true);
     if (fa.address) {
       throw ParserError("function " + repr(a.name) +
@@ -1529,7 +1518,7 @@ InitDecl Declarations::begin_declarator(Declarator d) {
       // A type `auto` infers isn't known until the initializer ends, and
       // until then the name has no type (`init_declarator`).
       if (split.inferred) {
-        ctx_.declare(name, object_binding(ctx_, std::nullopt));
+        ctx_.declare(name, object_binding(std::nullopt));
         return out;
       }
       std::optional<Type> composed;
@@ -1545,15 +1534,12 @@ InitDecl Declarations::begin_declarator(Declarator d) {
       if (composed && has_constexpr(specs.specs)) {
         composed = p_.constexpr_type(*composed);
       }
-      ctx_.declare(name, object_binding(ctx_, composed));
+      ctx_.declare(name, object_binding(composed));
       return out;
     }
     const Applied a = apply_declarator(p_, d, *split.type);
     Binding b;
     b.data_type = a.type;
-    for (const auto& [tag, is_union] : type_tags(a.type)) {
-      b.tag_scopes.insert_or_assign(tag, ctx_.tag_scope(tag));
-    }
     // The typedef names an enumerated type when its type comes from an
     // enum specifier, or another such typedef name, with no pointer,
     // array, or function declarator around it.
@@ -1562,8 +1548,7 @@ InitDecl Declarations::begin_declarator(Declarator d) {
     });
     b.enumerated = from_enum && unqualified(a.type) == unqualified(*split.type);
     for (const auto& [tag, is_union] : type_tags(a.type)) {
-      const ScopePtr* scope = b.tag_scopes.find(tag);
-      if (*scope == ctx_.scopes.back()) {
+      if (ctx_.tag_scope(tag) == ctx_.scopes.back()) {
         out.forward_tags.emplace_back(tag, is_union);
       }
     }
@@ -1595,7 +1580,7 @@ void Declarations::init_declarator(InitDecl& id, std::optional<Exp> init) {
       if (constexpr_) {
         constant = p_.fold_named_constant(inferred, *value);
       }
-      ctx_.declare(name, object_binding(ctx_, inferred, std::move(constant)), id.scope);
+      ctx_.declare(name, object_binding(inferred, std::move(constant)), id.scope);
       id.inferred = std::move(inferred);
       return;
     }
@@ -1616,7 +1601,7 @@ void Declarations::init_declarator(InitDecl& id, std::optional<Exp> init) {
         constant = p_.fold_named_constant(*composed, *value);
       }
     }
-    ctx_.declare(name, object_binding(ctx_, composed, std::move(constant)), id.scope);
+    ctx_.declare(name, object_binding(composed, std::move(constant)), id.scope);
   });
 }
 

@@ -61,17 +61,6 @@ int main(void) {
   CHECK(static_cast<long long>(*value) == 0);
 }
 
-TEST_CASE("constant sizeof: an object whose struct tag an inner declaration hides is an error") {
-  const suite::Error e = suite::compile_error(suite::Stage::kParse, R"(struct s { char a[3]; } g;
-int f(void) {
-    struct s { long x; };
-    char b[sizeof g];
-    return sizeof b;
-}
-)");
-  CHECK(e.message.find("`sizeof` of 'g' would name the struct or union 's'") != std::string::npos);
-}
-
 TEST_CASE("constant sizeof: an object outside sizeof is still not a constant") {
   const suite::Error e = suite::compile_error(suite::Stage::kParse, "int n;\nchar a[sizeof n + n];\n");
   CHECK(e.message.find("array size must be an integer constant expression") != std::string::npos);

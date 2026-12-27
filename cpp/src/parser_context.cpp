@@ -19,6 +19,10 @@ int terminal(const lark_table::Table& table, std::string_view name) {
   return s;
 }
 
+// The start of the name in the AST of a tag that hides another, which
+// goes on with a number and a `.`.
+constexpr std::string_view kRenamedTag = "@tag";
+
 }  // namespace
 
 // --- TagHead ---
@@ -125,9 +129,11 @@ const Binding* ParseContext::lookup(std::string_view name) const {
   return nullptr;
 }
 
-ScopePtr ParseContext::tag_scope(std::string_view tag) const {
+ScopePtr ParseContext::tag_scope(std::string_view ast_tag) const {
+  const std::string tag = source_tag(ast_tag);
   for (auto it = scopes.rbegin(); it != scopes.rend(); ++it) {
-    if ((*it)->tags.contains(std::string(tag))) {
+    const auto found = (*it)->tags.find(tag);
+    if (found != (*it)->tags.end() && found->second == ast_tag) {
       return *it;
     }
   }
@@ -139,7 +145,7 @@ std::optional<bool> ParseContext::tag_is_enum(std::string_view tag) const {
     if ((*it)->enum_tags.contains(tag)) {
       return true;
     }
-    if ((*it)->tags.contains(std::string(tag))) {
+    if ((*it)->tags.contains(tag)) {
       return false;
     }
   }
@@ -178,14 +184,57 @@ void ParseContext::declare(const std::string& name, Binding binding, ScopePtr sc
   scope->names.insert_or_assign(name, std::move(binding));
 }
 
-void ParseContext::introduce_tag(const std::string& tag) {
-  if (tag_scope(tag) == nullptr) {
-    auto it = scopes.rbegin();
-    while ((*it)->prototype) {
-      ++it;
-    }
-    (*it)->tags.insert(tag);
+std::string ParseContext::declare_tag(const std::string& tag, ScopePtr scope) {
+  if (scope == nullptr) {
+    scope = scopes.back();
   }
+  if (const auto it = scope->tags.find(tag); it != scope->tags.end()) {
+    return it->second;
+  }
+  const bool hides = std::any_of(scopes.begin(), scopes.end(),
+                                 [&](const ScopePtr& s) { return s->tags.contains(tag); });
+  std::string name = tag;
+  if (hides) {
+    ++renamed_tags;
+    name = std::string(kRenamedTag) + std::to_string(renamed_tags) + "." + tag;
+  }
+  scope->tags.emplace(tag, name);
+  return name;
+}
+
+std::string ParseContext::introduce_tag(const std::string& tag) {
+  for (auto it = scopes.rbegin(); it != scopes.rend(); ++it) {
+    if (const auto found = (*it)->tags.find(tag); found != (*it)->tags.end()) {
+      return found->second;
+    }
+  }
+  auto it = scopes.rbegin();
+  while ((*it)->prototype) {
+    ++it;
+  }
+  return declare_tag(tag, *it);
+}
+
+std::string source_tag(std::string_view ast_tag) {
+  if (ast_tag.starts_with(kRenamedTag)) {
+    ast_tag.remove_prefix(ast_tag.find('.') + 1);
+  }
+  return std::string(ast_tag);
+}
+
+std::string with_source_tags(std::string message) {
+  for (std::size_t at = 0; (at = message.find(kRenamedTag, at)) != std::string::npos;) {
+    std::size_t end = at + kRenamedTag.size();
+    while (end < message.size() && message[end] >= '0' && message[end] <= '9') {
+      ++end;
+    }
+    if (end < message.size() && message[end] == '.') {
+      message.erase(at, end + 1 - at);
+    } else {
+      at = end;
+    }
+  }
+  return message;
 }
 
 // --- TokenStream ---

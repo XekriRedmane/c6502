@@ -567,19 +567,6 @@ TEST_CASE("parse: test_typedef.py::TestTypedefErrors::test_initializer (call 1)"
       "{\"type\": \"ParserError\", \"message\": \"typedef 'T' can't have an initializer\"}\n");
 }
 
-TEST_CASE("parse: test_typedef.py::TestTypedefErrors::test_inner_tag_hides_typedef_tag (call 1)") {
-  c6502::testing::check_record(
-      "c6502-capture 2\n"
-      "pass parse\n"
-      "source tests/test_typedef.py::TestTypedefErrors::test_inner_tag_hides_typedef_tag\n"
-      "args {\"args\": [], \"kwargs\": {}}\n"
-      "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
-      "input-json\n"
-      "\"struct foo { int a; }; typedef struct foo T; int main(void) { struct foo { long z; }; T t; return 0; }\"\n"
-      "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"typedef 'T' refers to the struct or union 'foo' declared in an outer scope, which a declaration of 'foo' in an inner scope hides here; c6502 can't express that type here, so give the inner struct or union another tag\"}\n");
-}
-
 TEST_CASE("parse: test_typedef.py::TestTypedefErrors::test_parameter_and_typedef_in_body (call 1)") {
   c6502::testing::check_record(
       "c6502-capture 2\n"

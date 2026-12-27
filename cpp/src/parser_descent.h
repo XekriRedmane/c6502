@@ -258,9 +258,7 @@ class Descent {
   // `exp` names (`Binding::constant`), as objects of their types with
   // their values, the types of the other objects in the operands of its
   // `sizeof` expressions, and the layouts of the struct and union bodies
-  // visible at this point of the parse. Throws ParserError when the type
-  // of one of those other objects names a tag that an inner declaration
-  // hides at this point.
+  // whose tags' scopes haven't ended at this point of the parse.
   passes::type_checking::TypeChecker checker_with_named_constants(const Exp& exp);
 
   // Returns the type of the expression `exp` for `keyword` (`typeof`,
@@ -269,12 +267,6 @@ class Descent {
   // in an error, by default as the keyword's operand.
   Type expression_type(const Exp& exp, std::string_view keyword,
                        const std::optional<std::string>& what = std::nullopt);
-
-  // Throws ParserError when a struct/union tag in the type of `name`,
-  // which `binding` gives, is hidden here by an inner declaration of
-  // the tag.
-  void check_typeof_tags(const Binding& binding, std::string_view keyword,
-                         std::string_view name) const;
 
   // Returns `(type, value)` of an object declared `constexpr` with the
   // type `data_type` and the initializer `init`, or nothing when the

@@ -648,3 +648,32 @@ TEST_CASE("licm counts the writes of a byte that two slot names share") {
   const Instrs out = licm({{"__zpabi_g__p0", 0x87}, {"__zpabi_h__p1", 0x88}});
   CHECK(stores_to(out, 0, label_index(out, ".loop"), "__zpabi_g__p0"));
 }
+
+TEST_CASE("licm counts the writes of a byte that two slots in absolute memory share") {
+  // The register allocator can give a local the byte of a pointer's high
+  // half, which other code then names by the local. The `LoadAddress`
+  // writes both bytes of the pointer, so the copy of the local has to
+  // stay after it.
+  const Instrs loop = {
+      imm_mov(3, kX),
+      ir::Label{.name = ".loop"},
+      ir::LoadAddress{.src = ir::Frame{.offset = 30}, .dst = data("__local_f__p")},
+      mov(data("__local_f__t"), kA),
+      mov(kA, data("__local_f__copy")),
+      ir::Dec{.dst = kX},
+      ir::Branch{.cond = ir::NE{}, .target = ".loop"},
+      ir::Return{},
+  };
+  const auto licm = [&](int t) {
+    const c6502::passes::SymbolAddrs slots{
+        {"__local_f__p", 0x200}, {"__local_f__t", t}, {"__local_f__copy", 0x210}};
+    ir::Program prog{.top_level = {ir::Function{
+                         .name = "f", .is_global = false, .instructions = loop}}};
+    prog = apply_licm(std::move(prog), AsmContext{}, &slots, &slots);
+    return std::get<ir::Function>(prog.top_level[0]).instructions;
+  };
+  CHECK(licm(0x201) == loop);
+  // At another address, nothing in the loop writes the local.
+  const Instrs out = licm(0x202);
+  CHECK(stores_to(out, 0, label_index(out, ".loop"), "__local_f__copy"));
+}

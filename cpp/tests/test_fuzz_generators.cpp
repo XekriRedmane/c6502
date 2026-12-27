@@ -15,6 +15,7 @@
 #include "fuzz/mixed.h"
 #include "fuzz/split.h"
 #include "fuzz/stmts.h"
+#include "fuzz/struct_tags.h"
 
 namespace fuzz = c6502::fuzz;
 using c6502::suite::read_repo_file;
@@ -135,5 +136,16 @@ TEST_CASE("fuzz: the split generator writes golden/fuzz/'s programs") {
     const fuzz::GeneratedProgram p = fuzz::split::make_program(seed);
     CHECK(p.source == read_repo_file("golden/fuzz/split" + std::to_string(seed) + ".c"));
     CHECK(p.expected == std::nullopt);
+  }
+}
+
+TEST_CASE("fuzz: c6502 agrees with the sizes the struct tag generator works out") {
+  for (int seed = 0; seed < 40; ++seed) {
+    const std::string source = fuzz::struct_tags::program(seed);
+    const c6502::suite::Compiled c =
+        c6502::suite::compile(c6502::suite::Stage::kTac, source);
+    CHECK_MESSAGE(!c.error.has_value(), "seed " << seed << ": "
+                                                << (c.error ? c.error->message : "") << "\n"
+                                                << source);
   }
 }

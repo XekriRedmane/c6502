@@ -35,7 +35,6 @@ struct Recorded {
 // of the lookahead, at the reduction by a `for_stmt` rule.
 struct ForHook : lark::Recognizer::ReduceHook {
   parser::TokenStream* stream = nullptr;
-  parser::ParseContext* ctx = nullptr;
 
   void reduced(int rule, lark::Token&, const lark::Recognizer& recognizer) override {
     const auto& table = recognizer.table();
@@ -43,8 +42,7 @@ struct ForHook : lark::Recognizer::ReduceHook {
     if (std::string_view(table.rule_alias[static_cast<std::size_t>(rule)]) != "for_stmt") {
       return;
     }
-    ctx->remove_scope(ctx->for_scopes.back());
-    ctx->for_scopes.pop_back();
+    stream->pop_for_scope();
     stream->retype_lookahead(table.rule_origin[static_cast<std::size_t>(rule)],
                              recognizer.stack());
   }
@@ -103,7 +101,6 @@ std::string parse_tokens(std::string_view source, const std::vector<int>& lex_ty
   const std::set<int> retype(retype_typedefs.begin(), retype_typedefs.end());
   parser::ParseContext ctx;
   ForHook hook;
-  hook.ctx = &ctx;
   parser::StreamHooks hooks;
   hooks.typedef_query = [&](const parser::TokenStream& s, std::string_view, bool retyping) {
     const int index = static_cast<int>(retyping ? s.lexed() - 1 : s.lexed());

@@ -5,7 +5,8 @@
 // then calls these functions in this order:
 //
 //   1. `rename_locals`, which gives an internal name that another unit
-//      also uses, or that names something else in the program, the
+//      also uses, that names something else in the program, or that the
+//      initial value of a zero-page object holds the address of, the
 //      spelling `name.k` in unit `k`, with `rename_meta` for the unit's
 //      metadata.
 //   2. `merge`, which unions the units' metadata into the program's,
@@ -40,10 +41,12 @@
 // An internal name (a `static`, or a string literal `str@N`) that
 // another unit also defines, or that names something else in the
 // program, is renamed `name.k` in unit `k`, so that every item has a
-// name of its own in the executable. A renamed function's zero-page
-// slots, which each unit spells after the function, are renamed with
-// it, so the allocators place two functions. Two units defining one
-// external name is an error.
+// name of its own in the executable. So is one whose address a
+// zero-page object starts with, since the linker's own code names it
+// (`rename_locals`). A renamed function's zero-page slots, which each
+// unit spells after the function, are renamed with it, so the
+// allocators place two functions. Two units defining one external name
+// is an error.
 //
 // The runtime's block and the zero-page objects
 //
@@ -115,6 +118,21 @@ void rename_all(const Renames& renames, std::vector<std::string>& names) {
   for (std::string& n : names) {
     n = renamed(renames, n);
   }
+}
+
+// Returns the part of `value` that's a name. An initial byte of a
+// zero-page object is a number (`$05`), or half of an address (`<name`
+// or `>(name+2)`), as `link_records` writes them. The result is empty
+// for a number.
+std::string_view init_name(std::string_view value) {
+  if (value.empty() || value.front() == '$') {
+    return {};
+  }
+  value.remove_prefix(1);
+  if (value.starts_with("(")) {
+    value = value.substr(1, value.rfind('+') - 1);
+  }
+  return value;
 }
 
 void apply_renames(elf::ElfFile& obj, const Renames& renames) {
@@ -420,6 +438,21 @@ Synthesized synthesize(const LinkMetadata& merged) {
   return out;
 }
 
+NameSet init_names(const LinkMetadata& meta) {
+  NameSet out;
+  for (const ZpObjectMeta& z : meta.zp_objects) {
+    if (!z.defined) {
+      continue;
+    }
+    for (const std::string& value : z.init) {
+      if (const std::string_view name = init_name(value); !name.empty()) {
+        out.insert(std::string(name));
+      }
+    }
+  }
+  return out;
+}
+
 std::vector<Renames> rename_locals(Objects& objects, std::vector<LinkMetadata>& metas,
                                    const NameSet& taken) {
   std::map<std::string, std::size_t, std::less<>> owner;
@@ -442,10 +475,15 @@ std::vector<Renames> rename_locals(Objects& objects, std::vector<LinkMetadata>& 
   const std::size_t n = std::min(objects.size(), metas.size());
   for (std::size_t k = 0; k < n; ++k) {
     LinkMetadata& meta = metas[k];
+    const NameSet in_init = init_names(meta);
     std::vector<std::string> local_names;
+    NameSet always;
     for (const ItemMeta& it : meta.items) {
       if (it.local) {
         local_names.push_back(it.name);
+        if (in_init.contains(it.name)) {
+          always.insert(it.name);
+        }
       }
     }
     for (const ZpObjectMeta& z : meta.zp_objects) {
@@ -456,7 +494,7 @@ std::vector<Renames> rename_locals(Objects& objects, std::vector<LinkMetadata>& 
     Renames renames;
     const std::string suffix = "." + std::to_string(k);
     for (const std::string& name : local_names) {
-      if (users.at(name).size() > 1 || taken.contains(name)) {
+      if (users.at(name).size() > 1 || taken.contains(name) || always.contains(name)) {
         renames.insert_or_assign(name, name + suffix);
       }
     }
@@ -488,6 +526,13 @@ void rename_meta(LinkMetadata& meta, const Renames& renames) {
   }
   for (ZpObjectMeta& z : meta.zp_objects) {
     z.name = renamed(renames, z.name);
+    for (std::string& value : z.init) {
+      if (const std::string_view name = init_name(value); !name.empty()) {
+        const auto at = static_cast<std::size_t>(name.data() - value.data());
+        const std::string to = renamed(renames, std::string(name));
+        value.replace(at, name.size(), to);
+      }
+    }
   }
   for (BranchMeta& b : meta.branches) {
     b.function = renamed(renames, b.function);

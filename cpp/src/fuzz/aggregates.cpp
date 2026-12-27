@@ -11,6 +11,7 @@
 
 #include "fuzz/aligned_automatic.h"
 #include "fuzz/bit_precise_types.h"
+#include "fuzz/struct_tags.h"
 #include "py_random.h"
 
 namespace c6502::fuzz::aggregates {
@@ -1227,6 +1228,9 @@ std::string Generator::prog() {
 }  // namespace
 
 GeneratedProgram make_program(asdl::Int seed) {
+  if (seed >= kTagSeeds) {
+    return {struct_tags::program(seed), std::nullopt};
+  }
   if (seed >= kAutoAlignSeeds) {
     const AlignedAutomatic automatic = aligned_automatic(seed);
     return {std::string(kHeader) + kMix + automatic.functions + "int main(void) {\n" +

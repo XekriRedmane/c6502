@@ -1,7 +1,6 @@
 #include "passes/type_checker.h"
 
 #include <algorithm>
-#include <map>
 #include <set>
 #include <utility>
 
@@ -106,53 +105,6 @@ std::string hex_prefixed(Int v) {
   }
   std::reverse(digits.begin(), digits.end());
   return "0x" + digits;
-}
-
-void collect_cases(ir::Type_statement& s, std::map<std::string, ir::CaseStmt*>& out) {
-  using S = ir::Kind_statement;
-  switch (ir::kind(s)) {
-    case S::IfStmt: {
-      auto& i = std::get<ir::IfStmt>(s);
-      collect_cases(*i.then_clause, out);
-      if (i.else_clause) {
-        collect_cases(**i.else_clause, out);
-      }
-      return;
-    }
-    case S::Compound:
-      for (auto& item : std::get<ir::Block>(*std::get<ir::Compound>(s).block).block_item) {
-        if (auto* st = std::get_if<ir::S>(&item)) {
-          collect_cases(*st->statement, out);
-        }
-      }
-      return;
-    case S::WhileStmt:
-      collect_cases(*std::get<ir::WhileStmt>(s).body, out);
-      return;
-    case S::DoWhileStmt:
-      collect_cases(*std::get<ir::DoWhileStmt>(s).body, out);
-      return;
-    case S::ForStmt:
-      collect_cases(*std::get<ir::ForStmt>(s).body, out);
-      return;
-    case S::SwitchStmt:
-      collect_cases(*std::get<ir::SwitchStmt>(s).body, out);
-      return;
-    case S::CaseStmt: {
-      auto& c = std::get<ir::CaseStmt>(s);
-      out.emplace(c.label, &c);
-      collect_cases(*c.body, out);
-      return;
-    }
-    case S::DefaultStmt:
-      collect_cases(*std::get<ir::DefaultStmt>(s).body, out);
-      return;
-    case S::LabeledStmt:
-      collect_cases(*std::get<ir::LabeledStmt>(s).statement, out);
-      return;
-    default:
-      return;
-  }
 }
 
 std::optional<Int> evaluate_or_none(const Exp& e) {
@@ -1355,6 +1307,7 @@ void TypeChecker::check_statement(ir::Type_statement& stmt) {
       check_switch(std::get<ir::SwitchStmt>(stmt));
       return;
     case S::CaseStmt:
+      check_case_value(std::get<ir::CaseStmt>(stmt));
       check_statement(*std::get<ir::CaseStmt>(stmt).body);
       return;
     case S::DefaultStmt:
@@ -1380,29 +1333,46 @@ void TypeChecker::check_switch(ir::SwitchStmt& stmt) {
     stmt.control = convert_to(std::move(stmt.control), promoted);
   }
   stmt.promoted_type = promoted;
-  const Type& ctrl_type = promoted;
-  std::map<std::string, ir::CaseStmt*> body_cases;
-  collect_cases(*stmt.body, body_cases);
-  std::set<Int> seen_values;
-  for (auto& c : stmt.cases) {
-    check_exp(c.value);
-    if (const auto it = body_cases.find(c.label); it != body_cases.end()) {
-      it->second->value = c.value;
-    }
-    Int value = 0;
-    try {
-      value = ce::evaluate_integer_constant_expression(c.value).first;
-    } catch (const ce::ConstantExpressionError& e) {
-      fail(std::string("case label is not an integer constant expression: ") + e.what());
-    }
-    const Int converted = coerce_int_to_type(value, ctrl_type);
-    if (!seen_values.insert(converted).second) {
-      fail("duplicate case value " + asdl::int_to_string(converted) +
-           " in switch statement (C99 §6.8.4.2.3)");
-    }
-    c.value = ir::Constant{.const_ = const_for_value(converted, ctrl_type), .data_type = ctrl_type};
-  }
+  OpenSwitch current{.stmt = stmt, .seen_values = {}};
+  OpenSwitch* outer = std::exchange(open_switch, &current);
   check_statement(*stmt.body);
+  open_switch = outer;
+}
+
+// Checks a `case` label's value and stores it, converted to the promoted
+// type of the controlling expression, in the entry for the label in the
+// switch's `cases`. A label can use what the body declares before it, so
+// it's checked at its place in the body. A label without a name isn't
+// checked, since loop labeling, which names the labels and makes the
+// entries, hasn't run in some recorded calls of this pass alone.
+void TypeChecker::check_case_value(ir::CaseStmt& stmt) {
+  if (stmt.label.empty()) {
+    return;
+  }
+  if (open_switch == nullptr) {
+    throw InternalError("type checker: a `case` label outside a `switch`");
+  }
+  check_exp(stmt.value);
+  Int value = 0;
+  try {
+    value = ce::evaluate_integer_constant_expression(stmt.value).first;
+  } catch (const ce::ConstantExpressionError& e) {
+    fail(std::string("case label is not an integer constant expression: ") + e.what());
+  }
+  const Type& type = *open_switch->stmt.promoted_type;
+  const Int converted = coerce_int_to_type(value, type);
+  if (!open_switch->seen_values.insert(converted).second) {
+    fail("duplicate case value " + asdl::int_to_string(converted) +
+         " in switch statement (C99 §6.8.4.2.3)");
+  }
+  auto& cases = open_switch->stmt.cases;
+  const auto entry = std::find_if(cases.begin(), cases.end(), [&](const ir::Type_switch_case& c) {
+    return c.label == stmt.label;
+  });
+  if (entry == cases.end()) {
+    throw InternalError("type checker: no entry for the `case` label " + stmt.label);
+  }
+  entry->value = ir::Constant{.const_ = const_for_value(converted, type), .data_type = type};
 }
 
 void TypeChecker::check_for_init(ir::Type_for_init& init) {

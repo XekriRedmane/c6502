@@ -121,10 +121,9 @@ void mark_hw_stack_save(std::vector<ir::Type_declaration>& decls) {
 
 tc::TypeChecker Descent::checker_with_named_constants(const Exp& exp) {
   tc::TypeChecker checker;
-  // Each tag's latest body from the scope that declares the tag visible
-  // at this point of the parse, in the order those bodies were parsed. A
-  // body whose scope has ended, or
-  // whose tag an inner declaration hides, would give the wrong layout.
+  // Each tag's latest body from the scope that declares the tag, in the
+  // order those bodies were parsed. A body whose scope has ended would
+  // give the wrong layout to a later tag of the same name.
   OrderedMap<std::string, const ir::Type_struct_decl*> visible;
   for (const auto& [scope, sd] : ctx_.struct_bodies) {
     if (scope != ctx_.tag_scope(sd.tag)) {
@@ -174,7 +173,6 @@ tc::TypeChecker Descent::checker_with_named_constants(const Exp& exp) {
     if (binding == nullptr || !binding->object_type || checker.constexpr_values.contains(name)) {
       continue;
     }
-    check_typeof_tags(*binding, "sizeof", name);
     add_object_type(checker, name, *binding->object_type);
   }
   return checker;
@@ -206,7 +204,7 @@ asdl::Int Descent::fold_integer_constant(const Exp& exp) {
                           "of arithmetic type");
       }
     }
-    throw ParserError(e.what());
+    throw ParserError(with_source_tags(e.what()));
   }
 }
 
@@ -243,20 +241,6 @@ asdl::Int Descent::alignof_type(const Type& target, std::string_view keyword) {
   }
 }
 
-void Descent::check_typeof_tags(const Binding& binding, std::string_view keyword,
-                                std::string_view name) const {
-  for (const auto& [tag, scope] : binding.tag_scopes) {
-    if (ctx_.tag_scope(tag) != scope) {
-      throw ParserError("`" + std::string(keyword) + "` of " + pyrepr::string(name) +
-                        " would name the struct or union " + pyrepr::string(tag) +
-                        " declared in an outer scope, which a declaration of " +
-                        pyrepr::string(tag) +
-                        " in an inner scope hides here; c6502 can't express that type here, so "
-                        "give the inner struct or union another tag");
-    }
-  }
-}
-
 Type Descent::expression_type(const Exp& exp, std::string_view keyword,
                               const std::optional<std::string>& what) {
   if (const auto* v = std::get_if<ir::Var>(&exp)) {
@@ -265,7 +249,6 @@ Type Descent::expression_type(const Exp& exp, std::string_view keyword,
         std::holds_alternative<ir::FunType>(*binding->object_type)) {
       // A function designator has its function type here, since it
       // doesn't decay as an operand of typeof.
-      check_typeof_tags(*binding, keyword, v->name);
       return *binding->object_type;
     }
   }
@@ -277,7 +260,6 @@ Type Descent::expression_type(const Exp& exp, std::string_view keyword,
     if (binding == nullptr || !binding->object_type) {
       continue;
     }
-    check_typeof_tags(*binding, keyword, name);
     if (!checker.constexpr_values.contains(name)) {
       add_object_type(checker, name, *binding->object_type);
     }
@@ -292,7 +274,7 @@ Type Descent::expression_type(const Exp& exp, std::string_view keyword,
     }
     const std::string named =
         what ? *what : "the operand of `" + std::string(keyword) + "`";
-    throw ParserError(named + ": " + e.what());
+    throw ParserError(named + ": " + with_source_tags(e.what()));
   }
 }
 

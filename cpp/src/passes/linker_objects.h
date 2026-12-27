@@ -121,6 +121,12 @@ std::vector<ld::OutputSymbol> output_symbols(
     const OrderedMap<std::string, std::vector<ZpObjectMeta>>& zp_objects,
     const ld::Names& layout_symbols, const ld::Names& defsyms);
 
+// Makes each internal item in a unit's `init_names` global in the
+// unit's object, so that the linker's own code, which is an object of
+// its own, reaches it. `rename_locals` has given it a name that no other
+// unit uses.
+void share_init_names(ld::Objects& objects, const std::vector<LinkMetadata>& metas);
+
 // Keeps one copy of the items marked `merge` whose sections have the
 // same contents, the first in the order of the units and their items,
 // and points every other copy's references at it, in `objects` and in
@@ -135,8 +141,9 @@ void merge_identical(ld::Objects& objects, std::vector<LinkMetadata>& metas,
 // Makes the tables in byte planes that the units' `split` records name
 // (`SplitMeta`). For each one, when some unit names the split copy and
 // no object defines it, the copy is made from the table in the table's
-// object. The copy takes the table's place when no unit names the table
-// and the table's section holds nothing else. When some unit names the
+// object. The copy takes the table's place when no unit names the table,
+// in its code or in the initial value of a zero-page object, and the
+// table's section holds nothing else. When some unit names the
 // table and no object defines it, the table is made the same way from
 // the split copy. A made section is added after its source in the
 // source's object and in `metas`. Throws `CompileError("LinkError",

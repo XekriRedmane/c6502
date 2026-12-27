@@ -459,6 +459,23 @@ TEST_CASE("linker: a table another unit names stays beside its copy in byte plan
   CHECK(linked.objects.count("T@split") == 1);
 }
 
+TEST_CASE("linker: a table whose address a zero-page pointer starts with stays") {
+  // `-O` moves `tp` into zero page, so the only use of T by its own name
+  // is in the `__zp_init` that the linker writes.
+  const std::string decl = "#include <stdint.h>\nextern const uint16_t T[200];\n";
+  const std::string u0 = decl +
+                         "const uint16_t T[200] = {[3] = 0x1234, [150] = 0x0BCD};\n"
+                         "uint16_t get(uint8_t i);\n"
+                         "const uint16_t *tp = T;\n"
+                         "int main(void) { tp += 3; return (int)(get(150) - *tp); }\n";
+  const std::string u1 = decl + "uint16_t get(uint8_t i) { return T[i]; }\n";
+  const Linked linked = link_units({u0, u1});
+  CHECK(contains(linked.text, "zp tp "));
+  CHECK(linked.result == ((0x0BCD - 0x1234) & 0xFFFF));
+  CHECK(linked.objects.count("T") == 1);
+  CHECK(linked.objects.count("T@split") == 1);
+}
+
 TEST_CASE("linker: a table made back from the copy its own unit keeps") {
   // Unit 0 reads P only by index, so its object holds only P@split.
   // Unit 1 reads P through its address, so the linker makes P from

@@ -3758,6 +3758,12 @@ result {"value": 50}
 optimized {"value": 50}
 found null
 end
+job tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c
+tacsim ["tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c"]
+result {"value": 0}
+optimized {"value": 0}
+found null
+end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c
 tacsim ["tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c"]
 result {"value": 0}

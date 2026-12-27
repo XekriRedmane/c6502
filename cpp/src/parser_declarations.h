@@ -27,14 +27,14 @@ struct MemberSpec {
 };
 
 // One leaf of a specifier list: a keyword token, a tag specifier (a
-// struct or union specifier, with its body when it has one), a typedef
-// name (with a copy of its type), a typeof or an enum specifier (whole
-// types of their own, as a typedef name is), a `_BitInt(N)`, or an
-// alignment specifier. `type` is the terminal of each: the token's own,
-// STRUCT or UNION for a tag, TYPEDEF_NAME for a typedef name or a
-// typeof, ENUM for an enum, BITINT for `_BitInt(N)`, and the keyword's
-// for an alignment specifier. A `_Bool` token is a BOOL token that keeps
-// its spelling, as `type_specifier` makes it.
+// struct or union specifier), a typedef name (with a copy of its type),
+// a typeof or an enum specifier (whole types of their own, as a typedef
+// name is), a `_BitInt(N)`, or an alignment specifier. `type` is the
+// terminal of each: the token's own, STRUCT or UNION for a tag,
+// TYPEDEF_NAME for a typedef name or a typeof, ENUM for an enum, BITINT
+// for `_BitInt(N)`, and the keyword's for an alignment specifier. A
+// `_Bool` token is a BOOL token that keeps its spelling, as
+// `type_specifier` makes it.
 struct Spec {
   enum class Kind { kToken, kTag, kTypedef, kTypeof, kEnum, kBitInt, kAlign };
   Kind kind = Kind::kToken;
@@ -42,19 +42,20 @@ struct Spec {
   // A token's spelling, `str(token)`, and an alignment specifier's
   // keyword.
   std::string text;
-  // A tag specifier's tag, and its body, which
-  // `drain_inline_struct_bodies` empties once it has made the body's
-  // StructDecl.
+  // A tag specifier's tag, by its name in the AST.
   std::string tag;
   bool is_union = false;
-  std::optional<std::vector<MemberSpec>> body;
+  // Whether a tag specifier has its body, or an enum specifier its list
+  // of constants.
+  bool defines = false;
+  // Whether the tag specifier of `struct foo;` names a tag that the
+  // function's parameter list defines (`Scope::parameter_tags`).
+  bool parameter_tag = false;
   // A typedef name, typeof, or enum specifier: the name messages give
-  // it, its type, whether that type is an enumerated type, and for an
-  // enum, whether it has its list of constants.
+  // it, its type, and whether that type is an enumerated type.
   std::string name;
   std::optional<Type> data_type;
   bool enumerated = false;
-  bool defines = false;
   // A `_BitInt(N)` specifier's N.
   asdl::Int width = 0;
   // An alignment specifier's alignment, 0 for `alignas(0)`.

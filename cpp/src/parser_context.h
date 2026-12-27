@@ -26,6 +26,7 @@
 #pragma once
 
 #include <functional>
+#include <map>
 #include <memory>
 #include <optional>
 #include <set>
@@ -54,9 +55,9 @@ class ParserError : public CompileError {
 
 struct Scope;
 struct DeclSpecs;
-// A scope is compared by identity (`remove_scope`, a binding's
-// `tag_scopes`), so it is held by a shared pointer, and a scope that
-// is still named somewhere keeps its address.
+// A scope is compared by identity (`remove_scope`, `struct_bodies`), so
+// it is held by a shared pointer, and a scope that is still named
+// somewhere keeps its address.
 using ScopePtr = std::shared_ptr<Scope>;
 
 // An enum tag in one scope: the enum's type, whether the type was fixed
@@ -72,9 +73,7 @@ struct EnumTag {
 // What an ordinary identifier (C99 §6.2.3) means in one scope, as far as
 // the parser needs to know: a typedef name, with the type it names, an
 // enumeration constant, with its value, or anything else (an object, a
-// function, a parameter). `tag_scopes` maps each struct/union tag in a
-// typedef's type to the scope whose declaration of the tag the type
-// refers to, which is null where no declaration of the tag was visible.
+// function, a parameter).
 //
 // `constant` is `(type, value)` for a scalar object declared `constexpr`
 // (C23 §6.7.2) whose initializer the parser could fold, with the value
@@ -84,8 +83,7 @@ struct EnumTag {
 //
 // `object_type` is the type of an object, a function, or a parameter
 // (adjusted to a pointer for an array or a function), for a `typeof` of
-// an expression that names it. `tag_scopes` maps the struct/union tags
-// in it to their scopes too.
+// an expression that names it.
 //
 // `enum_type` is the type of an enumeration constant whose enum has a
 // fixed underlying type (C23 §6.7.3.3), which is that type, and nothing
@@ -93,7 +91,6 @@ struct EnumTag {
 // typedef name whose type is an enumerated type.
 struct Binding {
   std::optional<c99_ast::Type_data_type> data_type;
-  OrderedMap<std::string, ScopePtr> tag_scopes;
   std::optional<asdl::Int> enum_value;
   std::optional<std::pair<c99_ast::Type_data_type, passes::ValueTree>> constant;
   std::optional<c99_ast::Type_data_type> object_type;
@@ -109,7 +106,9 @@ struct Binding {
 // The three kinds of tag share one name space (C99 §6.2.3).
 struct Scope {
   OrderedMap<std::string, Binding> names;
-  std::set<std::string> tags;
+  // Each struct/union tag's name in the AST, by its name in the source
+  // (`ParseContext::declare_tag`).
+  std::map<std::string, std::string, std::less<>> tags;
   // Each enum tag's type (Int, or a fixed underlying type) and how it
   // was declared.
   OrderedMap<std::string, EnumTag> enum_tags;
@@ -117,8 +116,21 @@ struct Scope {
   // prototype scope), which holds the parameters declared so far, so
   // that a later parameter's declarator can name them. A struct or union
   // tag that a parameter's type introduces goes in the scope around the
-  // list, where identifier resolution places it too.
+  // list, where identifier resolution places it too, and `introduced`
+  // lists those tags. A tag defined in a type name in the list, as in
+  // `int a[sizeof(struct s {int x;})]`, goes in this scope unless it
+  // completes one of them.
   bool prototype = false;
+  std::set<std::string, std::less<>> introduced;
+  // The names in the AST of the tags that a function definition's
+  // parameter list defines, in the scope of the function's body, where
+  // they are in scope too. The function's type can name them, so their
+  // `StructDecl`s are at file scope, and one in the body would make
+  // another type.
+  std::set<std::string, std::less<>> parameter_tags;
+  // True for the scope of a statement other than a block in braces. The
+  // AST has no such scope, apart from a `for`'s.
+  bool statement = false;
 };
 
 // Follows the tokens from `struct`, `union`, or `enum` to the `{` of its
@@ -167,7 +179,12 @@ class TagHead {
 // typedef name to TYPEDEF_NAME. The parser's actions declare names: a
 // typedef name, or an object, function, or parameter that hides one.
 // The end of a `for` statement pops the scope of its `for`
-// (`TokenStream::end_for_scope`).
+// (`TokenStream::end_for_scope`). The parser pushes and pops the scopes
+// of the other statements that are blocks (C23 §6.8.1p3), which are an
+// `if`, a `switch`, a `while`, a `do`, and each substatement of these and
+// of a `for` that has no braces. No declaration can start in one of these
+// scopes, so the tags and enumeration constants of the type names in its
+// expressions are all that it declares.
 //
 // Enumeration constants never reach the AST. The parser declares each
 // one in its scope with its value, and puts a constant in place of each
@@ -179,9 +196,9 @@ class TagHead {
 // resolution does, for two reasons. A typedef that refers to a tag no
 // declaration has introduced yet introduces it, and that has to survive
 // into the AST, where the typedef declaration itself doesn't appear.
-// And a typedef whose struct tag an inner declaration hides can't be
-// expressed by putting its type in place of its name, which the parser
-// reports.
+// And a type that a typedef or `typeof` puts in the AST can name a tag
+// that an inner declaration hides there, so the inner tag has a name of
+// its own in the AST (`declare_tag`).
 //
 // The fields of the parse that only the actions read and write (the
 // stack of declaration specifiers, the counter of anonymous tags, the
@@ -194,7 +211,7 @@ class ParseContext {
 
   std::vector<ScopePtr> scopes;
   // One entry per open `{`: the scope it pushed, or null for a
-  // struct/union/enum body, which isn't a scope.
+  // struct/union/enum body or an initializer's list, which isn't a scope.
   std::vector<ScopePtr> brace_scopes;
   std::vector<ScopePtr> for_scopes;
   // The terminals of the last two tokens lexed, most recent last, or -1
@@ -216,6 +233,16 @@ class ParseContext {
   // the size of a structure, and use a member of a `constexpr` one, from
   // the body that is visible where the expression is.
   std::vector<std::pair<ScopePtr, c99_ast::Type_struct_decl>> struct_bodies;
+  // The `StructDecl`s of the bodies parsed since the block item, or the
+  // declaration at file scope, that is being parsed began, in the order
+  // of their `}`. The parser puts them before that item. A body in a type
+  // name has no place of its own in an expression, and it does nothing
+  // when the program runs, so all that its place in the source decides is
+  // which type each use of its tag means, and `declare_tag`'s names keep
+  // that.
+  std::vector<c99_ast::Type_declaration> struct_decls;
+  // Returns `struct_decls` and empties it.
+  std::vector<c99_ast::Type_declaration> take_struct_decls();
   // The specifiers of each declaration whose `decl_specs` has ended and
   // whose own action hasn't run yet, so `init_declarator` can tell, as
   // soon as a declarator ends, whether it declared a typedef name and
@@ -235,14 +262,21 @@ class ParseContext {
   OrderedMap<std::string, FunctionSpecs> function_specs;
 
   ScopePtr push_scope();
+  // Pushes the scope of a statement that is a block without braces.
+  ScopePtr push_statement_scope();
+  // Drops the scope that the `{` lexed last pushed. The parser calls this
+  // when that `{` opens the list of an initializer or a compound literal,
+  // which the lexer can't tell from a block's.
+  void brace_opens_no_scope();
   // Removes `scope` from the stack, searching from the innermost scope
   // and never removing the file scope.
   void remove_scope(const ScopePtr& scope);
   // Returns the innermost binding of `name`, or null.
   const Binding* lookup(std::string_view name) const;
-  // Returns the innermost scope that declares the struct/union tag
-  // `tag`, or null.
-  ScopePtr tag_scope(std::string_view tag) const;
+  // Returns the scope that declares the struct/union tag whose name in
+  // the AST is `ast_tag`, or null when that scope has ended. An inner
+  // tag of the same source name doesn't hide it here.
+  ScopePtr tag_scope(std::string_view ast_tag) const;
   // Returns true when the innermost declaration of `tag` is an enum's,
   // false when it is a struct's or a union's, and nothing when none is
   // visible.
@@ -255,11 +289,31 @@ class ParseContext {
   // same type, which C11 §6.7.3 allows and headers rely on. Throws
   // ParserError otherwise.
   void declare(const std::string& name, Binding binding, ScopePtr scope = nullptr);
-  // A struct/union specifier names `tag`. A tag that no declaration has
+  // Declares the struct/union tag `tag` in `scope` (the current one when
+  // null), unless `scope` declares it already or is a parameter list that
+  // introduced it (`Scope::introduced`), and returns its name in the AST.
+  //
+  // That is the source's name, except that a tag that hides one of an
+  // outer scope gets the name `@tagN.tag`. So no two tags in scope at one
+  // place have the same name in the AST, and a type there can name each
+  // of them. A tag in the scope of a statement or a parameter list gets
+  // such a name too, because its `StructDecl` goes in the scope around
+  // the item it's in, where a later tag may have the same source name.
+  std::string declare_tag(const std::string& tag, ScopePtr scope = nullptr);
+  // A struct/union specifier without a body names `tag`. Returns the
+  // visible tag's name in the AST. A tag that no declaration has
   // introduced yet comes into being in the current scope (C99
   // §6.7.2.3.8).
-  void introduce_tag(const std::string& tag);
+  std::string introduce_tag(const std::string& tag);
+  int renamed_tags = 0;
 };
+
+// Returns the source's name of the tag `ast_tag`, which is
+// `ParseContext::declare_tag`'s name for it.
+std::string source_tag(std::string_view ast_tag);
+
+// Returns `message` with each `@tagN.tag` in it replaced by `tag`.
+std::string with_source_tags(std::string message);
 
 class TokenStream;
 
@@ -314,6 +368,8 @@ class TokenStream {
   // retyped there (`retype_lookahead`). The rest of its reductions
   // happen when it is taken.
   void end_for_scope();
+  // Pops the scope of the `for` statement that the lookahead follows.
+  void pop_for_scope();
 
   // Lexes the lookahead again as a rule that reduces on seeing it, and
   // makes the nonterminal `rule_origin`, ends a scope. The recognizer's
@@ -322,6 +378,10 @@ class TokenStream {
   // becomes a typedef name can need it: a scope that ends can hide a
   // typedef name but can't declare one the token could be.
   void retype_lookahead(int rule_origin, const std::vector<std::uint16_t>& stack);
+
+  // Retypes the lookahead, an identifier lexed before the parser popped a
+  // scope that ended ahead of it, when it's a typedef name again.
+  void retype_after_scope();
 
   // The number of tokens lexed, the lookahead among them and `$END`
   // not.

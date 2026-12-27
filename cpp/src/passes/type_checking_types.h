@@ -32,7 +32,8 @@ bool is_void(const Type& t);
 bool is_void_pointer(const Type& t);
 
 // Returns `name` as the program spelled it. identifier_resolution
-// renames a block-scope object `x` to `@N.x`.
+// renames a block-scope object or tag `x` to `@N.x`, and the parser
+// renames some tags to `@tagN.x` (`ParseContext::declare_tag`).
 std::string display_name(std::string_view name);
 
 // Returns `t` spelled the way C writes it, for error messages: `const

@@ -303,11 +303,6 @@ TEST_CASE("alignas: alignof of a type it can't measure is an error") {
           "`alignof` takes a type name in parentheses (C23 §6.5.4.4), and an expression as its "
           "operand is a GNU extension that c6502 doesn't take, so write `alignof(typeof(e))` "
           "for an expression e");
-  // cppreference's _Alignof example ends with this line.
-  rejects("int x = alignof(struct {char c; int n;});\n",
-          "a struct or union definition can't go in a type name, such as that of a cast, "
-          "`sizeof`, `alignof`, or `typeof`, because c6502 can't place a definition inside an "
-          "expression, so define the type in a declaration of its own first");
 }
 
 TEST_CASE("alignas: an object that can't have its alignment is an error") {

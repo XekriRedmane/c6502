@@ -6642,6 +6642,19 @@ file prog_t sha256 c38f0d01d301cfb8534533689f621684be048744b3ed2425ef8ce2d7488ff
 file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
 file unit.o sha256 af07245d2c4f7d13548bd4459ccf32e8d6c2e7ff49834b39dd86d50d60f2d849 23924
 end
+job tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c
+run ["c6502", "tests/chapter_18/valid/extra_credit/other_features/type_name_definitions.c", "-c", "-o", "unit.o"]
+status 0
+write script.ld blob 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81
+run ["c6502", "unit.o", "-o", "prog"]
+status 0
+run ["c6502", "unit.o", "-T", "script.ld", "@sim_defsyms", "-o", "prog_t"]
+status 1
+stderr "c6502: link error: section .text runs past the end of region rom by 4916 bytes\n"
+file prog sha256 c9c9c37db7821a0cdc0cdb9c1405dbfc8e145e8133e4ac1285babca25581b812 22672
+file script.ld sha256 90d860b7f133e5d815b47be1c854be3cb4e63c3178d767541771b9598798ee81 328
+file unit.o sha256 0734c3264b6ace32b4bc394ac4c5676183d48e300a6b5ef99ec90bf869841be4 169364
+end
 job tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/semantic_analysis/cast_union_to_void.c", "-c", "-o", "unit.o"]
 status 0

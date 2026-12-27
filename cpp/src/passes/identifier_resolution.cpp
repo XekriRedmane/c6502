@@ -10,6 +10,7 @@
 #include "builtin_functions.h"
 #include "errors.h"
 #include "parser.h"
+#include "passes/type_checking_types.h"
 #include "pyrepr.h"
 
 namespace c6502::passes {
@@ -153,7 +154,7 @@ class Resolver {
     if (tag_scopes_.size() == 1) {
       resolved = source_tag;
     } else {
-      resolved = "@" + std::to_string(counter_) + "." + source_tag;
+      resolved = "@" + std::to_string(counter_) + "." + type_checking::display_name(source_tag);
       ++counter_;
     }
     tag_scopes_.back()[source_tag] = TagEntry{resolved, true};

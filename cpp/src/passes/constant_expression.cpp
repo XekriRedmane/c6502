@@ -244,7 +244,9 @@ std::string describe(const Exp& exp) {
   std::string members;
   const Exp* root = &exp;
   while (const auto* d = std::get_if<ir::Dot>(root)) {
-    members = "." + d->member + members;
+    if (!type_checking::is_anonymous_member(d->member)) {
+      members = "." + d->member + members;
+    }
     root = &*d->operand;
   }
   if (asdl::isa<ir::CompoundLiteral>(*root)) {

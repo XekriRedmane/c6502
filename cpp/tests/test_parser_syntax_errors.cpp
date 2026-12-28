@@ -445,7 +445,7 @@ int main(void) {
 )~~"),
      {},
      {},
-     std::string(R"~~([[["STRUCT", "struct", 1, 1, 1], ["IDENTIFIER", "s", 1, 8, 1], ["LBRACE", "{", 1, 10, 1], ["INT", "int", 2, 5, 1], ["DEFAULT", "default", 2, 9, 1]], ["syntax", "UnexpectedToken", "Unexpected token Token('DEFAULT', 'default') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"]])~~")},
+     std::string(R"~~([[["STRUCT", "struct", 1, 1, 1], ["IDENTIFIER", "s", 1, 8, 1], ["LBRACE", "{", 1, 10, 1], ["INT", "int", 2, 5, 1], ["DEFAULT", "default", 2, 9, 1]], ["syntax", "UnexpectedToken", "Unexpected token Token('DEFAULT', 'default') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"]])~~")},
     {std::string(R"~~(
 struct s {
     int default;
@@ -457,7 +457,7 @@ int main(void) {
 )~~"),
      {},
      {},
-     std::string(R"~~([[["STRUCT", "struct", 2, 1, 1], ["IDENTIFIER", "s", 2, 8, 1], ["LBRACE", "{", 2, 10, 1], ["INT", "int", 3, 5, 1], ["DEFAULT", "default", 3, 9, 1]], ["syntax", "UnexpectedToken", "Unexpected token Token('DEFAULT', 'default') at line 3, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"]])~~")},
+     std::string(R"~~([[["STRUCT", "struct", 2, 1, 1], ["IDENTIFIER", "s", 2, 8, 1], ["LBRACE", "{", 2, 10, 1], ["INT", "int", 3, 5, 1], ["DEFAULT", "default", 3, 9, 1]], ["syntax", "UnexpectedToken", "Unexpected token Token('DEFAULT', 'default') at line 3, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"]])~~")},
     {std::string(R"~~(struct pair {
     int a;
     int b;
@@ -1656,7 +1656,7 @@ int main(void) {
 )~~"),
      {},
      {},
-     std::string(R"~~([[["STRUCT", "struct", 1, 1, 1], ["IDENTIFIER", "s", 1, 8, 1], ["LBRACE", "{", 1, 10, 1], ["INT", "int", 2, 5, 1], ["RETURN", "return", 2, 9, 1]], ["syntax", "UnexpectedToken", "Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"]])~~")},
+     std::string(R"~~([[["STRUCT", "struct", 1, 1, 1], ["IDENTIFIER", "s", 1, 8, 1], ["LBRACE", "{", 1, 10, 1], ["INT", "int", 2, 5, 1], ["RETURN", "return", 2, 9, 1]], ["syntax", "UnexpectedToken", "Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"]])~~")},
     {std::string(R"~~(
 
 struct s {
@@ -1669,7 +1669,7 @@ int main(void) {
 )~~"),
      {},
      {},
-     std::string(R"~~([[["STRUCT", "struct", 3, 1, 1], ["IDENTIFIER", "s", 3, 8, 1], ["LBRACE", "{", 3, 10, 1], ["INT", "int", 4, 5, 1], ["RETURN", "return", 4, 9, 1]], ["syntax", "UnexpectedToken", "Unexpected token Token('RETURN', 'return') at line 4, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"]])~~")},
+     std::string(R"~~([[["STRUCT", "struct", 3, 1, 1], ["IDENTIFIER", "s", 3, 8, 1], ["LBRACE", "{", 3, 10, 1], ["INT", "int", 4, 5, 1], ["RETURN", "return", 4, 9, 1]], ["syntax", "UnexpectedToken", "Unexpected token Token('RETURN', 'return') at line 4, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"]])~~")},
     {std::string(R"~~(int main(void) {
     if(0){
         return 1;
@@ -1886,7 +1886,7 @@ int main(void) {
 )~~"),
      {},
      {},
-     std::string(R"~~([[["UNION", "union", 1, 1, 1], ["IDENTIFIER", "u", 1, 7, 1], ["LBRACE", "{", 1, 9, 1], ["INT", "int", 2, 5, 1], ["SEMICOLON", ";", 2, 8, 1]], ["syntax", "UnexpectedToken", "Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"]])~~")},
+     std::string(R"~~([[["UNION", "union", 1, 1, 1], ["IDENTIFIER", "u", 1, 7, 1], ["LBRACE", "{", 1, 9, 1], ["INT", "int", 2, 5, 1], ["SEMICOLON", ";", 2, 8, 1], ["RBRACE", "}", 8, 1, 1], ["SEMICOLON", ";", 8, 2, 1]], null])~~")},
     {std::string(R"~~(int main(void) {
     goto;
 lbl:

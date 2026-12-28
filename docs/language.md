@@ -88,6 +88,35 @@ can't follow a chain such as `.pt[1].y = 7`, which would continue
 inside `pt[1]`. The error says to put that subaggregate's initializers
 in braces.
 
+## Structs and unions inside others
+
+The type of a member can define a struct or union, as in `struct a {
+struct b {int x;} m; };`. C has no scope for members, so `struct b` is
+in scope after `struct a` ends.
+
+An inner struct or union with neither a tag nor a member name is
+anonymous (C11, C23 §6.7.3.2), and its members are used as members of
+the type around it.
+
+```c
+struct value {
+    uint8_t kind;
+    union {
+        uint16_t word;
+        struct { uint8_t lo, hi; };
+    };
+};
+struct value v = {.kind = 1, .word = 0x1234};   // v.lo is 0x34
+```
+
+A name can appear only once among a type's own members and those of the
+anonymous ones inside it. An initializer without designators gives an
+anonymous member braces of its own, as in `{1, {0x1234}}`, because
+c6502 has no brace elision. For the same reason, an item after `.lo =
+...` has to have a designator. C has no anonymous member of a type with
+a tag, as in `struct { struct b; }`, so c6502 rejects one, although some
+compilers accept it as an extension.
+
 ## Binary constants and digit separators
 
 C23's binary constants, such as `0b1010'0101`, and digit separators,
@@ -301,9 +330,8 @@ unit has a weaker alignment.
 `alignof` are keywords. C11's spellings `_Alignas` and `_Alignof` work
 too. A type name can define a struct or union, as in `alignof(struct s
 {char c; int n;})`, and its tag is in scope from there to the end of the
-scope around the expression. The type of a struct's or union's member can
-define one too, as in `struct a { struct b {int x;} m; };`. C has no
-scope for the members, so `struct b` is in scope after `struct a` ends.
+scope around the expression.
+
 [linker_scripts.md](linker_scripts.md#aligned-objects) describes how
 the linker places an aligned object, and
 [attributes.md](attributes.md) how an alignment works with `address`,

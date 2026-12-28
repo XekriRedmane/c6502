@@ -71,6 +71,22 @@ std::string display_name(std::string_view name) {
   return std::string(name);
 }
 
+namespace {
+
+constexpr std::string_view kAnonymousMember = "@anonymous";
+
+}  // namespace
+
+std::string anonymous_member_name(int n) {
+  return std::string(kAnonymousMember) + std::to_string(n);
+}
+
+bool is_anonymous_member(std::string_view name) { return name.starts_with(kAnonymousMember); }
+
+std::string member_name(const std::string& name) {
+  return is_anonymous_member(name) ? "<anonymous>" : name;
+}
+
 std::string c_type(const Type& t) {
   switch (ir::kind(t)) {
     case K::Const:

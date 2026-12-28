@@ -24,6 +24,7 @@
 #include "c99_ast.h"
 #include "errors.h"
 #include "passes/constant_expression.h"
+#include "passes/designators.h"
 #include "passes/type_checking.h"
 #include "passes/type_checking_types.h"
 
@@ -408,6 +409,13 @@ class TypeChecker {
   StructLayout compute_layout(const c99_ast::Type_struct_decl& sd);
   bool contains_self_struct(const Type& t, const std::string& tag) const;
   MemberInfo lookup_member(const Type& t, const std::string& member, std::string_view where) const;
+  // Returns `operand`, which has the type `t`, with a `Dot` around it
+  // for each anonymous struct or union through which `t` has the member
+  // `member`, and sets `t` to the type of the result.
+  Exp through_anonymous(Exp operand, Type& t, const std::string& member) const;
+  // Returns a function that looks up the members of a complete struct or
+  // union in `types`. It refers to this checker, so it can't outlive it.
+  designators::LayoutOf layouts() const;
   void check_file_scope_var_well_formed(c99_ast::Type_var_decl& vd);
   void check_file_scope_var(c99_ast::Type_var_decl& vd);
   void check_file_scope_var_body(c99_ast::Type_var_decl& vd);

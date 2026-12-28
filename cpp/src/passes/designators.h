@@ -24,6 +24,14 @@ using Members = std::vector<std::pair<std::string, c99_ast::Type_data_type>>;
 // has no body.
 using LayoutOf = std::function<std::optional<Members>(std::string_view tag)>;
 
+// Returns the names in the AST of the anonymous members through which
+// the struct or union type `t` has the member `member`, the outermost
+// first. The members of an anonymous struct or union are members of the
+// type that holds it (C23 §6.7.3.2). The path is empty when `member` is
+// one of `t`'s own members, and when `t` has no such member.
+std::vector<std::string> anonymous_path(const c99_ast::Type_data_type& t, std::string_view member,
+                                        const LayoutOf& layout_of);
+
 // Returns whether the braced list `init`, or a list nested in it, has a
 // designation.
 bool has_designation(const c99_ast::Type_exp& init);

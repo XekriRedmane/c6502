@@ -63,7 +63,9 @@ constexpr const char* kUsage =
     "declare aligned objects and struct members, and those from 2000000000 on\n"
     "consist of functions with aligned automatic objects. Those from 3000000000 on\n"
     "consist of functions that define struct tags again in type names and nested\n"
-    "scopes, and those from 4000000000 on also in the types of members.\n";
+    "scopes, and those from 4000000000 on also in the types of members. Those\n"
+    "from 5000000000 on compare types that have anonymous members with types\n"
+    "whose members all have names.\n";
 
 enum class Generator { kExprs, kCalls, kStmts, kLoops, kMixed, kAggregates, kSplit, kYarpgen };
 

@@ -1,6 +1,7 @@
 #include "passes/type_checker.h"
 
 #include <algorithm>
+#include <functional>
 #include <set>
 #include <utility>
 
@@ -207,18 +208,31 @@ void TypeChecker::check_struct_decl(ir::Type_struct_decl& sd) {
 StructLayout TypeChecker::compute_layout(const ir::Type_struct_decl& sd) {
   std::vector<MemberInfo> members;
   std::set<std::string, std::less<>> seen;
+  // The members of an anonymous struct or union share the name space of
+  // the members around it (C23 §6.7.3.2).
+  const std::function<void(const std::string&, const Type&)> see = [&](const std::string& name,
+                                                                       const Type& t) {
+    if (!is_anonymous_member(name)) {
+      if (!seen.insert(name).second) {
+        fail("duplicate member " + pyrepr::string(name) + " in struct/union " +
+             pyrepr::string(sd.tag));
+      }
+      return;
+    }
+    if (const StructLayout* inner = types.find(tag_of(strip_quals(t)))) {
+      for (const MemberInfo& m : inner->members) {
+        see(m.name, m.type);
+      }
+    }
+  };
   Int offset = 0;
   Int align = 1;
   const auto round_up = [](Int n, Int to) { return (n + to - 1) / to * to; };
   for (const auto& m : sd.members) {
-    if (seen.count(m.name) != 0) {
-      fail("duplicate member " + pyrepr::string(m.name) + " in struct/union " +
-           pyrepr::string(sd.tag));
-    }
-    seen.insert(m.name);
     const Type& mtype = m.data_type;
+    see(m.name, mtype);
     const std::string where =
-        "member " + pyrepr::string(m.name) + " of struct/union " + pyrepr::string(sd.tag);
+        "member " + pyrepr::string(member_name(m.name)) + " of struct/union " + pyrepr::string(sd.tag);
     if (asdl::isa<ir::Void>(mtype)) {
       fail(where + " cannot have void type");
     }
@@ -310,6 +324,18 @@ MemberInfo TypeChecker::lookup_member(const Type& type, const std::string& membe
     }
   }
   fail(w + ": '" + kw + " " + tag_of(t) + "' has no member named " + pyrepr::string(member));
+}
+
+Exp TypeChecker::through_anonymous(Exp operand, Type& t, const std::string& member) const {
+  if (!is_struct_or_union(t)) {
+    return operand;
+  }
+  for (const std::string& name : designators::anonymous_path(t, member, layouts())) {
+    const Type inner = propagate_quals(lookup_member(t, name, "member access").type, t);
+    operand = ir::Dot{.operand = std::move(operand), .member = name, .data_type = inner};
+    t = inner;
+  }
+  return operand;
 }
 
 void TypeChecker::check_file_scope_var_well_formed(ir::Type_var_decl& vd) {

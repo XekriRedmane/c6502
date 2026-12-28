@@ -1,14 +1,15 @@
 // The fuzzer of pointers and aggregates, aimed at the passes that follow
 // memory through pointers, indexes, and fields.
 //
-// Every program declares the same types and globals. They are
-// `struct S`, which holds a byte, a word, a byte array, a nested
-// `struct N`, a `union U`, and a pointer to another `struct S`; the
-// smaller `struct T`, `struct M`, and `struct N`; `union U` of a long,
-// words, bytes, a signed word, and a float; and `union D` of a double,
-// longs, and bytes. The globals include an array of four `struct S`
-// linked in a ring, an array of pointers to them, byte arrays of text,
-// volatile bytes, a volatile word and long, and a pointer in zero page.
+// Every program from a seed below `kAutoAlignSeeds` declares the same
+// types and globals. They are `struct S`, which holds a byte, a word, a
+// byte array, a nested `struct N`, a `union U`, and a pointer to another
+// `struct S`; the smaller `struct T`, `struct M`, and `struct N`; `union
+// U` of a long, words, bytes, a signed word, and a float; and `union D`
+// of a double, longs, and bytes. The globals include an array of four
+// `struct S` linked in a ring, an array of pointers to them, byte arrays
+// of text, volatile bytes, a volatile word and long, and a pointer in
+// zero page.
 // Eleven of the other globals, arrays and a pointer among them, are each
 // in zero page with a chance of one in four.
 //
@@ -79,7 +80,13 @@ constexpr asdl::Int kTagSeeds = 3'000'000'000;
 // reaches them.
 constexpr asdl::Int kNestedTagSeeds = 4'000'000'000;
 
-// Returns the program for `seed`, with no expected return.
+// The first seed whose programs are those of anonymous_members.h, whose
+// `main` returns 0. `c6502cpp fuzz aggregates --start 5000000000` reaches
+// them.
+constexpr asdl::Int kAnonymousSeeds = 5'000'000'000;
+
+// Returns the program for `seed`. Only those from `kAnonymousSeeds` on
+// have an expected return.
 GeneratedProgram make_program(asdl::Int seed);
 
 }  // namespace c6502::fuzz::aggregates

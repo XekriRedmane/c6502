@@ -2914,7 +2914,7 @@ end
 job tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c", "-S", "-o", "out.s"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c: error: Unexpected token Token('DEFAULT', 'default') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c: error: Unexpected token Token('DEFAULT', 'default') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/goto_kw_struct_tag.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/goto_kw_struct_tag.c", "-S", "-o", "out.s"]
@@ -2984,7 +2984,7 @@ end
 job tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c", "-S", "-o", "out.s"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c: error: a declaration in a struct or union has no member name. Only an anonymous struct or union, as in `union {int x; char c[2];};`, goes without one (C23 \u00a76.7.3.2p2)\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c", "-S", "-o", "out.s"]
@@ -3069,12 +3069,12 @@ end
 job tests/chapter_18/invalid_parse/struct_member_name_kw.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_member_name_kw.c", "-S", "-o", "out.s"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_member_name_kw.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_member_name_kw.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/struct_member_no_declarator.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_member_no_declarator.c", "-S", "-o", "out.s"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_member_no_declarator.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_member_no_declarator.c: error: a declaration in a struct or union has no member name. Only an anonymous struct or union, as in `union {int x; char c[2];};`, goes without one (C23 \u00a76.7.3.2p2)\n"
 end
 job tests/chapter_18/invalid_parse/struct_member_no_semicolon.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_member_no_semicolon.c", "-S", "-o", "out.s"]
@@ -3324,7 +3324,7 @@ end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/initializer_too_long.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_initializers/initializer_too_long.c", "-S", "-o", "out.s"]
 status 1
-stderr "tests/chapter_18/invalid_types/extra_credit/union_initializers/initializer_too_long.c: error: too many initializers for union '@0.x': 2 given, only one (the first named member) is permitted without designators\n"
+stderr "tests/chapter_18/invalid_types/extra_credit/union_initializers/initializer_too_long.c: error: too many initializers for union '@0.x': 2 given, only one (the first member) is permitted without designators\n"
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/nested_init_wrong_type.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_initializers/nested_init_wrong_type.c", "-S", "-o", "out.s"]
@@ -3334,7 +3334,7 @@ end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/nested_union_init_too_long.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_initializers/nested_union_init_too_long.c", "-S", "-o", "out.s"]
 status 1
-stderr "tests/chapter_18/invalid_types/extra_credit/union_initializers/nested_union_init_too_long.c: error: too many initializers for union '@1.array_of_unions[0]': 3 given, only one (the first named member) is permitted without designators\n"
+stderr "tests/chapter_18/invalid_types/extra_credit/union_initializers/nested_union_init_too_long.c: error: too many initializers for union '@1.array_of_unions[0]': 3 given, only one (the first member) is permitted without designators\n"
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/scalar_union_initializer.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_initializers/scalar_union_initializer.c", "-S", "-o", "out.s"]
@@ -3354,7 +3354,7 @@ end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/static_nested_init_too_long.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_initializers/static_nested_init_too_long.c", "-S", "-o", "out.s"]
 status 1
-stderr "tests/chapter_18/invalid_types/extra_credit/union_initializers/static_nested_init_too_long.c: error: too many initializers for union 'my_struct.contents': 2 given, only one (the first named member) is permitted without designators\n"
+stderr "tests/chapter_18/invalid_types/extra_credit/union_initializers/static_nested_init_too_long.c: error: too many initializers for union 'my_struct.contents': 2 given, only one (the first member) is permitted without designators\n"
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/static_scalar_union_initializer.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_initializers/static_scalar_union_initializer.c", "-S", "-o", "out.s"]
@@ -3364,7 +3364,7 @@ end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/static_too_long.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_initializers/static_too_long.c", "-S", "-o", "out.s"]
 status 1
-stderr "tests/chapter_18/invalid_types/extra_credit/union_initializers/static_too_long.c: error: too many initializers for union 'x': 2 given, only one (the first named member) is permitted without designators\n"
+stderr "tests/chapter_18/invalid_types/extra_credit/union_initializers/static_too_long.c: error: too many initializers for union 'x': 2 given, only one (the first member) is permitted without designators\n"
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/static_union_init_not_constant.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_initializers/static_union_init_not_constant.c", "-S", "-o", "out.s"]

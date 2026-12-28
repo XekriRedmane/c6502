@@ -648,14 +648,19 @@ Type check_subscript(TypeChecker& tc, ir::Subscript& e) {
 
 Type check_dot(TypeChecker& tc, ir::Dot& e) {
   tc.check_exp(*e.operand);
-  const Type t_op = need(checked_type(*e.operand), "member access operand");
+  Type t_op = need(checked_type(*e.operand), "member access operand");
+  *e.operand = tc.through_anonymous(std::move(*e.operand), t_op, e.member);
   const MemberInfo m = tc.lookup_member(t_op, e.member, "member access '." + e.member + "'");
   const Type result = propagate_quals(m.type, t_op);
   e.data_type = result;
   return result;
 }
 
-Type check_arrow(TypeChecker& tc, ir::Arrow& e) {
+// Checks the `Arrow` in `exp`. When it names a member of an anonymous
+// struct or union, `exp` becomes a chain of `Dot`s around an `Arrow` to
+// the outermost anonymous member.
+Type check_arrow(TypeChecker& tc, Exp& exp) {
+  auto& e = std::get<ir::Arrow>(exp);
   tc.check_exp(*e.operand);
   decay_in_place(e.operand);
   const std::optional<Type> t_op = checked_type(*e.operand);
@@ -665,7 +670,26 @@ Type check_arrow(TypeChecker& tc, ir::Arrow& e) {
          repr_or_none(t_op));
   }
   const Type pointee = *std::get<ir::Pointer>(*t_op_uq).referenced_type;
-  const MemberInfo m = tc.lookup_member(pointee, e.member, "member access '->" + e.member + "'");
+  const std::string where = "member access '->" + e.member + "'";
+  if (is_struct_or_union(pointee)) {
+    const std::vector<std::string> path =
+        designators::anonymous_path(pointee, e.member, tc.layouts());
+    if (!path.empty()) {
+      const std::string member = e.member;
+      const Type outer = propagate_quals(tc.lookup_member(pointee, path.front(), where).type, pointee);
+      e.member = path.front();
+      e.data_type = outer;
+      Exp operand = std::move(exp);
+      exp = ir::Dot{.operand = std::move(operand), .member = member};
+      auto& dot = std::get<ir::Dot>(exp);
+      Type t = outer;
+      *dot.operand = tc.through_anonymous(std::move(*dot.operand), t, member);
+      const Type result = propagate_quals(tc.lookup_member(t, member, where).type, t);
+      dot.data_type = result;
+      return result;
+    }
+  }
+  const MemberInfo m = tc.lookup_member(pointee, e.member, where);
   const Type result = propagate_quals(m.type, pointee);
   e.data_type = result;
   return result;
@@ -826,7 +850,7 @@ Type TypeChecker::check_exp(Exp& exp) {
     case E::Dot:
       return check_dot(*this, std::get<ir::Dot>(exp));
     case E::Arrow:
-      return check_arrow(*this, std::get<ir::Arrow>(exp));
+      return check_arrow(*this, exp);
     case E::AddressOf:
       return check_address_of(*this, std::get<ir::AddressOf>(exp));
   }

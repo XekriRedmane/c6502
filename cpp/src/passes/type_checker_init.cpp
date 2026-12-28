@@ -885,8 +885,8 @@ ValueTree const_init_aggregate(const Exp& init, const Type& var_type0, const std
     std::vector<MemberInfo> members;
     if (asdl::isa<ir::Union>(var_type)) {
       // Per C99 §6.7.8p16, a list without designators initializes only
-      // the first named member of a union, and a designator may choose
-      // another member.
+      // the first member of a union, and a designator may choose another
+      // member.
       const int k = union_member_index(layout, *list);
       if (k != 0) {
         const Type& m_type = layout.members[static_cast<std::size_t>(k)].type;
@@ -954,9 +954,8 @@ void TypeChecker::check_block_declaration(ir::Type_declaration& decl) {
   }
 }
 
-Exp TypeChecker::normalize_init(Exp init, const Type& t, const std::optional<std::string>& name) {
-  const designators::LayoutOf layout_of =
-      [this](std::string_view tag) -> std::optional<designators::Members> {
+designators::LayoutOf TypeChecker::layouts() const {
+  return [this](std::string_view tag) -> std::optional<designators::Members> {
     const StructLayout* layout = types.find(std::string(tag));
     if (layout == nullptr || !layout->complete) {
       return std::nullopt;
@@ -967,11 +966,14 @@ Exp TypeChecker::normalize_init(Exp init, const Type& t, const std::optional<std
     }
     return members;
   };
+}
+
+Exp TypeChecker::normalize_init(Exp init, const Type& t, const std::optional<std::string>& name) {
   std::optional<std::string> what;
   if (name) {
     what = display_name(*name);
   }
-  return designators::normalize_initializer(std::move(init), t, layout_of, what);
+  return designators::normalize_initializer(std::move(init), t, layouts(), what);
 }
 
 void TypeChecker::check_block_var(ir::Type_var_decl& vd) {
@@ -1190,7 +1192,7 @@ std::optional<NamedConstant> TypeChecker::named_constant(const Exp& exp) {
     const MemberInfo& member = layout->members.at(static_cast<std::size_t>(value.member));
     if (member.name != dot->member) {
       throw ce::ConstantExpressionError(
-          "member " + pyrepr::string(dot->member) +
+          "member " + pyrepr::string(member_name(dot->member)) +
           " of a union constant isn't the member its initializer sets, and only that one is a "
           "constant (C23 §6.6p16)");
     }
@@ -1206,7 +1208,7 @@ std::optional<NamedConstant> TypeChecker::named_constant(const Exp& exp) {
     }
     if (i >= value.items.size()) {
       throw ce::ConstantExpressionError(
-          "member " + pyrepr::string(m.name) +
+          "member " + pyrepr::string(member_name(m.name)) +
           " of a union constant isn't the member its initializer sets, and only that one is a "
           "constant (C23 §6.6p16)");
     }
@@ -1341,8 +1343,9 @@ std::optional<std::string> TypeChecker::volatile_part(const Type& t, std::set<st
       }
       const std::vector<MemberInfo> members = found->members;
       for (const MemberInfo& m : members) {
-        if (volatile_part(m.type, seen)) {
-          return "a volatile member " + pyrepr::string(m.name);
+        if (const auto part = volatile_part(m.type, seen)) {
+          return is_anonymous_member(m.name) ? part
+                                             : "a volatile member " + pyrepr::string(m.name);
         }
       }
       return std::nullopt;
@@ -1525,7 +1528,7 @@ void TypeChecker::check_struct_init_list(ir::InitList& init, const Type& struct_
   std::vector<MemberInfo> members;
   if (asdl::isa<ir::Union>(struct_type)) {
     // Per C99 §6.7.8p16, a list without designators initializes the
-    // first named member of a union, so one item at most is allowed.
+    // first member of a union, so one item at most is allowed.
     const auto k = static_cast<std::size_t>(union_member_index(layout, init));
     if (k < layout.members.size()) {
       members.push_back(layout.members[k]);
@@ -1533,7 +1536,7 @@ void TypeChecker::check_struct_init_list(ir::InitList& init, const Type& struct_
     if (init.items.size() > 1) {
       fail("too many initializers for union " + pyrepr::string(var_name) + ": " +
            std::to_string(init.items.size()) +
-           " given, only one (the first named member) is permitted without designators");
+           " given, only one (the first member) is permitted without designators");
     }
   } else {
     members = layout.members;
@@ -1549,30 +1552,31 @@ void TypeChecker::check_struct_init_list(ir::InitList& init, const Type& struct_
     }
     const MemberInfo& m = members[i];
     const Type& elem_type = m.type;
+    const std::string shown = member_name(m.name);
     Exp& item = init.items[i];
     if (const auto* arr = std::get_if<ir::Array>(&strip_quals(elem_type))) {
       if (auto* s = std::get_if<ir::String>(&item); s != nullptr &&
                                                     is_char_element(*arr->element_type)) {
-        check_string_array_init(*s, *arr, var_name + "." + m.name);
+        check_string_array_init(*s, *arr, var_name + "." + shown);
         continue;
       }
       auto* list = std::get_if<ir::InitList>(&item);
       if (list == nullptr) {
-        fail("expected nested initializer (`{...}`) for member " + pyrepr::string(m.name) +
+        fail("expected nested initializer (`{...}`) for member " + pyrepr::string(shown) +
              " of " + pyrepr::string(var_name) + "; member type is " + asdl::py_repr(elem_type));
       }
       check_array_init_list(*list, *arr, var_name);
     } else if (asdl::isa<ir::Structure, ir::Union>(strip_quals(elem_type))) {
       auto* list = std::get_if<ir::InitList>(&item);
       if (list == nullptr) {
-        fail("expected nested initializer (`{...}`) for member " + pyrepr::string(m.name) +
+        fail("expected nested initializer (`{...}`) for member " + pyrepr::string(shown) +
              " of " + pyrepr::string(var_name) + "; member type is " + asdl::py_repr(elem_type));
       }
-      check_struct_init_list(*list, elem_type, var_name + "." + m.name);
+      check_struct_init_list(*list, elem_type, var_name + "." + shown);
     } else {
       Exp scalar = unbrace_scalar_init(
           std::move(item), elem_type,
-          "member " + pyrepr::string(m.name) + " of " + pyrepr::string(display_name(var_name)));
+          "member " + pyrepr::string(shown) + " of " + pyrepr::string(display_name(var_name)));
       check_exp(scalar);
       scalar = decay_if_array(std::move(scalar));
       init.items[i] = convert_to(std::move(scalar), elem_type);

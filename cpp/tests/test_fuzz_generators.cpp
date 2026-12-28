@@ -9,6 +9,7 @@
 #include "compile_case.h"
 #include "doctest.h"
 #include "fuzz/aggregates.h"
+#include "fuzz/anonymous_members.h"
 #include "fuzz/calls.h"
 #include "fuzz/exprs.h"
 #include "fuzz/loops.h"
@@ -16,6 +17,7 @@
 #include "fuzz/split.h"
 #include "fuzz/stmts.h"
 #include "fuzz/struct_tags.h"
+#include "sim_case.h"
 
 namespace fuzz = c6502::fuzz;
 using c6502::suite::read_repo_file;
@@ -136,6 +138,14 @@ TEST_CASE("fuzz: the split generator writes golden/fuzz/'s programs") {
     const fuzz::GeneratedProgram p = fuzz::split::make_program(seed);
     CHECK(p.source == read_repo_file("golden/fuzz/split" + std::to_string(seed) + ".c"));
     CHECK(p.expected == std::nullopt);
+  }
+}
+
+TEST_CASE("fuzz: types with anonymous members match their twins") {
+  for (int seed = 0; seed < 40; ++seed) {
+    const std::string source = fuzz::anonymous_members::program(seed);
+    INFO("seed " << seed << "\n" << source);
+    CHECK(c6502::suite::build_sim(source, true).run().return_int_signed() == 0);
   }
 }
 

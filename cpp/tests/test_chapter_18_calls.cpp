@@ -133,7 +133,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"\\nstruct s {\\n    int default;\\n};\\n\\nint main(void) {\\n    return 0;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('DEFAULT', 'default') at line 3, column 9.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('DEFAULT', 'default') at line 3, column 9.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SEMICOLON\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 7)") {
@@ -302,7 +302,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"union u {\\n    int;\\n\\n\\n\\n\\n\\n};\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"a declaration in a struct or union has no member name. Only an anonymous struct or union, as in `union {int x; char c[2];};`, goes without one (C23 \\u00a76.7.3.2p2)\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 20)") {
@@ -523,7 +523,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"\\n\\nstruct s {\\n    int return;\\n}\\n\\nint main(void) {\\n    return 0;\\n}\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('RETURN', 'return') at line 4, column 9.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('RETURN', 'return') at line 4, column 9.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SEMICOLON\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 37)") {
@@ -536,7 +536,7 @@ TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fail
       "input-json\n"
       "\"struct s {\\n    int;\\n\\n\\n\\n\\n\\n};\\n\"\n"
       "output-error\n"
-      "{\"type\": \"UnexpectedToken\", \"message\": \"Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\\nExpected one of: \\n\\t* ALIGNAS\\n\\t* ALT_ALIGNAS\\n\\t* ALT_BOOL\\n\\t* BITINT\\n\\t* BOOL\\n\\t* CHAR\\n\\t* CONST\\n\\t* DOUBLE\\n\\t* ENUM\\n\\t* FLOAT\\n\\t* IDENTIFIER\\n\\t* INT\\n\\t* LONG\\n\\t* LPAREN\\n\\t* RESTRICT\\n\\t* SHORT\\n\\t* SIGNED\\n\\t* STAR\\n\\t* STRUCT\\n\\t* UNION\\n\\t* UNSIGNED\\n\\t* VOID\\n\\t* VOLATILE\\n\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"a declaration in a struct or union has no member name. Only an anonymous struct or union, as in `union {int x; char c[2];};`, goes without one (C23 \\u00a76.7.3.2p2)\"}\n");
 }
 
 TEST_CASE("parse: test_chapter_18.py::TestChapter18InvalidParse::test_parse_fails (call 38)") {

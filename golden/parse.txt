@@ -2913,7 +2913,7 @@ end
 job tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c: error: Unexpected token Token('DEFAULT', 'default') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c: error: Unexpected token Token('DEFAULT', 'default') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/goto_kw_struct_tag.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/goto_kw_struct_tag.c", "--parse", "-o", "out.txt"]
@@ -2983,7 +2983,7 @@ end
 job tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c: error: a declaration in a struct or union has no member name. Only an anonymous struct or union, as in `union {int x; char c[2];};`, goes without one (C23 \u00a76.7.3.2p2)\n"
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c
 run ["c6502", "tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c", "--parse", "-o", "out.txt"]
@@ -3068,12 +3068,12 @@ end
 job tests/chapter_18/invalid_parse/struct_member_name_kw.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_member_name_kw.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_member_name_kw.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_member_name_kw.c: error: Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
 end
 job tests/chapter_18/invalid_parse/struct_member_no_declarator.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_member_no_declarator.c", "--parse", "-o", "out.txt"]
 status 1
-stderr "tests/chapter_18/invalid_parse/struct_member_no_declarator.c: error: Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n\n"
+stderr "tests/chapter_18/invalid_parse/struct_member_no_declarator.c: error: a declaration in a struct or union has no member name. Only an anonymous struct or union, as in `union {int x; char c[2];};`, goes without one (C23 \u00a76.7.3.2p2)\n"
 end
 job tests/chapter_18/invalid_parse/struct_member_no_semicolon.c
 run ["c6502", "tests/chapter_18/invalid_parse/struct_member_no_semicolon.c", "--parse", "-o", "out.txt"]

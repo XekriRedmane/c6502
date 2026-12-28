@@ -2882,7 +2882,7 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('STRUCT', '
 end
 job tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/default_kw_member_name.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('DEFAULT', 'default') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('DEFAULT', 'default') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/extra_credit/goto_kw_struct_tag.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/goto_kw_struct_tag.c"]
@@ -2940,7 +2940,7 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('SEMICOLON'
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/union_member_no_declarator.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "ParserError", "message": "a declaration in a struct or union has no member name. Only an anonymous struct or union, as in `union {int x; char c[2];};`, goes without one (C23 \u00a76.7.3.2p2)"}
 end
 job tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c
 tacsim ["tests/chapter_18/invalid_parse/extra_credit/union_member_no_type.c"]
@@ -3008,11 +3008,11 @@ front {"type": "ParserError", "message": "struct/union member 'foo' cannot have 
 end
 job tests/chapter_18/invalid_parse/struct_member_name_kw.c
 tacsim ["tests/chapter_18/invalid_parse/struct_member_name_kw.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "UnexpectedToken", "message": "Unexpected token Token('RETURN', 'return') at line 2, column 9.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SEMICOLON\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
 end
 job tests/chapter_18/invalid_parse/struct_member_no_declarator.c
 tacsim ["tests/chapter_18/invalid_parse/struct_member_no_declarator.c"]
-front {"type": "UnexpectedToken", "message": "Unexpected token Token('SEMICOLON', ';') at line 2, column 8.\nExpected one of: \n\t* ALIGNAS\n\t* ALT_ALIGNAS\n\t* ALT_BOOL\n\t* BITINT\n\t* BOOL\n\t* CHAR\n\t* CONST\n\t* DOUBLE\n\t* ENUM\n\t* FLOAT\n\t* IDENTIFIER\n\t* INT\n\t* LONG\n\t* LPAREN\n\t* RESTRICT\n\t* SHORT\n\t* SIGNED\n\t* STAR\n\t* STRUCT\n\t* UNION\n\t* UNSIGNED\n\t* VOID\n\t* VOLATILE\n"}
+front {"type": "ParserError", "message": "a declaration in a struct or union has no member name. Only an anonymous struct or union, as in `union {int x; char c[2];};`, goes without one (C23 \u00a76.7.3.2p2)"}
 end
 job tests/chapter_18/invalid_parse/struct_member_no_semicolon.c
 tacsim ["tests/chapter_18/invalid_parse/struct_member_no_semicolon.c"]
@@ -3212,7 +3212,7 @@ front {"type": "TypeCheckError", "message": "`if` condition: controlling express
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/initializer_too_long.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_initializers/initializer_too_long.c"]
-front {"type": "TypeCheckError", "message": "too many initializers for union '@0.x': 2 given, only one (the first named member) is permitted without designators"}
+front {"type": "TypeCheckError", "message": "too many initializers for union '@0.x': 2 given, only one (the first member) is permitted without designators"}
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/nested_init_wrong_type.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_initializers/nested_init_wrong_type.c"]
@@ -3220,7 +3220,7 @@ front {"type": "TypeCheckError", "message": "cannot implicitly convert pointer t
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/nested_union_init_too_long.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_initializers/nested_union_init_too_long.c"]
-front {"type": "TypeCheckError", "message": "too many initializers for union '@1.array_of_unions[0]': 3 given, only one (the first named member) is permitted without designators"}
+front {"type": "TypeCheckError", "message": "too many initializers for union '@1.array_of_unions[0]': 3 given, only one (the first member) is permitted without designators"}
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/scalar_union_initializer.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_initializers/scalar_union_initializer.c"]
@@ -3236,7 +3236,7 @@ front {"type": "TypeCheckError", "message": "initializer for static-storage obje
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/static_nested_init_too_long.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_initializers/static_nested_init_too_long.c"]
-front {"type": "TypeCheckError", "message": "too many initializers for union 'my_struct.contents': 2 given, only one (the first named member) is permitted without designators"}
+front {"type": "TypeCheckError", "message": "too many initializers for union 'my_struct.contents': 2 given, only one (the first member) is permitted without designators"}
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/static_scalar_union_initializer.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_initializers/static_scalar_union_initializer.c"]
@@ -3244,7 +3244,7 @@ front {"type": "TypeCheckError", "message": "static struct/union '@0.my_union' r
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/static_too_long.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_initializers/static_too_long.c"]
-front {"type": "TypeCheckError", "message": "too many initializers for union 'x': 2 given, only one (the first named member) is permitted without designators"}
+front {"type": "TypeCheckError", "message": "too many initializers for union 'x': 2 given, only one (the first member) is permitted without designators"}
 end
 job tests/chapter_18/invalid_types/extra_credit/union_initializers/static_union_init_not_constant.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_initializers/static_union_init_not_constant.c"]

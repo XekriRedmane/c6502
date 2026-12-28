@@ -578,14 +578,23 @@ Spec Declarations::struct_or_union_specifier(ListOf list) {
     s.type = kw.type;
     s.tag = members ? ast_tag : ctx_.introduce_tag(tag);
     s.is_union = is_union;
+    s.untagged = !tag_token;
     if (!members) {
       return s;
     }
     s.defines = true;
     ir::Type_struct_decl body{.tag = ast_tag, .is_union = is_union};
     std::set<std::string> seen;
+    int anonymous = 0;
     for (const auto& decl : *members) {
       for (const MemberSpec& m : decl) {
+        if (m.name.empty()) {
+          body.members.push_back(ir::Type_member_decl{
+              .name = tct::anonymous_member_name(++anonymous),
+              .data_type = m.type,
+              .alignment = m.alignment});
+          continue;
+        }
         if (seen.contains(m.name)) {
           throw ParserError("duplicate member " + repr(m.name) + " in struct/union " + repr(tag));
         }
@@ -625,10 +634,12 @@ std::vector<MemberSpec> Declarations::struct_declaration() {
   const std::vector<Spec> leaves =
       specifier_list(ListOf::kMember, std::nullopt, std::nullopt);
   std::vector<Declarator> decls;
-  decls.push_back(declarator(Mode::kNamed));
-  while (p_.at(t_.COMMA)) {
-    p_.take();
+  if (!p_.at(t_.SEMICOLON)) {
     decls.push_back(declarator(Mode::kNamed));
+    while (p_.at(t_.COMMA)) {
+      p_.take();
+      decls.push_back(declarator(Mode::kNamed));
+    }
   }
   p_.expect(t_.SEMICOLON);
   return p_.action("struct_declaration", [&] {
@@ -639,6 +650,27 @@ std::vector<MemberSpec> Declarations::struct_declaration() {
     const auto [type_specs, qualifiers, alignment, align_keyword] =
         split_specifier_qualifiers(leaves);
     const Type base = apply_qualifiers(resolve_data_type(type_specs), qualifiers);
+    if (decls.empty()) {
+      no_c6502_attributes(attrs, "member", "an anonymous member");
+      const auto tagged = std::find_if(type_specs.begin(), type_specs.end(), [](const Spec& s) {
+        return s.kind == Spec::Kind::kTag && !s.untagged;
+      });
+      if (tagged != type_specs.end()) {
+        const std::string kw = tagged->is_union ? "union" : "struct";
+        throw ParserError("`" + kw + " " + source_tag(tagged->tag) +
+                          "` has no member name after it, and only a struct or union without a "
+                          "tag, as in `" +
+                          kw + " {int x;};`, is an anonymous member. Name the member or remove "
+                          "the tag (C23 §6.7.3.2p2)");
+      }
+      if (type_specs.size() != 1 || !type_specs.front().untagged) {
+        throw ParserError("a declaration in a struct or union has no member name. Only an "
+                          "anonymous struct or union, as in `union {int x; char c[2];};`, goes "
+                          "without one (C23 §6.7.3.2p2)");
+      }
+      return std::vector<MemberSpec>{
+          MemberSpec{.name = "", .type = base, .alignment = alignment.value_or(0)}};
+    }
     // A member's type has to be a complete object type (C99
     // §6.7.2.1p2), which the type checker checks.
     std::vector<MemberSpec> out;

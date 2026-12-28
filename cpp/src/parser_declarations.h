@@ -18,8 +18,9 @@
 
 namespace c6502::parser {
 
-// One member a struct declaration declares: its name, its type, and the
-// alignment its alignment specifiers give, or 0 for none.
+// One member a struct declaration declares: its name, which is empty for
+// an anonymous struct or union, its type, and the alignment its
+// alignment specifiers give, or 0 for none.
 struct MemberSpec {
   std::string name;
   Type type;
@@ -45,6 +46,9 @@ struct Spec {
   // A tag specifier's tag, by its name in the AST.
   std::string tag;
   bool is_union = false;
+  // Whether a tag specifier has no tag in the source, as in `struct {int
+  // x;}`.
+  bool untagged = false;
   // Whether a tag specifier has its body, or an enum specifier its list
   // of constants.
   bool defines = false;

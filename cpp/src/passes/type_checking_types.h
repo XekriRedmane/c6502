@@ -36,6 +36,16 @@ bool is_void_pointer(const Type& t);
 // renames some tags to `@tagN.x` (`ParseContext::declare_tag`).
 std::string display_name(std::string_view name);
 
+// Returns the name in the AST of the `n`th anonymous struct or union
+// among the members of a struct or union (C23 §6.7.3.2), which no member
+// in the source can have.
+std::string anonymous_member_name(int n);
+bool is_anonymous_member(std::string_view name);
+
+// Returns the member name `name` as messages spell it, which is
+// `<anonymous>` for an anonymous struct or union.
+std::string member_name(const std::string& name);
+
 // Returns `t` spelled the way C writes it, for error messages: `const
 // char *`, `int[3]`, `struct s`, `unsigned _BitInt(5)`, or "a function
 // type".

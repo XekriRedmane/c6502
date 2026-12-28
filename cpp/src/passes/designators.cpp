@@ -14,6 +14,9 @@ using Type = ir::Type_data_type;
 using Exp = ir::Type_exp;
 using Int = asdl::Int;
 using type_checking::c_type;
+using type_checking::is_anonymous_member;
+using type_checking::member_name;
+using type_checking::is_struct_or_union;
 using type_checking::strip_quals;
 
 [[noreturn]] void error(const std::string& message) {
@@ -48,6 +51,29 @@ std::string spell(const std::vector<ir::Type_designator>& designators, std::size
 
 std::string spell(const std::vector<ir::Type_designator>& designators) {
   return spell(designators, designators.size());
+}
+
+bool find_member(const Type& t, std::string_view member, const LayoutOf& layout_of,
+                 std::vector<std::string>& path) {
+  const auto members = layout_of(tag_of(strip_quals(t)));
+  if (!members) {
+    return false;
+  }
+  for (const auto& [name, type] : *members) {
+    if (name == member) {
+      return true;
+    }
+  }
+  for (const auto& [name, type] : *members) {
+    if (is_anonymous_member(name)) {
+      path.push_back(name);
+      if (find_member(type, member, layout_of, path)) {
+        return true;
+      }
+      path.pop_back();
+    }
+  }
+  return false;
 }
 
 struct Partial;
@@ -171,11 +197,21 @@ class Normalizer {
   void fill(Partial& partial, const ir::InitList& init) {
     Int pos = 0;
     const std::vector<ir::Type_designator>* chain = nullptr;
+    bool in_anonymous = false;
     for (const Exp& item : init.items) {
       if (const auto* d = std::get_if<ir::Designation>(&item)) {
-        pos = place(partial, d->designators, 0, *d->init) + Int(1);
-        chain = d->designators.size() > 1 ? &d->designators : nullptr;
+        const std::vector<ir::Type_designator> full = through_anonymous(partial.t, d->designators);
+        pos = place(partial, full, 0, *d->init) + Int(1);
+        chain = full.size() > 1 ? &d->designators : nullptr;
+        const auto* first = std::get_if<ir::MemberDesignator>(&full.front());
+        in_anonymous = first != nullptr && is_anonymous_member(first->member);
         continue;
+      }
+      if (chain != nullptr && in_anonymous) {
+        error("in the initializer of `" + partial.path + "`, the item after `" + spell(*chain) +
+              " = ...` has no designator, and c6502 needs one there, since `" + spell(*chain) +
+              "` is in an anonymous struct or union. Name the member it initializes, as in `.x = "
+              "...`");
       }
       if (chain != nullptr) {
         const std::string inner = spell(*chain, 1);
@@ -195,6 +231,56 @@ class Normalizer {
       set(partial, pos, item);
       pos += Int(1);
     }
+  }
+
+  // Returns `designators`, which apply to an object of type `t`, with a
+  // designator added for each anonymous struct or union that they go
+  // through. The first one that names no subobject and those after it are
+  // copied unchanged, and `step` reports the error.
+  std::vector<ir::Type_designator> through_anonymous(
+      Type t, const std::vector<ir::Type_designator>& designators) {
+    std::vector<ir::Type_designator> out;
+    std::optional<Type> at = std::move(t);
+    for (const ir::Type_designator& d : designators) {
+      if (!out.empty() && at) {
+        at = type_at(*at, out.back());
+      }
+      const auto* named = std::get_if<ir::MemberDesignator>(&d);
+      if (at && named != nullptr && is_struct_or_union(*at)) {
+        for (const std::string& name : anonymous_path(*at, named->member, layout_of_)) {
+          out.push_back(ir::MemberDesignator{.member = name});
+          at = type_at(*at, out.back());
+        }
+      }
+      out.push_back(d);
+    }
+    return out;
+  }
+
+  // Returns the type of the subobject that `d` names in an object of type
+  // `t`, or none when `t` has no such subobject.
+  std::optional<Type> type_at(const Type& t, const ir::Type_designator& d) {
+    const Type& t_unq = strip_quals(t);
+    const auto* named = std::get_if<ir::MemberDesignator>(&d);
+    if (named == nullptr) {
+      const Int index = std::get<ir::IndexDesignator>(d).index;
+      const auto* a = std::get_if<ir::Array>(&t_unq);
+      if (a == nullptr || (a->size != Int(0) && index >= a->size)) {
+        return std::nullopt;
+      }
+      return *a->element_type;
+    }
+    if (!is_struct_or_union(t_unq)) {
+      return std::nullopt;
+    }
+    if (const auto members = layout_of_(tag_of(t_unq))) {
+      for (const auto& [name, type] : *members) {
+        if (name == named->member) {
+          return type;
+        }
+      }
+    }
+    return std::nullopt;
   }
 
   void check_in_range(const Partial& partial, Int k) {
@@ -257,7 +343,7 @@ class Normalizer {
     const Members members = members_of(t_unq, path);
     for (std::size_t k = 0; k < members.size(); ++k) {
       if (members[k].first == member) {
-        return {Int(static_cast<long long>(k)), members[k].second, path + "." + member};
+        return {Int(static_cast<long long>(k)), members[k].second, path + "." + member_name(member)};
       }
     }
     error("the designator `." + member + "` names no member of `" + path +
@@ -328,7 +414,7 @@ class Normalizer {
       return partial.path + "[" + asdl::int_to_string(k) + "]";
     }
     const Members members = this->members(partial);
-    return partial.path + "." + members.at(static_cast<std::size_t>(k)).first;
+    return partial.path + "." + member_name(members.at(static_cast<std::size_t>(k)).first);
   }
 
   std::unique_ptr<Partial> as_partial(const Exp* old, const Type& t, const std::string& path) {
@@ -382,7 +468,7 @@ class Normalizer {
       Slot& slot = partial.slots.front();
       const auto& [name, m_type] = members.at(static_cast<std::size_t>(slot.key));
       ir::InitList out;
-      out.items.push_back(emit_item(&slot, m_type, partial.path + "." + name));
+      out.items.push_back(emit_item(&slot, m_type, partial.path + "." + member_name(name)));
       out.union_member = name;
       return out;
     }
@@ -419,6 +505,13 @@ class Normalizer {
 };
 
 }  // namespace
+
+std::vector<std::string> anonymous_path(const Type& t, std::string_view member,
+                                        const LayoutOf& layout_of) {
+  std::vector<std::string> path;
+  find_member(t, member, layout_of, path);
+  return path;
+}
 
 bool has_designation(const Exp& init) {
   if (asdl::isa<ir::Designation>(init)) {

@@ -10,6 +10,7 @@
 #include "doctest.h"
 #include "errors.h"
 #include "passes/string_lifting.h"
+#include "sim_case.h"
 
 namespace {
 
@@ -376,4 +377,17 @@ TEST_CASE("string lifting gives the Python unit tests' results") {
     }
     CHECK(got == c.expected);
   }
+}
+
+TEST_CASE("string_lifting: a string initializes a character array in a qualified struct") {
+  using namespace c6502::suite;
+  CHECK(both_paths(R"(
+const struct s { char n[4]; const char *p; } v = {"abc", "de"};
+const struct s a[2] = {{"fgh", "ij"}, {"klm", "no"}};
+int main(void) {
+    const volatile struct s w = {"xyz", "pq"};
+    return v.n[1] == 'b' && v.p[1] == 'e' && a[1].n[2] == 'm' && a[1].p[1] == 'o' &&
+           w.n[2] == 'z' && w.p[0] == 'p';
+}
+)") == PipelineReturns{1, 1});
 }

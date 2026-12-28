@@ -21,6 +21,7 @@ using Type = ir::Type_data_type;
 using designators::Members;
 
 using type_checking::display_name;
+using type_checking::strip_quals;
 
 bool is_char_array(const Type* t) {
   if (t == nullptr) {
@@ -30,17 +31,7 @@ bool is_char_array(const Type* t) {
   if (a == nullptr) {
     return false;
   }
-  const Type* elem = &*a->element_type;
-  for (;;) {
-    if (const auto* c = std::get_if<ir::Const>(elem)) {
-      elem = &*c->referenced_type;
-    } else if (const auto* v = std::get_if<ir::Volatile>(elem)) {
-      elem = &*v->referenced_type;
-    } else {
-      break;
-    }
-  }
-  return asdl::isa<ir::Char, ir::SChar, ir::UChar>(*elem);
+  return asdl::isa<ir::Char, ir::SChar, ir::UChar>(strip_quals(*a->element_type));
 }
 
 class Lifter {
@@ -104,6 +95,9 @@ class Lifter {
   }
 
   void init(Exp& e, const Type* declared) {
+    if (declared != nullptr) {
+      declared = &strip_quals(*declared);
+    }
     if (std::holds_alternative<ir::String>(e) &&
         (declared == nullptr || is_char_array(declared))) {
       return;

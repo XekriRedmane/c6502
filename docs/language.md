@@ -133,6 +133,25 @@ anonymous ones inside it. C has no anonymous member of a type with a
 tag, as in `struct { struct b; }`, so c6502 rejects one, although some
 compilers accept it as an extension.
 
+## Definitions repeated in one scope
+
+A struct, union, or enum may be defined again in the scope that already
+defines it when the two definitions are the same (C23 §6.7.3.4p1), so a
+header doesn't have to guard its types against a second `#include`.
+
+```c
+struct point { int x, y; };
+struct point { int x, y; } origin;   // the same type
+```
+
+The members of a struct or union must have the same names, types,
+alignment specifiers, and order. The constants of an enum must have the
+same names and values, in any order, and both definitions must give the
+same underlying type or none. A definition in another scope makes another
+type. C23 makes two structs or two unions from different scopes compatible
+when they have the same tag and members (§6.2.7p1), but c6502 rejects a
+use of one where the other is required.
+
 ## Binary constants and digit separators
 
 C23's binary constants, such as `0b1010'0101`, and digit separators,

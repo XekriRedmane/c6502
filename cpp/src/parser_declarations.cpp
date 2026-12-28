@@ -163,14 +163,13 @@ std::vector<Spec> consume_specifiers(ParseContext& ctx) {
 }
 
 // Declares the enum tag `tag` in the current scope with the type
-// `data_type`, which is its fixed underlying type when `fixed`. `defines`
-// is true for the declaration with the list of constants. A tag may be
-// declared again in the same scope only by `enum tag : T;` with a
-// compatible T, or by a definition with one after such a declaration
-// (C23 §6.7.3.3). Two integer types are compatible only when they're the
-// same type, so the types are compared for equality.
-void declare_enum_tag(ParseContext& ctx, const std::string& tag, const Type& data_type, bool fixed,
-                      bool defines) {
+// `data_type`, which is its fixed underlying type when `fixed`. A tag may
+// be declared again in the same scope only with a compatible type, fixed
+// in both declarations or in neither (C23 §6.7.3.3, §6.2.7p1). Two
+// integer types are compatible only when they're the same type, so the
+// types are compared for equality.
+void declare_enum_tag(ParseContext& ctx, const std::string& tag, const Type& data_type,
+                      bool fixed) {
   Scope& scope = *ctx.scopes.back();
   if (scope.tags.contains(tag)) {
     throw ParserError(repr(tag) +
@@ -178,11 +177,9 @@ void declare_enum_tag(ParseContext& ctx, const std::string& tag, const Type& dat
   }
   EnumTag* old = scope.enum_tags.find(tag);
   if (old == nullptr) {
-    scope.enum_tags.insert_or_assign(tag, EnumTag{data_type, fixed, defines});
+    scope.enum_tags.insert_or_assign(
+        tag, EnumTag{.data_type = data_type, .fixed = fixed, .constants = {}});
     return;
-  }
-  if (defines && old->defined) {
-    throw ParserError("enum " + repr(tag) + " is defined twice");
   }
   if (fixed && !old->fixed) {
     throw ParserError("enum " + repr(tag) +
@@ -201,7 +198,59 @@ void declare_enum_tag(ParseContext& ctx, const std::string& tag, const Type& dat
                       tct::c_type(data_type) +
                       "`, which isn't compatible with it (C23 §6.7.3.3)");
   }
-  old->defined = old->defined || defines;
+}
+
+// Throws the error of a second definition of the enum `tag` in one scope
+// that isn't the same as the first. `difference` says how they differ.
+[[noreturn]] void fail_enum_definition(const std::string& tag, const std::string& difference) {
+  throw ParserError("enum " + repr(tag) + " is defined twice in this scope, which takes the same " +
+                    "constants with the same values both times (C23 §6.7.3.4p1), and " +
+                    difference);
+}
+
+// Returns whether the struct or union bodies `a` and `b`, which define one
+// tag in one scope, have the same members, so that they define the same
+// type (C23 §6.7.3.4p1, §6.2.7p1). `bodies` holds the body of each
+// anonymous member's type. Such a member is compared by its own members,
+// since each definition without a tag makes a type of its own.
+bool same_members(const ir::Type_struct_decl& a, const ir::Type_struct_decl& b,
+                  const std::vector<std::pair<ScopePtr, ir::Type_struct_decl>>& bodies) {
+  if (a.is_union != b.is_union || a.members.size() != b.members.size()) {
+    return false;
+  }
+  const auto body_of = [&](const Type& type) -> const ir::Type_struct_decl* {
+    const std::string* tag = nullptr;
+    if (const auto* s = std::get_if<ir::Structure>(&type)) {
+      tag = &s->tag;
+    } else if (const auto* u = std::get_if<ir::Union>(&type)) {
+      tag = &u->tag;
+    }
+    const auto it = std::find_if(bodies.begin(), bodies.end(), [&](const auto& entry) {
+      return tag != nullptr && entry.second.tag == *tag;
+    });
+    return it == bodies.end() ? nullptr : &it->second;
+  };
+  for (std::size_t i = 0; i < a.members.size(); ++i) {
+    const ir::Type_member_decl& m = a.members[i];
+    const ir::Type_member_decl& n = b.members[i];
+    if (m.name != n.name || m.alignment != n.alignment) {
+      return false;
+    }
+    if (m.data_type == n.data_type) {
+      continue;
+    }
+    if (!tct::is_anonymous_member(m.name) ||
+        tct::is_const_qualified(m.data_type) != tct::is_const_qualified(n.data_type) ||
+        tct::is_volatile_qualified(m.data_type) != tct::is_volatile_qualified(n.data_type)) {
+      return false;
+    }
+    const ir::Type_struct_decl* inner_a = body_of(unqualified(m.data_type));
+    const ir::Type_struct_decl* inner_b = body_of(unqualified(n.data_type));
+    if (inner_a == nullptr || inner_b == nullptr || !same_members(*inner_a, *inner_b, bodies)) {
+      return false;
+    }
+  }
+  return true;
 }
 
 // The least and greatest values of the integer type `t`, an enum's
@@ -555,12 +604,19 @@ Spec Declarations::struct_or_union_specifier(ListOf list) {
     // of it, from just after the tag on (C23 §6.2.1p7), so the members
     // can point to the new type.
     ast_tag = ctx_.declare_tag(tag);
+    if (std::find(ctx_.open_bodies.begin(), ctx_.open_bodies.end(), ast_tag) !=
+        ctx_.open_bodies.end()) {
+      throw ParserError(kind + " " + repr(tag) +
+                        " is defined inside its own definition (C23 §6.7.3.4p1)");
+    }
+    ctx_.open_bodies.push_back(ast_tag);
     p_.take();
     members.emplace();
     do {
       members->push_back(struct_declaration());
     } while (!p_.at(t_.RBRACE));
     p_.take();
+    ctx_.open_bodies.pop_back();
   } else if (!tag_token) {
     p_.unexpected("a struct or union specifier");
   }
@@ -607,7 +663,16 @@ Spec Declarations::struct_or_union_specifier(ListOf list) {
       throw ParserError("struct/union " + repr(tag) +
                         " body is empty (C99 §6.7.2.1.7 — at least one member required)");
     }
-    // The type is complete from its `}` on (C23 §6.7.3.4p3), so the rest
+    // A definition of the same type again adds nothing to the AST. The
+    // type checker reports a definition with other members.
+    const ScopePtr scope = ctx_.tag_scope(ast_tag);
+    if (std::any_of(ctx_.struct_bodies.begin(), ctx_.struct_bodies.end(), [&](const auto& entry) {
+          return entry.first == scope && entry.second.tag == ast_tag &&
+                 same_members(entry.second, body, ctx_.struct_bodies);
+        })) {
+      return s;
+    }
+    // The type is complete from its `}` on (C23 §6.7.3.4p5), so the rest
     // of the specifiers and the declarator can use its size. A body in a
     // member's type or a type name is checked here, before the parser
     // folds an expression that uses it. So is any body whose tag has
@@ -617,7 +682,7 @@ Spec Declarations::struct_or_union_specifier(ListOf list) {
     if (list != ListOf::kDeclaration || ast_tag != tag) {
       check_struct_decl(body);
     }
-    ctx_.struct_bodies.emplace_back(ctx_.tag_scope(ast_tag), body);
+    ctx_.struct_bodies.emplace_back(scope, body);
     ctx_.struct_decls.push_back(ir::StructDecl{.struct_decl = std::move(body)});
     return s;
   });
@@ -709,17 +774,34 @@ std::optional<Spec> Declarations::enum_specifier(bool allow_tag_decl) {
     // lexer then takes the `{` for a block's.
     ctx_.brace_opens_no_scope();
     p_.action("enum_head", [&] {
-      // Reduced when the parser sees the `{` of the list of constants. A
-      // fixed underlying type is pushed for `enumerator_list` to check
-      // each value against, and a typed enum's tag is declared here,
-      // since C23 §6.7.3.3 makes the type complete from the end of its
-      // `: T`. An enum without one declares its tag at its `}`, once its
-      // type is known.
+      // Reduced when the parser sees the `{` of the list of constants. The
+      // entry pushed here holds the fixed underlying type and the earlier
+      // definition that `enumerator_list` checks each constant against. A
+      // typed enum's tag is declared here, since C23 §6.7.3.3 makes the
+      // type complete from the end of its `: T`. An enum without a fixed
+      // type declares its tag at its `}`, once its type is known.
       no_enum_attributes(attrs);
       if (fixed && tag) {
-        declare_enum_tag(ctx_, *tag, *fixed, true, true);
+        declare_enum_tag(ctx_, *tag, *fixed, true);
       }
-      ctx_.enum_types.push_back(fixed);
+      OpenEnum open{.tag = tag.value_or(""),
+                    .scope = ctx_.scopes.back(),
+                    .fixed = fixed,
+                    .constants = {},
+                    .earlier = std::nullopt};
+      if (tag) {
+        if (std::any_of(ctx_.open_enums.begin(), ctx_.open_enums.end(), [&](const OpenEnum& e) {
+              return e.tag == *tag && e.scope == open.scope;
+            })) {
+          throw ParserError("enum " + repr(*tag) +
+                            " is defined inside its own definition (C23 §6.7.3.4p1)");
+        }
+        const EnumTag* old = open.scope->enum_tags.find(*tag);
+        if (old != nullptr && old->defined) {
+          open.earlier = old->constants;
+        }
+      }
+      ctx_.open_enums.push_back(std::move(open));
     });
     p_.take();
     enumerator_list();
@@ -728,12 +810,25 @@ std::optional<Spec> Declarations::enum_specifier(bool allow_tag_decl) {
     }
     p_.expect(t_.RBRACE);
     return p_.action("enum_specifier", [&] {
-      ctx_.enum_types.pop_back();
+      const OpenEnum open = std::move(ctx_.open_enums.back());
+      ctx_.open_enums.pop_back();
       Type data_type = ir::Int{};
       if (fixed) {
         data_type = *fixed;
       } else if (tag) {
-        declare_enum_tag(ctx_, *tag, data_type, false, true);
+        declare_enum_tag(ctx_, *tag, data_type, false);
+      }
+      if (tag) {
+        EnumTag& declared = *open.scope->enum_tags.find(*tag);
+        if (open.earlier) {
+          for (const auto& [name, value] : *open.earlier) {
+            if (!open.constants.contains(name)) {
+              fail_enum_definition(*tag, repr(name) + " is only in the first");
+            }
+          }
+        }
+        declared.defined = true;
+        declared.constants = open.constants;
       }
       Spec s;
       s.kind = Spec::Kind::kEnum;
@@ -755,7 +850,7 @@ std::optional<Spec> Declarations::enum_specifier(bool allow_tag_decl) {
     // leaves nothing in the AST.
     p_.action("enum_tag_decl", [&] {
       no_enum_attributes(attrs);
-      declare_enum_tag(ctx_, *tag, *fixed, true, false);
+      declare_enum_tag(ctx_, *tag, *fixed, true);
     });
     return std::nullopt;
   }
@@ -885,7 +980,8 @@ void Declarations::enumerator_list() {
       } else {
         value = prev ? prev->last + 1 : 0;
       }
-      const std::optional<Type>& fixed = ctx_.enum_types.back();
+      OpenEnum& open = ctx_.open_enums.back();
+      const std::optional<Type>& fixed = open.fixed;
       if (!fixed) {
         if (value < -0x8000 || value > 0x7FFF) {
           throw ParserError("enumeration constant " + repr(name) + " is " +
@@ -904,10 +1000,23 @@ void Declarations::enumerator_list() {
                             pyrepr::integer(highest) + ", C23 §6.7.3.3)");
         }
       }
-      Binding b;
-      b.enum_value = value;
-      b.enum_type = fixed;
-      ctx_.declare(name, std::move(b));
+      if (open.earlier && !open.constants.contains(name)) {
+        const auto old = open.earlier->find(name);
+        if (old == open.earlier->end()) {
+          fail_enum_definition(open.tag, repr(name) + " is only in the second");
+        }
+        if (old->second != value) {
+          fail_enum_definition(open.tag, repr(name) + " is " + pyrepr::integer(old->second) +
+                                             " in the first and " + pyrepr::integer(value) +
+                                             " in the second");
+        }
+      } else {
+        Binding b;
+        b.enum_value = value;
+        b.enum_type = fixed;
+        ctx_.declare(name, std::move(b));
+      }
+      open.constants.emplace(name, value);
       if (!prev) {
         return EnumValues{value, value, value};
       }

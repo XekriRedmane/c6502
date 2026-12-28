@@ -86,13 +86,15 @@ largest value of c6502's 16-bit `size_t`.
   `sizeof(int[4294967297L][100000000])`, whose element type
   `int[100000000]` is already 200000000 bytes.
 
-## Valid in C23 (chapter_18 `invalid_parse`, compiled)
+## Valid in C23 (chapter_18, compiled)
 
-C23 allows the empty initializer `{}` (§6.7.11), which upstream's C17
-corpus rejects.
+Upstream's corpus is written for C17, which has neither the empty
+initializer `{}` (C23 §6.7.11) nor a second definition of the same type
+in one scope (C23 §6.7.3.4p1).
 
-- `empty_initializer_list.c`
-- `extra_credit/union_empty_initializer.c`
+- `invalid_parse/empty_initializer_list.c`
+- `invalid_parse/extra_credit/union_empty_initializer.c`
+- `invalid_types/extra_credit/union_type_declarations/duplicate_union_def.c`
 
 ## The halves of two-unit programs (chapter_18 `libraries/`, rejected alone)
 

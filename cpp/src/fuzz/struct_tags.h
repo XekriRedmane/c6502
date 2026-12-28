@@ -26,8 +26,10 @@ enum class Places {
   kNoMore,
   // In the type of another struct's member.
   kMembers,
-  // In a parameter's own type and in the first clause of a `for`.
-  kParametersAndFor,
+  // In a parameter's own type and in the first clause of a `for`. A
+  // program with this value also repeats some definitions in the scope
+  // that already holds them (C23 §6.7.3.4p1).
+  kAllForms,
 };
 
 // Returns the program for `seed`. `main` folds each function's result

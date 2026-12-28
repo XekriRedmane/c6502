@@ -61,13 +61,32 @@ struct DeclSpecs;
 using ScopePtr = std::shared_ptr<Scope>;
 
 // An enum tag in one scope: the enum's type, whether the type was fixed
-// by a `:` (C23 §6.7.3.3), and whether its list of constants has been
-// parsed. Only an enum with a fixed underlying type can be declared
-// without its list, as `enum e : int;`.
+// by a `:` (C23 §6.7.3.3), whether its list of constants has been parsed
+// to the end, and each constant's value. Only an enum with a fixed
+// underlying type can be declared without its list, as `enum e : int;`.
 struct EnumTag {
   c99_ast::Type_data_type data_type;
   bool fixed = false;
   bool defined = false;
+  std::map<std::string, asdl::Int> constants;
+};
+
+// An enum whose list of constants is being parsed.
+struct OpenEnum {
+  // Empty for an enum without a tag.
+  std::string tag;
+  // The scope that the enum is defined in. The tag may not be in it yet,
+  // since an enum without a fixed underlying type declares its tag at its
+  // `}`.
+  ScopePtr scope;
+  // The fixed underlying type, or nothing.
+  std::optional<c99_ast::Type_data_type> fixed;
+  // The constants parsed so far.
+  std::map<std::string, asdl::Int> constants;
+  // The constants of the enum's definition earlier in the same scope, if
+  // it has one. The list has to give them again with the same values (C23
+  // §6.7.3.4p1).
+  std::optional<std::map<std::string, asdl::Int>> earlier;
 };
 
 // What an ordinary identifier (C99 §6.2.3) means in one scope, as far as
@@ -202,9 +221,9 @@ class TagHead {
 //
 // The fields of the parse that only the actions read and write (the
 // stack of declaration specifiers, the counter of anonymous tags, the
-// stack of enums' fixed types, and the struct bodies) are here for the
-// actions to fill in. The latest token and the parser state it was
-// lexed in are `TokenStream`'s.
+// stack of open enums, and the struct bodies) are here for the actions
+// to fill in. The latest token and the parser state it was lexed in are
+// `TokenStream`'s.
 class ParseContext {
  public:
   explicit ParseContext(const lark_table::Table& table = lark_table::c99_table());
@@ -223,20 +242,23 @@ class ParseContext {
   ScopePtr body_scope;
   int anonymous_tags = 0;
   TagHead tag_head;
-  // One entry per enum whose list of constants is being parsed: its
-  // fixed underlying type, or nothing. An enum defined inside an
-  // enumerator's value pushes its own entry, so each enumerator is
-  // checked against its own enum's type.
-  std::vector<std::optional<c99_ast::Type_data_type>> enum_types;
+  // An enum defined inside an enumerator's value pushes its own entry, so
+  // each enumerator is checked against its own enum.
+  std::vector<OpenEnum> open_enums;
+  // The AST tag of each struct or union whose body is being parsed.
+  std::vector<std::string> open_bodies;
   // Each struct/union body parsed so far, with the scope that declares
   // its tag, so that the constant expressions the parser folds can take
   // the size of a structure, and use a member of a `constexpr` one, from
-  // the body that is visible where the expression is.
+  // the body that is visible where the expression is. A body that defines
+  // the same type again in one scope is compared with the first and left
+  // out.
   std::vector<std::pair<ScopePtr, c99_ast::Type_struct_decl>> struct_bodies;
   // The `StructDecl`s of the bodies parsed since the block item, or the
   // declaration at file scope, that is being parsed began, in the order
   // of their `}`, so a body in a member's type comes before the body that
-  // holds the member. The declarations of tags without a body in the
+  // holds the member. A body that `struct_bodies` leaves out has no
+  // `StructDecl`. The declarations of tags without a body in the
   // first clause of a `for`, as in `for (struct s; ...)`, are here too.
   // The parser puts the `StructDecl`s before the item or declaration. The
   // AST has no place for one in an expression, a parameter list, or the

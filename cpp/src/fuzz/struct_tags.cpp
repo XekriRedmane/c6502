@@ -26,19 +26,25 @@ class Generator {
   Generator(asdl::Int seed, Places places)
       : r_(seed),
         nested_(places >= Places::kMembers),
-        parameters_and_for_(places >= Places::kParametersAndFor) {}
+        all_forms_(places >= Places::kAllForms) {}
 
   std::string program();
 
  private:
-  // The size of each tag declared in a scope, or 0 inside its own
-  // definition, where its type isn't complete yet.
-  using Scope = std::map<std::string, int>;
+  struct Tag {
+    // 0 inside the tag's own definition, where its type isn't complete yet.
+    int size = 0;
+    // The text of the tag's definition, or nothing when the same text later
+    // in the scope might define another type.
+    std::string repeatable;
+  };
+  using Scope = std::map<std::string, Tag>;
 
   bool chance(double x) { return r_.random() < x; }
   int randint(int a, int b) { return static_cast<int>(r_.randint(a, b)); }
 
   std::vector<Sized> complete_tags(int limit) const;
+  Sized use(const std::vector<Sized>& tags);
   Sized members();
   Sized definition();
   Sized type_name();
@@ -55,28 +61,43 @@ class Generator {
 
   py_random::Random r_;
   bool nested_;
-  bool parameters_and_for_;
+  bool all_forms_;
   std::vector<Scope> scopes_{1};
   std::string out_;
   std::size_t depth_ = 0;
   // The statements the function being written may still get.
   int left_ = 0;
   int names_ = 0;
+  // The number of places in the text so far whose meaning might differ in
+  // a copy later in the scope. One kind is a use of a tag of an outer
+  // scope, which this scope may have hidden by then. The other is a member
+  // of an untagged type, since each untagged definition makes a new type.
+  int unrepeatable_ = 0;
 };
 
 // The visible tags whose types are complete and at most `limit` bytes.
 std::vector<Sized> Generator::complete_tags(int limit) const {
   Scope visible;
   for (const Scope& scope : scopes_) {
-    for (const auto& [tag, size] : scope) {
-      visible[tag] = size;
+    for (const auto& [tag, declared] : scope) {
+      visible[tag] = declared;
     }
   }
   std::vector<Sized> out;
-  for (const auto& [tag, size] : visible) {
-    if (size > 0 && size <= limit) {
-      out.push_back({"struct " + tag, size});
+  for (const auto& [tag, declared] : visible) {
+    if (declared.size > 0 && declared.size <= limit) {
+      out.push_back({"struct " + tag, declared.size});
     }
+  }
+  return out;
+}
+
+// Draws one of `tags`, which `complete_tags` returned, and counts a tag
+// of an outer scope in `unrepeatable_`.
+Sized Generator::use(const std::vector<Sized>& tags) {
+  Sized out = r_.choice(tags);
+  if (!scopes_.back().contains(out.text.substr(std::string("struct ").size()))) {
+    ++unrepeatable_;
   }
   return out;
 }
@@ -86,12 +107,13 @@ Sized Generator::members() {
   Sized out{"uint8_t a[" + std::to_string(bytes) + "];", bytes};
   const std::vector<Sized> tags = complete_tags(40);
   if (!tags.empty() && chance(.4)) {
-    const Sized t = r_.choice(tags);
+    const Sized t = use(tags);
     out.text += " " + t.text + " b[2];";
     out.value += 2 * t.value;
   }
   if (nested_ && chance(.4)) {
     const Sized t = definition();
+    unrepeatable_ += t.untagged;
     // A member that holds a large type would make the sizes grow with each
     // level, until the program's objects reach the soft stack.
     if (t.value > 40) {
@@ -112,7 +134,7 @@ Sized Generator::members() {
   }
   // The types that the earlier members defined are visible here.
   if (const std::vector<Sized> now = complete_tags(40); !now.empty() && chance(.3)) {
-    const Sized t = r_.choice(now);
+    const Sized t = use(now);
     out.text += " " + t.text + " d;";
     out.value += t.value;
   }
@@ -120,6 +142,17 @@ Sized Generator::members() {
 }
 
 Sized Generator::definition() {
+  if (all_forms_ && chance(.25)) {
+    std::vector<Sized> again;
+    for (const auto& [tag, declared] : scopes_.back()) {
+      if (!declared.repeatable.empty()) {
+        again.push_back({declared.repeatable, declared.size});
+      }
+    }
+    if (!again.empty()) {
+      return r_.choice(again);
+    }
+  }
   std::vector<std::string> free;
   for (const char* tag : {"r", "s", "t"}) {
     if (!scopes_.back().contains(tag)) {
@@ -131,16 +164,18 @@ Sized Generator::definition() {
     return {"struct { " + body.text + " }", body.value, true};
   }
   const std::string tag = r_.choice(free);
-  scopes_.back()[tag] = 0;
+  scopes_.back()[tag] = {};
+  const int before = unrepeatable_;
   const Sized body = members();
-  scopes_.back()[tag] = body.value;
-  return {"struct " + tag + " { " + body.text + " }", body.value};
+  const std::string text = "struct " + tag + " { " + body.text + " }";
+  scopes_.back()[tag] = {body.value, unrepeatable_ == before ? text : ""};
+  return {text, body.value};
 }
 
 Sized Generator::type_name() {
   const std::vector<Sized> tags = complete_tags(1000);
   if (!tags.empty() && chance(.55)) {
-    return r_.choice(tags);
+    return use(tags);
   }
   return definition();
 }
@@ -262,7 +297,7 @@ void Generator::statement() {
   // Whether the statement is a `for` whose first clause defines a type. The
   // clause then declares a pointer to the type, or only the type's tag, so
   // the counter is declared before the loop.
-  const bool defines = form == 11 && parameters_and_for_ && chance(.6);
+  const bool defines = form == 11 && all_forms_ && chance(.6);
   if (form == 9 || form == 10 || defines) {
     line("uint16_t " + k + " = 0;");
   }
@@ -320,7 +355,7 @@ std::string Generator::function(int k) {
   scopes_.emplace_back();
   std::string own;
   int own_size = 0;
-  if (parameters_and_for_ && chance(.6)) {
+  if (all_forms_ && chance(.6)) {
     const Sized t = definition();
     own = t.text + " *o, ";
     own_size = t.value;

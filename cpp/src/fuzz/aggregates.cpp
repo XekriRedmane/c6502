@@ -1232,7 +1232,7 @@ std::string Generator::prog() {
 
 GeneratedProgram make_program(asdl::Int seed) {
   if (seed >= kEveryTagSeeds) {
-    return {struct_tags::program(seed, struct_tags::Places::kParametersAndFor), std::nullopt};
+    return {struct_tags::program(seed, struct_tags::Places::kAllForms), std::nullopt};
   }
   if (seed >= kBraceSeeds) {
     return {initializer_braces::program(seed), 0};

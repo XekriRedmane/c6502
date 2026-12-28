@@ -124,7 +124,7 @@ TEST_CASE("parse: test_enum.py::TestParse::test_errors (call 1)") {
       "input-json\n"
       "\"enum E { A }; enum E { B };\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"enum 'E' is defined twice\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"enum 'E' is defined twice in this scope, which takes the same constants with the same values both times (C23 \\u00a76.7.3.4p1), and 'B' is only in the second\"}\n");
 }
 
 TEST_CASE("parse: test_enum.py::TestParse::test_errors (call 2)") {

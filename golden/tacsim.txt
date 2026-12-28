@@ -3316,7 +3316,9 @@ front {"type": "TypeCheckError", "message": "object '@0.arr': incomplete type 'u
 end
 job tests/chapter_18/invalid_types/extra_credit/union_type_declarations/duplicate_union_def.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_type_declarations/duplicate_union_def.c"]
-front {"type": "TypeCheckError", "message": "redefinition of 'union @0.u'"}
+result {"value": 0}
+optimized {"value": 0}
+found null
 end
 job tests/chapter_18/invalid_types/extra_credit/union_type_declarations/incomplete_union_member.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_type_declarations/incomplete_union_member.c"]

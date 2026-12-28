@@ -158,6 +158,7 @@ int main(void) { return f(0); }
           334);
   CHECK(message("int f(char a[sizeof(struct s {char c;})]) { struct s {int n;}; return 0; }\n") ==
         "redefinition of 'struct s'");
+  compiles("int f(char a[sizeof(struct s {char c;})]) { struct s {char c;}; return 0; }\n");
   CHECK(message("int f(char a[sizeof(struct s {char c;})]) { union s; return 0; }\n") ==
         "redeclaration of 'union s' as a struct");
 }
@@ -208,7 +209,10 @@ TEST_CASE("type name definitions: the errors are those of a declaration") {
        "duplicate member 'c' in struct/union 't'"},
       {"", "struct s {struct t {char c;} x; struct t {int n;} y;}",
        "redefinition of 'struct t'"},
-      {"", "struct s {struct s {char c;} x;}", "redefinition of 'struct s'"},
+      {"", "struct s {struct s {char c;} x;}",
+       "struct 's' is defined inside its own definition (C23 §6.7.3.4p1)"},
+      {"", "struct s {struct s {struct s *p;} *p;}",
+       "struct 's' is defined inside its own definition (C23 §6.7.3.4p1)"},
       {"", "struct s {struct t {struct s x;} y;}",
        "member 'x' of struct/union 't': incomplete type 'struct s' (C99 §6.7.2.1.8 — type must be "
        "complete)"},
@@ -228,7 +232,7 @@ TEST_CASE("type name definitions: the errors are those of a declaration") {
         "pointer instead)");
   CHECK(message("int n = sizeof(struct s {char c;}); enum s {A};\n") ==
         "'s' is a struct or union tag in this scope, so it can't be an enum tag too");
-  CHECK(message("int f(void) { return sizeof(struct s {char c;}) + sizeof(struct s {char c;}); }\n")
+  CHECK(message("int f(void) { return sizeof(struct s {char c;}) + sizeof(struct s {char d;}); }\n")
         == "redefinition of 'struct s'");
 }
 

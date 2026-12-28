@@ -501,7 +501,7 @@ const Case kCases[] = {
      "enum 'E' cannot combine with another type specifier"},
     {"enum E { A }; enum E { B };",
      "ParserError",
-     "enum 'E' is defined twice"},
+     "enum 'E' is defined twice in this scope, which takes the same constants with the same values both times (C23 §6.7.3.4p1), and 'B' is only in the second"},
     {"enum E x;",
      "ParserError",
      "enum 'E' isn't defined. Only an enum with a fixed underlying type can be declared before its constants, as in `enum E : int;` (C23 §6.7.3.3)"},

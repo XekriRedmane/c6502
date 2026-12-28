@@ -3453,8 +3453,8 @@ stderr "tests/chapter_18/invalid_types/extra_credit/union_type_declarations/arra
 end
 job tests/chapter_18/invalid_types/extra_credit/union_type_declarations/duplicate_union_def.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_type_declarations/duplicate_union_def.c", "-S", "-o", "out.s"]
-status 1
-stderr "tests/chapter_18/invalid_types/extra_credit/union_type_declarations/duplicate_union_def.c: error: redefinition of 'union @0.u'\n"
+status 0
+file out.s text unopt/tests/chapter_18/invalid_types/extra_credit/union_type_declarations/duplicate_union_def.s
 end
 job tests/chapter_18/invalid_types/extra_credit/union_type_declarations/incomplete_union_member.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_type_declarations/incomplete_union_member.c", "-S", "-o", "out.s"]

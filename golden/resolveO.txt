@@ -3453,7 +3453,7 @@ end
 job tests/chapter_18/invalid_types/extra_credit/union_type_declarations/duplicate_union_def.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_type_declarations/duplicate_union_def.c", "--resolve", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 60c9c9bdab948dc6c437c7266c8787943c53645b50980cd10915524027b99d25 1530
+file out.txt sha256 c240d428aa244745550afe0bcd4938b420a4206d2bcd335f33495e9af9837b1c 1136
 end
 job tests/chapter_18/invalid_types/extra_credit/union_type_declarations/incomplete_union_member.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_type_declarations/incomplete_union_member.c", "--resolve", "-O", "-o", "out.txt"]

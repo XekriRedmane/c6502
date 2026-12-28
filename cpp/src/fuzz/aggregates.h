@@ -92,8 +92,8 @@ constexpr asdl::Int kBraceSeeds = 6'000'000'000;
 
 // The first seed whose programs are those of struct_tags.h again, with
 // struct tags also defined in the types of parameters and in the first
-// clause of a `for`. `c6502cpp fuzz aggregates --start 7000000000`
-// reaches them.
+// clause of a `for`, and some structs defined more than once in one
+// scope. `c6502cpp fuzz aggregates --start 7000000000` reaches them.
 constexpr asdl::Int kEveryTagSeeds = 7'000'000'000;
 
 // Returns the program for `seed`. A program has an expected return only

@@ -663,7 +663,7 @@ TEST_CASE("parse: test_typed_enum.py::TestParse::test_errors (call 27)") {
       "input-json\n"
       "\"enum E : int { A }; enum E : int { B };\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"enum 'E' is defined twice\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"enum 'E' is defined twice in this scope, which takes the same constants with the same values both times (C23 \\u00a76.7.3.4p1), and 'B' is only in the second\"}\n");
 }
 
 TEST_CASE("parse: test_typed_enum.py::TestParse::test_errors (call 28)") {
@@ -676,7 +676,7 @@ TEST_CASE("parse: test_typed_enum.py::TestParse::test_errors (call 28)") {
       "input-json\n"
       "\"enum E : int { A }; enum E { B };\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"enum 'E' is defined twice\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"enum 'E' is defined twice in this scope, which takes the same constants with the same values both times (C23 \\u00a76.7.3.4p1), and 'B' is only in the second\"}\n");
 }
 
 TEST_CASE("parse: test_typed_enum.py::TestParse::test_errors (call 29)") {
@@ -702,7 +702,7 @@ TEST_CASE("parse: test_typed_enum.py::TestParse::test_errors (call 30)") {
       "input-json\n"
       "\"enum E { A }; enum E : int { B };\"\n"
       "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"enum 'E' is defined twice\"}\n");
+      "{\"type\": \"ParserError\", \"message\": \"enum 'E' was defined without a fixed underlying type, so it can't be declared again with one (C23 \\u00a76.7.3.3)\"}\n");
 }
 
 TEST_CASE("parse: test_typed_enum.py::TestParse::test_errors (call 31)") {

@@ -141,7 +141,7 @@ TEST_CASE("fuzz: the split generator writes golden/fuzz/'s programs") {
 
 TEST_CASE("fuzz: c6502 agrees with the sizes the struct tag generator works out") {
   for (int seed = 0; seed < 40; ++seed) {
-    const std::string source = fuzz::struct_tags::program(seed);
+    const std::string source = fuzz::struct_tags::program(seed, seed >= 20);
     const c6502::suite::Compiled c =
         c6502::suite::compile(c6502::suite::Stage::kTac, source);
     CHECK_MESSAGE(!c.error.has_value(), "seed " << seed << ": "

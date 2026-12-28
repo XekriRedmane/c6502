@@ -279,7 +279,7 @@ class Declarations {
   Spec typeof_specifier();
   Spec bitint_specifier();
   Spec alignment_specifier();
-  Spec struct_or_union_specifier(bool in_type_name);
+  Spec struct_or_union_specifier(ListOf list);
   void check_struct_decl(const ir::Type_struct_decl& sd);
   std::optional<Spec> enum_specifier(bool allow_tag_decl);
   Type enum_type_specifier();
@@ -334,7 +334,7 @@ std::vector<Spec> Declarations::specifier_list(ListOf list, std::optional<Spec> 
     } else if (k == t_.ALIGNAS || k == t_.ALT_ALIGNAS) {
       specs.push_back(alignment_specifier());
     } else if (k == t_.STRUCT || k == t_.UNION) {
-      specs.push_back(struct_or_union_specifier(list == ListOf::kTypeName));
+      specs.push_back(struct_or_union_specifier(list));
     } else if (k == t_.ENUM) {
       specs.push_back(*enum_specifier(false));
     } else if (k == t_.TYPEDEF_NAME) {
@@ -512,7 +512,7 @@ Spec Declarations::alignment_specifier() {
 
 // Checks `sd` with the type checker's rules for a declaration of a
 // struct or a union. The type checker checks what's in the AST again
-// later, but the parser may fold the expression around a type name before
+// later, but the parser may fold an expression that uses the type before
 // that, and it would then report the fold's error, that the type is
 // incomplete, and never the body's.
 void Declarations::check_struct_decl(const ir::Type_struct_decl& sd) {
@@ -526,7 +526,7 @@ void Declarations::check_struct_decl(const ir::Type_struct_decl& sd) {
   }
 }
 
-Spec Declarations::struct_or_union_specifier(bool in_type_name) {
+Spec Declarations::struct_or_union_specifier(ListOf list) {
   const lark::Token kw = p_.take();
   const bool is_union = kw.type == t_.UNION;
   std::optional<Attributes> attrs;
@@ -600,9 +600,9 @@ Spec Declarations::struct_or_union_specifier(bool in_type_name) {
     }
     // The type is complete from its `}` on (C23 §6.7.3.4p3), so the rest
     // of the specifiers and the declarator can use its size. A body in a
-    // member's or a parameter's own type gets this far, and the action of
-    // the member's or the parameter's declaration reports it.
-    if (in_type_name || ctx_.scopes.back()->parameter_tags.contains(ast_tag)) {
+    // parameter's own type gets this far, and the action of the
+    // parameter's declaration reports it.
+    if (list != ListOf::kDeclaration || ctx_.scopes.back()->parameter_tags.contains(ast_tag)) {
       check_struct_decl(body);
     }
     ctx_.struct_bodies.emplace_back(ctx_.tag_scope(ast_tag), body);
@@ -638,13 +638,6 @@ std::vector<MemberSpec> Declarations::struct_declaration() {
     }
     const auto [type_specs, qualifiers, alignment, align_keyword] =
         split_specifier_qualifiers(leaves);
-    // A struct or union defined inside a member's type is legal C99 but
-    // rarely used.
-    if (defines_struct(type_specs)) {
-      throw ParserError(
-          "nested struct/union definition inside a member isn't supported — declare the "
-          "inner type at outer scope first");
-    }
     const Type base = apply_qualifiers(resolve_data_type(type_specs), qualifiers);
     // A member's type has to be a complete object type (C99
     // §6.7.2.1p2), which the type checker checks.

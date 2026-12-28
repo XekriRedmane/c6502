@@ -301,7 +301,9 @@ unit has a weaker alignment.
 `alignof` are keywords. C11's spellings `_Alignas` and `_Alignof` work
 too. A type name can define a struct or union, as in `alignof(struct s
 {char c; int n;})`, and its tag is in scope from there to the end of the
-scope around the expression.
+scope around the expression. The type of a struct's or union's member can
+define one too, as in `struct a { struct b {int x;} m; };`. C has no
+scope for the members, so `struct b` is in scope after `struct a` ends.
 [linker_scripts.md](linker_scripts.md#aligned-objects) describes how
 the linker places an aligned object, and
 [attributes.md](attributes.md) how an alignment works with `address`,

@@ -30,7 +30,8 @@ register allocator.
   2000000000` runs them. From `aggregates::kTagSeeds` on, a program holds
   only functions that define struct tags again in type names and nested
   scopes (cpp/src/fuzz/struct_tags.h), and `--start 3000000000` runs
-  those.
+  those. From `aggregates::kNestedTagSeeds` on, the types of members
+  define struct tags too, and `--start 4000000000` runs those.
 - `calls` puts `register` only on the functions that
   `soft_stack_functions` (cpp/src/fuzz/calls.cpp) leaves off the soft
   stack, which it computes from the compiler's zp_abi rules. If the

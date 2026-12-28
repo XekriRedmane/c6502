@@ -1,8 +1,9 @@
 // Tests of a struct or union defined in a type name, as in `sizeof(struct
-// s {int x;})` (C23 §6.7.3.2, §6.7.8). The chapter program
-// other_features/type_name_definitions.c runs one in every place a type
-// name can appear, and these cases cover the scope of its tag, the
-// errors, and the sizes and alignments that depend on the target.
+// s {int x;})` (C23 §6.7.3.2, §6.7.8), or in the type of another one's
+// member. The chapter program other_features/type_name_definitions.c
+// runs one in every place a type name can appear, and these cases cover
+// the scope of its tag, the errors, and the sizes and alignments that
+// depend on the target.
 #include <string>
 #include <vector>
 
@@ -203,9 +204,14 @@ TEST_CASE("type name definitions: the errors are those of a declaration") {
       {"struct a {alignas(4) char c;};", "struct s {alignas(2) struct a x;}",
        "member 'x' of struct/union 's' has the alignment specifier 2, which is weaker than the "
        "alignment 4 of its type (C23 §6.7.6p5)"},
-      {"", "struct s {struct t {char c;} x;}",
-       "nested struct/union definition inside a member isn't supported — declare the inner type "
-       "at outer scope first"},
+      {"", "struct s {struct t {char c; int c;} x;}",
+       "duplicate member 'c' in struct/union 't'"},
+      {"", "struct s {struct t {char c;} x; struct t {int n;} y;}",
+       "redefinition of 'struct t'"},
+      {"", "struct s {struct s {char c;} x;}", "redefinition of 'struct s'"},
+      {"", "struct s {struct t {struct s x;} y;}",
+       "member 'x' of struct/union 't': incomplete type 'struct s' (C99 §6.7.2.1.8 — type must be "
+       "complete)"},
   };
   for (const Row& row : rows) {
     CHECK(message(row.before + " " + row.specifier + ";\n") == row.text);
@@ -226,7 +232,60 @@ TEST_CASE("type name definitions: the errors are those of a declaration") {
         == "redefinition of 'struct s'");
 }
 
-TEST_CASE("type name definitions: a member's and a parameter's own type take none") {
+TEST_CASE("type name definitions: a member's own type") {
+  // The inner tag is in scope from its place in the outer body to the end
+  // of the scope around the outer declaration (C23 §6.2.1p4, p7).
+  compiles(R"(struct a { char x; struct b { char c[3]; } m, *p, n[2]; char y[sizeof(struct b)]; };
+static_assert(sizeof(struct b) == 3 && sizeof(struct a) == 15);
+struct { union { int i; char c[4]; } u; struct { struct { char d; } in[3]; } deep; } object;
+static_assert(sizeof object == 7 && sizeof object.deep.in == 3);
+static_assert(sizeof(struct { struct e { char c[3]; } m; struct e n; }) == 6);
+struct f { char x; alignas(4) struct g { char c; } m; const struct h { alignas(8) char c; } n; };
+static_assert(alignof(struct f) == 8 && alignof(struct g) == 1 && sizeof(struct f) == 16);
+typedef struct i { struct j { char c[5]; } m; } T;
+static_assert(sizeof(T) == 5 && sizeof(struct j) == 5);
+extern struct { struct k { char c[3]; } m; } *function(char a[sizeof(struct { struct l { char c; } m; })]);
+static_assert(sizeof(struct k) == 3);
+)");
+  returns(R"(struct a { struct b { int x, y; } m; union { int i; char c[2]; } u; struct b n[2]; };
+struct a file = {{1, 2}, {0x0304}, {{5, 6}, {7, 8}}};
+int main(void) {
+    struct a v = file, *p = &v;
+    struct b copy = p->n[1];
+    p->m = copy;
+    return v.m.x * 1000 + v.u.c[0] * 100 + copy.y * 10 + file.m.y;
+}
+)",
+          7482);
+  // The inner type can point to the outer one and to itself, whether or
+  // not the outer type's tag hides one at file scope.
+  for (const std::string outside : {"", "struct list { char c[9]; };\n"}) {
+    returns(outside + R"(int main(void) {
+    struct list { struct link { struct list *next; struct link *self; } l; int n; };
+    struct list b = {{0, 0}, 2}, a = {{&b, &a.l}, 1};
+    static_assert(sizeof(struct list) == 6 && sizeof *a.l.next == 6);
+    return a.l.self->next->n * 10 + a.n;
+}
+)",
+            21);
+  }
+  // An inner definition hides the tag of an outer scope.
+  returns(R"(struct s { char c[2]; };
+int main(void) {
+    int n = sizeof(struct s);
+    {
+        struct t { struct s m; struct s { char c[5]; } k; struct s o; } x;
+        n = n * 100 + sizeof x * 10 + sizeof(struct s);
+    }
+    return n * 10 + sizeof(struct s);
+}
+)",
+          3252);
+  CHECK(incomplete("int f(void) { { struct t { struct s { char c; } m; } x; } "
+                   "return sizeof(struct s); }\n"));
+}
+
+TEST_CASE("type name definitions: a parameter's own type and a for loop take none") {
   CHECK(message("int n = sizeof(int (*)(struct t {char c;} x));\n") ==
         "struct/union definition isn't permitted in a parameter declaration");
   CHECK(message("int f(void) { for (struct s {int a;} x; ; ) ; }\n") ==

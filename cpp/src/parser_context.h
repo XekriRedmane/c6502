@@ -235,11 +235,12 @@ class ParseContext {
   std::vector<std::pair<ScopePtr, c99_ast::Type_struct_decl>> struct_bodies;
   // The `StructDecl`s of the bodies parsed since the block item, or the
   // declaration at file scope, that is being parsed began, in the order
-  // of their `}`. The parser puts them before that item. A body in a type
-  // name has no place of its own in an expression, and it does nothing
-  // when the program runs, so all that its place in the source decides is
-  // which type each use of its tag means, and `declare_tag`'s names keep
-  // that.
+  // of their `}`, so a body in a member's type comes before the body that
+  // holds the member. The parser puts the `StructDecl`s before the item
+  // or declaration. A body in a type name has no place of its own in an
+  // expression, and it does nothing when the program runs, so all that
+  // its place in the source decides is which type each use of its tag
+  // means, and `declare_tag`'s names keep that.
   std::vector<c99_ast::Type_declaration> struct_decls;
   // Returns `struct_decls` and empties it.
   std::vector<c99_ast::Type_declaration> take_struct_decls();

@@ -21,7 +21,8 @@
 namespace c6502::fuzz::struct_tags {
 
 // Returns the program for `seed`. `main` folds each function's result
-// into a checksum, which it returns.
-std::string program(asdl::Int seed);
+// into a checksum, which it returns. With `nested`, a definition's
+// members may have definitions in their own types.
+std::string program(asdl::Int seed, bool nested);
 
 }  // namespace c6502::fuzz::struct_tags

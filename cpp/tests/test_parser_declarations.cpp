@@ -142,7 +142,11 @@ c6502 doesn't take GCC's `__attribute__((...))`; it takes C23 attributes, such a
   FunctionDecl(function_decl("m" [""] None FunType([Int] Int) None None [""] false None [] None false))
 ])
 )~~"},
-    {R"~~(struct a { struct b { int c; } d; };)~~", false, R"~~(ParserError)~~", R"~~(nested struct/union definition inside a member isn't supported — declare the inner type at outer scope first)~~"},
+    {R"~~(struct a { struct b { int c; } d; };)~~", true, R"~~()~~", R"~~(Program([
+  StructDecl(struct_decl("b" false [member_decl("c" Int)]))
+  StructDecl(struct_decl("a" false [member_decl("d" Structure("b"))]))
+])
+)~~"},
     {R"~~([[maybe_unused, maybe_unused]] int mm;)~~", false, R"~~(ParserError)~~", R"~~(`maybe_unused` appears twice in one attribute list)~~"},
     {R"~~(int f(void); int g(int a, char *b); int h();)~~", true, R"~~()~~", R"~~(Program([
   FunctionDecl(function_decl("f" [] None FunType([] Int) None None [] false None [] None false))

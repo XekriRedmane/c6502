@@ -22,7 +22,7 @@ struct Sized {
 // definition changes what the tags after it mean.
 class Generator {
  public:
-  explicit Generator(asdl::Int seed) : r_(seed) {}
+  Generator(asdl::Int seed, bool nested) : r_(seed), nested_(nested) {}
 
   std::string program();
 
@@ -50,6 +50,7 @@ class Generator {
   std::string function(int k);
 
   py_random::Random r_;
+  bool nested_;
   std::vector<Scope> scopes_{1};
   std::string out_;
   std::size_t depth_ = 0;
@@ -84,6 +85,19 @@ Sized Generator::members() {
     out.text += " " + t.text + " b[2];";
     out.value += 2 * t.value;
   }
+  if (nested_ && chance(.4)) {
+    const Sized t = definition();
+    // A member that holds a large type would make the sizes grow with each
+    // level, until the program's objects reach the soft stack.
+    if (t.value > 40) {
+      out.text += " " + t.text + " *e;";
+      out.value += 2;
+    } else {
+      const int count = randint(1, 2);
+      out.text += " " + t.text + " e[" + std::to_string(count) + "];";
+      out.value += count * t.value;
+    }
+  }
   // This is rare because the size can define another type, whose members
   // can hold a size in turn.
   if (chance(.2)) {
@@ -91,7 +105,7 @@ Sized Generator::members() {
     out.text += " uint8_t c[" + n.text + "];";
     out.value += n.value;
   }
-  // The type an earlier member's array size defined is visible here.
+  // The types that the earlier members defined are visible here.
   if (const std::vector<Sized> now = complete_tags(40); !now.empty() && chance(.3)) {
     const Sized t = r_.choice(now);
     out.text += " " + t.text + " d;";
@@ -322,6 +336,6 @@ std::string Generator::program() {
 
 }  // namespace
 
-std::string program(asdl::Int seed) { return Generator(seed).program(); }
+std::string program(asdl::Int seed, bool nested) { return Generator(seed, nested).program(); }
 
 }  // namespace c6502::fuzz::struct_tags

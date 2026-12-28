@@ -1230,7 +1230,7 @@ std::string Generator::prog() {
 
 GeneratedProgram make_program(asdl::Int seed) {
   if (seed >= kTagSeeds) {
-    return {struct_tags::program(seed), std::nullopt};
+    return {struct_tags::program(seed, seed >= kNestedTagSeeds), std::nullopt};
   }
   if (seed >= kAutoAlignSeeds) {
     const AlignedAutomatic automatic = aligned_automatic(seed);

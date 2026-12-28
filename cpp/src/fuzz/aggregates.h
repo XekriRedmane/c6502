@@ -74,6 +74,11 @@ constexpr asdl::Int kAutoAlignSeeds = 2'000'000'000;
 // 3000000000` reaches them.
 constexpr asdl::Int kTagSeeds = 3'000'000'000;
 
+// The first seed whose programs also define struct tags in the types of
+// other structs' members. `c6502cpp fuzz aggregates --start 4000000000`
+// reaches them.
+constexpr asdl::Int kNestedTagSeeds = 4'000'000'000;
+
 // Returns the program for `seed`, with no expected return.
 GeneratedProgram make_program(asdl::Int seed);
 

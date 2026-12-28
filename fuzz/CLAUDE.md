@@ -37,7 +37,10 @@ register allocator.
   (cpp/src/fuzz/anonymous_members.h), and `--start 5000000000` runs
   those. From `aggregates::kBraceSeeds` on, initializers leave out some
   of their braces (cpp/src/fuzz/initializer_braces.h), and `--start
-  6000000000` runs those.
+  6000000000` runs those. From `aggregates::kEveryTagSeeds` on, a program
+  is one of cpp/src/fuzz/struct_tags.h again, with struct tags also
+  defined in the types of parameters and in the first clause of a `for`,
+  and `--start 7000000000` runs those.
 - `calls` puts `register` only on the functions that
   `soft_stack_functions` (cpp/src/fuzz/calls.cpp) leaves off the soft
   stack, which it computes from the compiler's zp_abi rules. If the

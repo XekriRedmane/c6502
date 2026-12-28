@@ -159,8 +159,10 @@ TEST_CASE("fuzz: lists that leave out braces initialize what the generator works
 }
 
 TEST_CASE("fuzz: c6502 agrees with the sizes the struct tag generator works out") {
-  for (int seed = 0; seed < 40; ++seed) {
-    const std::string source = fuzz::struct_tags::program(seed, seed >= 20);
+  using fuzz::struct_tags::Places;
+  constexpr Places places[] = {Places::kNoMore, Places::kMembers, Places::kParametersAndFor};
+  for (int seed = 0; seed < 60; ++seed) {
+    const std::string source = fuzz::struct_tags::program(seed, places[seed % 3]);
     const c6502::suite::Compiled c =
         c6502::suite::compile(c6502::suite::Stage::kTac, source);
     CHECK_MESSAGE(!c.error.has_value(), "seed " << seed << ": "

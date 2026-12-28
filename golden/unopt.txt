@@ -3844,7 +3844,7 @@ end
 job tests/chapter_18/invalid_types/tag_resolution/invalid_shadow_self_reference.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/invalid_shadow_self_reference.c", "-S", "-o", "out.s"]
 status 1
-stderr "tests/chapter_18/invalid_types/tag_resolution/invalid_shadow_self_reference.c: error: member 'nested' of struct/union '@0.s' recursively contains the same struct/union type (use a pointer instead)\n"
+stderr "tests/chapter_18/invalid_types/tag_resolution/invalid_shadow_self_reference.c: error: member 'nested' of struct/union 's' recursively contains the same struct/union type (use a pointer instead)\n"
 end
 job tests/chapter_18/invalid_types/tag_resolution/member_name_wrong_scope.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/member_name_wrong_scope.c", "-S", "-o", "out.s"]

@@ -253,11 +253,12 @@ c99_ast::Type_statement Descent::parse_for_statement() {
       attrs = parse_attribute_specifier_seq();
     }
     DeclList decls = parse_var_decl(std::move(attrs));
-    // `for_init: var_decl`. None of the declarations may define a
-    // struct in its own specifiers or declare a function, and none may
-    // have a storage class other than `register` (C99 §6.8.5.3 permits
-    // only `auto` and `register`). Checking keeps a function declaration
-    // from being dropped and the loop parsed with an empty first clause.
+    // `for_init: var_decl`. None of the declarations may declare a
+    // function or a typedef name, and none may have a storage class other
+    // than `register`. These are the rules of C99 §6.8.5p3, which permits
+    // only `auto` and `register`, and C23 has no such constraint. A clause
+    // that declares no object, as in `for (struct s; ...)`, runs no code,
+    // so it becomes an empty clause.
     init = action("for_init", [&]() -> ir::Type_for_init {
       if (decls.hw_stack_save) {
         throw ParserError(
@@ -265,19 +266,17 @@ c99_ast::Type_statement Descent::parse_for_statement() {
             "statement's first clause. It goes before an expression statement, a `return` "
             "statement, or a declaration in a block");
       }
-      if (decls.defines_struct ||
-          std::any_of(decls.decls.begin(), decls.decls.end(), [](const ir::Type_declaration& d) {
-            return std::holds_alternative<ir::StructDecl>(d);
-          })) {
-        throw ParserError("struct/union definition isn't permitted in a for-loop initializer");
-      }
-      if (decls.decls.empty()) {
+      if (decls.is_typedef) {
         throw ParserError(
             "a for-loop initializer can't declare a typedef (C99 §6.8.5.3 — only auto / "
             "register)");
       }
       ir::InitDecl out;
       for (ir::Type_declaration& d : decls.decls) {
+        if (std::holds_alternative<ir::StructDecl>(d)) {
+          ctx_.struct_decls.push_back(std::move(d));
+          continue;
+        }
         if (std::holds_alternative<ir::FunctionDecl>(d)) {
           throw ParserError(
               "function declarations aren't permitted in a for-loop initializer (C99 "
@@ -292,6 +291,9 @@ c99_ast::Type_statement Descent::parse_for_statement() {
                             "auto / register)");
         }
         out.var_decls.push_back(std::move(vd));
+      }
+      if (out.var_decls.empty()) {
+        return ir::InitExp{};
       }
       return out;
     });

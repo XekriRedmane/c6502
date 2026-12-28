@@ -1,9 +1,9 @@
 // Tests of a struct or union defined in a type name, as in `sizeof(struct
-// s {int x;})` (C23 §6.7.3.2, §6.7.8), or in the type of another one's
-// member. The chapter program other_features/type_name_definitions.c
-// runs one in every place a type name can appear, and these cases cover
-// the scope of its tag, the errors, and the sizes and alignments that
-// depend on the target.
+// s {int x;})` (C23 §6.7.3.2, §6.7.8), in the type of a parameter or of
+// another one's member, or in the first clause of a `for`. The chapter
+// program other_features/type_name_definitions.c runs one in every place
+// a type name can appear, and these cases cover the scope of its tag, the
+// errors, and the sizes and alignments that depend on the target.
 #include <string>
 #include <vector>
 
@@ -285,11 +285,63 @@ int main(void) {
                    "return sizeof(struct s); }\n"));
 }
 
-TEST_CASE("type name definitions: a parameter's own type and a for loop take none") {
-  CHECK(message("int n = sizeof(int (*)(struct t {char c;} x));\n") ==
-        "struct/union definition isn't permitted in a parameter declaration");
-  CHECK(message("int f(void) { for (struct s {int a;} x; ; ) ; }\n") ==
-        "struct/union definition isn't permitted in a for-loop initializer");
+TEST_CASE("type name definitions: a parameter's own type") {
+  // The tag is in scope in the rest of the list and in the body, and an
+  // outer type with the same tag is hidden there.
+  returns(R"(struct s { char c[7]; };
+int f(struct s { char c[3]; } *p, char a[sizeof(struct s)], union u { char c[4]; int n; } *q) {
+    struct s x = {{1, 2, 3}};
+    union u y = {.n = 5};
+    p = &x;
+    q = &y;
+    return sizeof *p * 100 + sizeof *q * 10 + p->c[1] + q->n;
+}
+int main(void) { return f(0, 0, 0) + sizeof(struct s); }
+)",
+          354);
+  returns(R"(int f(struct { int a, b; } *p, enum { K = 6 } k) { return sizeof *p * 10 + K + k; }
+int main(void) { return f(0, 1) + sizeof(int (*)(struct t { char c; } x)); }
+)",
+          49);
+  CHECK(incomplete("int f(struct s {char c;} *p);\nstruct s x;\n"));
+  CHECK(incomplete("int f(struct s {char c;} *p) { return 0; }\nstruct s x;\n"));
+  CHECK(message("int f(struct s {struct t x;} *p);\n") ==
+        "member 'x' of struct/union 's': incomplete type 'struct t' (C99 §6.7.2.1.8 — type must "
+        "be complete)");
+  CHECK(message("int f(struct s {char c;} *p) { struct s {int n;}; return 0; }\n") ==
+        "redefinition of 'struct s'");
+}
+
+TEST_CASE("type name definitions: the first clause of a for loop") {
+  // The tag's scope is the whole loop.
+  returns(R"(struct s { char c[7]; };
+int main(void) {
+    int n = 0;
+    for (struct s { int a, b; } x = {1, 4}, *p = &x; p->a < x.b; p->a++) {
+        struct s y = x;
+        n += y.a * sizeof(struct s);
+    }
+    for (union { char c[2]; int i; } u = {.i = 0x0201}; u.c[1]; u.c[1]--) n += u.c[0];
+    return n * 10 + sizeof(struct s);
+}
+)",
+          267);
+  // A clause may declare only a tag or an enumeration constant, and the
+  // loop still runs.
+  returns(R"(int main(void) {
+    int n = 0;
+    for (struct s { char c[5]; }; n < 3 * sizeof(struct s); n += sizeof(struct s)) ;
+    for (struct s; n < 20; n++) { struct s *p = 0; n += p == 0; }
+    for (enum { K = 4 }; n < 30; n += K) ;
+    return n;
+}
+)",
+          33);
+  CHECK(incomplete("int f(void) { for (struct s {char c;} x; ; ) break; return sizeof(struct s); }\n"));
+  CHECK(message("int f(void) { for (typedef struct s {char c;} T; ; ) ; }\n") ==
+        "a for-loop initializer can't declare a typedef (C99 §6.8.5.3 — only auto / register)");
+  CHECK(message("int f(void) { for (struct s {char c; int c;} x; ; ) ; }\n") ==
+        "duplicate member 'c' in struct/union 's'");
 }
 
 }  // namespace c6502::suite

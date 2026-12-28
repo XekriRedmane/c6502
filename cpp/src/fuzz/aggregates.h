@@ -90,8 +90,15 @@ constexpr asdl::Int kAnonymousSeeds = 5'000'000'000;
 // them.
 constexpr asdl::Int kBraceSeeds = 6'000'000'000;
 
-// Returns the program for `seed`. Only those from `kAnonymousSeeds` on
-// have an expected return.
+// The first seed whose programs are those of struct_tags.h again, with
+// struct tags also defined in the types of parameters and in the first
+// clause of a `for`. `c6502cpp fuzz aggregates --start 7000000000`
+// reaches them.
+constexpr asdl::Int kEveryTagSeeds = 7'000'000'000;
+
+// Returns the program for `seed`. A program has an expected return only
+// when its seed is at least `kAnonymousSeeds` and less than
+// `kEveryTagSeeds`.
 GeneratedProgram make_program(asdl::Int seed);
 
 }  // namespace c6502::fuzz::aggregates

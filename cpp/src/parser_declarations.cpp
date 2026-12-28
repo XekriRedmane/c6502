@@ -609,9 +609,12 @@ Spec Declarations::struct_or_union_specifier(ListOf list) {
     }
     // The type is complete from its `}` on (C23 §6.7.3.4p3), so the rest
     // of the specifiers and the declarator can use its size. A body in a
-    // parameter's own type gets this far, and the action of the
-    // parameter's declaration reports it.
-    if (list != ListOf::kDeclaration || ctx_.scopes.back()->parameter_tags.contains(ast_tag)) {
+    // member's type or a type name is checked here, before the parser
+    // folds an expression that uses it. So is any body whose tag has
+    // another name in the AST, because `check_struct_decl` gives the
+    // source's name in its messages and the type checker would give the
+    // AST's.
+    if (list != ListOf::kDeclaration || ast_tag != tag) {
       check_struct_decl(body);
     }
     ctx_.struct_bodies.emplace_back(ctx_.tag_scope(ast_tag), body);
@@ -1065,11 +1068,6 @@ Param Declarations::parameter_declaration(std::optional<lark::Token> first) {
       where = "parameter " + repr(declarator_name(d));
     }
     const std::optional<AttrList> param_specs = c6502_attributes(all, "parameter", where);
-    // A struct or union defined in a parameter declaration is legal C99
-    // but obscure, since the tag's scope would be the prototype's only.
-    if (defines_struct(specs)) {
-      throw ParserError("struct/union definition isn't permitted in a parameter declaration");
-    }
     if (has_constexpr(specs) || has_auto(specs)) {
       const std::string keyword = has_constexpr(specs) ? "constexpr" : "auto";
       throw ParserError("`" + keyword + "` isn't permitted on " + where +
@@ -1196,9 +1194,9 @@ void Declarations::declarator_action(const Declarator& d) {
     }
     ctx_.body_scope = nullptr;
     const Applied f = apply_declarator(p_, d, ir::Int{});
-    // The tags defined in type names in the parameter list, like the
-    // enumeration constants below, are in scope to the end of the body
-    // (C23 §6.2.1p4).
+    // The tags defined in the parameter list, like the enumeration
+    // constants below, are in scope to the end of the body (C23
+    // §6.2.1p4).
     if (f.param_scope) {
       scope->tags = f.param_scope->tags;
       for (const auto& [tag, ast_tag] : scope->tags) {
@@ -1386,7 +1384,6 @@ DeclList Declarations::tag_only_decl(const std::optional<Attributes>& prefix) {
     }
     std::vector<Spec> specs = consume_specifiers(ctx_);
     DeclList out;
-    out.defines_struct = defines_struct(specs);
     if (std::any_of(specs.begin(), specs.end(), [&](const Spec& s) { return s.type == t_.TYPEDEF; })) {
       throw ParserError("typedef declaration declares no name");
     }
@@ -1432,7 +1429,7 @@ DeclList Declarations::tag_only_decl(const std::optional<Attributes>& prefix) {
           "object/function)");
     }
     const std::string& tag = st != nullptr ? st->tag : un->tag;
-    if (out.defines_struct) {
+    if (defines_struct(specs)) {
       // The body's StructDecl is the declaration.
       return out;
     }
@@ -1677,7 +1674,6 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
     // initializer.
     std::vector<Spec> specs = consume_specifiers(ctx_);
     DeclList out;
-    out.defines_struct = defines_struct(specs);
     const SplitSpecs split = split_specifiers(specs);
     const bool is_constexpr = has_constexpr(specs);
     if (has_auto(specs) && !split.inferred && ctx_.scopes.size() == 1) {
@@ -1694,6 +1690,7 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
                         storage_name(split.storage) + "` (C23 §6.7.6p2)");
     }
     if (split.storage == Storage::kTypedef) {
+      out.is_typedef = true;
       if (split.is_inline) {
         throw ParserError("`inline` can't go on a typedef declaration, since a function "
                           "specifier goes only on the declaration of a function (C23 §6.7.5p2)");

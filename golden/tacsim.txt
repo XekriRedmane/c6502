@@ -3628,7 +3628,7 @@ front {"type": "TypeCheckError", "message": "member access '->a': incomplete typ
 end
 job tests/chapter_18/invalid_types/tag_resolution/invalid_shadow_self_reference.c
 tacsim ["tests/chapter_18/invalid_types/tag_resolution/invalid_shadow_self_reference.c"]
-front {"type": "TypeCheckError", "message": "member 'nested' of struct/union '@0.s' recursively contains the same struct/union type (use a pointer instead)"}
+front {"type": "TypeCheckError", "message": "member 'nested' of struct/union 's' recursively contains the same struct/union type (use a pointer instead)"}
 end
 job tests/chapter_18/invalid_types/tag_resolution/member_name_wrong_scope.c
 tacsim ["tests/chapter_18/invalid_types/tag_resolution/member_name_wrong_scope.c"]

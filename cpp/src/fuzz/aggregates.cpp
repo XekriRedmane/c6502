@@ -1231,6 +1231,9 @@ std::string Generator::prog() {
 }  // namespace
 
 GeneratedProgram make_program(asdl::Int seed) {
+  if (seed >= kEveryTagSeeds) {
+    return {struct_tags::program(seed, struct_tags::Places::kParametersAndFor), std::nullopt};
+  }
   if (seed >= kBraceSeeds) {
     return {initializer_braces::program(seed), 0};
   }
@@ -1238,7 +1241,9 @@ GeneratedProgram make_program(asdl::Int seed) {
     return {anonymous_members::program(seed), 0};
   }
   if (seed >= kTagSeeds) {
-    return {struct_tags::program(seed, seed >= kNestedTagSeeds), std::nullopt};
+    return {struct_tags::program(seed, seed >= kNestedTagSeeds ? struct_tags::Places::kMembers
+                                                               : struct_tags::Places::kNoMore),
+            std::nullopt};
   }
   if (seed >= kAutoAlignSeeds) {
     const AlignedAutomatic automatic = aligned_automatic(seed);

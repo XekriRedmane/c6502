@@ -115,11 +115,11 @@ struct Scope {
   // True for the scope of a parameter list (C99 §6.2.1p4's function
   // prototype scope), which holds the parameters declared so far, so
   // that a later parameter's declarator can name them. A struct or union
-  // tag that a parameter's type introduces goes in the scope around the
-  // list, where identifier resolution places it too, and `introduced`
-  // lists those tags. A tag defined in a type name in the list, as in
-  // `int a[sizeof(struct s {int x;})]`, goes in this scope unless it
-  // completes one of them.
+  // tag that a parameter's type introduces without a body, as in `struct
+  // s *p`, goes in the scope around the list, where identifier resolution
+  // places it too, and `introduced` lists those tags. A tag defined in
+  // the list, as in `struct s {int x;} *p` or `int a[sizeof(struct s {int
+  // x;})]`, goes in this scope unless it completes a tag in `introduced`.
   bool prototype = false;
   std::set<std::string, std::less<>> introduced;
   // The names in the AST of the tags that a function definition's
@@ -236,11 +236,13 @@ class ParseContext {
   // The `StructDecl`s of the bodies parsed since the block item, or the
   // declaration at file scope, that is being parsed began, in the order
   // of their `}`, so a body in a member's type comes before the body that
-  // holds the member. The parser puts the `StructDecl`s before the item
-  // or declaration. A body in a type name has no place of its own in an
-  // expression, and it does nothing when the program runs, so all that
-  // its place in the source decides is which type each use of its tag
-  // means, and `declare_tag`'s names keep that.
+  // holds the member. The declarations of tags without a body in the
+  // first clause of a `for`, as in `for (struct s; ...)`, are here too.
+  // The parser puts the `StructDecl`s before the item or declaration. The
+  // AST has no place for one in an expression, a parameter list, or the
+  // first clause of a `for`, and a `StructDecl` does nothing when the
+  // program runs, so all that its place in the source decides is which
+  // type each use of its tag means, and `declare_tag`'s names keep that.
   std::vector<c99_ast::Type_declaration> struct_decls;
   // Returns `struct_decls` and empties it.
   std::vector<c99_ast::Type_declaration> take_struct_decls();

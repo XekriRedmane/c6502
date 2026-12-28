@@ -106,6 +106,13 @@ The type of a member can define a struct or union, as in `struct a {
 struct b {int x;} m; };`. C has no scope for members, so `struct b` is
 in scope after `struct a` ends.
 
+The type of a parameter can define a struct or union too. The tag is in
+scope to the end of the parameter list, or to the end of the body when
+the list belongs to a function definition. The first clause of a `for`
+can also define a struct or union, as in `for (struct {int i; char *p;}
+v = {0, s}; v.i < 9; v.i++)`, and its tag is in scope to the end of the
+loop.
+
 An inner struct or union with neither a tag nor a member name is
 anonymous (C11, C23 §6.7.3.2), and its members are used as members of
 the type around it.

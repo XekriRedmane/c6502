@@ -15,6 +15,7 @@ namespace {
 struct Sized {
   std::string text;
   int value = 0;
+  bool untagged = false;
 };
 
 // Each random draw is made in a statement of its own, as in
@@ -22,7 +23,10 @@ struct Sized {
 // definition changes what the tags after it mean.
 class Generator {
  public:
-  Generator(asdl::Int seed, bool nested) : r_(seed), nested_(nested) {}
+  Generator(asdl::Int seed, Places places)
+      : r_(seed),
+        nested_(places >= Places::kMembers),
+        parameters_and_for_(places >= Places::kParametersAndFor) {}
 
   std::string program();
 
@@ -51,6 +55,7 @@ class Generator {
 
   py_random::Random r_;
   bool nested_;
+  bool parameters_and_for_;
   std::vector<Scope> scopes_{1};
   std::string out_;
   std::size_t depth_ = 0;
@@ -123,7 +128,7 @@ Sized Generator::definition() {
   }
   if (free.empty() || chance(.1)) {
     const Sized body = members();
-    return {"struct { " + body.text + " }", body.value};
+    return {"struct { " + body.text + " }", body.value, true};
   }
   const std::string tag = r_.choice(free);
   scopes_.back()[tag] = 0;
@@ -254,7 +259,11 @@ void Generator::statement() {
     return;
   }
   const std::string k = "k" + std::to_string(++names_);
-  if (form == 9 || form == 10) {
+  // Whether the statement is a `for` whose first clause defines a type. The
+  // clause then declares a pointer to the type, or only the type's tag, so
+  // the counter is declared before the loop.
+  const bool defines = form == 11 && parameters_and_for_ && chance(.6);
+  if (form == 9 || form == 10 || defines) {
     line("uint16_t " + k + " = 0;");
   }
   if (form == 10) {
@@ -286,6 +295,14 @@ void Generator::statement() {
     const Sized n = sum();
     line("while ((" + k + " += 50) < " + n.text + ")");
     secondary_block();
+  } else if (defines) {
+    const Sized t = definition();
+    const bool pointer = t.untagged || chance(.7);
+    const Sized to = sum();
+    const Sized step = sum();
+    line("for (" + t.text + (pointer ? " *p" + k + " = 0; " : "; ") + k + " < " + to.text + "; " +
+         k + " += 40 + " + step.text + (pointer ? " + sizeof *p" + k : "") + ")");
+    secondary_block();
   } else {
     const Sized from = sum();
     const Sized to = sum();
@@ -297,17 +314,30 @@ void Generator::statement() {
   scopes_.pop_back();
 }
 
+// Appends the function `tags<k>` to the program, and returns a call of it.
 std::string Generator::function(int k) {
   // The body's scope is the parameter list's too.
   scopes_.emplace_back();
+  std::string own;
+  int own_size = 0;
+  if (parameters_and_for_ && chance(.6)) {
+    const Sized t = definition();
+    own = t.text + " *o, ";
+    own_size = t.value;
+  }
   const Sized p = sum();
   const Sized q = sum();
   const std::string name = "tags" + std::to_string(k);
-  line("static uint16_t " + name + "(uint8_t (*p)[" + p.text + "], uint8_t q[" + q.text + "]) {");
+  line("static uint16_t " + name + "(" + own + "uint8_t (*p)[" + p.text + "], uint8_t q[" + q.text +
+       "]) {");
   ++depth_;
   line("uint16_t n = q == 0;");
   line("static_assert(sizeof *p == " + std::to_string(p.value) + ");");
   check_case("sizeof *p", p.value);
+  if (own_size > 0) {
+    line("static_assert(sizeof *o == " + std::to_string(own_size) + ");");
+    check_case("sizeof *o", own_size);
+  }
   for (left_ = randint(3, 8); left_ > 0;) {
     statement();
   }
@@ -315,7 +345,7 @@ std::string Generator::function(int k) {
   --depth_;
   line("}");
   scopes_.pop_back();
-  return name;
+  return name + (own_size > 0 ? "(0, 0, 0)" : "(0, 0)");
 }
 
 std::string Generator::program() {
@@ -329,13 +359,13 @@ std::string Generator::program() {
       const Sized n = sum();
       line("static_assert(" + n.text + " == " + std::to_string(n.value) + ");");
     }
-    calls += "  mix(" + function(k) + "(0, 0));\n";
+    calls += "  mix(" + function(k) + ");\n";
   }
   return out_ + "int main(void) {\n" + calls + "  return h & 0x7FFF;\n}\n";
 }
 
 }  // namespace
 
-std::string program(asdl::Int seed, bool nested) { return Generator(seed, nested).program(); }
+std::string program(asdl::Int seed, Places places) { return Generator(seed, places).program(); }
 
 }  // namespace c6502::fuzz::struct_tags

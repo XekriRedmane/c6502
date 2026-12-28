@@ -20,9 +20,18 @@
 
 namespace c6502::fuzz::struct_tags {
 
+// Where a program defines structs besides declarations and type names.
+// Each value adds to the one before it.
+enum class Places {
+  kNoMore,
+  // In the type of another struct's member.
+  kMembers,
+  // In a parameter's own type and in the first clause of a `for`.
+  kParametersAndFor,
+};
+
 // Returns the program for `seed`. `main` folds each function's result
-// into a checksum, which it returns. With `nested`, a definition's
-// members may have definitions in their own types.
-std::string program(asdl::Int seed, bool nested);
+// into a checksum, which it returns.
+std::string program(asdl::Int seed, Places places);
 
 }  // namespace c6502::fuzz::struct_tags

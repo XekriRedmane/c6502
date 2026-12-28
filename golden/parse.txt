@@ -3842,8 +3842,8 @@ file out.txt sha256 fc1eab61c7776e80c81c8d200a71db08e1dd4bfd90acbd1db6827b93646f
 end
 job tests/chapter_18/invalid_types/tag_resolution/invalid_shadow_self_reference.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/invalid_shadow_self_reference.c", "--parse", "-o", "out.txt"]
-status 0
-file out.txt sha256 cbf2bd818a5b4149a9fbad46d4e14a6ef275f21af289c32d1fef9260a5d88257 1443
+status 1
+stderr "tests/chapter_18/invalid_types/tag_resolution/invalid_shadow_self_reference.c: error: member 'nested' of struct/union 's' recursively contains the same struct/union type (use a pointer instead)\n"
 end
 job tests/chapter_18/invalid_types/tag_resolution/member_name_wrong_scope.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/member_name_wrong_scope.c", "--parse", "-o", "out.txt"]

@@ -2133,11 +2133,11 @@ front {"type": "TypeCheckError", "message": "array '@0.ints' requires a brace-en
 end
 job tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c
 tacsim ["tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c"]
-front {"type": "TypeCheckError", "message": "expected nested initializer (`{...}`) at index 0 of '@0.nested'; element type is Array(element_type=UInt(), size=2)"}
+front {"type": "TypeCheckError", "message": "cannot implicitly convert pointer type Pointer(referenced_type=Char()) to arithmetic type UInt(); use an explicit cast"}
 end
 job tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c
 tacsim ["tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c"]
-front {"type": "TypeCheckError", "message": "expected nested initializer (`{...}`) at index 0 of '@0.nested'; element type is Array(element_type=Long(), size=2)"}
+front {"type": "TypeCheckError", "message": "cannot implicitly convert pointer type Pointer(referenced_type=Char()) to arithmetic type Long(); use an explicit cast"}
 end
 job tests/chapter_16/invalid_types/string_literal_is_plain_char_pointer.c
 tacsim ["tests/chapter_16/invalid_types/string_literal_is_plain_char_pointer.c"]
@@ -3400,11 +3400,11 @@ front {"type": "TypeCheckError", "message": "too many initializers for struct 'x
 end
 job tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c
 tacsim ["tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c"]
-front {"type": "TypeCheckError", "message": "too many initializers for struct '@1.y': 2 given, struct has 1 member"}
+front {"type": "TypeCheckError", "message": "cannot convert Structure(tag='outer') to Int(); a struct or union value converts only to its own type"}
 end
 job tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c
 tacsim ["tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c"]
-front {"type": "TypeCheckError", "message": "expected nested initializer (`{...}`) for member 'inner' of 'y'; member type is Structure(tag='pair')"}
+front {"type": "TypeCheckError", "message": "the initializer of static struct/union 'y' must be a constant expression, and an expression of struct or union type is one only when it names a `constexpr` object or compound literal, or a member of one (C23 \u00a76.7.11p5)"}
 end
 job tests/chapter_18/invalid_types/initializers/non_constant_static_init.c
 tacsim ["tests/chapter_18/invalid_types/initializers/non_constant_static_init.c"]
@@ -3657,7 +3657,8 @@ found null
 end
 job tests/chapter_18/valid/extra_credit/libraries/classify_unions_client.c
 tacsim ["tests/chapter_18/valid/extra_credit/libraries/classify_unions_client.c"]
-front {"type": "TypeCheckError", "message": "expected nested initializer (`{...}`) for member 's' of '@105.hswd'; member type is Structure(tag='has_union_with_double')"}
+result {"error": {"type": "TacSimError", "message": "unknown function: 'test_one_double'"}}
+found null
 end
 job tests/chapter_18/valid/extra_credit/libraries/param_passing.c
 tacsim ["tests/chapter_18/valid/extra_credit/libraries/param_passing.c"]
@@ -3887,7 +3888,8 @@ found null
 end
 job tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c
 tacsim ["tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c"]
-front {"type": "TypeCheckError", "message": "expected nested initializer (`{...}`) for member 'two_struct' of '@11.mixed'; member type is Structure(tag='inner')"}
+result {"error": {"type": "TacSimError", "message": "unknown function: 'validate_full_initialization'"}}
+found null
 end
 job tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_static_struct_initializers.c
 tacsim ["tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_static_struct_initializers.c"]
@@ -4107,7 +4109,8 @@ found null
 end
 job tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c
 tacsim ["tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c"]
-front {"type": "TypeCheckError", "message": "expected nested initializer (`{...}`) for member 'a' of '@51.two_ints_nested'; member type is Structure(tag='one_int')"}
+result {"error": {"type": "TacSimError", "message": "unknown function: 'pass_small_structs'"}}
+found null
 end
 job tests/chapter_18/valid/parameters/libraries/pass_struct.c
 tacsim ["tests/chapter_18/valid/parameters/libraries/pass_struct.c"]

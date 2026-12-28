@@ -4071,12 +4071,12 @@ end
 job tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c
 run ["c6502", "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c: error: expected nested initializer (`{...}`) at index 0 of '@0.nested'; element type is Array(element_type=UInt(), size=2)\n"
+stderr "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c: error: cannot implicitly convert pointer type Pointer(referenced_type=Char()) to arithmetic type UInt(); use an explicit cast\n"
 end
 job tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c
 run ["c6502", "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c: error: expected nested initializer (`{...}`) at index 0 of '@0.nested'; element type is Array(element_type=Long(), size=2)\n"
+stderr "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c: error: cannot implicitly convert pointer type Pointer(referenced_type=Char()) to arithmetic type Long(); use an explicit cast\n"
 end
 job tests/chapter_16/invalid_types/string_literal_is_plain_char_pointer.c
 run ["c6502", "tests/chapter_16/invalid_types/string_literal_is_plain_char_pointer.c", "-c", "-o", "unit.o"]
@@ -6118,12 +6118,12 @@ end
 job tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c
 run ["c6502", "tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c: error: too many initializers for struct '@1.y': 2 given, struct has 1 member\n"
+stderr "tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c: error: cannot convert Structure(tag='outer') to Int(); a struct or union value converts only to its own type\n"
 end
 job tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c
 run ["c6502", "tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c: error: expected nested initializer (`{...}`) for member 'inner' of 'y'; member type is Structure(tag='pair')\n"
+stderr "tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c: error: the initializer of static struct/union 'y' must be a constant expression, and an expression of struct or union type is one only when it names a `constexpr` object or compound literal, or a member of one (C23 \u00a76.7.11p5)\n"
 end
 job tests/chapter_18/invalid_types/initializers/non_constant_static_init.c
 run ["c6502", "tests/chapter_18/invalid_types/initializers/non_constant_static_init.c", "-c", "-o", "unit.o"]
@@ -6446,7 +6446,7 @@ end
 job tests/chapter_18/valid/extra_credit/libraries/classify_unions_client.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/classify_unions_client.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_18/valid/extra_credit/libraries/classify_unions_client.c: error: expected nested initializer (`{...}`) for member 's' of '@105.hswd'; member type is Structure(tag='has_union_with_double')\n"
+stderr "tests/chapter_18/valid/extra_credit/libraries/classify_unions_client.c: error: function 'main': its locals need 973 bytes on the soft stack, but a frame holds at most 253 (local_bytes 973 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job tests/chapter_18/valid/extra_credit/libraries/param_passing.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/param_passing.c", "-c", "-o", "unit.o"]
@@ -6936,7 +6936,7 @@ end
 job tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c: error: expected nested initializer (`{...}`) for member 'two_struct' of '@11.mixed'; member type is Structure(tag='inner')\n"
+stderr "tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c: error: function 'test_array_of_structs': its locals need 275 bytes on the soft stack, but a frame holds at most 253 (local_bytes 275 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_static_struct_initializers.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_static_struct_initializers.c", "-c", "-o", "unit.o"]
@@ -7429,7 +7429,7 @@ end
 job tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c
 run ["c6502", "tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c", "-c", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c: error: expected nested initializer (`{...}`) for member 'a' of '@51.two_ints_nested'; member type is Structure(tag='one_int')\n"
+stderr "tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c: error: function 'main': its locals need 353 bytes on the soft stack, but a frame holds at most 253 (local_bytes 353 out of range 0..253, limited by the `LDY #offset` of each frame access); a large array fits better as a `static` or a global\n"
 end
 job tests/chapter_18/valid/parameters/libraries/pass_struct.c
 run ["c6502", "tests/chapter_18/valid/parameters/libraries/pass_struct.c", "-c", "-o", "unit.o"]

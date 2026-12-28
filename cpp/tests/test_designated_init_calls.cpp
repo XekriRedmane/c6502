@@ -1568,8 +1568,14 @@ TEST_CASE("string_lifting: test_designated_init.py::TestErrors::test_brace_elisi
       "  StructDecl(struct_decl(\"w\" false [member_decl(\"tag\" Int) member_decl(\"v\" Union(\"u\"))]))\n"
       "  VarDecl(var_decl(\"v\" InitList([Designation([MemberDesignator(\"pt\") IndexDesignator(0) MemberDesignator(\"x\")] Constant(ConstInt(1) None)) Constant(ConstInt(2) None)] None None) Structure(\"s\") None None None None false))\n"
       "])\n"
-      "output-error\n"
-      "{\"type\": \"TypeCheckError\", \"message\": \"in the initializer of `v`, the item after `.pt[0].x = ...` would initialize the subobject after `v.pt[0].x` inside `v.pt`, which takes brace elision, and c6502 doesn't elide braces. Put the initializers of `v.pt` in braces of their own, as in `.pt = {...}`\"}\n");
+      "output\n"
+      "Program([\n"
+      "  StructDecl(struct_decl(\"p\" false [member_decl(\"x\" Int) member_decl(\"y\" Int)]))\n"
+      "  StructDecl(struct_decl(\"s\" false [member_decl(\"n\" Char) member_decl(\"pt\" Array(Structure(\"p\") 2)) member_decl(\"name\" Array(Char 4))]))\n"
+      "  StructDecl(struct_decl(\"u\" true [member_decl(\"c\" Char) member_decl(\"l\" Long) member_decl(\"i\" Int)]))\n"
+      "  StructDecl(struct_decl(\"w\" false [member_decl(\"tag\" Int) member_decl(\"v\" Union(\"u\"))]))\n"
+      "  VarDecl(var_decl(\"v\" InitList([InitList([] None None) InitList([InitList([Constant(ConstInt(1) None) Constant(ConstInt(2) None)] None None)] None None)] None None) Structure(\"s\") None None None None false))\n"
+      "])\n");
 }
 
 TEST_CASE("parse: test_designated_init.py::TestErrors::test_brace_elision (call 4)") {
@@ -1615,8 +1621,10 @@ TEST_CASE("string_lifting: test_designated_init.py::TestErrors::test_brace_elisi
       "Program([\n"
       "  VarDecl(var_decl(\"a\" InitList([Designation([IndexDesignator(0) IndexDesignator(1)] Constant(ConstInt(1) None)) Constant(ConstInt(2) None)] None None) Array(Array(Int 2) 2) None None None None false))\n"
       "])\n"
-      "output-error\n"
-      "{\"type\": \"TypeCheckError\", \"message\": \"in the initializer of `a`, the item after `[0][1] = ...` would initialize the subobject after `a[0][1]` inside `a[0]`, which takes brace elision, and c6502 doesn't elide braces. Put the initializers of `a[0]` in braces of their own, as in `[0] = {...}`\"}\n");
+      "output\n"
+      "Program([\n"
+      "  VarDecl(var_decl(\"a\" InitList([InitList([InitList([] None None) Constant(ConstInt(1) None)] None None) InitList([Constant(ConstInt(2) None)] None None)] None None) Array(Array(Int 2) 2) None None None None false))\n"
+      "])\n");
 }
 
 TEST_CASE("parse: test_designated_init.py::TestErrors::test_designation_outside_list (call 1)") {

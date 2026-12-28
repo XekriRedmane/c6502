@@ -1651,7 +1651,8 @@ void Declarations::init_declarator(InitDecl& id, std::optional<Exp> init) {
     std::optional<Type> composed = id.applied->type;
     if (const auto* arr = std::get_if<ir::Array>(&*composed); arr != nullptr && arr->size == 0) {
       try {
-        composed = tct::size_from_initializer(*composed, &*value, "the array");
+        const Exp positional = p_.positional_initializer(*value, *composed);
+        composed = tct::size_from_initializer(*composed, &positional, "the array");
       } catch (const tct::TypeCheckError&) {
       }
     }

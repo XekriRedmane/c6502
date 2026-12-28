@@ -73,6 +73,7 @@ class Lifter {
   }
 
   void var_decl(ir::Type_var_decl& vd) {
+    types_.insert_or_assign(vd.name, vd.data_type);
     if (!vd.init) {
       return;
     }
@@ -81,17 +82,17 @@ class Lifter {
   }
 
   void normalize(Exp& e, const Type& t, const std::optional<std::string>& what) {
-    if (!std::holds_alternative<ir::InitList>(e) || !designators::has_designation(e)) {
+    if (!std::holds_alternative<ir::InitList>(e)) {
       return;
     }
-    const auto layout_of = [this](std::string_view tag) -> std::optional<Members> {
-      auto it = struct_members_.find(std::string(tag));
-      if (it == struct_members_.end()) {
-        return std::nullopt;
-      }
-      return it->second;
+    const auto find = [](const auto& map, std::string_view name) {
+      const auto it = map.find(std::string(name));
+      return it == map.end() ? std::nullopt : std::optional(it->second);
     };
-    e = designators::normalize_initializer(std::move(e), t, layout_of, what);
+    const designators::Lookup lookup{
+        .layout_of = [&](std::string_view tag) { return find(struct_members_, tag); },
+        .type_of = [&](const std::string& name) { return find(types_, name); }};
+    e = designators::normalize_initializer(std::move(e), t, lookup, what);
   }
 
   void init(Exp& e, const Type* declared) {
@@ -167,7 +168,12 @@ class Lifter {
   }
 
   void function_decl(ir::Type_function_decl& fd) {
+    types_.insert_or_assign(fd.name, fd.data_type);
     if (fd.body) {
+      const auto& params = std::get<ir::FunType>(fd.data_type).params;
+      for (std::size_t i = 0; i < fd.params.size() && i < params.size(); ++i) {
+        types_.insert_or_assign(fd.params[i], params[i]);
+      }
       block(**fd.body);
     }
   }
@@ -388,6 +394,9 @@ class Lifter {
   int counter_ = 0;
   std::vector<ir::Type_declaration> lifted_;
   std::unordered_map<std::string, Members> struct_members_;
+  // The declared types of the objects, parameters, and functions seen so
+  // far. Identifier resolution has given each a name of its own.
+  std::unordered_map<std::string, Type> types_;
 };
 
 }  // namespace

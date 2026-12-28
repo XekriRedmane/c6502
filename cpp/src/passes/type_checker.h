@@ -367,8 +367,7 @@ class TypeChecker {
   void check_block_item(c99_ast::Type_block_item& item);
   void check_block_declaration(c99_ast::Type_declaration& decl);
   // Returns the initializer `init` of the object `name` (none for a
-  // compound literal) of type `t` with its designations in positional
-  // form (designators.h).
+  // compound literal) of type `t` in positional form (designators.h).
   Exp normalize_init(Exp init, const Type& t, const std::optional<std::string>& name);
   void check_block_var(c99_ast::Type_var_decl& vd);
   void check_block_var_body(c99_ast::Type_var_decl& vd);
@@ -398,6 +397,10 @@ class TypeChecker {
   Type check_compound_literal(c99_ast::CompoundLiteral& exp);
   void check_string_array_init(c99_ast::String& init, const c99_ast::Array& arr_type,
                                const std::string& name);
+  // Checks `item`, which initializes a subobject of the struct or union
+  // type `t` and has to be a braced list or an expression of type `t`.
+  // `what` names the subobject in messages.
+  void check_struct_item(Exp& item, const Type& t, const std::string& what);
   void check_struct_init_list(c99_ast::InitList& init, const Type& struct_type,
                               const std::string& var_name);
   void check_array_init_list(c99_ast::InitList& init, const c99_ast::Array& arr_type,

@@ -220,12 +220,9 @@ TEST_CASE("anonymous members: the errors") {
        "member access '->y': 'struct s' has no member named 'y'"},
       {"struct s { struct { int x; }; } v = {.y = 1};",
        "the designator `.y` names no member of `v`, which has type `struct s` (C23 §6.7.11p7)"},
-      {"struct s { struct { int x, y; }; } v = {.x = 1, 2};",
-       "in the initializer of `v`, the item after `.x = ...` has no designator, and c6502 needs "
-       "one there, since `.x` is in an anonymous struct or union. Name the member it "
-       "initializes, as in `.x = ...`"},
-      {"struct s { struct { int x, y; }; } v = {1, 2};",
-       "too many initializers for struct 'v': 2 given, struct has 1 member"},
+      {"struct s { struct { int x, y; }; } v = {1, 2, 3};",
+       "too many initializers for struct `v`: the struct has 1 member, and the item after the "
+       "last one has no member to initialize"},
   };
   for (const Row& row : rows) {
     CHECK(message(row.source + "\n") == row.text);
@@ -237,8 +234,6 @@ TEST_CASE("anonymous members: the errors") {
        {"int;", "const unsigned int;", "enum {A, B};", "T;", "typeof(struct {int x;});"}) {
     CHECK(message("typedef struct { int x; } T; struct s { int y; " + member + " };\n") == unnamed);
   }
-  CHECK(message("struct s { struct { int x, y; }; int z; } v = {1, 2};\n")
-            .find("expected nested initializer (`{...}`) for member '<anonymous>' of 'v'") == 0);
 }
 
 }  // namespace c6502::suite

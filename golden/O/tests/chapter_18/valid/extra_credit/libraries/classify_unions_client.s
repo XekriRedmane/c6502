@@ -1,0 +1,2069 @@
+SSP	EQU	$00
+FP	EQU	$02
+HARGS	EQU	$04
+DPTR	EQU	$24
+__zpabi_malloc__size_0	EQU	$80
+__zpabi_pass_borderline_union__i2_0	EQU	$80
+__zpabi_pass_gp_union_in_memory__two_xmm_0	EQU	$80
+__zpabi_pass_in_mem_first__mem_0	EQU	$80
+__zpabi_pass_mixed_reg_in_memory__d1_0	EQU	$80
+__zpabi_pass_uneven_union_in_memory__i2_0	EQU	$80
+__zpabi_pass_unions_and_structs__i2_0	EQU	$80
+__zpabi_strcmp__s2_0	EQU	$80
+__zpabi_test_char_arr__u_0	EQU	$80
+__zpabi_test_char_int_mixed__u_0	EQU	$80
+__zpabi_test_contains_large_struct__u_0	EQU	$80
+__zpabi_test_contains_union_array__u_0	EQU	$80
+__zpabi_test_dbl_struct__s_0	EQU	$80
+__zpabi_test_gp_and_xmm__u_0	EQU	$80
+__zpabi_test_has_dbl_struct__u_0	EQU	$80
+__zpabi_test_has_nine_byte_struct__u_0	EQU	$80
+__zpabi_test_has_other_unions__u_0	EQU	$80
+__zpabi_test_has_small_struct_array__u_0	EQU	$80
+__zpabi_test_has_struct_with_double__u_0	EQU	$80
+__zpabi_test_has_struct_with_ints__u_0	EQU	$80
+__zpabi_test_has_two_unions__s_0	EQU	$80
+__zpabi_test_has_uneven_union__s_0	EQU	$80
+__zpabi_test_has_union__s_0	EQU	$80
+__zpabi_test_has_union_with_double__s_0	EQU	$80
+__zpabi_test_has_xmm_union__u_0	EQU	$80
+__zpabi_test_lotsa_chars__u_0	EQU	$80
+__zpabi_test_lotsa_doubles__u_0	EQU	$80
+__zpabi_test_one_double__u_0	EQU	$80
+__zpabi_test_one_int__u_0	EQU	$80
+__zpabi_test_one_int_nested__u_0	EQU	$80
+__zpabi_test_scalar_and_struct__u_0	EQU	$80
+__zpabi_test_small_struct_arr_and_dbl__u_0	EQU	$80
+__zpabi_test_two_arrs__u_0	EQU	$80
+__zpabi_test_two_doubles__u_0	EQU	$80
+__zpabi_test_two_eightbyte_has_struct__u_0	EQU	$80
+__zpabi_test_two_structs__u_0	EQU	$80
+__zpabi_test_uneven_union_array__u_0	EQU	$80
+__zpabi_test_union_array__u_0	EQU	$80
+__zpabi_test_xmm_and_gp__u_0	EQU	$80
+__zpabi_test_xmm_and_gp_nested__u_0	EQU	$80
+__zpabi_malloc__size_1	EQU	$81
+__zpabi_pass_borderline_union__i2_1	EQU	$81
+__zpabi_pass_gp_union_in_memory__two_xmm_1	EQU	$81
+__zpabi_pass_in_mem_first__mem_1	EQU	$81
+__zpabi_pass_mixed_reg_in_memory__d1_1	EQU	$81
+__zpabi_pass_uneven_union_in_memory__i2_1	EQU	$81
+__zpabi_pass_unions_and_structs__i2_1	EQU	$81
+__zpabi_strcmp__s2_1	EQU	$81
+__zpabi_test_char_arr__u_1	EQU	$81
+__zpabi_test_char_int_mixed__u_1	EQU	$81
+__zpabi_test_contains_large_struct__u_1	EQU	$81
+__zpabi_test_contains_union_array__u_1	EQU	$81
+__zpabi_test_dbl_struct__s_1	EQU	$81
+__zpabi_test_gp_and_xmm__u_1	EQU	$81
+__zpabi_test_has_dbl_struct__u_1	EQU	$81
+__zpabi_test_has_nine_byte_struct__u_1	EQU	$81
+__zpabi_test_has_other_unions__u_1	EQU	$81
+__zpabi_test_has_small_struct_array__u_1	EQU	$81
+__zpabi_test_has_struct_with_double__u_1	EQU	$81
+__zpabi_test_has_struct_with_ints__u_1	EQU	$81
+__zpabi_test_has_two_unions__s_1	EQU	$81
+__zpabi_test_has_uneven_union__s_1	EQU	$81
+__zpabi_test_has_union__s_1	EQU	$81
+__zpabi_test_has_union_with_double__s_1	EQU	$81
+__zpabi_test_has_xmm_union__u_1	EQU	$81
+__zpabi_test_lotsa_chars__u_1	EQU	$81
+__zpabi_test_lotsa_doubles__u_1	EQU	$81
+__zpabi_test_one_double__u_1	EQU	$81
+__zpabi_test_one_int__u_1	EQU	$81
+__zpabi_test_one_int_nested__u_1	EQU	$81
+__zpabi_test_scalar_and_struct__u_1	EQU	$81
+__zpabi_test_small_struct_arr_and_dbl__u_1	EQU	$81
+__zpabi_test_two_arrs__u_1	EQU	$81
+__zpabi_test_two_doubles__u_1	EQU	$81
+__zpabi_test_two_eightbyte_has_struct__u_1	EQU	$81
+__zpabi_test_two_structs__u_1	EQU	$81
+__zpabi_test_uneven_union_array__u_1	EQU	$81
+__zpabi_test_union_array__u_1	EQU	$81
+__zpabi_test_xmm_and_gp__u_1	EQU	$81
+__zpabi_test_xmm_and_gp_nested__u_1	EQU	$81
+__zpabi_malloc__size_2	EQU	$82
+__zpabi_pass_borderline_union__i3_0	EQU	$82
+__zpabi_pass_gp_union_in_memory__two_xmm_2	EQU	$82
+__zpabi_pass_in_mem_first__mem_2	EQU	$82
+__zpabi_pass_mixed_reg_in_memory__d1_2	EQU	$82
+__zpabi_pass_uneven_union_in_memory__i3_0	EQU	$82
+__zpabi_pass_unions_and_structs__one_gp_struct_0	EQU	$82
+__zpabi_test_char_arr__u_2	EQU	$82
+__zpabi_test_char_int_mixed__u_2	EQU	$82
+__zpabi_test_contains_large_struct__u_2	EQU	$82
+__zpabi_test_contains_union_array__u_2	EQU	$82
+__zpabi_test_dbl_struct__s_2	EQU	$82
+__zpabi_test_gp_and_xmm__u_2	EQU	$82
+__zpabi_test_has_dbl_struct__u_2	EQU	$82
+__zpabi_test_has_nine_byte_struct__u_2	EQU	$82
+__zpabi_test_has_other_unions__u_2	EQU	$82
+__zpabi_test_has_small_struct_array__u_2	EQU	$82
+__zpabi_test_has_struct_with_double__u_2	EQU	$82
+__zpabi_test_has_struct_with_ints__u_2	EQU	$82
+__zpabi_test_has_two_unions__s_2	EQU	$82
+__zpabi_test_has_uneven_union__s_2	EQU	$82
+__zpabi_test_has_union__s_2	EQU	$82
+__zpabi_test_has_union_with_double__s_2	EQU	$82
+__zpabi_test_has_xmm_union__u_2	EQU	$82
+__zpabi_test_lotsa_chars__u_2	EQU	$82
+__zpabi_test_lotsa_doubles__u_2	EQU	$82
+__zpabi_test_one_double__u_2	EQU	$82
+__zpabi_test_one_int__u_2	EQU	$82
+__zpabi_test_one_int_nested__u_2	EQU	$82
+__zpabi_test_scalar_and_struct__u_2	EQU	$82
+__zpabi_test_small_struct_arr_and_dbl__u_2	EQU	$82
+__zpabi_test_two_arrs__u_2	EQU	$82
+__zpabi_test_two_doubles__u_2	EQU	$82
+__zpabi_test_two_eightbyte_has_struct__u_2	EQU	$82
+__zpabi_test_two_structs__u_2	EQU	$82
+__zpabi_test_uneven_union_array__u_2	EQU	$82
+__zpabi_test_union_array__u_2	EQU	$82
+__zpabi_test_xmm_and_gp__u_2	EQU	$82
+__zpabi_test_xmm_and_gp_nested__u_2	EQU	$82
+__zpabi_malloc__size_3	EQU	$83
+__zpabi_pass_borderline_union__i3_1	EQU	$83
+__zpabi_pass_gp_union_in_memory__two_xmm_3	EQU	$83
+__zpabi_pass_in_mem_first__mem_3	EQU	$83
+__zpabi_pass_mixed_reg_in_memory__d1_3	EQU	$83
+__zpabi_pass_uneven_union_in_memory__i3_1	EQU	$83
+__zpabi_pass_unions_and_structs__one_gp_struct_1	EQU	$83
+__zpabi_test_char_arr__u_3	EQU	$83
+__zpabi_test_char_int_mixed__u_3	EQU	$83
+__zpabi_test_contains_large_struct__u_3	EQU	$83
+__zpabi_test_contains_union_array__u_3	EQU	$83
+__zpabi_test_dbl_struct__s_3	EQU	$83
+__zpabi_test_gp_and_xmm__u_3	EQU	$83
+__zpabi_test_has_dbl_struct__u_3	EQU	$83
+__zpabi_test_has_nine_byte_struct__u_3	EQU	$83
+__zpabi_test_has_other_unions__u_3	EQU	$83
+__zpabi_test_has_small_struct_array__u_3	EQU	$83
+__zpabi_test_has_struct_with_double__u_3	EQU	$83
+__zpabi_test_has_struct_with_ints__u_3	EQU	$83
+__zpabi_test_has_two_unions__s_3	EQU	$83
+__zpabi_test_has_uneven_union__s_3	EQU	$83
+__zpabi_test_has_union__s_3	EQU	$83
+__zpabi_test_has_union_with_double__s_3	EQU	$83
+__zpabi_test_has_xmm_union__u_3	EQU	$83
+__zpabi_test_lotsa_chars__u_3	EQU	$83
+__zpabi_test_lotsa_doubles__u_3	EQU	$83
+__zpabi_test_one_double__u_3	EQU	$83
+__zpabi_test_one_int__u_3	EQU	$83
+__zpabi_test_one_int_nested__u_3	EQU	$83
+__zpabi_test_scalar_and_struct__u_3	EQU	$83
+__zpabi_test_small_struct_arr_and_dbl__u_3	EQU	$83
+__zpabi_test_two_arrs__u_3	EQU	$83
+__zpabi_test_two_doubles__u_3	EQU	$83
+__zpabi_test_two_eightbyte_has_struct__u_3	EQU	$83
+__zpabi_test_two_structs__u_3	EQU	$83
+__zpabi_test_uneven_union_array__u_3	EQU	$83
+__zpabi_test_union_array__u_3	EQU	$83
+__zpabi_test_xmm_and_gp__u_3	EQU	$83
+__zpabi_test_xmm_and_gp_nested__u_3	EQU	$83
+__zpabi_pass_borderline_union__i4_0	EQU	$84
+__zpabi_pass_gp_union_in_memory__two_xmm_4	EQU	$84
+__zpabi_pass_in_mem_first__mem_4	EQU	$84
+__zpabi_pass_mixed_reg_in_memory__d1_4	EQU	$84
+__zpabi_pass_uneven_union_in_memory__i4_0	EQU	$84
+__zpabi_pass_unions_and_structs__one_gp_struct_2	EQU	$84
+__zpabi_test_char_arr__u_4	EQU	$84
+__zpabi_test_char_int_mixed__u_4	EQU	$84
+__zpabi_test_contains_large_struct__u_4	EQU	$84
+__zpabi_test_contains_union_array__u_4	EQU	$84
+__zpabi_test_dbl_struct__s_4	EQU	$84
+__zpabi_test_gp_and_xmm__u_4	EQU	$84
+__zpabi_test_has_dbl_struct__u_4	EQU	$84
+__zpabi_test_has_nine_byte_struct__u_4	EQU	$84
+__zpabi_test_has_other_unions__u_4	EQU	$84
+__zpabi_test_has_small_struct_array__u_4	EQU	$84
+__zpabi_test_has_struct_with_double__u_4	EQU	$84
+__zpabi_test_has_struct_with_ints__u_4	EQU	$84
+__zpabi_test_has_two_unions__s_4	EQU	$84
+__zpabi_test_has_uneven_union__s_4	EQU	$84
+__zpabi_test_has_union_with_double__s_4	EQU	$84
+__zpabi_test_has_xmm_union__u_4	EQU	$84
+__zpabi_test_lotsa_chars__u_4	EQU	$84
+__zpabi_test_lotsa_doubles__u_4	EQU	$84
+__zpabi_test_one_double__u_4	EQU	$84
+__zpabi_test_one_int__u_4	EQU	$84
+__zpabi_test_one_int_nested__u_4	EQU	$84
+__zpabi_test_scalar_and_struct__u_4	EQU	$84
+__zpabi_test_small_struct_arr_and_dbl__u_4	EQU	$84
+__zpabi_test_two_arrs__u_4	EQU	$84
+__zpabi_test_two_doubles__u_4	EQU	$84
+__zpabi_test_two_eightbyte_has_struct__u_4	EQU	$84
+__zpabi_test_two_structs__u_4	EQU	$84
+__zpabi_test_uneven_union_array__u_4	EQU	$84
+__zpabi_test_union_array__u_4	EQU	$84
+__zpabi_test_xmm_and_gp__u_4	EQU	$84
+__zpabi_test_xmm_and_gp_nested__u_4	EQU	$84
+__zpabi_pass_borderline_union__i4_1	EQU	$85
+__zpabi_pass_gp_union_in_memory__two_xmm_5	EQU	$85
+__zpabi_pass_in_mem_first__mem_5	EQU	$85
+__zpabi_pass_mixed_reg_in_memory__d1_5	EQU	$85
+__zpabi_pass_uneven_union_in_memory__i4_1	EQU	$85
+__zpabi_pass_unions_and_structs__one_gp_struct_3	EQU	$85
+__zpabi_test_char_arr__u_5	EQU	$85
+__zpabi_test_char_int_mixed__u_5	EQU	$85
+__zpabi_test_contains_large_struct__u_5	EQU	$85
+__zpabi_test_contains_union_array__u_5	EQU	$85
+__zpabi_test_dbl_struct__s_5	EQU	$85
+__zpabi_test_gp_and_xmm__u_5	EQU	$85
+__zpabi_test_has_dbl_struct__u_5	EQU	$85
+__zpabi_test_has_nine_byte_struct__u_5	EQU	$85
+__zpabi_test_has_other_unions__u_5	EQU	$85
+__zpabi_test_has_small_struct_array__u_5	EQU	$85
+__zpabi_test_has_struct_with_double__u_5	EQU	$85
+__zpabi_test_has_struct_with_ints__u_5	EQU	$85
+__zpabi_test_has_two_unions__s_5	EQU	$85
+__zpabi_test_has_uneven_union__s_5	EQU	$85
+__zpabi_test_has_union_with_double__s_5	EQU	$85
+__zpabi_test_has_xmm_union__u_5	EQU	$85
+__zpabi_test_lotsa_chars__u_5	EQU	$85
+__zpabi_test_lotsa_doubles__u_5	EQU	$85
+__zpabi_test_one_double__u_5	EQU	$85
+__zpabi_test_one_int__u_5	EQU	$85
+__zpabi_test_one_int_nested__u_5	EQU	$85
+__zpabi_test_scalar_and_struct__u_5	EQU	$85
+__zpabi_test_small_struct_arr_and_dbl__u_5	EQU	$85
+__zpabi_test_two_arrs__u_5	EQU	$85
+__zpabi_test_two_doubles__u_5	EQU	$85
+__zpabi_test_two_eightbyte_has_struct__u_5	EQU	$85
+__zpabi_test_two_structs__u_5	EQU	$85
+__zpabi_test_uneven_union_array__u_5	EQU	$85
+__zpabi_test_union_array__u_5	EQU	$85
+__zpabi_test_xmm_and_gp__u_5	EQU	$85
+__zpabi_test_xmm_and_gp_nested__u_5	EQU	$85
+__zpabi_pass_borderline_union__i5_0	EQU	$86
+__zpabi_pass_gp_union_in_memory__two_xmm_6	EQU	$86
+__zpabi_pass_in_mem_first__mem_6	EQU	$86
+__zpabi_pass_mixed_reg_in_memory__d1_6	EQU	$86
+__zpabi_pass_uneven_union_in_memory__i5_0	EQU	$86
+__zpabi_pass_unions_and_structs__d1_0	EQU	$86
+__zpabi_test_char_arr__u_6	EQU	$86
+__zpabi_test_char_int_mixed__u_6	EQU	$86
+__zpabi_test_contains_large_struct__u_6	EQU	$86
+__zpabi_test_contains_union_array__u_6	EQU	$86
+__zpabi_test_dbl_struct__s_6	EQU	$86
+__zpabi_test_gp_and_xmm__u_6	EQU	$86
+__zpabi_test_has_dbl_struct__u_6	EQU	$86
+__zpabi_test_has_nine_byte_struct__u_6	EQU	$86
+__zpabi_test_has_other_unions__u_6	EQU	$86
+__zpabi_test_has_small_struct_array__u_6	EQU	$86
+__zpabi_test_has_struct_with_double__u_6	EQU	$86
+__zpabi_test_has_struct_with_ints__u_6	EQU	$86
+__zpabi_test_has_two_unions__s_6	EQU	$86
+__zpabi_test_has_uneven_union__s_6	EQU	$86
+__zpabi_test_has_union_with_double__s_6	EQU	$86
+__zpabi_test_has_xmm_union__u_6	EQU	$86
+__zpabi_test_lotsa_chars__u_6	EQU	$86
+__zpabi_test_lotsa_doubles__u_6	EQU	$86
+__zpabi_test_one_double__u_6	EQU	$86
+__zpabi_test_one_int__u_6	EQU	$86
+__zpabi_test_one_int_nested__u_6	EQU	$86
+__zpabi_test_scalar_and_struct__u_6	EQU	$86
+__zpabi_test_small_struct_arr_and_dbl__u_6	EQU	$86
+__zpabi_test_two_arrs__u_6	EQU	$86
+__zpabi_test_two_doubles__u_6	EQU	$86
+__zpabi_test_two_eightbyte_has_struct__u_6	EQU	$86
+__zpabi_test_two_structs__u_6	EQU	$86
+__zpabi_test_uneven_union_array__u_6	EQU	$86
+__zpabi_test_union_array__u_6	EQU	$86
+__zpabi_test_xmm_and_gp__u_6	EQU	$86
+__zpabi_test_xmm_and_gp_nested__u_6	EQU	$86
+__zpabi_pass_borderline_union__i5_1	EQU	$87
+__zpabi_pass_gp_union_in_memory__two_xmm_7	EQU	$87
+__zpabi_pass_in_mem_first__mem_7	EQU	$87
+__zpabi_pass_mixed_reg_in_memory__d1_7	EQU	$87
+__zpabi_pass_uneven_union_in_memory__i5_1	EQU	$87
+__zpabi_pass_unions_and_structs__d1_1	EQU	$87
+__zpabi_test_char_arr__u_7	EQU	$87
+__zpabi_test_contains_large_struct__u_7	EQU	$87
+__zpabi_test_contains_union_array__u_7	EQU	$87
+__zpabi_test_dbl_struct__s_7	EQU	$87
+__zpabi_test_gp_and_xmm__u_7	EQU	$87
+__zpabi_test_has_dbl_struct__u_7	EQU	$87
+__zpabi_test_has_other_unions__u_7	EQU	$87
+__zpabi_test_has_small_struct_array__u_7	EQU	$87
+__zpabi_test_has_struct_with_double__u_7	EQU	$87
+__zpabi_test_has_struct_with_ints__u_7	EQU	$87
+__zpabi_test_has_two_unions__s_7	EQU	$87
+__zpabi_test_has_union_with_double__s_7	EQU	$87
+__zpabi_test_has_xmm_union__u_7	EQU	$87
+__zpabi_test_lotsa_chars__u_7	EQU	$87
+__zpabi_test_lotsa_doubles__u_7	EQU	$87
+__zpabi_test_one_double__u_7	EQU	$87
+__zpabi_test_one_int__u_7	EQU	$87
+__zpabi_test_one_int_nested__u_7	EQU	$87
+__zpabi_test_scalar_and_struct__u_7	EQU	$87
+__zpabi_test_small_struct_arr_and_dbl__u_7	EQU	$87
+__zpabi_test_two_arrs__u_7	EQU	$87
+__zpabi_test_two_doubles__u_7	EQU	$87
+__zpabi_test_two_eightbyte_has_struct__u_7	EQU	$87
+__zpabi_test_two_structs__u_7	EQU	$87
+__zpabi_test_uneven_union_array__u_7	EQU	$87
+__zpabi_test_union_array__u_7	EQU	$87
+__zpabi_test_xmm_and_gp__u_7	EQU	$87
+__zpabi_test_xmm_and_gp_nested__u_7	EQU	$87
+__zpabi_pass_borderline_union__two_gp_0	EQU	$88
+__zpabi_pass_gp_union_in_memory__two_xmm_8	EQU	$88
+__zpabi_pass_in_mem_first__mem_8	EQU	$88
+__zpabi_pass_mixed_reg_in_memory__d2_0	EQU	$88
+__zpabi_pass_uneven_union_in_memory__mixed_regs_0	EQU	$88
+__zpabi_pass_unions_and_structs__d1_2	EQU	$88
+__zpabi_test_char_arr__u_8	EQU	$88
+__zpabi_test_contains_large_struct__u_8	EQU	$88
+__zpabi_test_contains_union_array__u_8	EQU	$88
+__zpabi_test_dbl_struct__s_8	EQU	$88
+__zpabi_test_gp_and_xmm__u_8	EQU	$88
+__zpabi_test_has_dbl_struct__u_8	EQU	$88
+__zpabi_test_has_other_unions__u_8	EQU	$88
+__zpabi_test_has_small_struct_array__u_8	EQU	$88
+__zpabi_test_has_two_unions__s_8	EQU	$88
+__zpabi_test_has_xmm_union__u_8	EQU	$88
+__zpabi_test_lotsa_chars__u_8	EQU	$88
+__zpabi_test_lotsa_doubles__u_8	EQU	$88
+__zpabi_test_scalar_and_struct__u_8	EQU	$88
+__zpabi_test_small_struct_arr_and_dbl__u_8	EQU	$88
+__zpabi_test_two_arrs__u_8	EQU	$88
+__zpabi_test_two_doubles__u_8	EQU	$88
+__zpabi_test_two_eightbyte_has_struct__u_8	EQU	$88
+__zpabi_test_two_structs__u_8	EQU	$88
+__zpabi_test_uneven_union_array__u_8	EQU	$88
+__zpabi_test_union_array__u_8	EQU	$88
+__zpabi_test_xmm_and_gp__u_8	EQU	$88
+__zpabi_test_xmm_and_gp_nested__u_8	EQU	$88
+__zpabi_pass_borderline_union__two_gp_1	EQU	$89
+__zpabi_pass_gp_union_in_memory__two_xmm_9	EQU	$89
+__zpabi_pass_in_mem_first__mem_9	EQU	$89
+__zpabi_pass_mixed_reg_in_memory__d2_1	EQU	$89
+__zpabi_pass_uneven_union_in_memory__mixed_regs_1	EQU	$89
+__zpabi_pass_unions_and_structs__d1_3	EQU	$89
+__zpabi_test_char_arr__u_9	EQU	$89
+__zpabi_test_contains_large_struct__u_9	EQU	$89
+__zpabi_test_contains_union_array__u_9	EQU	$89
+__zpabi_test_dbl_struct__s_9	EQU	$89
+__zpabi_test_gp_and_xmm__u_9	EQU	$89
+__zpabi_test_has_dbl_struct__u_9	EQU	$89
+__zpabi_test_has_other_unions__u_9	EQU	$89
+__zpabi_test_has_small_struct_array__u_9	EQU	$89
+__zpabi_test_has_two_unions__s_9	EQU	$89
+__zpabi_test_has_xmm_union__u_9	EQU	$89
+__zpabi_test_lotsa_chars__u_9	EQU	$89
+__zpabi_test_lotsa_doubles__u_9	EQU	$89
+__zpabi_test_small_struct_arr_and_dbl__u_9	EQU	$89
+__zpabi_test_two_arrs__u_9	EQU	$89
+__zpabi_test_two_doubles__u_9	EQU	$89
+__zpabi_test_two_eightbyte_has_struct__u_9	EQU	$89
+__zpabi_test_two_structs__u_9	EQU	$89
+__zpabi_test_uneven_union_array__u_9	EQU	$89
+__zpabi_test_union_array__u_9	EQU	$89
+__zpabi_test_xmm_and_gp__u_9	EQU	$89
+__zpabi_test_xmm_and_gp_nested__u_9	EQU	$89
+__zpabi_pass_borderline_union__two_gp_2	EQU	$8A
+__zpabi_pass_gp_union_in_memory__two_xmm_10	EQU	$8A
+__zpabi_pass_in_mem_first__mem_10	EQU	$8A
+__zpabi_pass_mixed_reg_in_memory__d2_2	EQU	$8A
+__zpabi_pass_uneven_union_in_memory__mixed_regs_2	EQU	$8A
+__zpabi_pass_unions_and_structs__d1_4	EQU	$8A
+__zpabi_test_char_arr__u_10	EQU	$8A
+__zpabi_test_contains_large_struct__u_10	EQU	$8A
+__zpabi_test_contains_union_array__u_10	EQU	$8A
+__zpabi_test_dbl_struct__s_10	EQU	$8A
+__zpabi_test_gp_and_xmm__u_10	EQU	$8A
+__zpabi_test_has_dbl_struct__u_10	EQU	$8A
+__zpabi_test_has_other_unions__u_10	EQU	$8A
+__zpabi_test_has_small_struct_array__u_10	EQU	$8A
+__zpabi_test_has_two_unions__s_10	EQU	$8A
+__zpabi_test_has_xmm_union__u_10	EQU	$8A
+__zpabi_test_lotsa_chars__u_10	EQU	$8A
+__zpabi_test_lotsa_doubles__u_10	EQU	$8A
+__zpabi_test_small_struct_arr_and_dbl__u_10	EQU	$8A
+__zpabi_test_two_arrs__u_10	EQU	$8A
+__zpabi_test_two_doubles__u_10	EQU	$8A
+__zpabi_test_two_eightbyte_has_struct__u_10	EQU	$8A
+__zpabi_test_union_array__u_10	EQU	$8A
+__zpabi_test_xmm_and_gp_nested__u_10	EQU	$8A
+__zpabi_pass_borderline_union__two_gp_3	EQU	$8B
+__zpabi_pass_gp_union_in_memory__two_xmm_11	EQU	$8B
+__zpabi_pass_in_mem_first__mem_11	EQU	$8B
+__zpabi_pass_mixed_reg_in_memory__d2_3	EQU	$8B
+__zpabi_pass_uneven_union_in_memory__mixed_regs_3	EQU	$8B
+__zpabi_pass_unions_and_structs__d1_5	EQU	$8B
+__zpabi_test_contains_large_struct__u_11	EQU	$8B
+__zpabi_test_contains_union_array__u_11	EQU	$8B
+__zpabi_test_dbl_struct__s_11	EQU	$8B
+__zpabi_test_gp_and_xmm__u_11	EQU	$8B
+__zpabi_test_has_dbl_struct__u_11	EQU	$8B
+__zpabi_test_has_other_unions__u_11	EQU	$8B
+__zpabi_test_has_small_struct_array__u_11	EQU	$8B
+__zpabi_test_has_two_unions__s_11	EQU	$8B
+__zpabi_test_has_xmm_union__u_11	EQU	$8B
+__zpabi_test_lotsa_chars__u_11	EQU	$8B
+__zpabi_test_lotsa_doubles__u_11	EQU	$8B
+__zpabi_test_small_struct_arr_and_dbl__u_11	EQU	$8B
+__zpabi_test_two_arrs__u_11	EQU	$8B
+__zpabi_test_two_doubles__u_11	EQU	$8B
+__zpabi_test_two_eightbyte_has_struct__u_11	EQU	$8B
+__zpabi_test_union_array__u_11	EQU	$8B
+__zpabi_test_xmm_and_gp_nested__u_11	EQU	$8B
+__zpabi_pass_borderline_union__two_gp_4	EQU	$8C
+__zpabi_pass_gp_union_in_memory__two_xmm_12	EQU	$8C
+__zpabi_pass_in_mem_first__mem_12	EQU	$8C
+__zpabi_pass_mixed_reg_in_memory__d2_4	EQU	$8C
+__zpabi_pass_uneven_union_in_memory__mixed_regs_4	EQU	$8C
+__zpabi_pass_unions_and_structs__d1_6	EQU	$8C
+__zpabi_test_contains_large_struct__u_12	EQU	$8C
+__zpabi_test_contains_union_array__u_12	EQU	$8C
+__zpabi_test_dbl_struct__s_12	EQU	$8C
+__zpabi_test_gp_and_xmm__u_12	EQU	$8C
+__zpabi_test_has_dbl_struct__u_12	EQU	$8C
+__zpabi_test_has_other_unions__u_12	EQU	$8C
+__zpabi_test_has_two_unions__s_12	EQU	$8C
+__zpabi_test_has_xmm_union__u_12	EQU	$8C
+__zpabi_test_lotsa_chars__u_12	EQU	$8C
+__zpabi_test_lotsa_doubles__u_12	EQU	$8C
+__zpabi_test_small_struct_arr_and_dbl__u_12	EQU	$8C
+__zpabi_test_two_arrs__u_12	EQU	$8C
+__zpabi_test_two_doubles__u_12	EQU	$8C
+__zpabi_test_two_eightbyte_has_struct__u_12	EQU	$8C
+__zpabi_test_union_array__u_12	EQU	$8C
+__zpabi_test_xmm_and_gp_nested__u_12	EQU	$8C
+__zpabi_pass_borderline_union__two_gp_5	EQU	$8D
+__zpabi_pass_gp_union_in_memory__two_xmm_13	EQU	$8D
+__zpabi_pass_in_mem_first__mem_13	EQU	$8D
+__zpabi_pass_mixed_reg_in_memory__d2_5	EQU	$8D
+__zpabi_pass_uneven_union_in_memory__mixed_regs_5	EQU	$8D
+__zpabi_pass_unions_and_structs__d1_7	EQU	$8D
+__zpabi_test_contains_large_struct__u_13	EQU	$8D
+__zpabi_test_contains_union_array__u_13	EQU	$8D
+__zpabi_test_dbl_struct__s_13	EQU	$8D
+__zpabi_test_gp_and_xmm__u_13	EQU	$8D
+__zpabi_test_has_dbl_struct__u_13	EQU	$8D
+__zpabi_test_has_other_unions__u_13	EQU	$8D
+__zpabi_test_has_two_unions__s_13	EQU	$8D
+__zpabi_test_has_xmm_union__u_13	EQU	$8D
+__zpabi_test_lotsa_chars__u_13	EQU	$8D
+__zpabi_test_lotsa_doubles__u_13	EQU	$8D
+__zpabi_test_small_struct_arr_and_dbl__u_13	EQU	$8D
+__zpabi_test_two_arrs__u_13	EQU	$8D
+__zpabi_test_two_doubles__u_13	EQU	$8D
+__zpabi_test_two_eightbyte_has_struct__u_13	EQU	$8D
+__zpabi_test_union_array__u_13	EQU	$8D
+__zpabi_test_xmm_and_gp_nested__u_13	EQU	$8D
+__zpabi_pass_borderline_union__two_gp_6	EQU	$8E
+__zpabi_pass_gp_union_in_memory__two_xmm_14	EQU	$8E
+__zpabi_pass_in_mem_first__mem_14	EQU	$8E
+__zpabi_pass_mixed_reg_in_memory__d2_6	EQU	$8E
+__zpabi_pass_uneven_union_in_memory__mixed_regs_6	EQU	$8E
+__zpabi_pass_unions_and_structs__two_xmm_0	EQU	$8E
+__zpabi_test_contains_large_struct__u_14	EQU	$8E
+__zpabi_test_contains_union_array__u_14	EQU	$8E
+__zpabi_test_dbl_struct__s_14	EQU	$8E
+__zpabi_test_gp_and_xmm__u_14	EQU	$8E
+__zpabi_test_has_dbl_struct__u_14	EQU	$8E
+__zpabi_test_has_other_unions__u_14	EQU	$8E
+__zpabi_test_has_two_unions__s_14	EQU	$8E
+__zpabi_test_has_xmm_union__u_14	EQU	$8E
+__zpabi_test_lotsa_chars__u_14	EQU	$8E
+__zpabi_test_lotsa_doubles__u_14	EQU	$8E
+__zpabi_test_small_struct_arr_and_dbl__u_14	EQU	$8E
+__zpabi_test_two_arrs__u_14	EQU	$8E
+__zpabi_test_two_doubles__u_14	EQU	$8E
+__zpabi_test_two_eightbyte_has_struct__u_14	EQU	$8E
+__zpabi_test_union_array__u_14	EQU	$8E
+__zpabi_test_xmm_and_gp_nested__u_14	EQU	$8E
+__zpabi_pass_borderline_union__two_gp_7	EQU	$8F
+__zpabi_pass_gp_union_in_memory__two_xmm_15	EQU	$8F
+__zpabi_pass_in_mem_first__mem_15	EQU	$8F
+__zpabi_pass_mixed_reg_in_memory__d2_7	EQU	$8F
+__zpabi_pass_uneven_union_in_memory__mixed_regs_7	EQU	$8F
+__zpabi_pass_unions_and_structs__two_xmm_1	EQU	$8F
+__zpabi_test_contains_large_struct__u_15	EQU	$8F
+__zpabi_test_contains_union_array__u_15	EQU	$8F
+__zpabi_test_dbl_struct__s_15	EQU	$8F
+__zpabi_test_gp_and_xmm__u_15	EQU	$8F
+__zpabi_test_has_dbl_struct__u_15	EQU	$8F
+__zpabi_test_has_other_unions__u_15	EQU	$8F
+__zpabi_test_has_xmm_union__u_15	EQU	$8F
+__zpabi_test_lotsa_chars__u_15	EQU	$8F
+__zpabi_test_lotsa_doubles__u_15	EQU	$8F
+__zpabi_test_small_struct_arr_and_dbl__u_15	EQU	$8F
+__zpabi_test_two_arrs__u_15	EQU	$8F
+__zpabi_test_two_doubles__u_15	EQU	$8F
+__zpabi_test_two_eightbyte_has_struct__u_15	EQU	$8F
+__zpabi_test_union_array__u_15	EQU	$8F
+__zpabi_test_xmm_and_gp_nested__u_15	EQU	$8F
+__zpabi_pass_borderline_union__two_gp_8	EQU	$90
+__zpabi_pass_gp_union_in_memory__one_gp_struct_0	EQU	$90
+__zpabi_pass_in_mem_first__mem_16	EQU	$90
+__zpabi_pass_mixed_reg_in_memory__d3_0	EQU	$90
+__zpabi_pass_uneven_union_in_memory__mixed_regs_8	EQU	$90
+__zpabi_pass_unions_and_structs__two_xmm_2	EQU	$90
+__zpabi_test_contains_large_struct__u_16	EQU	$90
+__zpabi_test_contains_union_array__u_16	EQU	$90
+__zpabi_test_lotsa_chars__u_16	EQU	$90
+__zpabi_test_lotsa_doubles__u_16	EQU	$90
+__zpabi_pass_borderline_union__two_gp_9	EQU	$91
+__zpabi_pass_gp_union_in_memory__one_gp_struct_1	EQU	$91
+__zpabi_pass_in_mem_first__mem_17	EQU	$91
+__zpabi_pass_mixed_reg_in_memory__d3_1	EQU	$91
+__zpabi_pass_uneven_union_in_memory__mixed_regs_9	EQU	$91
+__zpabi_pass_unions_and_structs__two_xmm_3	EQU	$91
+__zpabi_test_contains_large_struct__u_17	EQU	$91
+__zpabi_test_contains_union_array__u_17	EQU	$91
+__zpabi_test_lotsa_chars__u_17	EQU	$91
+__zpabi_test_lotsa_doubles__u_17	EQU	$91
+__zpabi_pass_borderline_union__two_gp_10	EQU	$92
+__zpabi_pass_gp_union_in_memory__one_gp_struct_2	EQU	$92
+__zpabi_pass_in_mem_first__mem_18	EQU	$92
+__zpabi_pass_mixed_reg_in_memory__d3_2	EQU	$92
+__zpabi_pass_uneven_union_in_memory__mixed_regs_10	EQU	$92
+__zpabi_pass_unions_and_structs__two_xmm_4	EQU	$92
+__zpabi_test_contains_large_struct__u_18	EQU	$92
+__zpabi_test_contains_union_array__u_18	EQU	$92
+__zpabi_test_lotsa_doubles__u_18	EQU	$92
+__zpabi_pass_gp_union_in_memory__one_gp_struct_3	EQU	$93
+__zpabi_pass_in_mem_first__mem_19	EQU	$93
+__zpabi_pass_mixed_reg_in_memory__d3_3	EQU	$93
+__zpabi_pass_uneven_union_in_memory__mixed_regs_11	EQU	$93
+__zpabi_pass_unions_and_structs__two_xmm_5	EQU	$93
+__zpabi_test_contains_large_struct__u_19	EQU	$93
+__zpabi_test_contains_union_array__u_19	EQU	$93
+__zpabi_test_lotsa_doubles__u_19	EQU	$93
+__zpabi_pass_gp_union_in_memory__i1_0	EQU	$94
+__zpabi_pass_in_mem_first__mem_20	EQU	$94
+__zpabi_pass_mixed_reg_in_memory__d3_4	EQU	$94
+__zpabi_pass_uneven_union_in_memory__mixed_regs_12	EQU	$94
+__zpabi_pass_unions_and_structs__two_xmm_6	EQU	$94
+__zpabi_test_contains_union_array__u_20	EQU	$94
+__zpabi_test_lotsa_doubles__u_20	EQU	$94
+__zpabi_pass_gp_union_in_memory__i1_1	EQU	$95
+__zpabi_pass_in_mem_first__mem_21	EQU	$95
+__zpabi_pass_mixed_reg_in_memory__d3_5	EQU	$95
+__zpabi_pass_uneven_union_in_memory__mixed_regs_13	EQU	$95
+__zpabi_pass_unions_and_structs__two_xmm_7	EQU	$95
+__zpabi_test_contains_union_array__u_21	EQU	$95
+__zpabi_test_lotsa_doubles__u_21	EQU	$95
+__zpabi_pass_gp_union_in_memory__i2_0	EQU	$96
+__zpabi_pass_in_mem_first__mem_22	EQU	$96
+__zpabi_pass_mixed_reg_in_memory__d3_6	EQU	$96
+__zpabi_pass_uneven_union_in_memory__mixed_regs_14	EQU	$96
+__zpabi_pass_unions_and_structs__two_xmm_8	EQU	$96
+__zpabi_test_contains_union_array__u_22	EQU	$96
+__zpabi_test_lotsa_doubles__u_22	EQU	$96
+__zpabi_pass_gp_union_in_memory__i2_1	EQU	$97
+__zpabi_pass_in_mem_first__mem_23	EQU	$97
+__zpabi_pass_mixed_reg_in_memory__d3_7	EQU	$97
+__zpabi_pass_uneven_union_in_memory__mixed_regs_15	EQU	$97
+__zpabi_pass_unions_and_structs__two_xmm_9	EQU	$97
+__zpabi_test_contains_union_array__u_23	EQU	$97
+__zpabi_test_lotsa_doubles__u_23	EQU	$97
+__zpabi_pass_gp_union_in_memory__i3_0	EQU	$98
+__zpabi_pass_in_mem_first__mixed_regs_0	EQU	$98
+__zpabi_pass_mixed_reg_in_memory__d4_0	EQU	$98
+__zpabi_pass_uneven_union_in_memory__one_gp_0	EQU	$98
+__zpabi_pass_unions_and_structs__two_xmm_10	EQU	$98
+__zpabi_test_contains_union_array__u_24	EQU	$98
+__zpabi_pass_gp_union_in_memory__i3_1	EQU	$99
+__zpabi_pass_in_mem_first__mixed_regs_1	EQU	$99
+__zpabi_pass_mixed_reg_in_memory__d4_1	EQU	$99
+__zpabi_pass_uneven_union_in_memory__one_gp_1	EQU	$99
+__zpabi_pass_unions_and_structs__two_xmm_11	EQU	$99
+__zpabi_test_contains_union_array__u_25	EQU	$99
+__zpabi_pass_gp_union_in_memory__i4_0	EQU	$9A
+__zpabi_pass_in_mem_first__mixed_regs_2	EQU	$9A
+__zpabi_pass_mixed_reg_in_memory__d4_2	EQU	$9A
+__zpabi_pass_uneven_union_in_memory__one_gp_2	EQU	$9A
+__zpabi_pass_unions_and_structs__two_xmm_12	EQU	$9A
+__zpabi_test_contains_union_array__u_26	EQU	$9A
+__zpabi_pass_gp_union_in_memory__i4_1	EQU	$9B
+__zpabi_pass_in_mem_first__mixed_regs_3	EQU	$9B
+__zpabi_pass_mixed_reg_in_memory__d4_3	EQU	$9B
+__zpabi_pass_uneven_union_in_memory__one_gp_3	EQU	$9B
+__zpabi_pass_unions_and_structs__two_xmm_13	EQU	$9B
+__zpabi_test_contains_union_array__u_27	EQU	$9B
+__zpabi_pass_gp_union_in_memory__i5_0	EQU	$9C
+__zpabi_pass_in_mem_first__mixed_regs_4	EQU	$9C
+__zpabi_pass_mixed_reg_in_memory__d4_4	EQU	$9C
+__zpabi_pass_uneven_union_in_memory__one_gp_4	EQU	$9C
+__zpabi_pass_unions_and_structs__two_xmm_14	EQU	$9C
+__zpabi_test_contains_union_array__u_28	EQU	$9C
+__zpabi_pass_gp_union_in_memory__i5_1	EQU	$9D
+__zpabi_pass_in_mem_first__mixed_regs_5	EQU	$9D
+__zpabi_pass_mixed_reg_in_memory__d4_5	EQU	$9D
+__zpabi_pass_uneven_union_in_memory__one_gp_5	EQU	$9D
+__zpabi_pass_unions_and_structs__two_xmm_15	EQU	$9D
+__zpabi_test_contains_union_array__u_29	EQU	$9D
+__zpabi_pass_gp_union_in_memory__i6_0	EQU	$9E
+__zpabi_pass_in_mem_first__mixed_regs_6	EQU	$9E
+__zpabi_pass_mixed_reg_in_memory__d4_6	EQU	$9E
+__zpabi_pass_uneven_union_in_memory__one_gp_6	EQU	$9E
+__zpabi_pass_unions_and_structs__one_gp_0	EQU	$9E
+__zpabi_test_contains_union_array__u_30	EQU	$9E
+__zpabi_pass_gp_union_in_memory__i6_1	EQU	$9F
+__zpabi_pass_in_mem_first__mixed_regs_7	EQU	$9F
+__zpabi_pass_mixed_reg_in_memory__d4_7	EQU	$9F
+__zpabi_pass_uneven_union_in_memory__one_gp_7	EQU	$9F
+__zpabi_pass_unions_and_structs__one_gp_1	EQU	$9F
+__zpabi_test_contains_union_array__u_31	EQU	$9F
+__zpabi_pass_gp_union_in_memory__one_gp_0	EQU	$A0
+__zpabi_pass_in_mem_first__mixed_regs_8	EQU	$A0
+__zpabi_pass_mixed_reg_in_memory__i1_0	EQU	$A0
+__zpabi_pass_uneven_union_in_memory__uneven_0	EQU	$A0
+__zpabi_pass_unions_and_structs__one_gp_2	EQU	$A0
+__zpabi_pass_gp_union_in_memory__one_gp_1	EQU	$A1
+__zpabi_pass_in_mem_first__mixed_regs_9	EQU	$A1
+__zpabi_pass_mixed_reg_in_memory__i1_1	EQU	$A1
+__zpabi_pass_uneven_union_in_memory__uneven_1	EQU	$A1
+__zpabi_pass_unions_and_structs__one_gp_3	EQU	$A1
+__zpabi_pass_gp_union_in_memory__one_gp_2	EQU	$A2
+__zpabi_pass_in_mem_first__mixed_regs_10	EQU	$A2
+__zpabi_pass_mixed_reg_in_memory__i2_0	EQU	$A2
+__zpabi_pass_uneven_union_in_memory__uneven_2	EQU	$A2
+__zpabi_pass_unions_and_structs__one_gp_4	EQU	$A2
+__zpabi_pass_gp_union_in_memory__one_gp_3	EQU	$A3
+__zpabi_pass_in_mem_first__mixed_regs_11	EQU	$A3
+__zpabi_pass_mixed_reg_in_memory__i2_1	EQU	$A3
+__zpabi_pass_uneven_union_in_memory__uneven_3	EQU	$A3
+__zpabi_pass_unions_and_structs__one_gp_5	EQU	$A3
+__zpabi_pass_gp_union_in_memory__one_gp_4	EQU	$A4
+__zpabi_pass_in_mem_first__mixed_regs_12	EQU	$A4
+__zpabi_pass_mixed_reg_in_memory__i3_0	EQU	$A4
+__zpabi_pass_uneven_union_in_memory__uneven_4	EQU	$A4
+__zpabi_pass_unions_and_structs__one_gp_6	EQU	$A4
+__zpabi_pass_gp_union_in_memory__one_gp_5	EQU	$A5
+__zpabi_pass_in_mem_first__mixed_regs_13	EQU	$A5
+__zpabi_pass_mixed_reg_in_memory__i3_1	EQU	$A5
+__zpabi_pass_unions_and_structs__one_gp_7	EQU	$A5
+__zpabi_pass_gp_union_in_memory__one_gp_6	EQU	$A6
+__zpabi_pass_in_mem_first__mixed_regs_14	EQU	$A6
+__zpabi_pass_mixed_reg_in_memory__i4_0	EQU	$A6
+__zpabi_pass_unions_and_structs__i3_0	EQU	$A6
+__zpabi_pass_gp_union_in_memory__one_gp_7	EQU	$A7
+__zpabi_pass_in_mem_first__mixed_regs_15	EQU	$A7
+__zpabi_pass_mixed_reg_in_memory__i4_1	EQU	$A7
+__zpabi_pass_unions_and_structs__i3_1	EQU	$A7
+__zpabi_pass_in_mem_first__two_gp_0	EQU	$A8
+__zpabi_pass_mixed_reg_in_memory__i5_0	EQU	$A8
+__zpabi_pass_unions_and_structs__i4_0	EQU	$A8
+__zpabi_pass_in_mem_first__two_gp_1	EQU	$A9
+__zpabi_pass_mixed_reg_in_memory__i5_1	EQU	$A9
+__zpabi_pass_unions_and_structs__i4_1	EQU	$A9
+__zpabi_pass_in_mem_first__two_gp_2	EQU	$AA
+__zpabi_pass_mixed_reg_in_memory__i6_0	EQU	$AA
+__zpabi_pass_unions_and_structs__i5_0	EQU	$AA
+__zpabi_pass_in_mem_first__two_gp_3	EQU	$AB
+__zpabi_pass_mixed_reg_in_memory__i6_1	EQU	$AB
+__zpabi_pass_unions_and_structs__i5_1	EQU	$AB
+__zpabi_pass_in_mem_first__two_gp_4	EQU	$AC
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_0	EQU	$AC
+__zpabi_pass_in_mem_first__two_gp_5	EQU	$AD
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_1	EQU	$AD
+__zpabi_pass_in_mem_first__two_gp_6	EQU	$AE
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_2	EQU	$AE
+__zpabi_pass_in_mem_first__two_gp_7	EQU	$AF
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_3	EQU	$AF
+__zpabi_pass_in_mem_first__two_gp_8	EQU	$B0
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_4	EQU	$B0
+__zpabi_pass_in_mem_first__two_gp_9	EQU	$B1
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_5	EQU	$B1
+__zpabi_pass_in_mem_first__two_gp_10	EQU	$B2
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_6	EQU	$B2
+__zpabi_pass_in_mem_first__one_gp_struct_0	EQU	$B3
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_7	EQU	$B3
+__zpabi_pass_in_mem_first__one_gp_struct_1	EQU	$B4
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_8	EQU	$B4
+__zpabi_pass_in_mem_first__one_gp_struct_2	EQU	$B5
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_9	EQU	$B5
+__zpabi_pass_in_mem_first__one_gp_struct_3	EQU	$B6
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_10	EQU	$B6
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_11	EQU	$B7
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_12	EQU	$B8
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_13	EQU	$B9
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_14	EQU	$BA
+__zpabi_pass_mixed_reg_in_memory__mixed_regs_15	EQU	$BB
+__local_main__ts	EQU	$0200
+__local_main__0	EQU	$0201
+__local_main__gax2_15	EQU	$0202
+__local_main__gax2_14	EQU	$0203
+__local_main__gax2_13	EQU	$0204
+__local_main__gax2_12	EQU	$0205
+__local_main__gax2_11	EQU	$0206
+__local_main__gax2_10	EQU	$0207
+__local_main__gax2_9	EQU	$0208
+__local_main__gax2_8	EQU	$0209
+__local_main__gax2_7	EQU	$020A
+__local_main__gax2_6	EQU	$020B
+__local_main__gax2_5	EQU	$020C
+__local_main__gax2_4	EQU	$020D
+__local_main__gax2_3	EQU	$020E
+__local_main__gax2_2	EQU	$020F
+__local_main__gax2_1	EQU	$0210
+__local_main__gax2_0	EQU	$0211
+__local_main__large_struct_3	EQU	$0212
+__local_main__large_struct_2	EQU	$0213
+__local_main__large_struct_1	EQU	$0214
+__local_main__large_struct_0	EQU	$0215
+__local_main__gax_15	EQU	$0216
+__local_main__gax_14	EQU	$0217
+__local_main__gax_13	EQU	$0218
+__local_main__gax_12	EQU	$0219
+__local_main__gax_11	EQU	$021A
+__local_main__gax_10	EQU	$021B
+__local_main__gax_8	EQU	$021D
+__local_main__gax_7	EQU	$021E
+__local_main__gax_6	EQU	$021F
+__local_main__gax_4	EQU	$0221
+__local_main__gax_0	EQU	$0225
+__local_main__cim_4	EQU	$0228
+__local_main__cim_3	EQU	$0229
+__local_main__cim_2	EQU	$022A
+__local_main__cim_1	EQU	$022B
+__local_main__cim_0	EQU	$022C
+__local_main__od_7	EQU	$022D
+__local_main__od_6	EQU	$022E
+__local_main__od_5	EQU	$022F
+__local_main__od_4	EQU	$0230
+__local_main__od_0	EQU	$0234
+__local_main__hswd	EQU	$0235
+__local_main__hswi	EQU	$023D
+__local_main__hxu	EQU	$0245
+__local_main__ds	EQU	$0255
+__local_main__hds	EQU	$0265
+__local_main__hnbs	EQU	$0275
+__local_main__hou	EQU	$027C
+__local_main__htu	EQU	$028C
+__local_main__xagn	EQU	$029B
+__local_main__cua	EQU	$02BF
+
+; @zp-link-meta-begin
+; def main params= locals=__local_main__ts,__local_main__0,__local_main__gax2_15,__local_main__gax2_14,__local_main__gax2_13,__local_main__gax2_12,__local_main__gax2_11,__local_main__gax2_10,__local_main__gax2_9,__local_main__gax2_8,__local_main__gax2_7,__local_main__gax2_6,__local_main__gax2_5,__local_main__gax2_4,__local_main__gax2_3,__local_main__gax2_2,__local_main__gax2_1,__local_main__gax2_0,__local_main__large_struct_3,__local_main__large_struct_2,__local_main__large_struct_1,__local_main__large_struct_0,__local_main__gax_15,__local_main__gax_14,__local_main__gax_13,__local_main__gax_12,__local_main__gax_11,__local_main__gax_10,__local_main__gax_9,__local_main__gax_8,__local_main__gax_7,__local_main__gax_6,__local_main__gax_5,__local_main__gax_4,__local_main__gax_3,__local_main__gax_2,__local_main__gax_1,__local_main__gax_0,__local_main__cim_6,__local_main__cim_5,__local_main__cim_4,__local_main__cim_3,__local_main__cim_2,__local_main__cim_1,__local_main__cim_0,__local_main__od_7,__local_main__od_6,__local_main__od_5,__local_main__od_4,__local_main__od_3,__local_main__od_2,__local_main__od_1,__local_main__od_0,__local_main__hswd,__local_main__2,__local_main__3,__local_main__4,__local_main__5,__local_main__6,__local_main__7,__local_main__8,__local_main__hswi,__local_main__10,__local_main__11,__local_main__12,__local_main__13,__local_main__14,__local_main__15,__local_main__16,__local_main__hxu,__local_main__18,__local_main__19,__local_main__20,__local_main__21,__local_main__22,__local_main__23,__local_main__24,__local_main__25,__local_main__26,__local_main__27,__local_main__28,__local_main__29,__local_main__30,__local_main__31,__local_main__32,__local_main__ds,__local_main__34,__local_main__35,__local_main__36,__local_main__37,__local_main__38,__local_main__39,__local_main__40,__local_main__41,__local_main__42,__local_main__43,__local_main__44,__local_main__45,__local_main__46,__local_main__47,__local_main__48,__local_main__hds,__local_main__50,__local_main__51,__local_main__52,__local_main__53,__local_main__54,__local_main__55,__local_main__56,__local_main__57,__local_main__58,__local_main__59,__local_main__60,__local_main__61,__local_main__62,__local_main__63,__local_main__64,__local_main__hnbs,__local_main__66,__local_main__67,__local_main__68,__local_main__69,__local_main__70,__local_main__71,__local_main__hou,__local_main__73,__local_main__74,__local_main__75,__local_main__76,__local_main__77,__local_main__78,__local_main__79,__local_main__80,__local_main__81,__local_main__82,__local_main__83,__local_main__84,__local_main__85,__local_main__86,__local_main__87,__local_main__htu,__local_main__89,__local_main__90,__local_main__91,__local_main__92,__local_main__93,__local_main__94,__local_main__95,__local_main__96,__local_main__97,__local_main__98,__local_main__99,__local_main__100,__local_main__101,__local_main__102,__local_main__xagn,__local_main__104,__local_main__105,__local_main__106,__local_main__107,__local_main__108,__local_main__109,__local_main__110,__local_main__111,__local_main__112,__local_main__113,__local_main__114,__local_main__115,__local_main__116,__local_main__117,__local_main__118,__local_main__cls,__local_main__120,__local_main__121,__local_main__122,__local_main__123,__local_main__124,__local_main__125,__local_main__126,__local_main__127,__local_main__128,__local_main__129,__local_main__130,__local_main__131,__local_main__132,__local_main__133,__local_main__134,__local_main__135,__local_main__136,__local_main__137,__local_main__138,__local_main__cua,__local_main__140,__local_main__141,__local_main__142,__local_main__143,__local_main__144,__local_main__145,__local_main__146,__local_main__147,__local_main__148,__local_main__149,__local_main__150,__local_main__151,__local_main__152,__local_main__153,__local_main__154,__local_main__155,__local_main__156,__local_main__157,__local_main__158,__local_main__159,__local_main__160,__local_main__161,__local_main__162,__local_main__163,__local_main__164,__local_main__165,__local_main__166,__local_main__167,__local_main__168,__local_main__169,__local_main__170,__local_main__171,__local_main__172,__local_main__173,__local_main__174,__local_main__175,__local_main__176,__local_main__177,__local_main__178,__local_main__179,__local_main__180,__local_main__181,__local_main__182,__local_main__183,__local_main__184,__local_main__185,__local_main__186 indirect=false in_cycle=false
+; ext exit params=__zpabi_exit__status_0,__zpabi_exit__status_1 param_regs=A,X
+; ext malloc params=__zpabi_malloc__size_0,__zpabi_malloc__size_1,__zpabi_malloc__size_2,__zpabi_malloc__size_3
+; ext pass_borderline_union params=__zpabi_pass_borderline_union__i1_0,__zpabi_pass_borderline_union__i1_1,__zpabi_pass_borderline_union__i2_0,__zpabi_pass_borderline_union__i2_1,__zpabi_pass_borderline_union__i3_0,__zpabi_pass_borderline_union__i3_1,__zpabi_pass_borderline_union__i4_0,__zpabi_pass_borderline_union__i4_1,__zpabi_pass_borderline_union__i5_0,__zpabi_pass_borderline_union__i5_1,__zpabi_pass_borderline_union__two_gp_0,__zpabi_pass_borderline_union__two_gp_1,__zpabi_pass_borderline_union__two_gp_2,__zpabi_pass_borderline_union__two_gp_3,__zpabi_pass_borderline_union__two_gp_4,__zpabi_pass_borderline_union__two_gp_5,__zpabi_pass_borderline_union__two_gp_6,__zpabi_pass_borderline_union__two_gp_7,__zpabi_pass_borderline_union__two_gp_8,__zpabi_pass_borderline_union__two_gp_9,__zpabi_pass_borderline_union__two_gp_10 param_regs=A,X,,,,,,,,,,,,,,,,,,,
+; ext pass_gp_union_in_memory params=__zpabi_pass_gp_union_in_memory__two_xmm_0,__zpabi_pass_gp_union_in_memory__two_xmm_1,__zpabi_pass_gp_union_in_memory__two_xmm_2,__zpabi_pass_gp_union_in_memory__two_xmm_3,__zpabi_pass_gp_union_in_memory__two_xmm_4,__zpabi_pass_gp_union_in_memory__two_xmm_5,__zpabi_pass_gp_union_in_memory__two_xmm_6,__zpabi_pass_gp_union_in_memory__two_xmm_7,__zpabi_pass_gp_union_in_memory__two_xmm_8,__zpabi_pass_gp_union_in_memory__two_xmm_9,__zpabi_pass_gp_union_in_memory__two_xmm_10,__zpabi_pass_gp_union_in_memory__two_xmm_11,__zpabi_pass_gp_union_in_memory__two_xmm_12,__zpabi_pass_gp_union_in_memory__two_xmm_13,__zpabi_pass_gp_union_in_memory__two_xmm_14,__zpabi_pass_gp_union_in_memory__two_xmm_15,__zpabi_pass_gp_union_in_memory__one_gp_struct_0,__zpabi_pass_gp_union_in_memory__one_gp_struct_1,__zpabi_pass_gp_union_in_memory__one_gp_struct_2,__zpabi_pass_gp_union_in_memory__one_gp_struct_3,__zpabi_pass_gp_union_in_memory__i1_0,__zpabi_pass_gp_union_in_memory__i1_1,__zpabi_pass_gp_union_in_memory__i2_0,__zpabi_pass_gp_union_in_memory__i2_1,__zpabi_pass_gp_union_in_memory__i3_0,__zpabi_pass_gp_union_in_memory__i3_1,__zpabi_pass_gp_union_in_memory__i4_0,__zpabi_pass_gp_union_in_memory__i4_1,__zpabi_pass_gp_union_in_memory__i5_0,__zpabi_pass_gp_union_in_memory__i5_1,__zpabi_pass_gp_union_in_memory__i6_0,__zpabi_pass_gp_union_in_memory__i6_1,__zpabi_pass_gp_union_in_memory__one_gp_0,__zpabi_pass_gp_union_in_memory__one_gp_1,__zpabi_pass_gp_union_in_memory__one_gp_2,__zpabi_pass_gp_union_in_memory__one_gp_3,__zpabi_pass_gp_union_in_memory__one_gp_4,__zpabi_pass_gp_union_in_memory__one_gp_5,__zpabi_pass_gp_union_in_memory__one_gp_6,__zpabi_pass_gp_union_in_memory__one_gp_7
+; ext pass_in_mem_first params=__zpabi_pass_in_mem_first__mem_0,__zpabi_pass_in_mem_first__mem_1,__zpabi_pass_in_mem_first__mem_2,__zpabi_pass_in_mem_first__mem_3,__zpabi_pass_in_mem_first__mem_4,__zpabi_pass_in_mem_first__mem_5,__zpabi_pass_in_mem_first__mem_6,__zpabi_pass_in_mem_first__mem_7,__zpabi_pass_in_mem_first__mem_8,__zpabi_pass_in_mem_first__mem_9,__zpabi_pass_in_mem_first__mem_10,__zpabi_pass_in_mem_first__mem_11,__zpabi_pass_in_mem_first__mem_12,__zpabi_pass_in_mem_first__mem_13,__zpabi_pass_in_mem_first__mem_14,__zpabi_pass_in_mem_first__mem_15,__zpabi_pass_in_mem_first__mem_16,__zpabi_pass_in_mem_first__mem_17,__zpabi_pass_in_mem_first__mem_18,__zpabi_pass_in_mem_first__mem_19,__zpabi_pass_in_mem_first__mem_20,__zpabi_pass_in_mem_first__mem_21,__zpabi_pass_in_mem_first__mem_22,__zpabi_pass_in_mem_first__mem_23,__zpabi_pass_in_mem_first__mixed_regs_0,__zpabi_pass_in_mem_first__mixed_regs_1,__zpabi_pass_in_mem_first__mixed_regs_2,__zpabi_pass_in_mem_first__mixed_regs_3,__zpabi_pass_in_mem_first__mixed_regs_4,__zpabi_pass_in_mem_first__mixed_regs_5,__zpabi_pass_in_mem_first__mixed_regs_6,__zpabi_pass_in_mem_first__mixed_regs_7,__zpabi_pass_in_mem_first__mixed_regs_8,__zpabi_pass_in_mem_first__mixed_regs_9,__zpabi_pass_in_mem_first__mixed_regs_10,__zpabi_pass_in_mem_first__mixed_regs_11,__zpabi_pass_in_mem_first__mixed_regs_12,__zpabi_pass_in_mem_first__mixed_regs_13,__zpabi_pass_in_mem_first__mixed_regs_14,__zpabi_pass_in_mem_first__mixed_regs_15,__zpabi_pass_in_mem_first__two_gp_0,__zpabi_pass_in_mem_first__two_gp_1,__zpabi_pass_in_mem_first__two_gp_2,__zpabi_pass_in_mem_first__two_gp_3,__zpabi_pass_in_mem_first__two_gp_4,__zpabi_pass_in_mem_first__two_gp_5,__zpabi_pass_in_mem_first__two_gp_6,__zpabi_pass_in_mem_first__two_gp_7,__zpabi_pass_in_mem_first__two_gp_8,__zpabi_pass_in_mem_first__two_gp_9,__zpabi_pass_in_mem_first__two_gp_10,__zpabi_pass_in_mem_first__one_gp_struct_0,__zpabi_pass_in_mem_first__one_gp_struct_1,__zpabi_pass_in_mem_first__one_gp_struct_2,__zpabi_pass_in_mem_first__one_gp_struct_3
+; ext pass_mixed_reg_in_memory params=__zpabi_pass_mixed_reg_in_memory__d1_0,__zpabi_pass_mixed_reg_in_memory__d1_1,__zpabi_pass_mixed_reg_in_memory__d1_2,__zpabi_pass_mixed_reg_in_memory__d1_3,__zpabi_pass_mixed_reg_in_memory__d1_4,__zpabi_pass_mixed_reg_in_memory__d1_5,__zpabi_pass_mixed_reg_in_memory__d1_6,__zpabi_pass_mixed_reg_in_memory__d1_7,__zpabi_pass_mixed_reg_in_memory__d2_0,__zpabi_pass_mixed_reg_in_memory__d2_1,__zpabi_pass_mixed_reg_in_memory__d2_2,__zpabi_pass_mixed_reg_in_memory__d2_3,__zpabi_pass_mixed_reg_in_memory__d2_4,__zpabi_pass_mixed_reg_in_memory__d2_5,__zpabi_pass_mixed_reg_in_memory__d2_6,__zpabi_pass_mixed_reg_in_memory__d2_7,__zpabi_pass_mixed_reg_in_memory__d3_0,__zpabi_pass_mixed_reg_in_memory__d3_1,__zpabi_pass_mixed_reg_in_memory__d3_2,__zpabi_pass_mixed_reg_in_memory__d3_3,__zpabi_pass_mixed_reg_in_memory__d3_4,__zpabi_pass_mixed_reg_in_memory__d3_5,__zpabi_pass_mixed_reg_in_memory__d3_6,__zpabi_pass_mixed_reg_in_memory__d3_7,__zpabi_pass_mixed_reg_in_memory__d4_0,__zpabi_pass_mixed_reg_in_memory__d4_1,__zpabi_pass_mixed_reg_in_memory__d4_2,__zpabi_pass_mixed_reg_in_memory__d4_3,__zpabi_pass_mixed_reg_in_memory__d4_4,__zpabi_pass_mixed_reg_in_memory__d4_5,__zpabi_pass_mixed_reg_in_memory__d4_6,__zpabi_pass_mixed_reg_in_memory__d4_7,__zpabi_pass_mixed_reg_in_memory__i1_0,__zpabi_pass_mixed_reg_in_memory__i1_1,__zpabi_pass_mixed_reg_in_memory__i2_0,__zpabi_pass_mixed_reg_in_memory__i2_1,__zpabi_pass_mixed_reg_in_memory__i3_0,__zpabi_pass_mixed_reg_in_memory__i3_1,__zpabi_pass_mixed_reg_in_memory__i4_0,__zpabi_pass_mixed_reg_in_memory__i4_1,__zpabi_pass_mixed_reg_in_memory__i5_0,__zpabi_pass_mixed_reg_in_memory__i5_1,__zpabi_pass_mixed_reg_in_memory__i6_0,__zpabi_pass_mixed_reg_in_memory__i6_1,__zpabi_pass_mixed_reg_in_memory__mixed_regs_0,__zpabi_pass_mixed_reg_in_memory__mixed_regs_1,__zpabi_pass_mixed_reg_in_memory__mixed_regs_2,__zpabi_pass_mixed_reg_in_memory__mixed_regs_3,__zpabi_pass_mixed_reg_in_memory__mixed_regs_4,__zpabi_pass_mixed_reg_in_memory__mixed_regs_5,__zpabi_pass_mixed_reg_in_memory__mixed_regs_6,__zpabi_pass_mixed_reg_in_memory__mixed_regs_7,__zpabi_pass_mixed_reg_in_memory__mixed_regs_8,__zpabi_pass_mixed_reg_in_memory__mixed_regs_9,__zpabi_pass_mixed_reg_in_memory__mixed_regs_10,__zpabi_pass_mixed_reg_in_memory__mixed_regs_11,__zpabi_pass_mixed_reg_in_memory__mixed_regs_12,__zpabi_pass_mixed_reg_in_memory__mixed_regs_13,__zpabi_pass_mixed_reg_in_memory__mixed_regs_14,__zpabi_pass_mixed_reg_in_memory__mixed_regs_15
+; ext pass_uneven_union_in_memory params=__zpabi_pass_uneven_union_in_memory__i1_0,__zpabi_pass_uneven_union_in_memory__i1_1,__zpabi_pass_uneven_union_in_memory__i2_0,__zpabi_pass_uneven_union_in_memory__i2_1,__zpabi_pass_uneven_union_in_memory__i3_0,__zpabi_pass_uneven_union_in_memory__i3_1,__zpabi_pass_uneven_union_in_memory__i4_0,__zpabi_pass_uneven_union_in_memory__i4_1,__zpabi_pass_uneven_union_in_memory__i5_0,__zpabi_pass_uneven_union_in_memory__i5_1,__zpabi_pass_uneven_union_in_memory__mixed_regs_0,__zpabi_pass_uneven_union_in_memory__mixed_regs_1,__zpabi_pass_uneven_union_in_memory__mixed_regs_2,__zpabi_pass_uneven_union_in_memory__mixed_regs_3,__zpabi_pass_uneven_union_in_memory__mixed_regs_4,__zpabi_pass_uneven_union_in_memory__mixed_regs_5,__zpabi_pass_uneven_union_in_memory__mixed_regs_6,__zpabi_pass_uneven_union_in_memory__mixed_regs_7,__zpabi_pass_uneven_union_in_memory__mixed_regs_8,__zpabi_pass_uneven_union_in_memory__mixed_regs_9,__zpabi_pass_uneven_union_in_memory__mixed_regs_10,__zpabi_pass_uneven_union_in_memory__mixed_regs_11,__zpabi_pass_uneven_union_in_memory__mixed_regs_12,__zpabi_pass_uneven_union_in_memory__mixed_regs_13,__zpabi_pass_uneven_union_in_memory__mixed_regs_14,__zpabi_pass_uneven_union_in_memory__mixed_regs_15,__zpabi_pass_uneven_union_in_memory__one_gp_0,__zpabi_pass_uneven_union_in_memory__one_gp_1,__zpabi_pass_uneven_union_in_memory__one_gp_2,__zpabi_pass_uneven_union_in_memory__one_gp_3,__zpabi_pass_uneven_union_in_memory__one_gp_4,__zpabi_pass_uneven_union_in_memory__one_gp_5,__zpabi_pass_uneven_union_in_memory__one_gp_6,__zpabi_pass_uneven_union_in_memory__one_gp_7,__zpabi_pass_uneven_union_in_memory__uneven_0,__zpabi_pass_uneven_union_in_memory__uneven_1,__zpabi_pass_uneven_union_in_memory__uneven_2,__zpabi_pass_uneven_union_in_memory__uneven_3,__zpabi_pass_uneven_union_in_memory__uneven_4 param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+; ext pass_unions_and_structs params=__zpabi_pass_unions_and_structs__i1_0,__zpabi_pass_unions_and_structs__i1_1,__zpabi_pass_unions_and_structs__i2_0,__zpabi_pass_unions_and_structs__i2_1,__zpabi_pass_unions_and_structs__one_gp_struct_0,__zpabi_pass_unions_and_structs__one_gp_struct_1,__zpabi_pass_unions_and_structs__one_gp_struct_2,__zpabi_pass_unions_and_structs__one_gp_struct_3,__zpabi_pass_unions_and_structs__d1_0,__zpabi_pass_unions_and_structs__d1_1,__zpabi_pass_unions_and_structs__d1_2,__zpabi_pass_unions_and_structs__d1_3,__zpabi_pass_unions_and_structs__d1_4,__zpabi_pass_unions_and_structs__d1_5,__zpabi_pass_unions_and_structs__d1_6,__zpabi_pass_unions_and_structs__d1_7,__zpabi_pass_unions_and_structs__two_xmm_0,__zpabi_pass_unions_and_structs__two_xmm_1,__zpabi_pass_unions_and_structs__two_xmm_2,__zpabi_pass_unions_and_structs__two_xmm_3,__zpabi_pass_unions_and_structs__two_xmm_4,__zpabi_pass_unions_and_structs__two_xmm_5,__zpabi_pass_unions_and_structs__two_xmm_6,__zpabi_pass_unions_and_structs__two_xmm_7,__zpabi_pass_unions_and_structs__two_xmm_8,__zpabi_pass_unions_and_structs__two_xmm_9,__zpabi_pass_unions_and_structs__two_xmm_10,__zpabi_pass_unions_and_structs__two_xmm_11,__zpabi_pass_unions_and_structs__two_xmm_12,__zpabi_pass_unions_and_structs__two_xmm_13,__zpabi_pass_unions_and_structs__two_xmm_14,__zpabi_pass_unions_and_structs__two_xmm_15,__zpabi_pass_unions_and_structs__one_gp_0,__zpabi_pass_unions_and_structs__one_gp_1,__zpabi_pass_unions_and_structs__one_gp_2,__zpabi_pass_unions_and_structs__one_gp_3,__zpabi_pass_unions_and_structs__one_gp_4,__zpabi_pass_unions_and_structs__one_gp_5,__zpabi_pass_unions_and_structs__one_gp_6,__zpabi_pass_unions_and_structs__one_gp_7,__zpabi_pass_unions_and_structs__i3_0,__zpabi_pass_unions_and_structs__i3_1,__zpabi_pass_unions_and_structs__i4_0,__zpabi_pass_unions_and_structs__i4_1,__zpabi_pass_unions_and_structs__i5_0,__zpabi_pass_unions_and_structs__i5_1 param_regs=A,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+; ext return_contains_union_array params=__zpabi_return_contains_union_array__0_0,__zpabi_return_contains_union_array__0_1 param_regs=A,X
+; ext return_has_dbl_struct params=__zpabi_return_has_dbl_struct__0_0,__zpabi_return_has_dbl_struct__0_1 param_regs=A,X
+; ext return_one_double params=__zpabi_return_one_double__0_0,__zpabi_return_one_double__0_1 param_regs=A,X
+; ext return_one_int_nested params=__zpabi_return_one_int_nested__0_0,__zpabi_return_one_int_nested__0_1 param_regs=A,X
+; ext return_scalar_and_struct params=__zpabi_return_scalar_and_struct__0_0,__zpabi_return_scalar_and_struct__0_1 param_regs=A,X
+; ext return_struct_with_union params=__zpabi_return_struct_with_union__0_0,__zpabi_return_struct_with_union__0_1 param_regs=A,X
+; ext return_two_arrs params=__zpabi_return_two_arrs__0_0,__zpabi_return_two_arrs__0_1 param_regs=A,X
+; ext return_xmm_and_gp params=__zpabi_return_xmm_and_gp__0_0,__zpabi_return_xmm_and_gp__0_1 param_regs=A,X
+; ext strcmp params=__zpabi_strcmp__s1_0,__zpabi_strcmp__s1_1,__zpabi_strcmp__s2_0,__zpabi_strcmp__s2_1 param_regs=A,X,,
+; ext test_char_arr params=__zpabi_test_char_arr__u_0,__zpabi_test_char_arr__u_1,__zpabi_test_char_arr__u_2,__zpabi_test_char_arr__u_3,__zpabi_test_char_arr__u_4,__zpabi_test_char_arr__u_5,__zpabi_test_char_arr__u_6,__zpabi_test_char_arr__u_7,__zpabi_test_char_arr__u_8,__zpabi_test_char_arr__u_9,__zpabi_test_char_arr__u_10
+; ext test_char_int_mixed params=__zpabi_test_char_int_mixed__u_0,__zpabi_test_char_int_mixed__u_1,__zpabi_test_char_int_mixed__u_2,__zpabi_test_char_int_mixed__u_3,__zpabi_test_char_int_mixed__u_4,__zpabi_test_char_int_mixed__u_5,__zpabi_test_char_int_mixed__u_6
+; ext test_contains_large_struct params=__zpabi_test_contains_large_struct__u_0,__zpabi_test_contains_large_struct__u_1,__zpabi_test_contains_large_struct__u_2,__zpabi_test_contains_large_struct__u_3,__zpabi_test_contains_large_struct__u_4,__zpabi_test_contains_large_struct__u_5,__zpabi_test_contains_large_struct__u_6,__zpabi_test_contains_large_struct__u_7,__zpabi_test_contains_large_struct__u_8,__zpabi_test_contains_large_struct__u_9,__zpabi_test_contains_large_struct__u_10,__zpabi_test_contains_large_struct__u_11,__zpabi_test_contains_large_struct__u_12,__zpabi_test_contains_large_struct__u_13,__zpabi_test_contains_large_struct__u_14,__zpabi_test_contains_large_struct__u_15,__zpabi_test_contains_large_struct__u_16,__zpabi_test_contains_large_struct__u_17,__zpabi_test_contains_large_struct__u_18,__zpabi_test_contains_large_struct__u_19
+; ext test_contains_union_array params=__zpabi_test_contains_union_array__u_0,__zpabi_test_contains_union_array__u_1,__zpabi_test_contains_union_array__u_2,__zpabi_test_contains_union_array__u_3,__zpabi_test_contains_union_array__u_4,__zpabi_test_contains_union_array__u_5,__zpabi_test_contains_union_array__u_6,__zpabi_test_contains_union_array__u_7,__zpabi_test_contains_union_array__u_8,__zpabi_test_contains_union_array__u_9,__zpabi_test_contains_union_array__u_10,__zpabi_test_contains_union_array__u_11,__zpabi_test_contains_union_array__u_12,__zpabi_test_contains_union_array__u_13,__zpabi_test_contains_union_array__u_14,__zpabi_test_contains_union_array__u_15,__zpabi_test_contains_union_array__u_16,__zpabi_test_contains_union_array__u_17,__zpabi_test_contains_union_array__u_18,__zpabi_test_contains_union_array__u_19,__zpabi_test_contains_union_array__u_20,__zpabi_test_contains_union_array__u_21,__zpabi_test_contains_union_array__u_22,__zpabi_test_contains_union_array__u_23,__zpabi_test_contains_union_array__u_24,__zpabi_test_contains_union_array__u_25,__zpabi_test_contains_union_array__u_26,__zpabi_test_contains_union_array__u_27,__zpabi_test_contains_union_array__u_28,__zpabi_test_contains_union_array__u_29,__zpabi_test_contains_union_array__u_30,__zpabi_test_contains_union_array__u_31
+; ext test_dbl_struct params=__zpabi_test_dbl_struct__s_0,__zpabi_test_dbl_struct__s_1,__zpabi_test_dbl_struct__s_2,__zpabi_test_dbl_struct__s_3,__zpabi_test_dbl_struct__s_4,__zpabi_test_dbl_struct__s_5,__zpabi_test_dbl_struct__s_6,__zpabi_test_dbl_struct__s_7,__zpabi_test_dbl_struct__s_8,__zpabi_test_dbl_struct__s_9,__zpabi_test_dbl_struct__s_10,__zpabi_test_dbl_struct__s_11,__zpabi_test_dbl_struct__s_12,__zpabi_test_dbl_struct__s_13,__zpabi_test_dbl_struct__s_14,__zpabi_test_dbl_struct__s_15
+; ext test_gp_and_xmm params=__zpabi_test_gp_and_xmm__u_0,__zpabi_test_gp_and_xmm__u_1,__zpabi_test_gp_and_xmm__u_2,__zpabi_test_gp_and_xmm__u_3,__zpabi_test_gp_and_xmm__u_4,__zpabi_test_gp_and_xmm__u_5,__zpabi_test_gp_and_xmm__u_6,__zpabi_test_gp_and_xmm__u_7,__zpabi_test_gp_and_xmm__u_8,__zpabi_test_gp_and_xmm__u_9,__zpabi_test_gp_and_xmm__u_10,__zpabi_test_gp_and_xmm__u_11,__zpabi_test_gp_and_xmm__u_12,__zpabi_test_gp_and_xmm__u_13,__zpabi_test_gp_and_xmm__u_14,__zpabi_test_gp_and_xmm__u_15
+; ext test_has_dbl_struct params=__zpabi_test_has_dbl_struct__u_0,__zpabi_test_has_dbl_struct__u_1,__zpabi_test_has_dbl_struct__u_2,__zpabi_test_has_dbl_struct__u_3,__zpabi_test_has_dbl_struct__u_4,__zpabi_test_has_dbl_struct__u_5,__zpabi_test_has_dbl_struct__u_6,__zpabi_test_has_dbl_struct__u_7,__zpabi_test_has_dbl_struct__u_8,__zpabi_test_has_dbl_struct__u_9,__zpabi_test_has_dbl_struct__u_10,__zpabi_test_has_dbl_struct__u_11,__zpabi_test_has_dbl_struct__u_12,__zpabi_test_has_dbl_struct__u_13,__zpabi_test_has_dbl_struct__u_14,__zpabi_test_has_dbl_struct__u_15
+; ext test_has_nine_byte_struct params=__zpabi_test_has_nine_byte_struct__u_0,__zpabi_test_has_nine_byte_struct__u_1,__zpabi_test_has_nine_byte_struct__u_2,__zpabi_test_has_nine_byte_struct__u_3,__zpabi_test_has_nine_byte_struct__u_4,__zpabi_test_has_nine_byte_struct__u_5,__zpabi_test_has_nine_byte_struct__u_6
+; ext test_has_other_unions params=__zpabi_test_has_other_unions__u_0,__zpabi_test_has_other_unions__u_1,__zpabi_test_has_other_unions__u_2,__zpabi_test_has_other_unions__u_3,__zpabi_test_has_other_unions__u_4,__zpabi_test_has_other_unions__u_5,__zpabi_test_has_other_unions__u_6,__zpabi_test_has_other_unions__u_7,__zpabi_test_has_other_unions__u_8,__zpabi_test_has_other_unions__u_9,__zpabi_test_has_other_unions__u_10,__zpabi_test_has_other_unions__u_11,__zpabi_test_has_other_unions__u_12,__zpabi_test_has_other_unions__u_13,__zpabi_test_has_other_unions__u_14,__zpabi_test_has_other_unions__u_15
+; ext test_has_small_struct_array params=__zpabi_test_has_small_struct_array__u_0,__zpabi_test_has_small_struct_array__u_1,__zpabi_test_has_small_struct_array__u_2,__zpabi_test_has_small_struct_array__u_3,__zpabi_test_has_small_struct_array__u_4,__zpabi_test_has_small_struct_array__u_5,__zpabi_test_has_small_struct_array__u_6,__zpabi_test_has_small_struct_array__u_7,__zpabi_test_has_small_struct_array__u_8,__zpabi_test_has_small_struct_array__u_9,__zpabi_test_has_small_struct_array__u_10,__zpabi_test_has_small_struct_array__u_11
+; ext test_has_struct_with_double params=__zpabi_test_has_struct_with_double__u_0,__zpabi_test_has_struct_with_double__u_1,__zpabi_test_has_struct_with_double__u_2,__zpabi_test_has_struct_with_double__u_3,__zpabi_test_has_struct_with_double__u_4,__zpabi_test_has_struct_with_double__u_5,__zpabi_test_has_struct_with_double__u_6,__zpabi_test_has_struct_with_double__u_7
+; ext test_has_struct_with_ints params=__zpabi_test_has_struct_with_ints__u_0,__zpabi_test_has_struct_with_ints__u_1,__zpabi_test_has_struct_with_ints__u_2,__zpabi_test_has_struct_with_ints__u_3,__zpabi_test_has_struct_with_ints__u_4,__zpabi_test_has_struct_with_ints__u_5,__zpabi_test_has_struct_with_ints__u_6,__zpabi_test_has_struct_with_ints__u_7
+; ext test_has_two_unions params=__zpabi_test_has_two_unions__s_0,__zpabi_test_has_two_unions__s_1,__zpabi_test_has_two_unions__s_2,__zpabi_test_has_two_unions__s_3,__zpabi_test_has_two_unions__s_4,__zpabi_test_has_two_unions__s_5,__zpabi_test_has_two_unions__s_6,__zpabi_test_has_two_unions__s_7,__zpabi_test_has_two_unions__s_8,__zpabi_test_has_two_unions__s_9,__zpabi_test_has_two_unions__s_10,__zpabi_test_has_two_unions__s_11,__zpabi_test_has_two_unions__s_12,__zpabi_test_has_two_unions__s_13,__zpabi_test_has_two_unions__s_14
+; ext test_has_uneven_union params=__zpabi_test_has_uneven_union__s_0,__zpabi_test_has_uneven_union__s_1,__zpabi_test_has_uneven_union__s_2,__zpabi_test_has_uneven_union__s_3,__zpabi_test_has_uneven_union__s_4,__zpabi_test_has_uneven_union__s_5,__zpabi_test_has_uneven_union__s_6
+; ext test_has_union params=__zpabi_test_has_union__s_0,__zpabi_test_has_union__s_1,__zpabi_test_has_union__s_2,__zpabi_test_has_union__s_3
+; ext test_has_union_with_double params=__zpabi_test_has_union_with_double__s_0,__zpabi_test_has_union_with_double__s_1,__zpabi_test_has_union_with_double__s_2,__zpabi_test_has_union_with_double__s_3,__zpabi_test_has_union_with_double__s_4,__zpabi_test_has_union_with_double__s_5,__zpabi_test_has_union_with_double__s_6,__zpabi_test_has_union_with_double__s_7
+; ext test_has_xmm_union params=__zpabi_test_has_xmm_union__u_0,__zpabi_test_has_xmm_union__u_1,__zpabi_test_has_xmm_union__u_2,__zpabi_test_has_xmm_union__u_3,__zpabi_test_has_xmm_union__u_4,__zpabi_test_has_xmm_union__u_5,__zpabi_test_has_xmm_union__u_6,__zpabi_test_has_xmm_union__u_7,__zpabi_test_has_xmm_union__u_8,__zpabi_test_has_xmm_union__u_9,__zpabi_test_has_xmm_union__u_10,__zpabi_test_has_xmm_union__u_11,__zpabi_test_has_xmm_union__u_12,__zpabi_test_has_xmm_union__u_13,__zpabi_test_has_xmm_union__u_14,__zpabi_test_has_xmm_union__u_15
+; ext test_lotsa_chars params=__zpabi_test_lotsa_chars__u_0,__zpabi_test_lotsa_chars__u_1,__zpabi_test_lotsa_chars__u_2,__zpabi_test_lotsa_chars__u_3,__zpabi_test_lotsa_chars__u_4,__zpabi_test_lotsa_chars__u_5,__zpabi_test_lotsa_chars__u_6,__zpabi_test_lotsa_chars__u_7,__zpabi_test_lotsa_chars__u_8,__zpabi_test_lotsa_chars__u_9,__zpabi_test_lotsa_chars__u_10,__zpabi_test_lotsa_chars__u_11,__zpabi_test_lotsa_chars__u_12,__zpabi_test_lotsa_chars__u_13,__zpabi_test_lotsa_chars__u_14,__zpabi_test_lotsa_chars__u_15,__zpabi_test_lotsa_chars__u_16,__zpabi_test_lotsa_chars__u_17
+; ext test_lotsa_doubles params=__zpabi_test_lotsa_doubles__u_0,__zpabi_test_lotsa_doubles__u_1,__zpabi_test_lotsa_doubles__u_2,__zpabi_test_lotsa_doubles__u_3,__zpabi_test_lotsa_doubles__u_4,__zpabi_test_lotsa_doubles__u_5,__zpabi_test_lotsa_doubles__u_6,__zpabi_test_lotsa_doubles__u_7,__zpabi_test_lotsa_doubles__u_8,__zpabi_test_lotsa_doubles__u_9,__zpabi_test_lotsa_doubles__u_10,__zpabi_test_lotsa_doubles__u_11,__zpabi_test_lotsa_doubles__u_12,__zpabi_test_lotsa_doubles__u_13,__zpabi_test_lotsa_doubles__u_14,__zpabi_test_lotsa_doubles__u_15,__zpabi_test_lotsa_doubles__u_16,__zpabi_test_lotsa_doubles__u_17,__zpabi_test_lotsa_doubles__u_18,__zpabi_test_lotsa_doubles__u_19,__zpabi_test_lotsa_doubles__u_20,__zpabi_test_lotsa_doubles__u_21,__zpabi_test_lotsa_doubles__u_22,__zpabi_test_lotsa_doubles__u_23
+; ext test_one_double params=__zpabi_test_one_double__u_0,__zpabi_test_one_double__u_1,__zpabi_test_one_double__u_2,__zpabi_test_one_double__u_3,__zpabi_test_one_double__u_4,__zpabi_test_one_double__u_5,__zpabi_test_one_double__u_6,__zpabi_test_one_double__u_7
+; ext test_one_int params=__zpabi_test_one_int__u_0,__zpabi_test_one_int__u_1,__zpabi_test_one_int__u_2,__zpabi_test_one_int__u_3,__zpabi_test_one_int__u_4,__zpabi_test_one_int__u_5,__zpabi_test_one_int__u_6,__zpabi_test_one_int__u_7
+; ext test_one_int_nested params=__zpabi_test_one_int_nested__u_0,__zpabi_test_one_int_nested__u_1,__zpabi_test_one_int_nested__u_2,__zpabi_test_one_int_nested__u_3,__zpabi_test_one_int_nested__u_4,__zpabi_test_one_int_nested__u_5,__zpabi_test_one_int_nested__u_6,__zpabi_test_one_int_nested__u_7
+; ext test_scalar_and_struct params=__zpabi_test_scalar_and_struct__u_0,__zpabi_test_scalar_and_struct__u_1,__zpabi_test_scalar_and_struct__u_2,__zpabi_test_scalar_and_struct__u_3,__zpabi_test_scalar_and_struct__u_4,__zpabi_test_scalar_and_struct__u_5,__zpabi_test_scalar_and_struct__u_6,__zpabi_test_scalar_and_struct__u_7,__zpabi_test_scalar_and_struct__u_8
+; ext test_small_struct_arr_and_dbl params=__zpabi_test_small_struct_arr_and_dbl__u_0,__zpabi_test_small_struct_arr_and_dbl__u_1,__zpabi_test_small_struct_arr_and_dbl__u_2,__zpabi_test_small_struct_arr_and_dbl__u_3,__zpabi_test_small_struct_arr_and_dbl__u_4,__zpabi_test_small_struct_arr_and_dbl__u_5,__zpabi_test_small_struct_arr_and_dbl__u_6,__zpabi_test_small_struct_arr_and_dbl__u_7,__zpabi_test_small_struct_arr_and_dbl__u_8,__zpabi_test_small_struct_arr_and_dbl__u_9,__zpabi_test_small_struct_arr_and_dbl__u_10,__zpabi_test_small_struct_arr_and_dbl__u_11,__zpabi_test_small_struct_arr_and_dbl__u_12,__zpabi_test_small_struct_arr_and_dbl__u_13,__zpabi_test_small_struct_arr_and_dbl__u_14,__zpabi_test_small_struct_arr_and_dbl__u_15
+; ext test_two_arrs params=__zpabi_test_two_arrs__u_0,__zpabi_test_two_arrs__u_1,__zpabi_test_two_arrs__u_2,__zpabi_test_two_arrs__u_3,__zpabi_test_two_arrs__u_4,__zpabi_test_two_arrs__u_5,__zpabi_test_two_arrs__u_6,__zpabi_test_two_arrs__u_7,__zpabi_test_two_arrs__u_8,__zpabi_test_two_arrs__u_9,__zpabi_test_two_arrs__u_10,__zpabi_test_two_arrs__u_11,__zpabi_test_two_arrs__u_12,__zpabi_test_two_arrs__u_13,__zpabi_test_two_arrs__u_14,__zpabi_test_two_arrs__u_15
+; ext test_two_doubles params=__zpabi_test_two_doubles__u_0,__zpabi_test_two_doubles__u_1,__zpabi_test_two_doubles__u_2,__zpabi_test_two_doubles__u_3,__zpabi_test_two_doubles__u_4,__zpabi_test_two_doubles__u_5,__zpabi_test_two_doubles__u_6,__zpabi_test_two_doubles__u_7,__zpabi_test_two_doubles__u_8,__zpabi_test_two_doubles__u_9,__zpabi_test_two_doubles__u_10,__zpabi_test_two_doubles__u_11,__zpabi_test_two_doubles__u_12,__zpabi_test_two_doubles__u_13,__zpabi_test_two_doubles__u_14,__zpabi_test_two_doubles__u_15
+; ext test_two_eightbyte_has_struct params=__zpabi_test_two_eightbyte_has_struct__u_0,__zpabi_test_two_eightbyte_has_struct__u_1,__zpabi_test_two_eightbyte_has_struct__u_2,__zpabi_test_two_eightbyte_has_struct__u_3,__zpabi_test_two_eightbyte_has_struct__u_4,__zpabi_test_two_eightbyte_has_struct__u_5,__zpabi_test_two_eightbyte_has_struct__u_6,__zpabi_test_two_eightbyte_has_struct__u_7,__zpabi_test_two_eightbyte_has_struct__u_8,__zpabi_test_two_eightbyte_has_struct__u_9,__zpabi_test_two_eightbyte_has_struct__u_10,__zpabi_test_two_eightbyte_has_struct__u_11,__zpabi_test_two_eightbyte_has_struct__u_12,__zpabi_test_two_eightbyte_has_struct__u_13,__zpabi_test_two_eightbyte_has_struct__u_14,__zpabi_test_two_eightbyte_has_struct__u_15
+; ext test_two_structs params=__zpabi_test_two_structs__u_0,__zpabi_test_two_structs__u_1,__zpabi_test_two_structs__u_2,__zpabi_test_two_structs__u_3,__zpabi_test_two_structs__u_4,__zpabi_test_two_structs__u_5,__zpabi_test_two_structs__u_6,__zpabi_test_two_structs__u_7,__zpabi_test_two_structs__u_8,__zpabi_test_two_structs__u_9
+; ext test_uneven_union_array params=__zpabi_test_uneven_union_array__u_0,__zpabi_test_uneven_union_array__u_1,__zpabi_test_uneven_union_array__u_2,__zpabi_test_uneven_union_array__u_3,__zpabi_test_uneven_union_array__u_4,__zpabi_test_uneven_union_array__u_5,__zpabi_test_uneven_union_array__u_6,__zpabi_test_uneven_union_array__u_7,__zpabi_test_uneven_union_array__u_8,__zpabi_test_uneven_union_array__u_9
+; ext test_union_array params=__zpabi_test_union_array__u_0,__zpabi_test_union_array__u_1,__zpabi_test_union_array__u_2,__zpabi_test_union_array__u_3,__zpabi_test_union_array__u_4,__zpabi_test_union_array__u_5,__zpabi_test_union_array__u_6,__zpabi_test_union_array__u_7,__zpabi_test_union_array__u_8,__zpabi_test_union_array__u_9,__zpabi_test_union_array__u_10,__zpabi_test_union_array__u_11,__zpabi_test_union_array__u_12,__zpabi_test_union_array__u_13,__zpabi_test_union_array__u_14,__zpabi_test_union_array__u_15
+; ext test_xmm_and_gp params=__zpabi_test_xmm_and_gp__u_0,__zpabi_test_xmm_and_gp__u_1,__zpabi_test_xmm_and_gp__u_2,__zpabi_test_xmm_and_gp__u_3,__zpabi_test_xmm_and_gp__u_4,__zpabi_test_xmm_and_gp__u_5,__zpabi_test_xmm_and_gp__u_6,__zpabi_test_xmm_and_gp__u_7,__zpabi_test_xmm_and_gp__u_8,__zpabi_test_xmm_and_gp__u_9
+; ext test_xmm_and_gp_nested params=__zpabi_test_xmm_and_gp_nested__u_0,__zpabi_test_xmm_and_gp_nested__u_1,__zpabi_test_xmm_and_gp_nested__u_2,__zpabi_test_xmm_and_gp_nested__u_3,__zpabi_test_xmm_and_gp_nested__u_4,__zpabi_test_xmm_and_gp_nested__u_5,__zpabi_test_xmm_and_gp_nested__u_6,__zpabi_test_xmm_and_gp_nested__u_7,__zpabi_test_xmm_and_gp_nested__u_8,__zpabi_test_xmm_and_gp_nested__u_9,__zpabi_test_xmm_and_gp_nested__u_10,__zpabi_test_xmm_and_gp_nested__u_11,__zpabi_test_xmm_and_gp_nested__u_12,__zpabi_test_xmm_and_gp_nested__u_13,__zpabi_test_xmm_and_gp_nested__u_14,__zpabi_test_xmm_and_gp_nested__u_15
+; call main -> test_char_arr
+; call main -> test_char_int_mixed
+; call main -> test_contains_large_struct
+; call main -> test_contains_union_array
+; call main -> test_dbl_struct
+; call main -> test_gp_and_xmm
+; call main -> test_has_dbl_struct
+; call main -> test_has_nine_byte_struct
+; call main -> test_has_other_unions
+; call main -> test_has_small_struct_array
+; call main -> test_has_struct_with_double
+; call main -> test_has_struct_with_ints
+; call main -> test_has_two_unions
+; call main -> test_has_uneven_union
+; call main -> test_has_union
+; call main -> test_has_union_with_double
+; call main -> test_has_xmm_union
+; call main -> test_lotsa_chars
+; call main -> test_lotsa_doubles
+; call main -> test_one_double
+; call main -> test_one_int
+; call main -> test_one_int_nested
+; call main -> test_scalar_and_struct
+; call main -> test_small_struct_arr_and_dbl
+; call main -> test_two_arrs
+; call main -> test_two_doubles
+; call main -> test_two_eightbyte_has_struct
+; call main -> test_two_structs
+; call main -> test_uneven_union_array
+; call main -> test_union_array
+; call main -> test_xmm_and_gp
+; call main -> test_xmm_and_gp_nested
+; item main section=.text local=false zero=false
+; item main@run0 section=.text local=true zero=false
+; branches main count=36 weights=16:1,17:2
+; runtime hargs_size=32 hargs_need=0
+; @zp-link-meta-end
+
+main:
+   SUBROUTINE
+
+   LDA   #$00
+   STA   __local_main__od_0
+   LDA   #$14
+   STA   __local_main__od_4
+   LDA   #$E4
+   STA   __local_main__od_5
+   LDA   #$41
+   STA   __local_main__od_6
+   LDA   #$C1
+   STA   __local_main__od_7
+   LDA   #$00
+   STA   __zpabi_test_one_double__u_0
+   STA   __zpabi_test_one_double__u_1
+   STA   __zpabi_test_one_double__u_2
+   STA   __zpabi_test_one_double__u_3
+   LDA   #$14
+   STA   __zpabi_test_one_double__u_4
+   LDA   #$E4
+   STA   __zpabi_test_one_double__u_5
+   LDA   #$41
+   STA   __zpabi_test_one_double__u_6
+   LDA   #$C1
+   STA   __zpabi_test_one_double__u_7
+   JSR   test_one_double
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@0
+   TAX
+   LDA   #$01
+   RTS
+.if_end@0:
+   LDA   #$1D
+   STA   __local_main__gax_12
+   LDA   #$EE
+   STA   __local_main__gax_13
+   LDA   #$96
+   STA   __local_main__gax_14
+   LDA   #$DE
+   STA   __local_main__gax_15
+   LDA   #$28
+   STA   __local_main__large_struct_0
+   LDA   #$A6
+   STA   __local_main__large_struct_1
+   LDA   #$E5
+   STA   __local_main__large_struct_2
+   LDA   #$49
+   STA   __local_main__large_struct_3
+   LDA   #$1D
+   STA   __zpabi_test_has_union_with_double__s_0
+   LDA   #$EE
+   STA   __zpabi_test_has_union_with_double__s_1
+   LDA   #$96
+   STA   __zpabi_test_has_union_with_double__s_2
+   LDA   #$DE
+   STA   __zpabi_test_has_union_with_double__s_3
+   LDA   #$28
+   STA   __zpabi_test_has_union_with_double__s_4
+   LDA   #$A6
+   STA   __zpabi_test_has_union_with_double__s_5
+   LDA   #$E5
+   STA   __zpabi_test_has_union_with_double__s_6
+   LDA   #$49
+   STA   __zpabi_test_has_union_with_double__s_7
+   JSR   test_has_union_with_double
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@1
+   TAX
+   LDA   #$02
+   RTS
+.if_end@1:
+   LDA   __local_main__gax_13
+   LDX   __local_main__gax_14
+   STX   __local_main__hswd+2
+   LDX   __local_main__gax_15
+   STX   __local_main__hswd+3
+   LDX   __local_main__large_struct_0
+   STX   __local_main__hswd+4
+   LDX   __local_main__large_struct_1
+   STX   __local_main__hswd+5
+   LDX   __local_main__large_struct_2
+   STX   __local_main__hswd+6
+   LDX   __local_main__large_struct_3
+   STX   __local_main__hswd+7
+   LDX   __local_main__gax_12
+   STX   __zpabi_test_has_struct_with_double__u_0
+   STA   __zpabi_test_has_struct_with_double__u_1
+   LDA   __local_main__hswd+2
+   STA   __zpabi_test_has_struct_with_double__u_2
+   LDA   __local_main__hswd+3
+   STA   __zpabi_test_has_struct_with_double__u_3
+   LDA   __local_main__hswd+4
+   STA   __zpabi_test_has_struct_with_double__u_4
+   LDA   __local_main__hswd+5
+   STA   __zpabi_test_has_struct_with_double__u_5
+   LDA   __local_main__hswd+6
+   STA   __zpabi_test_has_struct_with_double__u_6
+   LDA   __local_main__hswd+7
+   STA   __zpabi_test_has_struct_with_double__u_7
+   JSR   test_has_struct_with_double
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@2
+   TAX
+   LDA   #$03
+   RTS
+.if_end@2:
+   LDA   #$00
+   STA   __zpabi_test_one_int__u_0
+   STA   __zpabi_test_one_int__u_1
+   STA   __zpabi_test_one_int__u_2
+   STA   __zpabi_test_one_int__u_3
+   STA   __zpabi_test_one_int__u_4
+   STA   __zpabi_test_one_int__u_5
+   LDA   #$54
+   STA   __zpabi_test_one_int__u_6
+   LDA   #$C0
+   STA   __zpabi_test_one_int__u_7
+   JSR   test_one_int
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@3
+   TAX
+   LDA   #$04
+   RTS
+.if_end@3:
+   LDA   #$6D
+   STA   __zpabi_test_one_int_nested__u_0
+   LDA   #$DD
+   STA   __zpabi_test_one_int_nested__u_1
+   LDA   #$F1
+   STA   __zpabi_test_one_int_nested__u_2
+   STA   __zpabi_test_one_int_nested__u_5
+   LDA   #$78
+   STA   __zpabi_test_one_int_nested__u_3
+   LDA   #$D0
+   STA   __zpabi_test_one_int_nested__u_4
+   LDA   #$B1
+   STA   __zpabi_test_one_int_nested__u_6
+   LDA   #$4B
+   STA   __zpabi_test_one_int_nested__u_7
+   JSR   test_one_int_nested
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@4
+   TAX
+   LDA   #$05
+   RTS
+.if_end@4:
+   LDA   #$57
+   STA   __local_main__cim_0
+   LDA   #$58
+   STA   __local_main__cim_1
+   LDA   #$59
+   STA   __local_main__cim_2
+   LDA   #$5A
+   STA   __local_main__cim_3
+   LDA   #$00
+   STA   __local_main__cim_4
+   LDA   #$57
+   STA   __zpabi_test_char_int_mixed__u_0
+   LDA   #$58
+   STA   __zpabi_test_char_int_mixed__u_1
+   LDA   #$59
+   STA   __zpabi_test_char_int_mixed__u_2
+   LDA   #$5A
+   STA   __zpabi_test_char_int_mixed__u_3
+   LDA   #$00
+   STA   __zpabi_test_char_int_mixed__u_4
+   STA   __zpabi_test_char_int_mixed__u_5
+   STA   __zpabi_test_char_int_mixed__u_6
+   JSR   test_char_int_mixed
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@5
+   TAX
+   LDA   #$06
+   RTS
+.if_end@5:
+   LDA   #$C7
+   STA   __local_main__large_struct_1
+   LDA   #$CF
+   STA   __local_main__large_struct_2
+   LDA   #$C4
+   STA   __local_main__large_struct_3
+   LDA   #$C7
+   STA   __zpabi_test_has_union__s_0
+   LDA   #$CF
+   STA   __zpabi_test_has_union__s_1
+   LDA   #$C4
+   STA   __zpabi_test_has_union__s_2
+   LDA   __local_main__gax2_14
+   STA   __zpabi_test_has_union__s_3
+   JSR   test_has_union
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@6
+   TAX
+   LDA   #$07
+   RTS
+.if_end@6:
+   LDA   __local_main__large_struct_2
+   LDX   __local_main__large_struct_3
+   STX   __local_main__hswi+2
+   LDX   __local_main__gax2_14
+   STX   __local_main__hswi+3
+   LDX   __local_main__large_struct_1
+   STX   __zpabi_test_has_struct_with_ints__u_0
+   STA   __zpabi_test_has_struct_with_ints__u_1
+   LDA   __local_main__hswi+2
+   STA   __zpabi_test_has_struct_with_ints__u_2
+   LDA   __local_main__hswi+3
+   STA   __zpabi_test_has_struct_with_ints__u_3
+   LDA   __local_main__hswi+4
+   STA   __zpabi_test_has_struct_with_ints__u_4
+   LDA   __local_main__hswi+5
+   STA   __zpabi_test_has_struct_with_ints__u_5
+   LDA   __local_main__hswi+6
+   STA   __zpabi_test_has_struct_with_ints__u_6
+   LDA   __local_main__hswi+7
+   STA   __zpabi_test_has_struct_with_ints__u_7
+   JSR   test_has_struct_with_ints
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@7
+   TAX
+   LDA   #$08
+   RTS
+.if_end@7:
+   LDA   #$00
+   STA   __local_main__gax_4
+   STA   __local_main__gax_8
+   LDA   #$24
+   STA   __local_main__gax_10
+   LDA   #$40
+   STA   __local_main__gax_11
+   LDA   #$00
+   STA   __local_main__gax_12
+   LDA   #$26
+   STA   __local_main__large_struct_2
+   LDA   #$40
+   STA   __local_main__large_struct_3
+   LDA   #$00
+   STA   __zpabi_test_two_doubles__u_0
+   STA   __zpabi_test_two_doubles__u_1
+   STA   __zpabi_test_two_doubles__u_2
+   STA   __zpabi_test_two_doubles__u_3
+   STA   __zpabi_test_two_doubles__u_4
+   STA   __zpabi_test_two_doubles__u_5
+   STA   __zpabi_test_two_doubles__u_8
+   STA   __zpabi_test_two_doubles__u_9
+   STA   __zpabi_test_two_doubles__u_10
+   STA   __zpabi_test_two_doubles__u_11
+   STA   __zpabi_test_two_doubles__u_12
+   STA   __zpabi_test_two_doubles__u_13
+   LDA   #$24
+   STA   __zpabi_test_two_doubles__u_6
+   LDA   #$26
+   STA   __zpabi_test_two_doubles__u_14
+   LDA   #$40
+   STA   __zpabi_test_two_doubles__u_7
+   STA   __zpabi_test_two_doubles__u_15
+   JSR   test_two_doubles
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@8
+   TAX
+   LDA   #$09
+   RTS
+.if_end@8:
+   LDA   __local_main__gax_10
+   LDX   __local_main__gax_11
+   STX   __local_main__hxu+7
+   LDX   __local_main__gax_12
+   STX   __local_main__hxu+8
+   LDX   __local_main__large_struct_2
+   STX   __local_main__hxu+14
+   LDX   __local_main__large_struct_3
+   STX   __local_main__hxu+15
+   LDX   __local_main__gax_4
+   STX   __zpabi_test_has_xmm_union__u_0
+   STX   __zpabi_test_has_xmm_union__u_1
+   STX   __zpabi_test_has_xmm_union__u_2
+   STX   __zpabi_test_has_xmm_union__u_3
+   STX   __zpabi_test_has_xmm_union__u_4
+   STX   __zpabi_test_has_xmm_union__u_5
+   STA   __zpabi_test_has_xmm_union__u_6
+   LDA   __local_main__hxu+7
+   STA   __zpabi_test_has_xmm_union__u_7
+   LDA   __local_main__hxu+8
+   STA   __zpabi_test_has_xmm_union__u_8
+   STA   __zpabi_test_has_xmm_union__u_9
+   STA   __zpabi_test_has_xmm_union__u_10
+   STA   __zpabi_test_has_xmm_union__u_11
+   STA   __zpabi_test_has_xmm_union__u_12
+   STA   __zpabi_test_has_xmm_union__u_13
+   LDA   __local_main__hxu+14
+   STA   __zpabi_test_has_xmm_union__u_14
+   LDA   __local_main__hxu+15
+   STA   __zpabi_test_has_xmm_union__u_15
+   JSR   test_has_xmm_union
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@9
+   TAX
+   LDA   #$0A
+   RTS
+.if_end@9:
+   LDA   __local_main__od_0
+   STA   __local_main__ds
+   LDA   __local_main__od_4
+   STA   __local_main__ds+4
+   LDA   __local_main__od_5
+   STA   __local_main__ds+5
+   LDA   __local_main__od_6
+   STA   __local_main__ds+6
+   LDA   __local_main__od_7
+   STA   __local_main__ds+7
+   LDA   #$CD
+   STA   __local_main__ds+8
+   LDA   #$CC
+   STA   __local_main__ds+9
+   LDA   #$DC
+   STA   __local_main__ds+13
+   LDA   #$5E
+   STA   __local_main__ds+14
+   LDA   #$40
+   STA   __local_main__ds+15
+   LDA   __local_main__od_0
+   STA   __zpabi_test_dbl_struct__s_0
+   STA   __zpabi_test_dbl_struct__s_1
+   STA   __zpabi_test_dbl_struct__s_2
+   STA   __zpabi_test_dbl_struct__s_3
+   LDA   __local_main__ds+4
+   STA   __zpabi_test_dbl_struct__s_4
+   LDA   __local_main__ds+5
+   STA   __zpabi_test_dbl_struct__s_5
+   LDA   __local_main__ds+6
+   STA   __zpabi_test_dbl_struct__s_6
+   LDA   __local_main__ds+7
+   STA   __zpabi_test_dbl_struct__s_7
+   LDA   #$CD
+   STA   __zpabi_test_dbl_struct__s_8
+   LDA   #$CC
+   STA   __zpabi_test_dbl_struct__s_9
+   STA   __zpabi_test_dbl_struct__s_10
+   STA   __zpabi_test_dbl_struct__s_11
+   STA   __zpabi_test_dbl_struct__s_12
+   LDA   #$DC
+   STA   __zpabi_test_dbl_struct__s_13
+   LDA   #$5E
+   STA   __zpabi_test_dbl_struct__s_14
+   LDA   #$40
+   STA   __zpabi_test_dbl_struct__s_15
+   JSR   test_dbl_struct
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@10
+   TAX
+   LDA   #$0B
+   RTS
+.if_end@10:
+   LDA   __local_main__ds+4
+   LDX   __local_main__ds+5
+   STX   __local_main__hds+5
+   LDX   __local_main__ds+6
+   STX   __local_main__hds+6
+   LDX   __local_main__ds+7
+   STX   __local_main__hds+7
+   LDX   __local_main__ds+8
+   STX   __local_main__hds+8
+   LDX   __local_main__ds+9
+   STX   __local_main__hds+9
+   LDX   __local_main__ds+13
+   STX   __local_main__hds+13
+   LDX   __local_main__ds+14
+   STX   __local_main__hds+14
+   LDX   __local_main__ds+15
+   STX   __local_main__hds+15
+   LDX   __local_main__ds
+   STX   __zpabi_test_has_dbl_struct__u_0
+   STX   __zpabi_test_has_dbl_struct__u_1
+   STX   __zpabi_test_has_dbl_struct__u_2
+   STX   __zpabi_test_has_dbl_struct__u_3
+   STA   __zpabi_test_has_dbl_struct__u_4
+   LDA   __local_main__hds+5
+   STA   __zpabi_test_has_dbl_struct__u_5
+   LDA   __local_main__hds+6
+   STA   __zpabi_test_has_dbl_struct__u_6
+   LDA   __local_main__hds+7
+   STA   __zpabi_test_has_dbl_struct__u_7
+   LDA   __local_main__hds+8
+   STA   __zpabi_test_has_dbl_struct__u_8
+   LDA   __local_main__hds+9
+   STA   __zpabi_test_has_dbl_struct__u_9
+   STA   __zpabi_test_has_dbl_struct__u_10
+   STA   __zpabi_test_has_dbl_struct__u_11
+   STA   __zpabi_test_has_dbl_struct__u_12
+   LDA   __local_main__hds+13
+   STA   __zpabi_test_has_dbl_struct__u_13
+   LDA   __local_main__hds+14
+   STA   __zpabi_test_has_dbl_struct__u_14
+   LDA   __local_main__hds+15
+   STA   __zpabi_test_has_dbl_struct__u_15
+   JSR   test_has_dbl_struct
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@11
+   TAX
+   LDA   #$0C
+   RTS
+.if_end@11:
+   LDA   #$43
+   STA   __zpabi_test_char_arr__u_0
+   LDA   #$68
+   STA   __zpabi_test_char_arr__u_1
+   LDA   #$61
+   STA   __zpabi_test_char_arr__u_2
+   LDA   #$72
+   STA   __zpabi_test_char_arr__u_3
+   LDA   #$73
+   STA   __zpabi_test_char_arr__u_4
+   LDA   #$21
+   STA   __zpabi_test_char_arr__u_5
+   LDA   #$00
+   STA   __zpabi_test_char_arr__u_6
+   STA   __zpabi_test_char_arr__u_7
+   STA   __zpabi_test_char_arr__u_8
+   STA   __zpabi_test_char_arr__u_9
+   STA   __zpabi_test_char_arr__u_10
+   JSR   test_char_arr
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@12
+   TAX
+   LDA   #$0D
+   RTS
+.if_end@12:
+   LDA   #$00
+   STA   __zpabi_test_two_arrs__u_0
+   STA   __zpabi_test_two_arrs__u_1
+   STA   __zpabi_test_two_arrs__u_2
+   STA   __zpabi_test_two_arrs__u_3
+   STA   __zpabi_test_two_arrs__u_4
+   STA   __zpabi_test_two_arrs__u_8
+   STA   __zpabi_test_two_arrs__u_9
+   STA   __zpabi_test_two_arrs__u_10
+   STA   __zpabi_test_two_arrs__u_11
+   STA   __zpabi_test_two_arrs__u_12
+   STA   __zpabi_test_two_arrs__u_13
+   LDA   #$BD
+   STA   __zpabi_test_two_arrs__u_5
+   LDA   #$FF
+   STA   __zpabi_test_two_arrs__u_6
+   LDA   #$2D
+   STA   __zpabi_test_two_arrs__u_14
+   LDA   #$40
+   STA   __zpabi_test_two_arrs__u_7
+   STA   __zpabi_test_two_arrs__u_15
+   JSR   test_two_arrs
+   STX   __local_main__gax2_1
+   ORA   __local_main__gax2_1
+   BNE   .if_end@13
+   TAX
+   LDA   #$0E
+   RTS
+.if_end@13:
+   LDA   #$64
+   STA   __zpabi_test_two_eightbyte_has_struct__u_0
+   LDA   #$00
+   STA   __zpabi_test_two_eightbyte_has_struct__u_1
+   STA   __zpabi_test_two_eightbyte_has_struct__u_3
+   LDA   #$C8
+   STA   __zpabi_test_two_eightbyte_has_struct__u_2
+   LDA   #$2C
+   STA   __zpabi_test_two_eightbyte_has_struct__u_4
+   LDA   #$01
+   STA   __zpabi_test_two_eightbyte_has_struct__u_5
+   LDA   __local_main__gax2_11
+   STA   __zpabi_test_two_eightbyte_has_struct__u_6
+   LDA   __local_main__gax2_10
+   STA   __zpabi_test_two_eightbyte_has_struct__u_7
+   LDA   __local_main__gax2_9
+   STA   __zpabi_test_two_eightbyte_has_struct__u_8
+   LDA   __local_main__gax2_8
+   STA   __zpabi_test_two_eightbyte_has_struct__u_9
+   LDA   __local_main__gax2_7
+   STA   __zpabi_test_two_eightbyte_has_struct__u_10
+   LDA   __local_main__gax2_6
+   STA   __zpabi_test_two_eightbyte_has_struct__u_11
+   LDA   __local_main__gax2_5
+   STA   __zpabi_test_two_eightbyte_has_struct__u_12
+   LDA   __local_main__gax2_4
+   STA   __zpabi_test_two_eightbyte_has_struct__u_13
+   LDA   __local_main__gax2_3
+   STA   __zpabi_test_two_eightbyte_has_struct__u_14
+   LDA   __local_main__gax2_2
+   STA   __zpabi_test_two_eightbyte_has_struct__u_15
+   JSR   test_two_eightbyte_has_struct
+   STX   __local_main__gax2_7
+   ORA   __local_main__gax2_7
+   BNE   .if_end@14
+   TAX
+   LDA   #$0F
+   RTS
+.if_end@14:
+   LDA   #$78
+   STA   __zpabi_test_two_structs__u_0
+   LDA   #$00
+   STA   __zpabi_test_two_structs__u_1
+   STA   __zpabi_test_two_structs__u_2
+   STA   __zpabi_test_two_structs__u_3
+   STA   __zpabi_test_two_structs__u_4
+   LDA   #$EC
+   STA   __zpabi_test_two_structs__u_5
+   LDA   #$2B
+   STA   __zpabi_test_two_structs__u_6
+   LDA   #$55
+   STA   __zpabi_test_two_structs__u_7
+   LDA   #$41
+   STA   __zpabi_test_two_structs__u_8
+   LDA   __local_main__gax2_8
+   STA   __zpabi_test_two_structs__u_9
+   JSR   test_two_structs
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@15
+   TAX
+   LDA   #$10
+   RTS
+.if_end@15:
+   LDA   #$FF
+   STA   __local_main__hnbs+1
+   LDA   #$00
+   STA   __local_main__hnbs
+   STA   __local_main__gax2_12
+.loop@0_start:
+   AND   #$01
+   BEQ   .cond_else@16
+   LDA   #$FF
+.cond_else@16:
+.cond_end@17:
+   STA   __local_main__gax2_13
+   LDA   __local_main__gax2_12
+   CLC
+   ADC   #<__local_main__hnbs
+   TAY
+   LDA   #$00
+   ADC   #>__local_main__hnbs
+   STA   DPTR+1
+   TYA
+   STA   DPTR
+   LDA   __local_main__gax2_13
+   LDY   #$02
+   STA   (DPTR),Y
+   INC   __local_main__gax2_12
+   LDA   __local_main__gax2_12
+   CMP   #$05
+   BNE   .loop@0_start
+   LDA   #$00
+   STA   __local_main__hnbs+6
+   LDA   __local_main__hnbs
+   STA   __zpabi_test_has_nine_byte_struct__u_0
+   LDA   __local_main__hnbs+1
+   STA   __zpabi_test_has_nine_byte_struct__u_1
+   LDA   __local_main__hnbs+2
+   STA   __zpabi_test_has_nine_byte_struct__u_2
+   LDA   __local_main__hnbs+3
+   STA   __zpabi_test_has_nine_byte_struct__u_3
+   LDA   __local_main__hnbs+4
+   STA   __zpabi_test_has_nine_byte_struct__u_4
+   LDA   __local_main__hnbs+5
+   STA   __zpabi_test_has_nine_byte_struct__u_5
+   LDA   #$00
+   STA   __zpabi_test_has_nine_byte_struct__u_6
+   JSR   test_has_nine_byte_struct
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@18
+   TAX
+   LDA   #$11
+   RTS
+.if_end@18:
+   LDA   #$01
+   STA   __zpabi_test_has_uneven_union__s_0
+   LDA   #$21
+   STA   __zpabi_test_has_uneven_union__s_2
+   LDA   #$40
+   STA   __zpabi_test_has_uneven_union__s_3
+   LDA   #$23
+   STA   __zpabi_test_has_uneven_union__s_4
+   LDA   #$24
+   STA   __zpabi_test_has_uneven_union__s_5
+   LDA   #$00
+   STA   __zpabi_test_has_uneven_union__s_1
+   STA   __zpabi_test_has_uneven_union__s_6
+   JSR   test_has_uneven_union
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@19
+   TAX
+   LDA   #$12
+   RTS
+.if_end@19:
+   LDA   __local_main__hnbs+1
+   LDX   __local_main__hnbs+2
+   STX   __local_main__hou+2
+   LDX   __local_main__hnbs+3
+   STX   __local_main__hou+3
+   LDX   __local_main__hnbs+4
+   STX   __local_main__hou+4
+   LDX   __local_main__hnbs+5
+   STX   __local_main__hou+5
+   LDX   __local_main__hnbs
+   STX   __zpabi_test_has_other_unions__u_0
+   STA   __zpabi_test_has_other_unions__u_1
+   LDA   __local_main__hou+2
+   STA   __zpabi_test_has_other_unions__u_2
+   LDA   __local_main__hou+3
+   STA   __zpabi_test_has_other_unions__u_3
+   LDA   __local_main__hou+4
+   STA   __zpabi_test_has_other_unions__u_4
+   LDA   __local_main__hou+5
+   STA   __zpabi_test_has_other_unions__u_5
+   LDA   #$00
+   STA   __zpabi_test_has_other_unions__u_6
+   LDA   __local_main__hou+7
+   STA   __zpabi_test_has_other_unions__u_7
+   LDA   __local_main__hou+8
+   STA   __zpabi_test_has_other_unions__u_8
+   LDA   __local_main__hou+9
+   STA   __zpabi_test_has_other_unions__u_9
+   LDA   __local_main__hou+10
+   STA   __zpabi_test_has_other_unions__u_10
+   LDA   __local_main__hou+11
+   STA   __zpabi_test_has_other_unions__u_11
+   LDA   __local_main__hou+12
+   STA   __zpabi_test_has_other_unions__u_12
+   LDA   __local_main__hou+13
+   STA   __zpabi_test_has_other_unions__u_13
+   LDA   __local_main__hou+14
+   STA   __zpabi_test_has_other_unions__u_14
+   LDA   __local_main__hou+15
+   STA   __zpabi_test_has_other_unions__u_15
+   JSR   test_has_other_unions
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@20
+   TAX
+   LDA   #$13
+   RTS
+.if_end@20:
+   LDA   #$00
+   STA   __zpabi_test_union_array__u_0
+   STA   __zpabi_test_union_array__u_1
+   STA   __zpabi_test_union_array__u_2
+   STA   __zpabi_test_union_array__u_3
+   STA   __zpabi_test_union_array__u_4
+   STA   __zpabi_test_union_array__u_5
+   STA   __zpabi_test_union_array__u_8
+   STA   __zpabi_test_union_array__u_9
+   STA   __zpabi_test_union_array__u_10
+   STA   __zpabi_test_union_array__u_11
+   STA   __zpabi_test_union_array__u_12
+   STA   __zpabi_test_union_array__u_13
+   LDA   #$34
+   STA   __zpabi_test_union_array__u_6
+   LDA   #$3E
+   STA   __zpabi_test_union_array__u_14
+   LDA   #$C0
+   STA   __zpabi_test_union_array__u_7
+   STA   __zpabi_test_union_array__u_15
+   JSR   test_union_array
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@21
+   TAX
+   LDA   #$14
+   RTS
+.if_end@21:
+   LDA   #$51
+   STA   __zpabi_test_uneven_union_array__u_0
+   LDA   #$57
+   STA   __zpabi_test_uneven_union_array__u_1
+   LDA   #$45
+   STA   __zpabi_test_uneven_union_array__u_2
+   LDA   #$52
+   STA   __zpabi_test_uneven_union_array__u_3
+   LDA   #$54
+   STA   __zpabi_test_uneven_union_array__u_5
+   LDA   #$59
+   STA   __zpabi_test_uneven_union_array__u_6
+   LDA   #$55
+   STA   __zpabi_test_uneven_union_array__u_7
+   LDA   #$49
+   STA   __zpabi_test_uneven_union_array__u_8
+   LDA   #$00
+   STA   __zpabi_test_uneven_union_array__u_4
+   STA   __zpabi_test_uneven_union_array__u_9
+   JSR   test_uneven_union_array
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@22
+   TAX
+   LDA   #$15
+   RTS
+.if_end@22:
+   LDA   #$41
+   STA   __zpabi_test_has_small_struct_array__u_0
+   LDA   #$53
+   STA   __zpabi_test_has_small_struct_array__u_1
+   LDA   #$00
+   STA   __zpabi_test_has_small_struct_array__u_2
+   STA   __zpabi_test_has_small_struct_array__u_6
+   STA   __zpabi_test_has_small_struct_array__u_10
+   LDA   #$0A
+   STA   __zpabi_test_has_small_struct_array__u_3
+   LDA   #$44
+   STA   __zpabi_test_has_small_struct_array__u_4
+   LDA   #$46
+   STA   __zpabi_test_has_small_struct_array__u_5
+   LDA   #$0B
+   STA   __zpabi_test_has_small_struct_array__u_7
+   LDA   #$47
+   STA   __zpabi_test_has_small_struct_array__u_8
+   LDA   #$48
+   STA   __zpabi_test_has_small_struct_array__u_9
+   LDA   #$0C
+   STA   __zpabi_test_has_small_struct_array__u_11
+   JSR   test_has_small_struct_array
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@23
+   TAX
+   LDA   #$16
+   RTS
+.if_end@23:
+   LDA   #$00
+   STA   __local_main__gax_0
+   LDA   #$26
+   STA   __local_main__gax_6
+   LDA   #$40
+   STA   __local_main__gax_7
+   STA   __local_main__gax_15
+   LDA   #$28
+   STA   __local_main__gax_14
+   LDA   #$00
+   STA   __zpabi_test_gp_and_xmm__u_0
+   STA   __zpabi_test_gp_and_xmm__u_1
+   STA   __zpabi_test_gp_and_xmm__u_2
+   STA   __zpabi_test_gp_and_xmm__u_3
+   STA   __zpabi_test_gp_and_xmm__u_4
+   STA   __zpabi_test_gp_and_xmm__u_5
+   LDA   #$26
+   STA   __zpabi_test_gp_and_xmm__u_6
+   LDA   #$40
+   STA   __zpabi_test_gp_and_xmm__u_7
+   LDA   __local_main__gax_8
+   STA   __zpabi_test_gp_and_xmm__u_8
+   STA   __zpabi_test_gp_and_xmm__u_9
+   STA   __zpabi_test_gp_and_xmm__u_10
+   STA   __zpabi_test_gp_and_xmm__u_11
+   STA   __zpabi_test_gp_and_xmm__u_12
+   STA   __zpabi_test_gp_and_xmm__u_13
+   LDA   #$28
+   STA   __zpabi_test_gp_and_xmm__u_14
+   LDA   #$40
+   STA   __zpabi_test_gp_and_xmm__u_15
+   JSR   test_gp_and_xmm
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@24
+   TAX
+   LDA   #$17
+   RTS
+.if_end@24:
+   LDA   #$FB
+   STA   __zpabi_test_scalar_and_struct__u_0
+   LDA   #$33
+   STA   __zpabi_test_scalar_and_struct__u_1
+   STA   __zpabi_test_scalar_and_struct__u_2
+   STA   __zpabi_test_scalar_and_struct__u_3
+   STA   __zpabi_test_scalar_and_struct__u_4
+   STA   __zpabi_test_scalar_and_struct__u_5
+   STA   __zpabi_test_scalar_and_struct__u_6
+   LDA   #$56
+   STA   __zpabi_test_scalar_and_struct__u_7
+   LDA   #$C0
+   STA   __zpabi_test_scalar_and_struct__u_8
+   JSR   test_scalar_and_struct
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@25
+   TAX
+   LDA   #$18
+   RTS
+.if_end@25:
+   LDA   #>__local_main__htu
+   STA   __local_main__0
+   LDA   __local_main__cim_0
+   STA   __local_main__htu
+   LDA   __local_main__cim_1
+   STA   __local_main__htu+1
+   LDA   __local_main__cim_2
+   STA   __local_main__htu+2
+   LDA   __local_main__cim_3
+   STA   __local_main__htu+3
+   LDA   __local_main__cim_4
+   STA   __local_main__htu+4
+   STA   __local_main__htu+5
+   STA   __local_main__htu+6
+   LDA   #<__local_main__htu
+   CLC
+   ADC   #$07
+   BCC   .carry_inc@0
+   INC   __local_main__0
+.carry_inc@0:
+   STA   DPTR
+   LDA   __local_main__0
+   STA   DPTR+1
+   LDA   __local_main__od_0
+   JSR   main@run0
+   LDA   __local_main__od_4
+   LDY   #$04
+   STA   (DPTR),Y
+   LDA   __local_main__od_5
+   INY
+   STA   (DPTR),Y
+   LDA   __local_main__od_6
+   INY
+   STA   (DPTR),Y
+   LDA   __local_main__od_7
+   INY
+   STA   (DPTR),Y
+   LDA   __local_main__htu
+   STA   __zpabi_test_has_two_unions__s_0
+   LDA   __local_main__htu+1
+   STA   __zpabi_test_has_two_unions__s_1
+   LDA   __local_main__htu+2
+   STA   __zpabi_test_has_two_unions__s_2
+   LDA   __local_main__htu+3
+   STA   __zpabi_test_has_two_unions__s_3
+   LDA   __local_main__htu+4
+   STA   __zpabi_test_has_two_unions__s_4
+   LDA   __local_main__htu+5
+   STA   __zpabi_test_has_two_unions__s_5
+   LDA   __local_main__htu+6
+   STA   __zpabi_test_has_two_unions__s_6
+   LDA   __local_main__htu+7
+   STA   __zpabi_test_has_two_unions__s_7
+   LDA   __local_main__htu+8
+   STA   __zpabi_test_has_two_unions__s_8
+   LDA   __local_main__htu+9
+   STA   __zpabi_test_has_two_unions__s_9
+   LDA   __local_main__htu+10
+   STA   __zpabi_test_has_two_unions__s_10
+   LDA   __local_main__htu+11
+   STA   __zpabi_test_has_two_unions__s_11
+   LDA   __local_main__htu+12
+   STA   __zpabi_test_has_two_unions__s_12
+   LDA   __local_main__htu+13
+   STA   __zpabi_test_has_two_unions__s_13
+   LDA   __local_main__htu+14
+   STA   __zpabi_test_has_two_unions__s_14
+   JSR   test_has_two_unions
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@26
+   TAX
+   LDA   #$19
+   RTS
+.if_end@26:
+   LDA   #$00
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_0
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_1
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_2
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_3
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_4
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_5
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_8
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_9
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_10
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_11
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_12
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_13
+   LDA   #$36
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_6
+   LDA   #$40
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_14
+   LDA   #$C0
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_7
+   STA   __zpabi_test_small_struct_arr_and_dbl__u_15
+   JSR   test_small_struct_arr_and_dbl
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@27
+   TAX
+   LDA   #$1A
+   RTS
+.if_end@27:
+   LDA   #$00
+   STA   __local_main__gax2_6
+   LDA   #$20
+   STA   __local_main__gax2_12
+   LDA   #$C0
+   STA   __local_main__gax2_13
+   LDA   #$F8
+   STA   __local_main__gax2_14
+   LDA   #$FF
+   STA   __local_main__gax2_15
+   LDA   #$00
+   STA   __zpabi_test_xmm_and_gp__u_0
+   STA   __zpabi_test_xmm_and_gp__u_1
+   STA   __zpabi_test_xmm_and_gp__u_2
+   STA   __zpabi_test_xmm_and_gp__u_3
+   STA   __zpabi_test_xmm_and_gp__u_4
+   STA   __zpabi_test_xmm_and_gp__u_5
+   LDA   #$20
+   STA   __zpabi_test_xmm_and_gp__u_6
+   LDA   #$C0
+   STA   __zpabi_test_xmm_and_gp__u_7
+   LDA   #$F8
+   STA   __zpabi_test_xmm_and_gp__u_8
+   LDA   #$FF
+   STA   __zpabi_test_xmm_and_gp__u_9
+   JSR   test_xmm_and_gp
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@28
+   TAX
+   LDA   #$1B
+   RTS
+.if_end@28:
+   LDA   __local_main__gax2_12
+   LDX   __local_main__gax2_13
+   STX   __local_main__xagn+7
+   LDX   __local_main__gax2_14
+   STX   __local_main__xagn+8
+   LDX   __local_main__gax2_15
+   STX   __local_main__xagn+9
+   LDX   __local_main__gax2_6
+   STX   __zpabi_test_xmm_and_gp_nested__u_0
+   STX   __zpabi_test_xmm_and_gp_nested__u_1
+   STX   __zpabi_test_xmm_and_gp_nested__u_2
+   STX   __zpabi_test_xmm_and_gp_nested__u_3
+   STX   __zpabi_test_xmm_and_gp_nested__u_4
+   STX   __zpabi_test_xmm_and_gp_nested__u_5
+   STA   __zpabi_test_xmm_and_gp_nested__u_6
+   LDA   __local_main__xagn+7
+   STA   __zpabi_test_xmm_and_gp_nested__u_7
+   LDA   __local_main__xagn+8
+   STA   __zpabi_test_xmm_and_gp_nested__u_8
+   LDA   __local_main__xagn+9
+   STA   __zpabi_test_xmm_and_gp_nested__u_9
+   LDA   __local_main__xagn+10
+   STA   __zpabi_test_xmm_and_gp_nested__u_10
+   LDA   __local_main__xagn+11
+   STA   __zpabi_test_xmm_and_gp_nested__u_11
+   LDA   __local_main__xagn+12
+   STA   __zpabi_test_xmm_and_gp_nested__u_12
+   LDA   __local_main__xagn+13
+   STA   __zpabi_test_xmm_and_gp_nested__u_13
+   LDA   __local_main__xagn+14
+   STA   __zpabi_test_xmm_and_gp_nested__u_14
+   LDA   __local_main__xagn+15
+   STA   __zpabi_test_xmm_and_gp_nested__u_15
+   JSR   test_xmm_and_gp_nested
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@29
+   TAX
+   LDA   #$1C
+   RTS
+.if_end@29:
+   LDA   #$00
+   STA   __zpabi_test_lotsa_doubles__u_0
+   STA   __zpabi_test_lotsa_doubles__u_1
+   STA   __zpabi_test_lotsa_doubles__u_2
+   STA   __zpabi_test_lotsa_doubles__u_3
+   STA   __zpabi_test_lotsa_doubles__u_4
+   STA   __zpabi_test_lotsa_doubles__u_8
+   STA   __zpabi_test_lotsa_doubles__u_9
+   STA   __zpabi_test_lotsa_doubles__u_10
+   STA   __zpabi_test_lotsa_doubles__u_11
+   STA   __zpabi_test_lotsa_doubles__u_12
+   STA   __zpabi_test_lotsa_doubles__u_16
+   STA   __zpabi_test_lotsa_doubles__u_17
+   STA   __zpabi_test_lotsa_doubles__u_18
+   STA   __zpabi_test_lotsa_doubles__u_19
+   STA   __zpabi_test_lotsa_doubles__u_20
+   LDA   #$C0
+   STA   __zpabi_test_lotsa_doubles__u_5
+   LDA   #$40
+   STA   __zpabi_test_lotsa_doubles__u_7
+   STA   __zpabi_test_lotsa_doubles__u_15
+   STA   __zpabi_test_lotsa_doubles__u_21
+   STA   __zpabi_test_lotsa_doubles__u_23
+   LDA   #$80
+   STA   __zpabi_test_lotsa_doubles__u_13
+   LDA   #$58
+   STA   __zpabi_test_lotsa_doubles__u_6
+   STA   __zpabi_test_lotsa_doubles__u_14
+   STA   __zpabi_test_lotsa_doubles__u_22
+   JSR   test_lotsa_doubles
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@30
+   TAX
+   LDA   #$1D
+   RTS
+.if_end@30:
+   LDA   #$61
+   STA   __zpabi_test_lotsa_chars__u_0
+   STA   __zpabi_test_lotsa_chars__u_4
+   LDA   #$73
+   STA   __zpabi_test_lotsa_chars__u_1
+   STA   __zpabi_test_lotsa_chars__u_7
+   STA   __zpabi_test_lotsa_chars__u_13
+   LDA   #$66
+   STA   __zpabi_test_lotsa_chars__u_2
+   STA   __zpabi_test_lotsa_chars__u_9
+   LDA   #$6C
+   STA   __zpabi_test_lotsa_chars__u_3
+   STA   __zpabi_test_lotsa_chars__u_10
+   LDA   #$6B
+   STA   __zpabi_test_lotsa_chars__u_5
+   STA   __zpabi_test_lotsa_chars__u_11
+   LDA   #$6A
+   STA   __zpabi_test_lotsa_chars__u_6
+   STA   __zpabi_test_lotsa_chars__u_12
+   LDA   #$64
+   STA   __zpabi_test_lotsa_chars__u_8
+   LDA   #$00
+   STA   __zpabi_test_lotsa_chars__u_14
+   STA   __zpabi_test_lotsa_chars__u_15
+   STA   __zpabi_test_lotsa_chars__u_16
+   STA   __zpabi_test_lotsa_chars__u_17
+   JSR   test_lotsa_chars
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@31
+   TAX
+   LDA   #$1E
+   RTS
+.if_end@31:
+   LDA   #$00
+   STA   __local_main__gax2_0
+   STA   __zpabi_test_contains_large_struct__u_1
+   STA   __zpabi_test_contains_large_struct__u_2
+   STA   __zpabi_test_contains_large_struct__u_3
+   STA   __zpabi_test_contains_large_struct__u_4
+   STA   __zpabi_test_contains_large_struct__u_5
+   STA   __zpabi_test_contains_large_struct__u_6
+   STA   __zpabi_test_contains_large_struct__u_7
+   LDA   #$64
+   STA   __zpabi_test_contains_large_struct__u_0
+   LDA   #$59
+   STA   __zpabi_test_contains_large_struct__u_8
+   LDA   #$40
+   STA   __zpabi_test_contains_large_struct__u_9
+   LDA   #$41
+   STA   __zpabi_test_contains_large_struct__u_10
+   LDA   #$20
+   STA   __zpabi_test_contains_large_struct__u_11
+   LDA   #$73
+   STA   __zpabi_test_contains_large_struct__u_12
+   LDA   #$74
+   STA   __zpabi_test_contains_large_struct__u_13
+   STA   __zpabi_test_contains_large_struct__u_17
+   LDA   #$72
+   STA   __zpabi_test_contains_large_struct__u_14
+   LDA   #$75
+   STA   __zpabi_test_contains_large_struct__u_15
+   LDA   #$63
+   STA   __zpabi_test_contains_large_struct__u_16
+   LDA   #$21
+   STA   __zpabi_test_contains_large_struct__u_18
+   LDA   #$00
+   STA   __zpabi_test_contains_large_struct__u_19
+   JSR   test_contains_large_struct
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@32
+   TAX
+   LDA   #$1F
+   RTS
+.if_end@32:
+   LDA   #>__local_main__cua
+   STA   __local_main__0
+   LDA   __local_main__gax_0
+   STA   __local_main__cua
+   STA   __local_main__cua+1
+   STA   __local_main__cua+2
+   STA   __local_main__cua+3
+   STA   __local_main__cua+4
+   STA   __local_main__cua+5
+   LDA   __local_main__gax_6
+   STA   __local_main__cua+6
+   LDA   __local_main__gax_7
+   STA   __local_main__cua+7
+   LDA   __local_main__gax_8
+   STA   __local_main__cua+8
+   STA   __local_main__cua+9
+   STA   __local_main__cua+10
+   STA   __local_main__cua+11
+   STA   __local_main__cua+12
+   STA   __local_main__cua+13
+   LDA   __local_main__gax_14
+   STA   __local_main__cua+14
+   LDA   __local_main__gax_15
+   STA   __local_main__cua+15
+   LDA   #<__local_main__cua
+   CLC
+   ADC   #$10
+   BCC   .carry_inc@1
+   INC   __local_main__0
+.carry_inc@1:
+   STA   DPTR
+   LDA   __local_main__0
+   STA   DPTR+1
+   LDA   __local_main__gax2_0
+   JSR   main@run0
+   LDY   #$04
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   LDA   #$C0
+   INY
+   STA   (DPTR),Y
+   LDA   #$00
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   LDA   #$F0
+   INY
+   STA   (DPTR),Y
+   LDA   #$BF
+   INY
+   STA   (DPTR),Y
+   LDA   __local_main__cua
+   STA   __zpabi_test_contains_union_array__u_0
+   LDA   __local_main__cua+1
+   STA   __zpabi_test_contains_union_array__u_1
+   LDA   __local_main__cua+2
+   STA   __zpabi_test_contains_union_array__u_2
+   LDA   __local_main__cua+3
+   STA   __zpabi_test_contains_union_array__u_3
+   LDA   __local_main__cua+4
+   STA   __zpabi_test_contains_union_array__u_4
+   LDA   __local_main__cua+5
+   STA   __zpabi_test_contains_union_array__u_5
+   LDA   __local_main__cua+6
+   STA   __zpabi_test_contains_union_array__u_6
+   LDA   __local_main__cua+7
+   STA   __zpabi_test_contains_union_array__u_7
+   LDA   __local_main__cua+8
+   STA   __zpabi_test_contains_union_array__u_8
+   LDA   __local_main__cua+9
+   STA   __zpabi_test_contains_union_array__u_9
+   LDA   __local_main__cua+10
+   STA   __zpabi_test_contains_union_array__u_10
+   LDA   __local_main__cua+11
+   STA   __zpabi_test_contains_union_array__u_11
+   LDA   __local_main__cua+12
+   STA   __zpabi_test_contains_union_array__u_12
+   LDA   __local_main__cua+13
+   STA   __zpabi_test_contains_union_array__u_13
+   LDA   __local_main__cua+14
+   STA   __zpabi_test_contains_union_array__u_14
+   LDA   __local_main__cua+15
+   STA   __zpabi_test_contains_union_array__u_15
+   LDA   __local_main__cua+16
+   STA   __zpabi_test_contains_union_array__u_16
+   LDA   __local_main__cua+17
+   STA   __zpabi_test_contains_union_array__u_17
+   LDA   __local_main__cua+18
+   STA   __zpabi_test_contains_union_array__u_18
+   LDA   __local_main__cua+19
+   STA   __zpabi_test_contains_union_array__u_19
+   LDA   __local_main__cua+20
+   STA   __zpabi_test_contains_union_array__u_20
+   LDA   __local_main__cua+21
+   STA   __zpabi_test_contains_union_array__u_21
+   LDA   __local_main__cua+22
+   STA   __zpabi_test_contains_union_array__u_22
+   LDA   __local_main__cua+23
+   STA   __zpabi_test_contains_union_array__u_23
+   LDA   __local_main__cua+24
+   STA   __zpabi_test_contains_union_array__u_24
+   LDA   __local_main__cua+25
+   STA   __zpabi_test_contains_union_array__u_25
+   LDA   __local_main__cua+26
+   STA   __zpabi_test_contains_union_array__u_26
+   LDA   __local_main__cua+27
+   STA   __zpabi_test_contains_union_array__u_27
+   LDA   __local_main__cua+28
+   STA   __zpabi_test_contains_union_array__u_28
+   LDA   __local_main__cua+29
+   STA   __zpabi_test_contains_union_array__u_29
+   LDA   __local_main__cua+30
+   STA   __zpabi_test_contains_union_array__u_30
+   LDA   __local_main__cua+31
+   STA   __zpabi_test_contains_union_array__u_31
+   JSR   test_contains_union_array
+   STX   __local_main__ts
+   ORA   __local_main__ts
+   BNE   .if_end@33
+   TAX
+   LDA   #$20
+   RTS
+.if_end@33:
+   LDX   #$00
+   TXA
+   RTS
+
+main@run0:
+   SUBROUTINE
+
+   LDY   #$00
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   INY
+   STA   (DPTR),Y
+   RTS

@@ -963,9 +963,9 @@ std::vector<Case> cases() {
   ]) FunType([] Int) None None [] false None [] None false))
 ])
 )~~"}),
-     true,
-     text({R"~~({"type": "TypeCheckError", "message": "expected nested initializer (`{...}`) at index 0 of '@0.a'; element type is Array(element_type=Int(), size=3)"})~~"}),
-     text({R"~~()~~"})},
+     false,
+     text({R"~~({"tuple": [{"asdl": "c99_ast", "dump": "Program([\n  FunctionDecl(function_decl(\"main\" [] Block([\n    D(VarDecl(var_decl(\"@0.a\" InitList([InitList([Constant(ConstInt(1) Int) Constant(ConstInt(2) Int) Constant(ConstInt(3) Int)] Array(Int 3) None)] Array(Array(Int 3) 3) None) Array(Array(Int 3) 3) None None None None false)))\n    S(Return(Constant(ConstInt(0) Int)))\n  ]) FunType([] Int) None None [] false None [] None false))\n])\n"}, {"object": "passes.type_checking.SymbolTable", "fields": {"_table": {"dict": [["main", {"object": "passes.type_checking.Symbol", "fields": {"type": {"asdl": "c99_ast", "dump": "FunType([] Int)\n"}, "attrs": {"object": "passes.type_checking.FunAttr", "fields": {"defined": true, "is_global": true, "carry_return": false, "address": null, "preserves": {"set": []}, "section": null, "param_zeropage": {"tuple": []}, "returns_bool": false, "noreturn": false}}}}], ["@0.a", {"object": "passes.type_checking.Symbol", "fields": {"type": {"asdl": "c99_ast", "dump": "Array(Array(Int 3) 3)\n"}, "attrs": {"object": "passes.type_checking.LocalAttr", "fields": {"register": false, "was_bool": false}}}}]]}}}, {"object": "passes.type_checking.TypeTable", "fields": {"_table": {"dict": []}}}]})~~"}),
+     text({R"~~({"input": {"asdl": "c99_ast", "dump": "Program([\n  FunctionDecl(function_decl(\"main\" [] Block([\n    D(VarDecl(var_decl(\"@0.a\" InitList([InitList([Constant(ConstInt(1) Int) Constant(ConstInt(2) Int) Constant(ConstInt(3) Int)] Array(Int 3) None)] Array(Array(Int 3) 3) None) Array(Array(Int 3) 3) None None None None false)))\n    S(Return(Constant(ConstInt(0) Int)))\n  ]) FunType([] Int) None None [] false None [] None false))\n])\n"}, "args": {}, "kwargs": {}})~~"})},
     {text({R"~~(Program([
   StructDecl(struct_decl("s" false [member_decl("x" Int)]))
   VarDecl(var_decl("v" None Structure("s") None None None None false))
@@ -1158,9 +1158,9 @@ std::vector<Case> cases() {
   ]) FunType([] Int) None None [] false None [] None false))
 ])
 )~~"}),
-     true,
-     text({R"~~({"type": "TypeCheckError", "message": "too many initializers for array '@0.a': 6 given, array has 2 elements"})~~"}),
-     text({R"~~()~~"})},
+     false,
+     text({R"~~({"tuple": [{"asdl": "c99_ast", "dump": "Program([\n  FunctionDecl(function_decl(\"main\" [] Block([\n    D(VarDecl(var_decl(\"@0.a\" InitList([InitList([Constant(ConstInt(1) Int) Constant(ConstInt(2) Int) Constant(ConstInt(3) Int)] Array(Int 3) None) InitList([Constant(ConstInt(4) Int) Constant(ConstInt(5) Int) Constant(ConstInt(6) Int)] Array(Int 3) None)] Array(Array(Int 3) 2) None) Array(Array(Int 3) 2) None None None None false)))\n    S(Return(Constant(ConstInt(0) Int)))\n  ]) FunType([] Int) None None [] false None [] None false))\n])\n"}, {"object": "passes.type_checking.SymbolTable", "fields": {"_table": {"dict": [["main", {"object": "passes.type_checking.Symbol", "fields": {"type": {"asdl": "c99_ast", "dump": "FunType([] Int)\n"}, "attrs": {"object": "passes.type_checking.FunAttr", "fields": {"defined": true, "is_global": true, "carry_return": false, "address": null, "preserves": {"set": []}, "section": null, "param_zeropage": {"tuple": []}, "returns_bool": false, "noreturn": false}}}}], ["@0.a", {"object": "passes.type_checking.Symbol", "fields": {"type": {"asdl": "c99_ast", "dump": "Array(Array(Int 3) 2)\n"}, "attrs": {"object": "passes.type_checking.LocalAttr", "fields": {"register": false, "was_bool": false}}}}]]}}}, {"object": "passes.type_checking.TypeTable", "fields": {"_table": {"dict": []}}}]})~~"}),
+     text({R"~~({"input": {"asdl": "c99_ast", "dump": "Program([\n  FunctionDecl(function_decl(\"main\" [] Block([\n    D(VarDecl(var_decl(\"@0.a\" InitList([InitList([Constant(ConstInt(1) Int) Constant(ConstInt(2) Int) Constant(ConstInt(3) Int)] Array(Int 3) None) InitList([Constant(ConstInt(4) Int) Constant(ConstInt(5) Int) Constant(ConstInt(6) Int)] Array(Int 3) None)] Array(Array(Int 3) 2) None) Array(Array(Int 3) 2) None None None None false)))\n    S(Return(Constant(ConstInt(0) Int)))\n  ]) FunType([] Int) None None [] false None [] None false))\n])\n"}, "args": {}, "kwargs": {}})~~"})},
     {text({R"~~(Program([
   FunctionDecl(function_decl("main" [] Block([
     S(ForStmt(InitDecl([var_decl("@0.i" Constant(ConstInt(0) None) Int None None ZeroPage(None) None false)]) Binary(LessThan Var("@0.i" None) Constant(ConstInt(2) None) None) Postfix(Increment Var("@0.i" None) None) Null ".loop@0" None))

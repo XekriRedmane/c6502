@@ -241,6 +241,29 @@ asdl::Int Descent::alignof_type(const Type& target, std::string_view keyword) {
   }
 }
 
+tc::TypeChecker Descent::checker_with_types(const Exp& exp) {
+  tc::TypeChecker checker = checker_with_named_constants(exp);
+  for (const std::string& name : names_in(exp)) {
+    const Binding* binding = ctx_.lookup(name);
+    if (binding == nullptr || !binding->object_type) {
+      continue;
+    }
+    if (!checker.constexpr_values.contains(name)) {
+      add_object_type(checker, name, *binding->object_type);
+    }
+  }
+  return checker;
+}
+
+Exp Descent::positional_initializer(const Exp& init, const Type& type) {
+  const auto* array = std::get_if<ir::Array>(&type);
+  if (array == nullptr || !std::holds_alternative<ir::InitList>(init) ||
+      !asdl::isa<ir::Array, ir::Structure, ir::Union>(unqualified(*array->element_type))) {
+    return init;
+  }
+  return checker_with_types(init).normalize_init(init, type, std::nullopt);
+}
+
 Type Descent::expression_type(const Exp& exp, std::string_view keyword,
                               const std::optional<std::string>& what) {
   if (const auto* v = std::get_if<ir::Var>(&exp)) {
@@ -254,16 +277,7 @@ Type Descent::expression_type(const Exp& exp, std::string_view keyword,
   }
   Exp copy = exp;
   name_literals(copy);
-  tc::TypeChecker checker = checker_with_named_constants(copy);
-  for (const std::string& name : names_in(copy)) {
-    const Binding* binding = ctx_.lookup(name);
-    if (binding == nullptr || !binding->object_type) {
-      continue;
-    }
-    if (!checker.constexpr_values.contains(name)) {
-      add_object_type(checker, name, *binding->object_type);
-    }
-  }
+  tc::TypeChecker checker = checker_with_types(copy);
   try {
     const ce::NamedConstants resolver(
         [&checker](const Exp& e) { return checker.named_constant(e); }, &checker.types);

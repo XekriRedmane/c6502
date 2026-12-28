@@ -66,6 +66,20 @@ static object initialized this way goes in `.bss`. An automatic one is
 cleared by stores when it's under 9 bytes and by a loop otherwise. An
 array of unknown size can't be initialized by `{}`, as C23 specifies.
 
+## Braces in initializers
+
+An initializer may leave out the braces of an inner array, struct, or
+union (C23 §6.7.11p21). The inner object then takes as many items from
+the list around it as it has elements or members, and the items after
+those go to what follows it. So `int a[2][3] = {1, 2, 3, 4, 5, 6};` and
+`struct {struct {int x, y;} p; int n;} v = {1, 2, 3};` initialize every
+element and member. A string initializes a whole character array, and
+an expression of struct or union type initializes a whole struct or
+union of that type, as `q` does in `struct {struct p a; int n;} v = {q,
+1};` when `q` is a `struct p`. In the initializer of a static object, an
+expression of struct or union type has to be a `constexpr` object, a
+`constexpr` compound literal, or a member of either.
+
 ## Designated initializers
 
 Designators (C99 §6.7.8, C23 §6.7.11) work in every braced list, as in
@@ -73,20 +87,18 @@ Designators (C99 §6.7.8, C23 §6.7.11) work in every braced list, as in
 and `struct s v = {.pt[1].y = 7};`. An index is an integer constant
 expression, so an enumeration constant or a `constexpr` object can
 name it. An item without a designator initializes the subobject after
-the one the last designator before it named, and an array of unknown
-size is as long as its largest index plus one. A later initializer of
-a subobject replaces an earlier one, and a designator that reaches
-inside a subaggregate replaces only the part it names. `union u x =
-{.l = 5};` initializes the member `l`, and the union's other bytes are
-zero.
+the one that the item before it initialized. The item after `.pt[1].y =
+7` goes to the member of `pt[1]` after `y`, or to `pt[2]` when `y` is the
+last member. An array of unknown size is as long as its largest index
+plus one. A later initializer of a subobject replaces an earlier one,
+and a designator that reaches inside a subaggregate replaces only the
+part it names. `union u x = {.l = 5};` initializes the member `l`, and
+the union's other bytes are zero.
 
 The compiler never evaluates an initializer that a later one replaces,
 and it rejects one that assigns, increments, decrements, or calls a
 function, since C leaves it unspecified whether those side effects
-happen. c6502 has no brace elision, so an item without a designator
-can't follow a chain such as `.pt[1].y = 7`, which would continue
-inside `pt[1]`. The error says to put that subaggregate's initializers
-in braces.
+happen.
 
 ## Structs and unions inside others
 
@@ -110,11 +122,8 @@ struct value v = {.kind = 1, .word = 0x1234};   // v.lo is 0x34
 ```
 
 A name can appear only once among a type's own members and those of the
-anonymous ones inside it. An initializer without designators gives an
-anonymous member braces of its own, as in `{1, {0x1234}}`, because
-c6502 has no brace elision. For the same reason, an item after `.lo =
-...` has to have a designator. C has no anonymous member of a type with
-a tag, as in `struct { struct b; }`, so c6502 rejects one, although some
+anonymous ones inside it. C has no anonymous member of a type with a
+tag, as in `struct { struct b; }`, so c6502 rejects one, although some
 compilers accept it as an extension.
 
 ## Binary constants and digit separators

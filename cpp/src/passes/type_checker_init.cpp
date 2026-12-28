@@ -756,9 +756,11 @@ Type size_from_initializer(const Type& t, const Exp* init, std::string_view what
            " has unknown size, so it can't be initialized by the empty initializer `{}`, which "
            "has no elements to give it a size (C23 §6.7.11p4)");
     }
-    // The parser sizes an array before its designators are rewritten, so
-    // an item goes at the index its designator gives, or after the item
-    // before it, and the largest index gives the size (C23 §6.7.11p25).
+    // When the parser sizes an array of scalars, the list still has its
+    // designators, because `positional_initializer` leaves such a list
+    // unchanged. So an item goes at the index its designator gives, or
+    // after the item before it, and the largest index gives the size (C23
+    // §6.7.11p25).
     Int next = 0;
     for (const Exp& item : list->items) {
       if (const auto* d = std::get_if<ir::Designation>(&item)) {
@@ -871,8 +873,10 @@ ValueTree const_init_aggregate(const Exp& init, const Type& var_type0, const std
       if (named && types_equal(strip_quals(named->type), var_type)) {
         return named->value;
       }
-      fail("static struct/union " + pyrepr::string(name) +
-           " requires a brace-enclosed initializer (`{...}`)");
+      fail("the initializer of static struct/union " + pyrepr::string(name) +
+           " must be a constant expression, and an expression of struct or union type is one "
+           "only when it names a `constexpr` object or compound literal, or a member of one "
+           "(C23 §6.7.11p5)");
     }
     if (types == nullptr) {
       fail("static struct/union " + pyrepr::string(name) + " initializer requires a TypeTable");
@@ -973,7 +977,16 @@ Exp TypeChecker::normalize_init(Exp init, const Type& t, const std::optional<std
   if (name) {
     what = display_name(*name);
   }
-  return designators::normalize_initializer(std::move(init), t, layouts(), what);
+  const designators::Lookup lookup{
+      .layout_of = layouts(), .type_of = [&](const std::string& n) -> std::optional<Type> {
+        const Symbol* symbol = symbols.find(n);
+        if (symbol != nullptr) {
+          return symbol->type;
+        }
+        // The object is in scope in its own initializer.
+        return n == name ? std::optional<Type>(t) : std::nullopt;
+      }};
+  return designators::normalize_initializer(std::move(init), t, lookup, what);
 }
 
 void TypeChecker::check_block_var(ir::Type_var_decl& vd) {
@@ -1516,6 +1529,19 @@ void TypeChecker::check_string_array_init(ir::String& init, const ir::Array& arr
   }
 }
 
+void TypeChecker::check_struct_item(Exp& item, const Type& t, const std::string& what) {
+  if (auto* list = std::get_if<ir::InitList>(&item)) {
+    check_struct_init_list(*list, t, what);
+    return;
+  }
+  check_exp(item);
+  const std::optional<Type> item_t = data_type_of(item);
+  if (!item_t || !types_equal(strip_quals(*item_t), strip_quals(t))) {
+    fail("struct/union " + pyrepr::string(what) + ": initializer has type " +
+         repr_or_none(item_t) + ", expected " + asdl::py_repr(t));
+  }
+}
+
 void TypeChecker::check_struct_init_list(ir::InitList& init, const Type& struct_type0,
                                          const std::string& var_name) {
   const Type struct_type = strip_quals(struct_type0);
@@ -1567,12 +1593,7 @@ void TypeChecker::check_struct_init_list(ir::InitList& init, const Type& struct_
       }
       check_array_init_list(*list, *arr, var_name);
     } else if (asdl::isa<ir::Structure, ir::Union>(strip_quals(elem_type))) {
-      auto* list = std::get_if<ir::InitList>(&item);
-      if (list == nullptr) {
-        fail("expected nested initializer (`{...}`) for member " + pyrepr::string(shown) +
-             " of " + pyrepr::string(var_name) + "; member type is " + asdl::py_repr(elem_type));
-      }
-      check_struct_init_list(*list, elem_type, var_name + "." + shown);
+      check_struct_item(item, elem_type, var_name + "." + shown);
     } else {
       Exp scalar = unbrace_scalar_init(
           std::move(item), elem_type,
@@ -1611,12 +1632,7 @@ void TypeChecker::check_array_init_list(ir::InitList& init, const ir::Array& arr
       }
       check_array_init_list(*list, *elem_arr, var_name);
     } else if (asdl::isa<ir::Structure, ir::Union>(strip_quals(elem_type))) {
-      auto* list = std::get_if<ir::InitList>(&item);
-      if (list == nullptr) {
-        fail("expected nested initializer (`{...}`) at index " + index + " of " +
-             pyrepr::string(var_name) + "; element type is " + asdl::py_repr(elem_type));
-      }
-      check_struct_init_list(*list, elem_type, var_name + "[" + index + "]");
+      check_struct_item(item, elem_type, var_name + "[" + index + "]");
     } else {
       Exp scalar = unbrace_scalar_init(
           std::move(item), elem_type,

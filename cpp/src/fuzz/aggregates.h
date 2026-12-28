@@ -85,6 +85,11 @@ constexpr asdl::Int kNestedTagSeeds = 4'000'000'000;
 // them.
 constexpr asdl::Int kAnonymousSeeds = 5'000'000'000;
 
+// The first seed whose programs are those of initializer_braces.h, whose
+// `main` returns 0. `c6502cpp fuzz aggregates --start 6000000000` reaches
+// them.
+constexpr asdl::Int kBraceSeeds = 6'000'000'000;
+
 // Returns the program for `seed`. Only those from `kAnonymousSeeds` on
 // have an expected return.
 GeneratedProgram make_program(asdl::Int seed);

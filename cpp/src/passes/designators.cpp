@@ -1,5 +1,6 @@
 #include "passes/designators.h"
 
+#include <algorithm>
 #include <memory>
 
 #include "errors.h"
@@ -36,10 +37,9 @@ const std::string& tag_of(const Type& t) {
 
 std::string plural(Int n) { return n != Int(1) ? "s" : ""; }
 
-std::string spell(const std::vector<ir::Type_designator>& designators, std::size_t count) {
+std::string spell(const std::vector<ir::Type_designator>& designators) {
   std::string out;
-  for (std::size_t i = 0; i < count && i < designators.size(); ++i) {
-    const auto& d = designators[i];
+  for (const ir::Type_designator& d : designators) {
     if (const auto* index = std::get_if<ir::IndexDesignator>(&d)) {
       out += "[" + asdl::int_to_string(index->index) + "]";
     } else {
@@ -47,10 +47,6 @@ std::string spell(const std::vector<ir::Type_designator>& designators, std::size
     }
   }
   return out;
-}
-
-std::string spell(const std::vector<ir::Type_designator>& designators) {
-  return spell(designators, designators.size());
 }
 
 bool find_member(const Type& t, std::string_view member, const LayoutOf& layout_of,
@@ -71,6 +67,167 @@ bool find_member(const Type& t, std::string_view member, const LayoutOf& layout_
         return true;
       }
       path.pop_back();
+    }
+  }
+  return false;
+}
+
+// Returns the type of `e` when `e` is a struct or a union. For any other
+// valid expression, the result isn't a struct or union type, but it may
+// be none or differ from the type of `e`, as `a + 1` gets the type of the
+// array `a`. The type checker hasn't seen `e` yet, and it reports the
+// error later when an invalid expression gets a type here.
+std::optional<Type> derived_type(const Exp& e, const Lookup& lookup) {
+  const auto pointed_to = [](const std::optional<Type>& t) -> std::optional<Type> {
+    if (!t) {
+      return std::nullopt;
+    }
+    const Type& u = strip_quals(*t);
+    if (const auto* p = std::get_if<ir::Pointer>(&u)) {
+      return *p->referenced_type;
+    }
+    if (const auto* a = std::get_if<ir::Array>(&u)) {
+      return *a->element_type;
+    }
+    return std::nullopt;
+  };
+  const auto returned = [&](std::optional<Type> t) -> std::optional<Type> {
+    if (t && !asdl::isa<ir::FunType>(strip_quals(*t))) {
+      t = pointed_to(t);
+    }
+    const auto* f = t ? std::get_if<ir::FunType>(&strip_quals(*t)) : nullptr;
+    return f == nullptr ? std::nullopt : std::optional<Type>(*f->ret);
+  };
+  const auto either = [&](const Exp& a, const Exp& b) {
+    auto t = derived_type(a, lookup);
+    return pointed_to(t) ? t : derived_type(b, lookup);
+  };
+  const auto member = [&](std::optional<Type> t, const std::string& name) -> std::optional<Type> {
+    if (!t || !is_struct_or_union(*t)) {
+      return std::nullopt;
+    }
+    std::vector<std::string> path = anonymous_path(*t, name, lookup.layout_of);
+    path.push_back(name);
+    for (const std::string& step : path) {
+      const auto members = lookup.layout_of(tag_of(strip_quals(*t)));
+      if (!members) {
+        return std::nullopt;
+      }
+      const auto it = std::find_if(members->begin(), members->end(),
+                                   [&](const auto& m) { return m.first == step; });
+      if (it == members->end()) {
+        return std::nullopt;
+      }
+      t = it->second;
+    }
+    return t;
+  };
+  using E = ir::Kind_exp;
+  switch (ir::kind(e)) {
+    case E::Var:
+      return lookup.type_of(std::get<ir::Var>(e).name);
+    case E::FunctionCall:
+      return returned(lookup.type_of(std::get<ir::FunctionCall>(e).name));
+    case E::IndirectCall:
+      return returned(derived_type(*std::get<ir::IndirectCall>(e).callee, lookup));
+    case E::Dot: {
+      const auto& d = std::get<ir::Dot>(e);
+      return member(derived_type(*d.operand, lookup), d.member);
+    }
+    case E::Arrow: {
+      const auto& a = std::get<ir::Arrow>(e);
+      return member(pointed_to(derived_type(*a.operand, lookup)), a.member);
+    }
+    case E::Dereference: {
+      const auto t = derived_type(*std::get<ir::Dereference>(e).exp, lookup);
+      return t && asdl::isa<ir::FunType>(strip_quals(*t)) ? t : pointed_to(t);
+    }
+    case E::Subscript: {
+      const auto& s = std::get<ir::Subscript>(e);
+      return pointed_to(either(*s.array, *s.index));
+    }
+    case E::AddressOf: {
+      const auto t = derived_type(*std::get<ir::AddressOf>(e).exp, lookup);
+      return t ? std::optional<Type>(ir::Pointer{.referenced_type = *t}) : std::nullopt;
+    }
+    case E::Cast:
+      return std::get<ir::Cast>(e).target_type;
+    case E::CompoundLiteral:
+      return std::get<ir::CompoundLiteral>(e).target_type;
+    case E::Binary: {
+      const auto& b = std::get<ir::Binary>(e);
+      return asdl::isa<ir::Add, ir::Subtract>(b.op) ? either(*b.left, *b.right) : std::nullopt;
+    }
+    case E::Conditional: {
+      const auto& c = std::get<ir::Conditional>(e);
+      const auto t = derived_type(*c.true_clause, lookup);
+      return t && is_struct_or_union(*t) ? t : either(*c.true_clause, *c.false_clause);
+    }
+    case E::Comma:
+      return derived_type(*std::get<ir::Comma>(e).right, lookup);
+    case E::Assignment:
+      return derived_type(*std::get<ir::Assignment>(e).lval, lookup);
+    case E::CompoundAssignment:
+      return derived_type(*std::get<ir::CompoundAssignment>(e).lval, lookup);
+    case E::Prefix:
+      return derived_type(*std::get<ir::Prefix>(e).operand, lookup);
+    case E::Postfix:
+      return derived_type(*std::get<ir::Postfix>(e).operand, lookup);
+    default:
+      return std::nullopt;
+  }
+}
+
+// Returns whether `item`, in a braced list, initializes the whole
+// subobject of the array, struct, or union type `t`. An item that doesn't
+// initializes the first subobject in it (C23 §6.7.11p21).
+bool initializes_whole(const Exp& item, const Type& t, const Lookup& lookup) {
+  if (asdl::isa<ir::InitList>(item)) {
+    return true;
+  }
+  const Type& u = strip_quals(t);
+  if (const auto* a = std::get_if<ir::Array>(&u)) {
+    return asdl::isa<ir::String>(item) &&
+           asdl::isa<ir::Char, ir::SChar, ir::UChar>(strip_quals(*a->element_type));
+  }
+  const auto item_type = derived_type(item, lookup);
+  return item_type && strip_quals(*item_type) == u;
+}
+
+// Returns whether the braced list `init` of an object of type `t`, or a
+// list nested in it, leaves out the braces of an array, struct, or union.
+bool leaves_out_braces(const ir::InitList& init, const Type& t, const Lookup& lookup) {
+  const auto in_item = [&](const Exp& item, const Type& item_t) {
+    if (!is_aggregate(item_t)) {
+      return false;
+    }
+    const auto* list = std::get_if<ir::InitList>(&item);
+    return list != nullptr ? leaves_out_braces(*list, item_t, lookup)
+                           : !initializes_whole(item, item_t, lookup);
+  };
+  const Type& u = strip_quals(t);
+  if (const auto* a = std::get_if<ir::Array>(&u)) {
+    return std::any_of(init.items.begin(), init.items.end(),
+                       [&](const Exp& item) { return in_item(item, *a->element_type); });
+  }
+  if (!is_struct_or_union(u) || init.items.empty()) {
+    return false;
+  }
+  const auto members = lookup.layout_of(tag_of(u));
+  if (!members) {
+    return false;
+  }
+  if (asdl::isa<ir::Union>(u)) {
+    for (const auto& [name, type] : *members) {
+      if (!init.union_member || name == *init.union_member) {
+        return in_item(init.items.front(), type);
+      }
+    }
+    return false;
+  }
+  for (std::size_t i = 0; i < init.items.size() && i < members->size(); ++i) {
+    if (in_item(init.items[i], (*members)[i].second)) {
+      return true;
     }
   }
   return false;
@@ -173,7 +330,7 @@ bool has_side_effects(const Exp& node) {
 
 class Normalizer {
  public:
-  explicit Normalizer(const LayoutOf& layout_of) : layout_of_(layout_of) {}
+  explicit Normalizer(const Lookup& lookup) : lookup_(lookup), layout_of_(lookup.layout_of) {}
 
   Exp list(const ir::InitList& init, const Type& t, const std::string& path) {
     const Type& t_unq = strip_quals(t);
@@ -194,33 +351,36 @@ class Normalizer {
   }
 
  private:
+  // The items of one braced list that aren't used yet, from number `next`
+  // on. `designated` points to the initializer after the next item's
+  // designators once `fill` has read them, and is null otherwise.
+  struct Cursor {
+    const std::vector<Exp>& items;
+    std::size_t next = 0;
+    const Exp* designated = nullptr;
+
+    const ir::Designation* designation() const {
+      return next < items.size() && designated == nullptr
+                 ? std::get_if<ir::Designation>(&items[next])
+                 : nullptr;
+    }
+    const Exp& item() const { return designated != nullptr ? *designated : items[next]; }
+    void advance() {
+      designated = nullptr;
+      ++next;
+    }
+  };
+
+  // Puts the items of the braced list `init` into the object that the
+  // list initializes.
   void fill(Partial& partial, const ir::InitList& init) {
+    Cursor cursor{.items = init.items};
     Int pos = 0;
-    const std::vector<ir::Type_designator>* chain = nullptr;
-    bool in_anonymous = false;
-    for (const Exp& item : init.items) {
-      if (const auto* d = std::get_if<ir::Designation>(&item)) {
-        const std::vector<ir::Type_designator> full = through_anonymous(partial.t, d->designators);
-        pos = place(partial, full, 0, *d->init) + Int(1);
-        chain = full.size() > 1 ? &d->designators : nullptr;
-        const auto* first = std::get_if<ir::MemberDesignator>(&full.front());
-        in_anonymous = first != nullptr && is_anonymous_member(first->member);
+    while (cursor.next < init.items.size()) {
+      if (const ir::Designation* d = cursor.designation()) {
+        cursor.designated = &*d->init;
+        pos = place(partial, through_anonymous(partial.t, d->designators), 0, cursor) + Int(1);
         continue;
-      }
-      if (chain != nullptr && in_anonymous) {
-        error("in the initializer of `" + partial.path + "`, the item after `" + spell(*chain) +
-              " = ...` has no designator, and c6502 needs one there, since `" + spell(*chain) +
-              "` is in an anonymous struct or union. Name the member it initializes, as in `.x = "
-              "...`");
-      }
-      if (chain != nullptr) {
-        const std::string inner = spell(*chain, 1);
-        error("in the initializer of `" + partial.path + "`, the item after `" + spell(*chain) +
-              " = ...` would initialize the subobject after `" + partial.path + spell(*chain) +
-              "` inside `" + partial.path + inner +
-              "`, which takes brace elision, and c6502 doesn't elide braces. Put the "
-              "initializers of `" +
-              partial.path + inner + "` in braces of their own, as in `" + inner + " = {...}`");
       }
       if (asdl::isa<ir::Union>(partial.t) && pos > Int(0)) {
         error("too many initializers for union `" + partial.path +
@@ -228,9 +388,72 @@ class Normalizer {
               "can't follow another item (C23 §6.7.11p17)");
       }
       check_in_range(partial, pos);
-      set(partial, pos, item);
+      put(partial, pos, cursor);
       pos += Int(1);
     }
+  }
+
+  // Puts items into the subobjects of `partial` from number `pos` on.
+  // `partial` has no braces of its own, so it takes only as many items as
+  // it has subobjects, and the rest go to the subobjects after `partial`
+  // (C23 §6.7.11p21). It also stops at an item with designators, since
+  // those apply to the object that has the braces.
+  void fill_without_braces(Partial& partial, Int pos, Cursor& cursor) {
+    const Int count = subobjects(partial);
+    while (pos < count && cursor.next < cursor.items.size() && cursor.designation() == nullptr) {
+      put(partial, pos, cursor);
+      pos += Int(1);
+    }
+  }
+
+  // Returns the largest number of subobjects that a list without
+  // designators can initialize, which is one for a union.
+  Int subobjects(const Partial& partial) {
+    if (const auto* a = std::get_if<ir::Array>(&partial.t)) {
+      return a->size;
+    }
+    const auto n = static_cast<long long>(members(partial).size());
+    return asdl::isa<ir::Union>(partial.t) ? Int(std::min(n, 1LL)) : Int(n);
+  }
+
+  // Initializes subobject `k` of `partial` with the cursor's item. When
+  // the subobject is an array, struct, or union that the item can't
+  // initialize as a whole, the item and those after it go to the
+  // subobjects in it.
+  void put(Partial& partial, Int k, Cursor& cursor) {
+    const Type t = subobject_type(partial, k);
+    if (!is_aggregate(t) || initializes_whole(cursor.item(), t, lookup_)) {
+      set(partial, k, cursor.item());
+      cursor.advance();
+      return;
+    }
+    Slot& slot = opened(partial, k, t, sub_path(partial, k));
+    fill_without_braces(*slot.partial, 0, cursor);
+  }
+
+  Type subobject_type(const Partial& partial, Int k) {
+    if (const auto* a = std::get_if<ir::Array>(&partial.t)) {
+      return *a->element_type;
+    }
+    return members(partial).at(static_cast<std::size_t>(k)).second;
+  }
+
+  // Returns the slot of subobject `k`, of type `t`, with a `Partial` in
+  // it that holds what already initializes the subobject.
+  Slot& opened(Partial& partial, Int k, const Type& t, const std::string& path) {
+    if (asdl::isa<ir::Union>(partial.t)) {
+      drop_other_members(partial, k);
+    }
+    Slot* slot = partial.find(k);
+    if (slot == nullptr) {
+      partial.slots.push_back(Slot{.key = k, .exp = std::nullopt, .partial = nullptr});
+      slot = &partial.slots.back();
+    }
+    if (!slot->partial) {
+      slot->partial = as_partial(slot->exp ? &*slot->exp : nullptr, t, path);
+      slot->exp.reset();
+    }
+    return *slot;
   }
 
   // Returns `designators`, which apply to an object of type `t`, with a
@@ -350,30 +573,23 @@ class Normalizer {
           "`, which has type `" + c_type(t) + "` (C23 §6.7.11p7)");
   }
 
+  // Initializes the subobject of `partial` that `designators` name, from
+  // number `first` on, with the cursor's item. The items after that one go
+  // to the subobjects that follow, in each object inside `partial` that
+  // the designators go into. Returns the number of the subobject of
+  // `partial` that `designators[first]` names, and `fill` or the enclosing
+  // `place` continues after that subobject.
   Int place(Partial& partial, const std::vector<ir::Type_designator>& designators,
-            std::size_t first, const Exp& init) {
-    Step s = step(partial.t, designators[first], partial.path);
+            std::size_t first, Cursor& cursor) {
+    const Step s = step(partial.t, designators[first], partial.path);
     if (designators.size() - first == 1) {
-      set(partial, s.index, init);
+      put(partial, s.index, cursor);
       return s.index;
     }
     step(s.type, designators[first + 1], s.path);
-    if (asdl::isa<ir::Union>(partial.t)) {
-      drop_other_members(partial, s.index);
-    }
-    Slot* old = partial.find(s.index);
-    if (old != nullptr && old->partial) {
-      place(*old->partial, designators, first + 1, init);
-      return s.index;
-    }
-    auto sub = as_partial(old != nullptr ? &*old->exp : nullptr, s.type, s.path);
-    place(*sub, designators, first + 1, init);
-    if (Slot* again = partial.find(s.index)) {
-      again->exp.reset();
-      again->partial = std::move(sub);
-    } else {
-      partial.slots.push_back(Slot{.key = s.index, .exp = std::nullopt, .partial = std::move(sub)});
-    }
+    Partial& sub = *opened(partial, s.index, s.type, s.path).partial;
+    const Int k = place(sub, designators, first + 1, cursor);
+    fill_without_braces(sub, k + Int(1), cursor);
     return s.index;
   }
 
@@ -494,13 +710,14 @@ class Normalizer {
       return emit(*item->partial);
     }
     if (const auto* list = std::get_if<ir::InitList>(&*item->exp)) {
-      if (has_designation(*item->exp)) {
+      if (has_designation(*item->exp) || leaves_out_braces(*list, t, lookup_)) {
         return this->list(*list, t, path);
       }
     }
     return *item->exp;
   }
 
+  const Lookup& lookup_;
   const LayoutOf& layout_of_;
 };
 
@@ -527,14 +744,14 @@ bool has_designation(const Exp& init) {
   return false;
 }
 
-Exp normalize_initializer(Exp init, const Type& t, const LayoutOf& layout_of,
+Exp normalize_initializer(Exp init, const Type& t, const Lookup& lookup,
                           const std::optional<std::string>& what) {
   const auto* list = std::get_if<ir::InitList>(&init);
-  if (list == nullptr || !has_designation(init)) {
+  if (list == nullptr || (!has_designation(init) && !leaves_out_braces(*list, t, lookup))) {
     return init;
   }
   const std::string path = what ? *what : "(" + c_type(t) + "){...}";
-  return Normalizer(layout_of).list(*list, t, path);
+  return Normalizer(lookup).list(*list, t, path);
 }
 
 }  // namespace c6502::passes::designators

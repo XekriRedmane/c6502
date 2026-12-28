@@ -12,6 +12,7 @@
 #include "fuzz/aligned_automatic.h"
 #include "fuzz/anonymous_members.h"
 #include "fuzz/bit_precise_types.h"
+#include "fuzz/initializer_braces.h"
 #include "fuzz/struct_tags.h"
 #include "py_random.h"
 
@@ -1230,6 +1231,9 @@ std::string Generator::prog() {
 }  // namespace
 
 GeneratedProgram make_program(asdl::Int seed) {
+  if (seed >= kBraceSeeds) {
+    return {initializer_braces::program(seed), 0};
+  }
   if (seed >= kAnonymousSeeds) {
     return {anonymous_members::program(seed), 0};
   }

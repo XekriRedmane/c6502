@@ -2143,12 +2143,12 @@ end
 job tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c
 run ["c6502", "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c", "--resolve", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 f6c6d2750cb34338c0776f8e982e10811e766dd0b8b11394a4479eece2fdb6ef 1982
+file out.txt sha256 0c25c6f8d28ba3081834be176bffb669af38004cabe85eb059dd88d61e6498f8 2197
 end
 job tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c
 run ["c6502", "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c", "--resolve", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 21fd32082b99ee0171c25f8efb30f35b642d78dc31e2406e5c9d81c4625d525f 1986
+file out.txt sha256 351d6e01da408fbfa452e453da9116a28ece02889d002b2266348cf76932ff57 2201
 end
 job tests/chapter_16/invalid_types/string_literal_is_plain_char_pointer.c
 run ["c6502", "tests/chapter_16/invalid_types/string_literal_is_plain_char_pointer.c", "--resolve", "-O", "-o", "out.txt"]
@@ -3558,7 +3558,7 @@ end
 job tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c
 run ["c6502", "tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c", "--resolve", "-O", "-o", "out.txt"]
 status 0
-file out.txt sha256 29341943598a41df12b6d09af29e0d848ea48103a647680d008a3de7abb2e24f 3573
+file out.txt sha256 66bb0f46cc5099b0c2cca65707a002b3761b17573c8f4a3d8a253c35035b51f9 3812
 end
 job tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c
 run ["c6502", "tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c", "--resolve", "-O", "-o", "out.txt"]

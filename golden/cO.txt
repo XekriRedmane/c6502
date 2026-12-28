@@ -4079,12 +4079,12 @@ end
 job tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c
 run ["c6502", "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c", "-c", "-O", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c: error: expected nested initializer (`{...}`) at index 0 of '@0.nested'; element type is Array(element_type=UInt(), size=2)\n"
+stderr "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested.c: error: cannot implicitly convert pointer type Pointer(referenced_type=Char()) to arithmetic type UInt(); use an explicit cast\n"
 end
 job tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c
 run ["c6502", "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c", "-c", "-O", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c: error: expected nested initializer (`{...}`) at index 0 of '@0.nested'; element type is Array(element_type=Long(), size=2)\n"
+stderr "tests/chapter_16/invalid_types/string_initializer_wrong_type_nested_static.c: error: cannot implicitly convert pointer type Pointer(referenced_type=Char()) to arithmetic type Long(); use an explicit cast\n"
 end
 job tests/chapter_16/invalid_types/string_literal_is_plain_char_pointer.c
 run ["c6502", "tests/chapter_16/invalid_types/string_literal_is_plain_char_pointer.c", "-c", "-O", "-o", "unit.o"]
@@ -6158,12 +6158,12 @@ end
 job tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c
 run ["c6502", "tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c", "-c", "-O", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c: error: too many initializers for struct '@1.y': 2 given, struct has 1 member\n"
+stderr "tests/chapter_18/invalid_types/initializers/nested_struct_initializer_wrong_type.c: error: cannot convert Structure(tag='outer') to Int(); a struct or union value converts only to its own type\n"
 end
 job tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c
 run ["c6502", "tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c", "-c", "-O", "-o", "unit.o"]
 status 1
-stderr "tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c: error: expected nested initializer (`{...}`) for member 'inner' of 'y'; member type is Structure(tag='pair')\n"
+stderr "tests/chapter_18/invalid_types/initializers/non_constant_static_elem_init.c: error: the initializer of static struct/union 'y' must be a constant expression, and an expression of struct or union type is one only when it names a `constexpr` object or compound literal, or a member of one (C23 \u00a76.7.11p5)\n"
 end
 job tests/chapter_18/invalid_types/initializers/non_constant_static_init.c
 run ["c6502", "tests/chapter_18/invalid_types/initializers/non_constant_static_init.c", "-c", "-O", "-o", "unit.o"]
@@ -6485,8 +6485,8 @@ file unit.o sha256 beddddd2040f723d7b18b0a6ae644822758f63e86f86dfb8b1e4a5a7b40a9
 end
 job tests/chapter_18/valid/extra_credit/libraries/classify_unions_client.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/classify_unions_client.c", "-c", "-O", "-o", "unit.o"]
-status 1
-stderr "tests/chapter_18/valid/extra_credit/libraries/classify_unions_client.c: error: expected nested initializer (`{...}`) for member 's' of '@105.hswd'; member type is Structure(tag='has_union_with_double')\n"
+status 0
+file unit.o sha256 b8ef270ab1b944fb16d6505fc912d3f6cf8a9b70e4df17966428ce1c90896707 173684
 end
 job tests/chapter_18/valid/extra_credit/libraries/param_passing.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/param_passing.c", "-c", "-O", "-o", "unit.o"]
@@ -7023,8 +7023,8 @@ file unit.o sha256 9fa03f15115a2d96c2fb757e0a6a1393494cd0911142859c06834685f5ba1
 end
 job tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c", "-c", "-O", "-o", "unit.o"]
-status 1
-stderr "tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c: error: expected nested initializer (`{...}`) for member 'two_struct' of '@11.mixed'; member type is Structure(tag='inner')\n"
+status 0
+file unit.o sha256 3b5b81ef5c57ec311494976ce6006534ede29ac731f484abd42f0df4506e238f 46748
 end
 job tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_static_struct_initializers.c
 run ["c6502", "tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_static_struct_initializers.c", "-c", "-O", "-o", "unit.o"]
@@ -7548,8 +7548,8 @@ file unit.o sha256 3354d97980fc1d180acc28d234199fc0026af02d1648b9bd4e36ac68245e2
 end
 job tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c
 run ["c6502", "tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c", "-c", "-O", "-o", "unit.o"]
-status 1
-stderr "tests/chapter_18/valid/parameters/libraries/param_calling_conventions_client.c: error: expected nested initializer (`{...}`) for member 'a' of '@51.two_ints_nested'; member type is Structure(tag='one_int')\n"
+status 0
+file unit.o sha256 f18f5ad50a0fe78cdf8369b802419626e11eed81c126675e356b074512e98a9f 110044
 end
 job tests/chapter_18/valid/parameters/libraries/pass_struct.c
 run ["c6502", "tests/chapter_18/valid/parameters/libraries/pass_struct.c", "-c", "-O", "-o", "unit.o"]

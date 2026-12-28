@@ -218,6 +218,15 @@ void Translator::emit_initializer(const c99::Type_var_decl& vd, Instrs& instrs) 
       run_end = leaf.offset + leaf.n;
       continue;
     }
+    if (leaf.exp != nullptr && copy_by_loop(leaf.type, true, held_automatically(*leaf.exp))) {
+      const CopyPlace src = struct_place(*leaf.exp, instrs);
+      const Val to =
+          add_offset(base_address(vd.name, base, instrs), leaf.offset, *leaf.type, instrs);
+      emit_copy_bytes(CopyPlace{.ptr = to}, src, sizeof_c99(unqualified(*leaf.type), types),
+                      is_volatile_quals(*leaf.type) || is_volatile_quals(data_type_of(*leaf.exp)),
+                      instrs);
+      continue;
+    }
     const Val val = leaf.constant ? *leaf.constant : translate_value(*leaf.exp, instrs);
     const Val b = base_address(vd.name, base, instrs);
     const Val dst_ptr = add_offset(b, leaf.offset, *leaf.type, instrs);
@@ -281,7 +290,7 @@ void Translator::init_leaves(const Type& t, const Exp* init, asdl::Int offset,
     }
     return;
   }
-  if (asdl::isa<c99::Structure, c99::Union>(t_unq)) {
+  if (asdl::isa<c99::Structure, c99::Union>(t_unq) && (init == nullptr || list != nullptr)) {
     if (types == nullptr) {
       throw InternalError("struct init lowering requires TypeTable");
     }

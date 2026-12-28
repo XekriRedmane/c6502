@@ -65,7 +65,8 @@ constexpr const char* kUsage =
     "consist of functions that define struct tags again in type names and nested\n"
     "scopes, and those from 4000000000 on also in the types of members. Those\n"
     "from 5000000000 on compare types that have anonymous members with types\n"
-    "whose members all have names.\n";
+    "whose members all have names, and the initializers of those from 6000000000\n"
+    "on leave out some of their braces.\n";
 
 enum class Generator { kExprs, kCalls, kStmts, kLoops, kMixed, kAggregates, kSplit, kYarpgen };
 

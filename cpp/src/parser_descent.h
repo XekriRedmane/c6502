@@ -263,6 +263,18 @@ class Descent {
   // whose tags' scopes haven't ended at this point of the parse.
   passes::type_checking::TypeChecker checker_with_named_constants(const Exp& exp);
 
+  // Returns the checker that `checker_with_named_constants` returns, with
+  // the types of all the objects and functions that `exp` names added.
+  passes::type_checking::TypeChecker checker_with_types(const Exp& exp);
+
+  // Returns the initializer `init` of an object of type `type`. The list of
+  // an array of arrays, structs, or unions comes back in positional form
+  // (passes/designators.h), which has one item for each element, so that
+  // `size_from_initializer` can count the elements. Any other initializer
+  // comes back unchanged, since `size_from_initializer` reads the
+  // designators in a list of scalars itself.
+  Exp positional_initializer(const Exp& init, const Type& type);
+
   // Returns the type of the expression `exp` for `keyword` (`typeof`,
   // `typeof_unqual`, or `auto`), which the type checker works out on a
   // copy that has the types of the names in scope. `what` names `exp`

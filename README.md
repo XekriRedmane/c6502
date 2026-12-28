@@ -82,12 +82,8 @@ for call. Those runs use files that aren't in this repository (see
   `==` on `float` or `double` compares bit patterns, so `0.0 == -0.0`
   is false.
 - Variadic functions, bit-fields, variable-length arrays, and
-  `_Complex` are rejected. So are a few initializer forms, such
-  as the flat list for a nested array (`int a[2][3] = {1, 2, 3, 4, 5,
-  6};`) and a struct member initialized by an expression of struct
-  type. Designated initializers work, but without brace elision, so
-  an item without a designator can't follow a chain such as `.a.x =
-  1`, and an overridden initializer with side effects is rejected.
+  `_Complex` are rejected, and so is a designated initializer that
+  overrides an initializer with side effects.
 
 ## Building
 

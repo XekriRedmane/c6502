@@ -1,7 +1,7 @@
 // Recorded calls of `normalize_initializer`, each a line of JSON with
 // the initializer's and the type's dumps, the name the messages use,
-// the members of each tag the call asks for, and the result's dump or
-// the error's class and message.
+// the members of the tags that the result depends on, and the result's
+// dump or the error's class and message.
 #include <map>
 #include <optional>
 #include <string>
@@ -15,8 +15,8 @@
 namespace {
 
 const char* const kCalls[] = {
-    R"~~({"init": "InitList([Designation([MemberDesignator(\"pt\") IndexDesignator(0) MemberDesignator(\"x\")] Constant(ConstInt(1) None)) Constant(ConstInt(2) None)] None None)", "type": "Structure(\"s\")", "what": "v", "layouts": {"s": [["n", "Char"], ["pt", "Array(Structure(\"p\") 2)"], ["name", "Array(Char 4)"]], "p": [["x", "Int"], ["y", "Int"]]}, "out": ["error", "TypeCheckError", "in the initializer of `v`, the item after `.pt[0].x = ...` would initialize the subobject after `v.pt[0].x` inside `v.pt`, which takes brace elision, and c6502 doesn't elide braces. Put the initializers of `v.pt` in braces of their own, as in `.pt = {...}`"]})~~",
-    R"~~({"init": "InitList([Designation([IndexDesignator(0) IndexDesignator(1)] Constant(ConstInt(1) None)) Constant(ConstInt(2) None)] None None)", "type": "Array(Array(Int 2) 2)", "what": "a", "layouts": {}, "out": ["error", "TypeCheckError", "in the initializer of `a`, the item after `[0][1] = ...` would initialize the subobject after `a[0][1]` inside `a[0]`, which takes brace elision, and c6502 doesn't elide braces. Put the initializers of `a[0]` in braces of their own, as in `[0] = {...}`"]})~~",
+    R"~~({"init": "InitList([Designation([MemberDesignator(\"pt\") IndexDesignator(0) MemberDesignator(\"x\")] Constant(ConstInt(1) None)) Constant(ConstInt(2) None)] None None)", "type": "Structure(\"s\")", "what": "v", "layouts": {"s": [["n", "Char"], ["pt", "Array(Structure(\"p\") 2)"], ["name", "Array(Char 4)"]], "p": [["x", "Int"], ["y", "Int"]]}, "out": ["ok", "InitList([InitList([] None None) InitList([InitList([Constant(ConstInt(1) None) Constant(ConstInt(2) None)] None None)] None None)] None None)"]})~~",
+    R"~~({"init": "InitList([Designation([IndexDesignator(0) IndexDesignator(1)] Constant(ConstInt(1) None)) Constant(ConstInt(2) None)] None None)", "type": "Array(Array(Int 2) 2)", "what": "a", "layouts": {}, "out": ["ok", "InitList([InitList([InitList([] None None) Constant(ConstInt(1) None)] None None) InitList([Constant(ConstInt(2) None)] None None)] None None)"]})~~",
     R"~~({"init": "InitList([Designation([MemberDesignator(\"x\")] Constant(ConstInt(1) None))] None None)", "type": "Int", "what": "x", "layouts": {}, "out": ["error", "TypeCheckError", "`x` is a scalar of type `int`, so its initializer can't have the designator `.x`, which names an element of an array or a member of a struct or union (C23 \u00a76.7.11p6-7)"]})~~",
     R"~~({"init": "InitList([Designation([IndexDesignator(0)] Constant(ConstInt(1) None))] None None)", "type": "Int", "what": "x", "layouts": {}, "out": ["error", "TypeCheckError", "`x` is a scalar of type `int`, so its initializer can't have the designator `[0]`, which names an element of an array or a member of a struct or union (C23 \u00a76.7.11p6-7)"]})~~",
     R"~~({"init": "InitList([Designation([IndexDesignator(0)] InitList([Designation([IndexDesignator(0)] Constant(ConstInt(1) None))] None None))] None None)", "type": "Array(Int 2)", "what": "a", "layouts": {}, "out": ["error", "TypeCheckError", "`a[0]` is a scalar of type `int`, so its initializer can't have the designator `[0]`, which names an element of an array or a member of a struct or union (C23 \u00a76.7.11p6-7)"]})~~",
@@ -360,18 +360,18 @@ TEST_CASE("designators gives Python's results on the unit tests' calls") {
       }
       layouts[recorded->keys[i]] = std::move(ms);
     }
-    bool unknown_tag = false;
     const d::LayoutOf layout_of = [&](std::string_view tag) -> std::optional<d::Members> {
       const auto it = layouts.find(std::string(tag));
       if (it == layouts.end()) {
-        unknown_tag = true;
         return std::nullopt;
       }
       return it->second;
     };
+    const d::Lookup lookup{.layout_of = layout_of,
+                           .type_of = [](const std::string&) { return std::nullopt; }};
     std::string got;
     try {
-      got = "ok\n" + asdl::dump(d::normalize_initializer(init, type, layout_of, what));
+      got = "ok\n" + asdl::dump(d::normalize_initializer(init, type, lookup, what));
     } catch (const CompileError& e) {
       got = "error\n" + e.python_type() + "\n" + e.what() + "\n";
     }
@@ -380,7 +380,6 @@ TEST_CASE("designators gives Python's results on the unit tests' calls") {
                                  ? "ok\n" + out->items[1].string + "\n"
                                  : "error\n" + out->items[1].string + "\n" +
                                        out->items[2].string + "\n";
-    CHECK_FALSE(unknown_tag);
     CHECK(got == want);
   }
 }

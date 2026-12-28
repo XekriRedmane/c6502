@@ -106,7 +106,7 @@ corpus rejects.
   `params_and_returns/libraries/return_calling_conventions_client.c`,
   `params_and_returns/libraries/retval_struct_sizes_client.c`
 - A frame offset past 255: `parameters/libraries/struct_sizes.c`
-- A struct member initialized by an expression, which needs brace
-  elision: `extra_credit/libraries/classify_unions_client.c`,
+- Frames larger than 253 bytes without `-O`, which compile with it:
+  `extra_credit/libraries/classify_unions_client.c`,
   `no_structure_parameters/libraries/initializers/nested_auto_struct_initializers_client.c`,
   `parameters/libraries/param_calling_conventions_client.c`

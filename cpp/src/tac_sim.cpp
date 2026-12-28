@@ -780,7 +780,7 @@ const Simulator::SymInfo& Simulator::sym_info(const std::string& name) const {
   SymInfo info;
   info.sym = symbols_.find(name);
   if (info.sym != nullptr) {
-    info.aggregate = is_aggregate(info.sym->type);
+    info.aggregate = is_aggregate(strip_qualifiers(info.sym->type));
     info.is_static = asdl::isa<passes::StaticAttr>(info.sym->attrs);
     try {
       info.ti = type_info(info.sym->type);

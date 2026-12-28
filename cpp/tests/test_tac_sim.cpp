@@ -532,6 +532,13 @@ TEST_CASE("tac_sim: a variable without a value before a loop") {
   CHECK(observed(src) == "null");
 }
 
+TEST_CASE("tac_sim: a store of a const struct through a pointer") {
+  CHECK(run("struct p { int x, y; };\n"
+            "const struct p k = {1, 2};\n"
+            "struct p v;\n"
+            "int main(void) { struct p *q = &v; *q = k; return v.y; }") == Int(2));
+}
+
 TEST_CASE("tac_sim: an object that another unit defines") {
   // It has no StaticVariable here, and gets zeroed memory the first
   // time the program uses it, which DirectMemberAccess's store by name

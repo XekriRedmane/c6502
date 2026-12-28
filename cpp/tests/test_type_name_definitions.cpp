@@ -232,6 +232,18 @@ TEST_CASE("type name definitions: the errors are those of a declaration") {
         == "redefinition of 'struct s'");
 }
 
+TEST_CASE("type name definitions: an enum's underlying type") {
+  returns(R"(enum e : typeof((struct s { unsigned char c; }){1}.c) { A = 3, B, C };
+int main(void) {
+    enum f : typeof(((struct t { char c[2]; long n; } *)0)->n) { D = 70000, E };
+    enum f x = E;
+    enum e y = B;
+    return (x == 70001 && sizeof x == 4) * 100 + (sizeof(enum e) + sizeof y) * 10 + A + y;
+}
+)",
+          127);
+}
+
 TEST_CASE("type name definitions: a member's own type") {
   // The inner tag is in scope from its place in the outer body to the end
   // of the scope around the outer declaration (C23 §6.2.1p4, p7).

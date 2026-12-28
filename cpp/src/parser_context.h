@@ -269,7 +269,9 @@ class ParseContext {
   ScopePtr push_statement_scope();
   // Drops the scope that the `{` lexed last pushed. The parser calls this
   // when that `{` opens the list of an initializer or a compound literal,
-  // which the lexer can't tell from a block's.
+  // which the lexer can't tell from a block's. It also calls this at the
+  // `{` of every enum's list, where a scope was pushed only if `TagHead`
+  // lost track of the enum.
   void brace_opens_no_scope();
   // Removes `scope` from the stack, searching from the innermost scope
   // and never removing the file scope.

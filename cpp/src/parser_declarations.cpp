@@ -704,6 +704,10 @@ std::optional<Spec> Declarations::enum_specifier(bool allow_tag_decl) {
     fixed = enum_type_specifier();
   }
   if (p_.at(t_.LBRACE)) {
+    // `TagHead` loses track of an enum whose underlying type holds another
+    // tag, as in `enum e : typeof((struct s {char c;}){1}.c) {`, and the
+    // lexer then takes the `{` for a block's.
+    ctx_.brace_opens_no_scope();
     p_.action("enum_head", [&] {
       // Reduced when the parser sees the `{` of the list of constants. A
       // fixed underlying type is pushed for `enumerator_list` to check

@@ -1110,6 +1110,10 @@ void TypeChecker::require_complete_pointee(const Type& ptr, std::string_view whe
            struct_keyword(pointee) + " " + tag_of(pointee) + "' (C99 §6.5.6)");
     }
   }
+  if (const auto* a = std::get_if<ir::Array>(&pointee); a != nullptr && a->size == 0) {
+    fail(w + " is not defined on a pointer to an array of unknown size, " + c_type(ptr) +
+         " (C23 §6.5.7)");
+  }
 }
 
 void TypeChecker::check_well_formed(const Type& t, std::string_view where, bool require_complete) {

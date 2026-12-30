@@ -366,8 +366,10 @@ class TypeChecker {
   // Throws when `exp` has an incomplete struct or union type, at sites
   // that read or write its value (C99 §6.7.2.1p8).
   void require_complete_value(const Exp& exp, std::string_view where) const;
-  // Throws for pointer arithmetic (`where`) on a pointer to `void`, to a
-  // function, or to an incomplete struct or union (C99 §6.5.6p2).
+  // Throws when the pointer type `ptr` points to `void`, a function, an
+  // incomplete struct or union, or an array of unknown size, at sites
+  // that do arithmetic on the pointer (C23 §6.5.7p2, p3) or subscript it
+  // (C23 §6.5.3.2p1). `where` begins the message.
   void require_complete_pointee(const Type& ptr, std::string_view where) const;
   void check_well_formed(const Type& t, std::string_view where, bool require_complete = false);
 

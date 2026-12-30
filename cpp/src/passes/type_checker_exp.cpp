@@ -432,6 +432,9 @@ Type check_incdec(TypeChecker& tc, asdl::Box<Exp>& operand, std::optional<Type>&
   if (is_void_pointer(t)) {
     fail("increment/decrement on void pointer is not defined (sizeof(void) is undefined)");
   }
+  if (is_pointer_type(t)) {
+    tc.require_complete_pointee(t, "increment/decrement");
+  }
   data_type = t;
   return t;
 }
@@ -638,9 +641,7 @@ Type check_subscript(TypeChecker& tc, ir::Subscript& e) {
   if (asdl::isa<ir::FunType>(referenced)) {
     fail("subscript of pointer-to-function is not supported");
   }
-  if (is_void(referenced)) {
-    tc.require_complete_pointee(ptr_type_uq, "subscript");
-  }
+  tc.require_complete_pointee(ptr_type_uq, "subscript");
   convert_in_place(e.index, ir::Int{});
   e.data_type = referenced;
   return referenced;

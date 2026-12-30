@@ -211,3 +211,22 @@ TEST_CASE("type checker: declarations of a function may qualify a parameter diff
   CHECK(error_of("void h(const int *p); void h(int *p) { (void)p; }")
             .find("incompatible redeclaration of 'h'") != std::string::npos);
 }
+
+TEST_CASE("type checker: a function returns the unqualified version of the type it's declared with") {
+  CHECK(error_of("const int f(void); int f(void) { return 1; }") == "no error");
+  CHECK(error_of("extern volatile int (*p)(void); const int (*p)(void);") == "no error");
+  CHECK(error_of("const int f(void); void g(void) { typeof(f()) x; x = 1; }") == "no error");
+  CHECK(error_of("typedef const struct {int a;} T; T f(void); "
+                 "void g(void) { typeof(f()) x = f(); x.a = 1; auto y = f(); y.a = 2; }") ==
+        "no error");
+  CHECK(error_of("typedef int F(void); const F f(void);")
+            .find("function-typed return") != std::string::npos);
+  CHECK(error_of("typedef int A[3]; const A f(void);")
+            .find("array return type") != std::string::npos);
+  // A qualifier of the type that a returned pointer points to is part of
+  // the function's type.
+  CHECK(error_of("const int *f(void); int *f(void) { return 0; }")
+            .find("incompatible redeclaration of 'f'") != std::string::npos);
+  CHECK(error_of("const int *f(void); void g(void) { *f() = 1; }")
+            .find("const-qualified") != std::string::npos);
+}

@@ -35,7 +35,8 @@ Type wrap_pointers(const std::vector<std::vector<lark::Token>>& levels, Type bas
 
 // Throws ParserError for a function declarator whose return type is a
 // function or an array type, which C99 §6.7.5.3p1 forbids.
-void check_function_return_type(const Type& ret) {
+void check_function_return_type(const Type& type) {
+  const Type& ret = unqualified(type);
   if (std::holds_alternative<ir::FunType>(ret)) {
     throw ParserError("function declarator cannot specify a function-typed return (C99 §6.7.5.3.1)");
   }
@@ -124,7 +125,9 @@ Applied apply_direct(Descent& p, const Direct& dd, Type base, bool abstract) {
       names.push_back(param.name);
       markers.push_back(param.marker);
     }
-    fun.ret = std::move(base);
+    // A function declared with a qualified return type returns the
+    // unqualified version of that type (C23 §6.7.7.4p4).
+    fun.ret = unqualified(base);
     base = std::move(fun);
     params = std::move(names);
     registers = std::move(markers);

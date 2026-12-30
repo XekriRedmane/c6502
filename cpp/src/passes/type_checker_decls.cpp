@@ -683,15 +683,11 @@ void TypeChecker::add_or_merge_static_object(const std::string& name, const Type
     fail(pyrepr::string(name) + " previously declared as a " + attr_class_name(existing->attrs) +
          ", now redeclared as a static-storage object");
   }
-  Type merged_type = type;
   if (!types_equal(existing->type, type)) {
-    std::optional<Type> composite = composite_array(existing->type, type);
-    if (!composite) {
-      fail("incompatible redeclaration of " + pyrepr::string(name) + ": previous " +
-           asdl::py_repr(existing->type) + ", new " + asdl::py_repr(type));
-    }
-    merged_type = std::move(*composite);
+    fail("incompatible redeclaration of " + pyrepr::string(name) + ": previous " +
+         asdl::py_repr(existing->type) + ", new " + asdl::py_repr(type));
   }
+  Type merged_type = composite_type(type, existing->type);
   if (prior->is_global != is_global) {
     fail("linkage of " + pyrepr::string(name) + " disagrees with prior declaration");
   }
@@ -777,6 +773,7 @@ void TypeChecker::add_or_merge_function(const std::string& name, const ir::FunTy
   if (!address) {
     address = prior_addr;
   }
+  const Type merged_type = composite_type(fun_type, existing->type);
   const bool new_defined = prior->defined || defined;
   if (address && new_defined) {
     fail("function " + pyrepr::string(name) +
@@ -791,7 +788,7 @@ void TypeChecker::add_or_merge_function(const std::string& name, const ir::FunTy
   std::vector<std::optional<Int>> param_zeropage =
       param_zeropage_in.empty() ? prior->param_zeropage : param_zeropage_in;
   const bool merged_noreturn = noreturn || prior->noreturn;
-  symbols.insert_or_assign(name, Symbol{.type = fun_type,
+  symbols.insert_or_assign(name, Symbol{.type = merged_type,
                                         .attrs = FunAttr{.defined = new_defined,
                                                          .is_global = is_global,
                                                          .carry_return = carry_return_in,

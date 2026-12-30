@@ -47,6 +47,61 @@ int b[3] = {1, 2, 3};
 )") == PipelineReturns{23, 23});
 }
 
+TEST_CASE("arrays of unknown size: a pointer to one converts to and from a pointer to a sized one") {
+  CHECK(both_paths(R"(
+int a[3] = {5, 6, 7}, m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+struct holder {int (*all)[]; const char *(*names)[2];};
+int second(int (*q)[]) { return (*q)[1]; }
+int last(int (*q)[3]) { return (*q)[2]; }
+int (*pick(int c))[] { return c ? &a : &m[1]; }
+int (*(*choose)(int))[3] = pick;
+const char *names[] = {"ab", "cd"};
+int main(void) {
+    int (*r)[] = &a;
+    int (*s)[3] = r;
+    int (**pp)[] = &s;
+    struct holder h = {.all = s, .names = &names};
+    if (r != s || *pp != &a) return 1;
+    if (sizeof *(1 ? r : s) != 6 || sizeof *(0 ? s : r) != 6) return 2;
+    if ((*h.names)[1][0] != 'c') return 3;
+    return second(s) * 1000 + last(r) * 100 + (*choose(0))[0] * 10 + (*h.all)[0] + last(pick(0));
+}
+)") == PipelineReturns{6751, 6751});
+}
+
+TEST_CASE("arrays of unknown size: later code uses the size that any declaration gives") {
+  CHECK(both_paths(R"(
+extern int (*p)[];
+extern int (*p)[3];
+extern int (*p)[];
+int step(int (*q)[], int k);
+int step(int (*const q)[3], int k);
+int (*next(int (*q)[3]))[];
+int (*next(int (*q)[]))[3];
+int m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+int (*p)[] = m;
+int main(void) {
+    int (*q)[3] = p + 1;
+    return (*q)[0] * 100 + sizeof *p * 10 + (next(p) + 1 == q) + step(p, 2);
+}
+int step(int (*q)[], int k) { return (*q)[k]; }
+int (*next(int (*q)[]))[] { return q; }
+)") == PipelineReturns{464, 464});
+}
+
+TEST_CASE("arrays of unknown size: the elements and any two known sizes have to agree") {
+  for (const char* use : {"long (*r)[] = &a;", "unsigned (*r)[] = &a;", "int (*r)[4] = &a;",
+                          "int (*r)[][3] = &a;", "int (**r)[] = &a;"}) {
+    CHECK(message("int a[3]; void f(void) { " + std::string(use) + " }")
+              .starts_with("cannot implicitly convert"));
+  }
+  CHECK(message("extern int (*p)[]; extern long (*p)[3];").starts_with("incompatible redeclaration"));
+  CHECK(message("extern int (*p)[]; extern int (*p)[3]; extern int (*p)[4];")
+            .starts_with("incompatible redeclaration"));
+  CHECK(message("int f(int (*)[]); int f(int (*)[3]); int f(int (*)[4]);")
+            .starts_with("incompatible redeclaration"));
+}
+
 TEST_CASE("incomplete structs: arithmetic on a pointer to one is rejected") {
   const std::string on = " is not defined on a pointer to the incomplete type 'struct s' (C99 "
                          "§6.5.6)";

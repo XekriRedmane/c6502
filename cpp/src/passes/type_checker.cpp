@@ -235,7 +235,9 @@ bool compatible(const Type& a, const Type& b, const TypeTable& types, TagPairs& 
     case K::Array: {
       const auto& x = std::get<ir::Array>(a);
       const auto& y = std::get<ir::Array>(b);
-      return x.size == y.size && compatible(*x.element_type, *y.element_type, types, pairs);
+      // `size` is 0 for an array of unknown size.
+      return (x.size == y.size || x.size == 0 || y.size == 0) &&
+             compatible(*x.element_type, *y.element_type, types, pairs);
     }
     case K::FunType: {
       const auto& f = std::get<ir::FunType>(a);
@@ -268,6 +270,43 @@ bool types_equal(const Type& a, const Type& b, const TypeTable& types) {
 bool types_equal(const Type& a, const Type& b) {
   const TypeTable* types = constant_expression::installed_types();
   return types == nullptr ? a == b : types_equal(a, b, *types);
+}
+
+Type composite_type(const Type& a, const Type& b) {
+  switch (ir::kind(a)) {
+    case K::Const:
+      return ir::Const{.referenced_type = composite_type(*std::get<ir::Const>(a).referenced_type,
+                                                         *std::get<ir::Const>(b).referenced_type)};
+    case K::Volatile:
+      return ir::Volatile{
+          .referenced_type = composite_type(*std::get<ir::Volatile>(a).referenced_type,
+                                            *std::get<ir::Volatile>(b).referenced_type)};
+    case K::Pointer:
+      return ir::Pointer{
+          .referenced_type = composite_type(*std::get<ir::Pointer>(a).referenced_type,
+                                            *std::get<ir::Pointer>(b).referenced_type)};
+    case K::Array: {
+      const auto& x = std::get<ir::Array>(a);
+      const auto& y = std::get<ir::Array>(b);
+      return ir::Array{.element_type = composite_type(*x.element_type, *y.element_type),
+                       .size = x.size == 0 ? y.size : x.size};
+    }
+    case K::FunType: {
+      ir::FunType out = std::get<ir::FunType>(a);
+      const auto& g = std::get<ir::FunType>(b);
+      *out.ret = composite_type(*out.ret, *g.ret);
+      for (std::size_t i = 0; i < out.params.size(); ++i) {
+        // Two declarations of a function can differ in a parameter's own
+        // qualifiers (C23 §6.7.7.4p14). The composite type keeps the
+        // qualifiers in `a`.
+        Type& p = out.params[i];
+        p = propagate_quals(composite_type(strip_quals(p), strip_quals(g.params[i])), p);
+      }
+      return out;
+    }
+    default:
+      return a;
+  }
 }
 
 std::string value_str(const ValueTree& value) { return repr_tree(value); }
@@ -622,7 +661,7 @@ std::optional<Type> composite_pointer(const Type& tl, const Type& tr) {
   if (is_void(pl) || is_void(pr)) {
     base = ir::Void{};
   } else if (types_equal(strip_quals(pl), strip_quals(pr))) {
-    base = strip_quals(pl);
+    base = composite_type(strip_quals(pl), strip_quals(pr));
   } else {
     return std::nullopt;
   }

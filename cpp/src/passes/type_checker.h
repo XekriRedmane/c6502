@@ -69,15 +69,24 @@ bool is_stdbit_generic_type(const Type& t);
 // `suffix` ("uc", "us", "ui", "ul", or "ull").
 Type stdbit_parameter_type(std::string_view suffix);
 
-// Returns whether `a` and `b` are the same type, or differ only where
-// one names a struct or union and the other names a compatible one from
-// another scope. Two such types are compatible once both are complete, if
-// they have the same tag and members (C23 §6.2.7p1). `types` gives the
-// members. The overload without `types` takes the members from the
-// innermost `NamedConstants` (constant_expression.h). When that gives no
-// layouts, two different tags in the AST always name different types.
+// Returns whether `a` and `b` are the same type, or differ only in two
+// ways. Where one has an array of unknown size, the other can have an
+// array of any size (C23 §6.7.7.3p6). Where one names a struct or union,
+// the other can name a compatible one from another scope. Two structs or
+// two unions are compatible once both are complete, if they have the same
+// tag, and the same members with compatible types (C23 §6.2.7p1). `types`
+// gives the members. The overload without `types` takes the members from
+// the innermost `NamedConstants` (constant_expression.h). When that gives
+// no layouts, the overload returns true only for identical types.
 bool types_equal(const Type& a, const Type& b, const TypeTable& types);
 bool types_equal(const Type& a, const Type& b);
+
+// Returns the composite type of `a` and `b`, which are compatible (C23
+// §6.2.7p3). It's `a`, with the size from `b` for each array whose size
+// only `b` gives. A struct or union in `a` is returned unchanged, so an
+// array size that only the members in `b` give is left out, although the
+// standard forms the composite types of the members too.
+Type composite_type(const Type& a, const Type& b);
 
 std::string value_str(const ValueTree& value);
 
@@ -226,7 +235,8 @@ bool is_c23_null_pointer_constant(const Exp& exp);
 c99_ast::Type_const const_for_value(Int value, const Type& t);
 
 // Returns `exp` converted to `target` as by assignment (C99 §6.5.16.1):
-// unchanged when its type is `target` modulo qualifiers, and otherwise
+// unchanged when its type is compatible with `target` (`types_equal`)
+// once the qualifiers of both are removed at every depth, and otherwise
 // in an implicit `Cast` stamped with `target`. Throws for a conversion
 // that only an explicit cast may make, or none may.
 Exp convert_to(Exp exp, const Type& target);
@@ -267,9 +277,6 @@ Exp empty_init_zero(const Type& t);
 // Returns the expression that initializes a scalar of type `t` from its
 // initializer `init` (C23 §6.7.11p12).
 Exp unbrace_scalar_init(Exp init, const Type& t, std::string_view what);
-// Returns the composite of two array types of one element type, one of
-// which may have unknown size, or none.
-std::optional<Type> composite_array(const Type& a, const Type& b);
 // Returns the value tree of a string literal that initializes an array
 // of `n` characters.
 ValueTree string_to_value_tuple(const std::string& s, Int n);

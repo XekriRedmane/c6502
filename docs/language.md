@@ -164,8 +164,9 @@ A definition in another scope makes another type. Two structs or two
 unions from different scopes are compatible when they have the same tag
 and members (C23 §6.2.7p1), so one can be used where the other is
 required. The members are compared by the rules above for definitions
-repeated in one scope. A function's declaration and its definition can
-therefore each define the type of a parameter.
+repeated in one scope, except that the types of two members only have to
+be compatible. A function's declaration and its definition can therefore
+each define the type of a parameter.
 
 ```c
 int sum(struct pair {int a, b;} *p);
@@ -175,6 +176,24 @@ int sum(struct pair {int a, b;} *p) { return p->a + p->b; }
 The two types are compatible only where both are complete. Two
 definitions without a tag always make different, incompatible types,
 except that an anonymous member is compared by its own members.
+
+## Arrays of unknown size
+
+An array of unknown size is compatible with an array of any size when
+their element types are compatible (C23 §6.7.7.3p6), so a pointer to one
+converts to a pointer to the other. When two declarations of an object
+or a function differ in this way, the code after them uses the size that
+either one gives. Arithmetic on a pointer to an array of unknown size is
+an error, and so is a subscript of such a pointer, because both scale by
+the size of the array.
+
+```c
+int cells[2][3] = {{1, 2, 3}, {4, 5, 6}};
+extern int (*row)[];
+int (*row)[3] = cells;
+int second(int (*r)[]) { return (*r)[1]; }
+int main(void) { return second(row + 1) + sizeof *row; }   // 5 + 6
+```
 
 ## Binary constants and digit separators
 

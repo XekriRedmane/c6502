@@ -810,24 +810,6 @@ Exp unbrace_scalar_init(Exp init, const Type& t, std::string_view what) {
   return item;
 }
 
-std::optional<Type> composite_array(const Type& a, const Type& b) {
-  const auto* aa = std::get_if<ir::Array>(&a);
-  const auto* ba = std::get_if<ir::Array>(&b);
-  if (aa == nullptr || ba == nullptr) {
-    return std::nullopt;
-  }
-  if (!types_equal(*aa->element_type, *ba->element_type)) {
-    return std::nullopt;
-  }
-  if (aa->size == Int(0)) {
-    return b;
-  }
-  if (ba->size == Int(0)) {
-    return a;
-  }
-  return std::nullopt;
-}
-
 ValueTree string_to_value_tuple(const std::string& s, Int n) {
   std::vector<ValueTree> out;
   for (const std::uint32_t c : pyrepr::code_points(s)) {

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -35,7 +36,8 @@ constexpr int kMostBytes = 12;
 // the order of evaluation of an expression's operands unspecified.
 class Generator {
  public:
-  explicit Generator(asdl::Int seed) : r_(seed) {}
+  Generator(asdl::Int seed, Overrides overrides)
+      : r_(seed), updates_(overrides == Overrides::kAny) {}
 
   std::string program();
 
@@ -43,11 +45,18 @@ class Generator {
   using Kind = Type::Kind;
 
   // What the items written so far give one object. A scalar with no value
-  // here is zero.
+  // here is zero, unless it's in one of the `switched` unions.
   struct Object {
     std::map<std::string, int> values;
     // The index of the member that each union holds, by the union's path.
     std::map<std::string, int> chosen;
+    // The objects that an expression of struct or union type initialized.
+    std::set<std::string> copied;
+    // The unions, among the `copied` objects and their subobjects, that a
+    // later item gave another member. The bytes of the new member that the
+    // item doesn't store keep the values that the expression gave them,
+    // and the generator doesn't work those values out.
+    std::set<std::string> switched;
     // The number of elements of the outermost array that items reach.
     int reached = 0;
   };
@@ -66,7 +75,12 @@ class Generator {
   int subobjects(const Type& t) const;
   int sub_type(const Type& t, int k) const;
   std::string step(const Type& t, int k) const;
+  static bool holds(const std::string& outer, const std::string& path);
+  static bool any_holds(const std::set<std::string>& outers, const std::string& path);
   void forget(const std::string& path);
+  std::string constant(int type, const std::string& path, std::map<std::string, int>& values);
+  void copy_whole(int type, const std::string& path);
+  int held(const std::string& path) const;
   void enter(const Type& t, const std::string& path, int k);
   void put_value(const std::string& path);
   std::string number(int value) const;
@@ -79,6 +93,10 @@ class Generator {
   void object(int k);
 
   py_random::Random r_;
+  const bool updates_;
+  // The values of the scalars in the constant of each struct or union
+  // type, by the type's index and the scalar's path from the constant.
+  std::map<int, std::map<std::string, int>> constants_;
   std::vector<Type> types_;
   std::vector<int> aggregates_;
   std::string structs_;
@@ -86,9 +104,9 @@ class Generator {
   Object now_;
   // Whether one expression in the list being written may initialize a
   // whole struct, as the `constexpr` object of its type does, or a whole
-  // character array, as a string does. c6502 can't override a part of
-  // what such an expression initializes, so a list that can go back to an
-  // earlier subobject has none.
+  // character array, as a string does. When `updates_` is false, a list
+  // that can go back to an earlier subobject has no such expression, since
+  // a later item could override part of what the expression initializes.
   bool whole_ = false;
   // Whether the object is automatic, so its items needn't be constants.
   bool automatic_ = false;
@@ -179,9 +197,22 @@ std::string Generator::step(const Type& t, int k) const {
              : "." + t.members[static_cast<std::size_t>(k)].name;
 }
 
+// Returns whether the object at `path` is the one at `outer` or a part of
+// it.
+bool Generator::holds(const std::string& outer, const std::string& path) {
+  return path.starts_with(outer) && (path.size() == outer.size() || path[outer.size()] == '.' ||
+                                     path[outer.size()] == '[');
+}
+
+bool Generator::any_holds(const std::set<std::string>& outers, const std::string& path) {
+  return std::ranges::any_of(outers, [&](const std::string& o) { return holds(o, path); });
+}
+
 // Drops the values that earlier items gave the object at `path` and its
 // subobjects.
 void Generator::forget(const std::string& path) {
+  std::erase_if(now_.copied, [&](const std::string& p) { return holds(path, p); });
+  std::erase_if(now_.switched, [&](const std::string& p) { return holds(path, p); });
   const auto drop = [&](auto& map) {
     for (auto it = map.lower_bound(path); it != map.end() && it->first.starts_with(path);) {
       const char next = it->first.size() == path.size() ? '.' : it->first[path.size()];
@@ -192,15 +223,30 @@ void Generator::forget(const std::string& path) {
   drop(now_.chosen);
 }
 
+// Returns the index of the member that the union at `path` holds, or -1
+// when nothing has initialized the union. The objects that `copy_whole`
+// names in its expressions hold the first member of each union.
+int Generator::held(const std::string& path) const {
+  const auto it = now_.chosen.find(path);
+  if (it != now_.chosen.end()) {
+    return it->second;
+  }
+  return any_holds(now_.copied, path) ? 0 : -1;
+}
+
 // Records that the next item initializes subobject `k` of the object at
 // `path`, or something inside that subobject.
 void Generator::enter(const Type& t, const std::string& path, int k) {
   if (t.kind == Kind::kUnion) {
-    const auto it = now_.chosen.find(path);
-    if (it == now_.chosen.end() || it->second != k) {
+    if (held(path) != k) {
+      const bool copied = any_holds(now_.copied, path);
       forget(path);
-      now_.chosen[path] = k;
+      if (copied) {
+        now_.copied.insert(path);
+        now_.switched.insert(path);
+      }
     }
+    now_.chosen[path] = k;
   }
   if (path == "x") {
     now_.reached = std::max(now_.reached, k + 1);
@@ -215,6 +261,43 @@ void Generator::put_value(const std::string& path) {
   const int v = randint(1, 99);
   now_.values[path] = v;
   list_ += number(v);
+}
+
+// Appends to `list_` an expression of the struct or union type `type`,
+// which initializes the whole object at `path`.
+void Generator::copy_whole(int type, const std::string& path) {
+  const std::string& name = types_[static_cast<std::size_t>(type)].name;
+  const std::string suffix = name.substr(name.find(' ') + 1);
+  forget(path);
+  if (!updates_) {
+    // The constant of each type is initialized by `{7}`, which gives
+    // its first scalar the value 7 and leaves the others zero.
+    std::string first = path;
+    int at = type;
+    while (types_[static_cast<std::size_t>(at)].kind != Kind::kScalar) {
+      const Type& u = types_[static_cast<std::size_t>(at)];
+      first += step(u, 0);
+      at = sub_type(u, 0);
+    }
+    now_.values[first] = 7;
+    list_ += "k" + suffix;
+    return;
+  }
+  for (const auto& [scalar, value] : constants_.at(type)) {
+    now_.values[path + scalar] = value;
+  }
+  now_.copied.insert(path);
+  // None of the expressions is a call, because a call has side effects, and
+  // c6502 rejects an initializer with side effects when a later item
+  // overrides all of it.
+  const int form = randint(0, 2);
+  if (!automatic_ || form == 0) {
+    list_ += "k" + suffix;
+  } else if (form == 1) {
+    list_ += "v" + suffix;
+  } else {
+    list_ += "*(zero ? 0 : &v" + suffix + ")";
+  }
 }
 
 // Appends to `list_` what initializes the object of `type` at `path`.
@@ -251,18 +334,7 @@ bool Generator::item(int type, const std::string& path, bool braces) {
     return true;
   }
   if (form < 5 && whole_ && (t.kind == Kind::kStruct || t.kind == Kind::kUnion)) {
-    // The constant of each type is initialized by `{7}`, which gives
-    // its first scalar the value 7 and leaves the others zero.
-    forget(path);
-    std::string first = path;
-    int at = type;
-    while (types_[static_cast<std::size_t>(at)].kind != Kind::kScalar) {
-      const Type& u = types_[static_cast<std::size_t>(at)];
-      first += step(u, 0);
-      at = sub_type(u, 0);
-    }
-    now_.values[first] = 7;
-    list_ += "k" + t.name.substr(t.name.find(' ') + 1);
+    copy_whole(type, path);
     return true;
   }
   const int count = t.kind == Kind::kUnion ? 1 : subobjects(t);
@@ -317,7 +389,13 @@ void Generator::braced(int type, const std::string& path) {
 // Returns false when the list ends early.
 bool Generator::designated(int type, const std::string& path) {
   const Type t = types_[static_cast<std::size_t>(type)];
-  const int k = randint(0, subobjects(t) - 1);
+  int k = randint(0, subobjects(t) - 1);
+  if (!automatic_ && t.kind == Kind::kUnion && any_holds(now_.copied, path)) {
+    // When a constant initialized a union in a static object, c6502
+    // rejects a later item that sets part of a member other than the one
+    // the union holds.
+    k = held(path);
+  }
   const int sub = sub_type(t, k);
   const std::string sub_path = path + step(t, k);
   list_ += step(t, k);
@@ -337,8 +415,8 @@ bool Generator::designated(int type, const std::string& path) {
 void Generator::list(int type, const std::string& path) {
   list_.clear();
   now_ = Object{};
-  const int jumps = randint(0, 3);
-  whole_ = jumps < 2;
+  const int jumps = randint(0, 3) + (updates_ ? 2 : 0);
+  whole_ = updates_ || jumps < 2;
   if (jumps == 0) {
     braced(type, path);
     return;
@@ -351,11 +429,16 @@ void Generator::list(int type, const std::string& path) {
   list_ += "}";
 }
 
-// Adds a comparison of each scalar of the object at `path` with its value.
+// Adds a comparison of each scalar of the object at `path` with its value,
+// and leaves out the scalars whose values the generator doesn't work out
+// (`Object::switched`).
 void Generator::check(int type, const std::string& path) {
   const Type& t = types_[static_cast<std::size_t>(type)];
   if (t.kind == Kind::kScalar) {
     const auto it = now_.values.find(path);
+    if (it == now_.values.end() && any_holds(now_.switched, path)) {
+      return;
+    }
     checks_ += "  if (" + path + " != " + std::to_string(it == now_.values.end() ? 0 : it->second) +
                ") return " + std::to_string(++count_) + ";\n";
     return;
@@ -398,6 +481,25 @@ void Generator::object(int k) {
   checks_ += "  return zero;\n}\n";
 }
 
+// Returns a braced initializer for the part of a constant at `path`, which
+// has the type `type`. An empty `path` stands for the whole constant. The
+// initializer leaves out no braces, and it gives a random value to every
+// scalar except those in the members of a union after the first. The
+// values also go in `values`, by the scalar's path.
+std::string Generator::constant(int type, const std::string& path,
+                                std::map<std::string, int>& values) {
+  const Type& t = types_[static_cast<std::size_t>(type)];
+  if (t.kind == Kind::kScalar) {
+    return std::to_string(values[path] = randint(1, 99));
+  }
+  std::string items;
+  const int count = t.kind == Kind::kUnion ? 1 : subobjects(t);
+  for (int k = 0; k < count; ++k) {
+    items += (k > 0 ? ", " : "") + constant(sub_type(t, k), path + step(t, k), values);
+  }
+  return "{" + items + "}";
+}
+
 std::string Generator::program() {
   const int count = randint(2, 4);
   for (int k = 0; k < count; ++k) {
@@ -406,7 +508,14 @@ std::string Generator::program() {
   std::string constants;
   for (const int k : aggregates_) {
     const std::string& name = types_[static_cast<std::size_t>(k)].name;
-    constants += "constexpr " + name + " k" + name.substr(name.find(' ') + 1) + " = {7};\n";
+    const std::string suffix = name.substr(name.find(' ') + 1);
+    if (!updates_) {
+      constants += "constexpr " + name + " k" + suffix + " = {7};\n";
+      continue;
+    }
+    const std::string init = constant(k, "", constants_[k]);
+    constants += "constexpr " + name + " k" + suffix + " = " + init + ";\n" + name + " v" +
+                 suffix + " = " + init + ";\n";
   }
   std::string calls;
   const int objects = randint(3, 6);
@@ -420,6 +529,8 @@ std::string Generator::program() {
 
 }  // namespace
 
-std::string program(asdl::Int seed) { return Generator(seed).program(); }
+std::string program(asdl::Int seed, Overrides overrides) {
+  return Generator(seed, overrides).program();
+}
 
 }  // namespace c6502::fuzz::initializer_braces

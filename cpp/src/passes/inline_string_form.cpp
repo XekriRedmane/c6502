@@ -330,6 +330,14 @@ class Prover {
         return s;
       case ir::Kind_exp::Designation:
         return eval(*std::get<ir::Designation>(exp).init, std::move(s));
+      case ir::Kind_exp::StructUpdate: {
+        const auto& u = std::get<ir::StructUpdate>(exp);
+        s = eval(*u.base, std::move(s));
+        for (const auto& update : u.updates) {
+          s = eval(update, std::move(s));
+        }
+        return s;
+      }
       case ir::Kind_exp::Dot:
         return eval(*std::get<ir::Dot>(exp).operand, std::move(s));
       case ir::Kind_exp::Arrow:

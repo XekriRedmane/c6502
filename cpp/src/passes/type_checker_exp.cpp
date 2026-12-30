@@ -841,6 +841,8 @@ Type TypeChecker::check_exp(Exp& exp) {
     case E::Designation:
       fail("a designator such as `[2] =` or `.x =` goes only in front of an item of a braced "
            "initializer");
+    case E::StructUpdate:
+      throw InternalError("check_exp: a StructUpdate that isn't an item of a braced list");
     case E::SizeOfExp:
       return check_sizeof_exp(*this, std::get<ir::SizeOfExp>(exp));
     case E::SizeOfType:

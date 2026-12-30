@@ -342,13 +342,14 @@ struct AddressOf;
 struct Subscript;
 struct InitList;
 struct Designation;
+struct StructUpdate;
 struct SizeOfExp;
 struct SizeOfType;
 struct Dot;
 struct Arrow;
 struct Comma;
 struct CompoundLiteral;
-using Type_exp = std::variant<Constant, String, Var, Cast, Unary, Binary, Assignment, CompoundAssignment, Postfix, Prefix, Conditional, FunctionCall, IndirectCall, Dereference, AddressOf, Subscript, InitList, Designation, SizeOfExp, SizeOfType, Dot, Arrow, Comma, CompoundLiteral>;
+using Type_exp = std::variant<Constant, String, Var, Cast, Unary, Binary, Assignment, CompoundAssignment, Postfix, Prefix, Conditional, FunctionCall, IndirectCall, Dereference, AddressOf, Subscript, InitList, Designation, StructUpdate, SizeOfExp, SizeOfType, Dot, Arrow, Comma, CompoundLiteral>;
 struct Constant {
   Type_const const_;
   std::optional<Type_data_type> data_type;
@@ -455,6 +456,11 @@ struct Designation {
   std::vector<Type_designator> designators;
   ::c6502::asdl::Box<Type_exp> init;
   bool operator==(const Designation& other) const;
+};
+struct StructUpdate {
+  ::c6502::asdl::Box<Type_exp> base;
+  std::vector<Type_exp> updates;
+  bool operator==(const StructUpdate& other) const;
 };
 struct SizeOfExp {
   ::c6502::asdl::Box<Type_exp> exp;
@@ -851,6 +857,7 @@ enum class Kind_exp : std::uint8_t {
   Subscript,
   InitList,
   Designation,
+  StructUpdate,
   SizeOfExp,
   SizeOfType,
   Dot,
@@ -1218,6 +1225,10 @@ inline bool Designation::operator==(const Designation& other) const {
   return designators == other.designators
       && init == other.init;
 }
+inline bool StructUpdate::operator==(const StructUpdate& other) const {
+  return base == other.base
+      && updates == other.updates;
+}
 inline bool SizeOfExp::operator==(const SizeOfExp& other) const {
   return exp == other.exp
       && data_type == other.data_type;
@@ -1571,6 +1582,8 @@ void write(::c6502::asdl::Writer& w, const InitList& v);
 InitList read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<InitList>);
 void write(::c6502::asdl::Writer& w, const Designation& v);
 Designation read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Designation>);
+void write(::c6502::asdl::Writer& w, const StructUpdate& v);
+StructUpdate read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<StructUpdate>);
 void write(::c6502::asdl::Writer& w, const SizeOfExp& v);
 SizeOfExp read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<SizeOfExp>);
 void write(::c6502::asdl::Writer& w, const SizeOfType& v);
@@ -1762,6 +1775,7 @@ void repr(std::string& out, const AddressOf& v);
 void repr(std::string& out, const Subscript& v);
 void repr(std::string& out, const InitList& v);
 void repr(std::string& out, const Designation& v);
+void repr(std::string& out, const StructUpdate& v);
 void repr(std::string& out, const SizeOfExp& v);
 void repr(std::string& out, const SizeOfType& v);
 void repr(std::string& out, const Dot& v);
@@ -1905,6 +1919,7 @@ void pretty(std::string& out, const AddressOf& v, int depth);
 void pretty(std::string& out, const Subscript& v, int depth);
 void pretty(std::string& out, const InitList& v, int depth);
 void pretty(std::string& out, const Designation& v, int depth);
+void pretty(std::string& out, const StructUpdate& v, int depth);
 void pretty(std::string& out, const SizeOfExp& v, int depth);
 void pretty(std::string& out, const SizeOfType& v, int depth);
 void pretty(std::string& out, const Dot& v, int depth);

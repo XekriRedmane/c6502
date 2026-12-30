@@ -101,6 +101,12 @@ constexpr asdl::Int kEveryTagSeeds = 7'000'000'000;
 // them.
 constexpr asdl::Int kCompatibleSeeds = 8'000'000'000;
 
+// The first seed whose programs are those of initializer_braces.h again,
+// with items that initialize part of what a string or an expression of
+// struct or union type initialized before them. `c6502cpp fuzz aggregates
+// --start 9000000000` reaches them.
+constexpr asdl::Int kUpdateSeeds = 9'000'000'000;
+
 // Returns the program for `seed`. A program has an expected return only
 // when its seed is at least `kAnonymousSeeds` and less than
 // `kEveryTagSeeds`, or at least `kCompatibleSeeds`.

@@ -160,8 +160,10 @@ TEST_CASE("fuzz: a struct defined in many scopes matches its twin") {
 }
 
 TEST_CASE("fuzz: lists that leave out braces initialize what the generator works out") {
-  for (int seed = 0; seed < 40; ++seed) {
-    const std::string source = fuzz::initializer_braces::program(seed);
+  using fuzz::initializer_braces::Overrides;
+  for (int seed = 0; seed < 80; ++seed) {
+    const std::string source = fuzz::initializer_braces::program(
+        seed / 2, seed % 2 == 0 ? Overrides::kBraced : Overrides::kAny);
     INFO("seed " << seed << "\n" << source);
     CHECK(c6502::suite::build_sim(source, true).run().return_int_signed() == 0);
   }

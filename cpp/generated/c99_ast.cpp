@@ -4248,6 +4248,80 @@ Designation read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Designation>) {
   return read_body_Designation(r);
 }
 
+void write(::c6502::asdl::Writer& w, const StructUpdate& v) {
+  w.write_name("StructUpdate");
+  w.open();
+  write(w, *v.base);
+  w.space();
+  w.begin_seq(false);
+  for (const auto& e : v.updates) {
+    w.seq_item(false);
+    write(w, e);
+  }
+  w.end_seq(false, v.updates.empty());
+  w.close();
+}
+
+static StructUpdate read_body_StructUpdate(::c6502::asdl::Reader& r) {
+  r.open();
+  ::c6502::asdl::Box<Type_exp> f0 = ::c6502::asdl::Box<Type_exp>(read(r, ::c6502::asdl::Tag<Type_exp>{}));
+  std::vector<Type_exp> f1;
+  r.begin_seq();
+  while (!r.end_seq()) {
+    f1.push_back(read(r, ::c6502::asdl::Tag<Type_exp>{}));
+  }
+  r.close();
+  return StructUpdate{std::move(f0), std::move(f1)};
+}
+
+void repr(std::string& out, const StructUpdate& v) {
+  out += "StructUpdate(";
+  out += "base=";
+  repr(out, *v.base);
+  out += ", updates=";
+  out += "[";
+  {
+    bool first = true;
+    for (const auto& e : v.updates) {
+      if (!first) out += ", ";
+      first = false;
+      repr(out, e);
+    }
+  }
+  out += "]";
+  out += ")";
+}
+
+void pretty(std::string& out, const StructUpdate& v, int depth) {
+  out += "StructUpdate(";
+  newline(out, depth + 1);
+  out += "base=";
+  pretty(out, *v.base, depth + 1);
+  out += ',';
+  newline(out, depth + 1);
+  out += "updates=";
+  if (v.updates.empty()) {
+    out += "[]";
+  } else {
+    out += "[";
+    for (const auto& e : v.updates) {
+      newline(out, depth + 2);
+      pretty(out, e, depth + 2);
+      out += ',';
+    }
+    newline(out, depth + 1);
+    out += ']';
+  }
+  out += ',';
+  newline(out, depth);
+  out += ')';
+}
+
+StructUpdate read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<StructUpdate>) {
+  r.expect_name("StructUpdate");
+  return read_body_StructUpdate(r);
+}
+
 void write(::c6502::asdl::Writer& w, const SizeOfExp& v) {
   w.write_name("SizeOfExp");
   w.open();
@@ -4778,6 +4852,9 @@ void write(::c6502::asdl::Writer& w, const Type_exp& v) {
     case 23:
       write(w, *std::get_if<23>(&v));
       return;
+    case 24:
+      write(w, *std::get_if<24>(&v));
+      return;
   }
 }
 
@@ -4855,6 +4932,9 @@ void repr(std::string& out, const Type_exp& v) {
     case 23:
       repr(out, *std::get_if<23>(&v));
       return;
+    case 24:
+      repr(out, *std::get_if<24>(&v));
+      return;
   }
 }
 
@@ -4931,6 +5011,9 @@ void pretty(std::string& out, const Type_exp& v, int depth) {
       return;
     case 23:
       pretty(out, *std::get_if<23>(&v), depth);
+      return;
+    case 24:
+      pretty(out, *std::get_if<24>(&v), depth);
       return;
   }
 }
@@ -5022,6 +5105,9 @@ Type_exp read(::c6502::asdl::Reader& r, ::c6502::asdl::Tag<Type_exp>) {
       }
       if (name == "IndirectCall") {
         return read_body_IndirectCall(r);
+      }
+      if (name == "StructUpdate") {
+        return read_body_StructUpdate(r);
       }
       break;
     case 15:

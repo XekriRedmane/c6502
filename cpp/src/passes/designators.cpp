@@ -5,6 +5,7 @@
 
 #include "errors.h"
 #include "passes/type_checker.h"
+#include "pyrepr.h"
 
 namespace c6502::passes::designators {
 
@@ -88,6 +89,33 @@ bool find_member(const Type& t, std::string_view member, const TypeTable& types,
     }
   }
   return false;
+}
+
+// Returns the type of the subobject that `d` names in an object of type
+// `t`, or none when `t` has no such subobject.
+std::optional<Type> type_at(const Type& t, const ir::Type_designator& d,
+                            const TypeTable& types) {
+  const Type& t_unq = strip_quals(t);
+  const auto* named = std::get_if<ir::MemberDesignator>(&d);
+  if (named == nullptr) {
+    const Int index = std::get<ir::IndexDesignator>(d).index;
+    const auto* a = std::get_if<ir::Array>(&t_unq);
+    if (a == nullptr || (a->size != Int(0) && index >= a->size)) {
+      return std::nullopt;
+    }
+    return *a->element_type;
+  }
+  if (!is_struct_or_union(t_unq)) {
+    return std::nullopt;
+  }
+  if (const auto members = members_in(types, tag_of(t_unq))) {
+    for (const auto& [name, type] : *members) {
+      if (name == named->member) {
+        return type;
+      }
+    }
+  }
+  return std::nullopt;
 }
 
 // Returns the type of `e` when `e` is a struct or a union. For any other
@@ -183,6 +211,8 @@ std::optional<Type> derived_type(const Exp& e, const Lookup& lookup) {
     }
     case E::Comma:
       return derived_type(*std::get<ir::Comma>(e).right, lookup);
+    case E::StructUpdate:
+      return derived_type(*std::get<ir::StructUpdate>(e).base, lookup);
     case E::Assignment:
       return derived_type(*std::get<ir::Assignment>(e).lval, lookup);
     case E::CompoundAssignment:
@@ -259,10 +289,21 @@ struct Slot {
   std::unique_ptr<Partial> partial;
 };
 
+// The initializers given so far to the subobjects of an array, struct, or
+// union of type `t`.
 struct Partial {
   Type t;
   std::string path;
   std::vector<Slot> slots;
+  // The struct or union expression that initialized the whole object, when
+  // later items initialize parts of the object.
+  std::optional<Exp> base;
+  // Whether this object is part of one that has a `base`, and nothing
+  // later than `base` initialized this object as a whole. A subobject
+  // with no slot then keeps the value that `base` gives it, because the
+  // default initialization of a subobject doesn't override an explicit
+  // initializer (C23 §6.7.11p20 and example 12 in p37).
+  bool in_base = false;
 
   Slot* find(Int key) {
     for (Slot& s : slots) {
@@ -277,6 +318,9 @@ struct Partial {
 bool has_side_effects(const Exp& node);
 
 bool has_side_effects(const Partial& node) {
+  if (node.base && has_side_effects(*node.base)) {
+    return true;
+  }
   for (const Slot& s : node.slots) {
     if (s.partial ? has_side_effects(*s.partial) : has_side_effects(*s.exp)) {
       return true;
@@ -342,6 +386,11 @@ bool has_side_effects(const Exp& node) {
     }
     case E::CompoundLiteral:
       return has_side_effects(*std::get<ir::CompoundLiteral>(node).init);
+    case E::StructUpdate: {
+      const auto& u = std::get<ir::StructUpdate>(node);
+      return has_side_effects(*u.base) ||
+             std::ranges::any_of(u.updates, [](const Exp& e) { return has_side_effects(e); });
+    }
   }
   return false;
 }
@@ -363,7 +412,7 @@ class Normalizer {
       }
       return init;
     }
-    Partial partial{.t = t_unq, .path = path, .slots = {}};
+    Partial partial{.t = t_unq, .path = path};
     fill(partial, init);
     return emit(partial);
   }
@@ -469,6 +518,7 @@ class Normalizer {
     }
     if (!slot->partial) {
       slot->partial = as_partial(slot->exp ? &*slot->exp : nullptr, t, path);
+      slot->partial->in_base = !slot->exp && (partial.base || partial.in_base);
       slot->exp.reset();
     }
     return *slot;
@@ -484,44 +534,18 @@ class Normalizer {
     std::optional<Type> at = std::move(t);
     for (const ir::Type_designator& d : designators) {
       if (!out.empty() && at) {
-        at = type_at(*at, out.back());
+        at = type_at(*at, out.back(), lookup_.types);
       }
       const auto* named = std::get_if<ir::MemberDesignator>(&d);
       if (at && named != nullptr && is_struct_or_union(*at)) {
         for (const std::string& name : anonymous_path(*at, named->member, lookup_.types)) {
           out.push_back(ir::MemberDesignator{.member = name});
-          at = type_at(*at, out.back());
+          at = type_at(*at, out.back(), lookup_.types);
         }
       }
       out.push_back(d);
     }
     return out;
-  }
-
-  // Returns the type of the subobject that `d` names in an object of type
-  // `t`, or none when `t` has no such subobject.
-  std::optional<Type> type_at(const Type& t, const ir::Type_designator& d) {
-    const Type& t_unq = strip_quals(t);
-    const auto* named = std::get_if<ir::MemberDesignator>(&d);
-    if (named == nullptr) {
-      const Int index = std::get<ir::IndexDesignator>(d).index;
-      const auto* a = std::get_if<ir::Array>(&t_unq);
-      if (a == nullptr || (a->size != Int(0) && index >= a->size)) {
-        return std::nullopt;
-      }
-      return *a->element_type;
-    }
-    if (!is_struct_or_union(t_unq)) {
-      return std::nullopt;
-    }
-    if (const auto members = members_in(lookup_.types, tag_of(t_unq))) {
-      for (const auto& [name, type] : *members) {
-        if (name == named->member) {
-          return type;
-        }
-      }
-    }
-    return std::nullopt;
   }
 
   void check_in_range(const Partial& partial, Int k) {
@@ -651,21 +675,45 @@ class Normalizer {
     return partial.path + "." + member_name(members.at(static_cast<std::size_t>(k)).first);
   }
 
+  // Returns a `Partial` for the object of type `t` at `path`, which holds
+  // what the object's earlier initializer `old` gives it. A null `old`
+  // means that no earlier item initialized the object as a whole.
   std::unique_ptr<Partial> as_partial(const Exp* old, const Type& t, const std::string& path) {
-    auto partial = std::make_unique<Partial>(Partial{.t = strip_quals(t), .path = path, .slots = {}});
+    auto partial = std::make_unique<Partial>(Partial{.t = strip_quals(t), .path = path});
     if (old == nullptr) {
       return partial;
     }
-    if (const auto* list = std::get_if<ir::InitList>(old)) {
+    const auto* list = std::get_if<ir::InitList>(old);
+    // Braces can go around the string that initializes an array (C23
+    // §6.7.11p15).
+    const Exp* only = list != nullptr && list->items.size() == 1 ? &list->items.front() : old;
+    if (const auto* s = std::get_if<ir::String>(only);
+        s != nullptr && initializes_whole(*s, partial->t, lookup_)) {
+      fill_from_string(*partial, *s);
+    } else if (list != nullptr) {
       fill(*partial, *list);
-      return partial;
+    } else {
+      partial->base = *old;
     }
-    const std::string what =
-        asdl::isa<ir::String>(*old) ? "a string literal" : "an expression";
-    error("a designator overrides part of `" + path + "`, which " + what +
-          " initializes, and c6502 can only override part of a subobject that a braced list "
-          "initializes. Initialize `" +
-          path + "` with a braced list instead");
+    return partial;
+  }
+
+  // Initializes the elements of the character array `partial` with the
+  // characters of `s`. The elements after the last character get no slot,
+  // so they're zero, as C23 §6.7.11p22 requires.
+  void fill_from_string(Partial& partial, const ir::String& s) {
+    const std::vector<std::uint32_t> characters = pyrepr::code_points(s.str);
+    const Int size = std::get<ir::Array>(partial.t).size;
+    const auto n = Int(static_cast<long long>(characters.size()));
+    if (n > size) {
+      error("the string that initializes `" + partial.path + "` has " + asdl::int_to_string(n) +
+            " character" + plural(n) + ", and the array has " + asdl::int_to_string(size) +
+            " element" + plural(size) + " (C23 §6.7.11p3)");
+    }
+    for (const std::uint32_t c : characters) {
+      const auto k = Int(static_cast<long long>(partial.slots.size()));
+      set(partial, k, ir::Constant{.const_ = ir::ConstInt{.value = c & 0xFF}});
+    }
   }
 
   void discard(const Slot& old, const std::string& path) {
@@ -678,7 +726,35 @@ class Normalizer {
     }
   }
 
+  // Appends to `updates` a `Designation` for each initializer in
+  // `partial`. `designators` lead from the object that has the `base` to
+  // `partial`, and each `Designation` starts with them.
+  void collect_updates(Partial& partial, const std::vector<ir::Type_designator>& designators,
+                       std::vector<Exp>& updates) {
+    std::ranges::sort(partial.slots, {}, &Slot::key);
+    for (Slot& slot : partial.slots) {
+      std::vector<ir::Type_designator> path = designators;
+      if (asdl::isa<ir::Array>(partial.t)) {
+        path.push_back(ir::IndexDesignator{.index = slot.key});
+      } else {
+        path.push_back(ir::MemberDesignator{
+            .member = members(partial).at(static_cast<std::size_t>(slot.key)).first});
+      }
+      if (slot.partial && slot.partial->in_base) {
+        collect_updates(*slot.partial, path, updates);
+        continue;
+      }
+      Exp init = emit_item(&slot, subobject_type(partial, slot.key), sub_path(partial, slot.key));
+      updates.push_back(ir::Designation{.designators = std::move(path), .init = std::move(init)});
+    }
+  }
+
   Exp emit(Partial& partial) {
+    if (partial.base) {
+      ir::StructUpdate out{.base = std::move(*partial.base)};
+      collect_updates(partial, {}, out.updates);
+      return out;
+    }
     const Type& t = partial.t;
     if (const auto* a = std::get_if<ir::Array>(&t)) {
       const Type elem = *a->element_type;
@@ -739,6 +815,20 @@ class Normalizer {
 };
 
 }  // namespace
+
+Type designated_type(const Type& t, const std::vector<ir::Type_designator>& designators,
+                     const TypeTable& types) {
+  Type at = t;
+  for (const ir::Type_designator& d : designators) {
+    std::optional<Type> next = type_at(at, d, types);
+    if (!next) {
+      throw InternalError("an update of `" + c_type(t) + "` has no subobject `" +
+                          spell(designators) + "`");
+    }
+    at = std::move(*next);
+  }
+  return at;
+}
 
 std::vector<std::string> anonymous_path(const Type& t, std::string_view member,
                                         const TypeTable& types) {

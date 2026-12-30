@@ -2885,8 +2885,19 @@ TEST_CASE("string_lifting: test_designated_init.py::TestErrors::test_partial_ove
       "    S(Return(Constant(ConstInt(0) None)))\n"
       "  ]) FunType([] Int) None None [] false None [] None false))\n"
       "])\n"
-      "output-error\n"
-      "{\"type\": \"TypeCheckError\", \"message\": \"a designator overrides part of `v.a`, which an expression initializes, and c6502 can only override part of a subobject that a braced list initializes. Initialize `v.a` with a braced list instead\"}\n");
+      "output\n"
+      "Program([\n"
+      "  StructDecl(struct_decl(\"p\" false [member_decl(\"x\" Int) member_decl(\"y\" Int)]))\n"
+      "  StructDecl(struct_decl(\"s\" false [member_decl(\"n\" Char) member_decl(\"pt\" Array(Structure(\"p\") 2)) member_decl(\"name\" Array(Char 4))]))\n"
+      "  StructDecl(struct_decl(\"u\" true [member_decl(\"c\" Char) member_decl(\"l\" Long) member_decl(\"i\" Int)]))\n"
+      "  StructDecl(struct_decl(\"w\" false [member_decl(\"tag\" Int) member_decl(\"v\" Union(\"u\"))]))\n"
+      "  VarDecl(var_decl(\"p0\" None Structure(\"p\") None None None None false))\n"
+      "  StructDecl(struct_decl(\"q\" false [member_decl(\"a\" Structure(\"p\"))]))\n"
+      "  FunctionDecl(function_decl(\"g\" [] Block([\n"
+      "    D(VarDecl(var_decl(\"@0.v\" InitList([StructUpdate(Var(\"p0\" None) [Designation([MemberDesignator(\"y\")] Constant(ConstInt(2) None))])] None None) Structure(\"q\") None None None None false)))\n"
+      "    S(Return(Constant(ConstInt(0) None)))\n"
+      "  ]) FunType([] Int) None None [] false None [] None false))\n"
+      "])\n");
 }
 
 TEST_CASE("parse: test_designated_init.py::TestErrors::test_positional_after_union_member (call 1)") {

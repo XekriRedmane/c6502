@@ -374,6 +374,14 @@ struct ProgramWalk {
       case EK::Designation:
         exp(*std::get<c99::Designation>(e).init);
         return;
+      case EK::StructUpdate: {
+        auto& x = std::get<c99::StructUpdate>(e);
+        exp(*x.base);
+        for (Exp& u : x.updates) {
+          exp(u);
+        }
+        return;
+      }
       case EK::SizeOfExp: {
         auto& x = std::get<c99::SizeOfExp>(e);
         exp(*x.exp);
@@ -1184,6 +1192,7 @@ const std::optional<Type>& data_type_of(const Exp& exp) {
       return std::get<c99::CompoundLiteral>(exp).data_type;
     case EK::String:
     case EK::Designation:
+    case EK::StructUpdate:
       return kNone;
   }
   return kNone;
@@ -1526,6 +1535,10 @@ bool calls_or_writes(const Exp& node, bool writes) {
       return any_calls_or_writes(std::get<c99::InitList>(node).items, writes);
     case EK::Designation:
       return calls_or_writes(*std::get<c99::Designation>(node).init, writes);
+    case EK::StructUpdate: {
+      const auto& x = std::get<c99::StructUpdate>(node);
+      return calls_or_writes(*x.base, writes) || any_calls_or_writes(x.updates, writes);
+    }
     case EK::Dot:
       return calls_or_writes(*std::get<c99::Dot>(node).operand, writes);
     case EK::Arrow:

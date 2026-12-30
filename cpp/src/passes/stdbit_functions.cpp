@@ -145,6 +145,14 @@ void names_in(const ir::Type_exp& e, Names& names) {
     case E::Designation:
       names_in(*std::get<ir::Designation>(e).init, names);
       return;
+    case E::StructUpdate: {
+      const auto& u = std::get<ir::StructUpdate>(e);
+      names_in(*u.base, names);
+      for (const auto& update : u.updates) {
+        names_in(update, names);
+      }
+      return;
+    }
     case E::SizeOfExp:
       names_in(*std::get<ir::SizeOfExp>(e).exp, names);
       return;

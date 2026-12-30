@@ -246,7 +246,9 @@ Val Translator::base_address(const std::string& name, std::optional<Val>& base, 
 }
 
 // Appends to `out` what initializing an object of type `t` at byte
-// `offset` with `init` stores, in order of offset. `init` is null for a
+// `offset` with `init` stores, in order of offset. The updates of a
+// `StructUpdate` come after the store of its whole base, since they
+// overwrite part of what that store writes. `init` is null for a
 // subobject the enclosing list doesn't reach, and an empty InitList is
 // C23's empty initializer. Both mean default initialization (C23
 // §6.7.11p11).
@@ -263,6 +265,27 @@ Val Translator::base_address(const std::string& name, std::optional<Val>& base, 
 // initializes, as a static one does.
 void Translator::init_leaves(const Type& t, const Exp* init, asdl::Int offset,
                              std::vector<InitLeaf>& out) {
+  if (const auto* update = init != nullptr ? std::get_if<c99::StructUpdate>(init) : nullptr) {
+    init_leaves(t, &*update->base, offset, out);
+    for (const Exp& item : update->updates) {
+      const auto& u = std::get<c99::Designation>(item);
+      Type at = t;
+      asdl::Int at_offset = offset;
+      for (const c99::Type_designator& d : u.designators) {
+        const Type outer = unqualified(at);
+        if (const auto* index = std::get_if<c99::IndexDesignator>(&d)) {
+          at = *std::get<c99::Array>(outer).element_type;
+          at_offset += index->index * sizeof_c99(at, types);
+        } else {
+          const std::string& member = std::get<c99::MemberDesignator>(d).member;
+          at = member_type(outer, member);
+          at_offset += member_offset(outer, member);
+        }
+      }
+      init_leaves(at, &*u.init, at_offset, out);
+    }
+    return;
+  }
   const Type& t_unq = unqualified(t);
   const auto* list = init != nullptr ? std::get_if<c99::InitList>(init) : nullptr;
   static const std::vector<Exp> kNoItems;

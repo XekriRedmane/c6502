@@ -839,6 +839,51 @@ ValueTree string_to_value_tuple(const std::string& s, Int n) {
   return tree_tuple(std::move(out));
 }
 
+namespace {
+
+// Replaces the subobject that `designators` name in `tree`, the value of
+// an object of type `t0`, by `value`.
+void replace_subobject(ValueTree& tree, const Type& t0,
+                       const std::vector<ir::Type_designator>& designators,
+                       const TypeTable& types, ValueTree value) {
+  ValueTree* at = &tree;
+  Type t = strip_quals(t0);
+  for (std::size_t i = 0; i < designators.size(); ++i) {
+    const ir::Type_designator& d = designators[i];
+    std::size_t k = 0;
+    if (const auto* index = std::get_if<ir::IndexDesignator>(&d)) {
+      k = static_cast<std::size_t>(index->index);
+    } else {
+      const std::string& member = std::get<ir::MemberDesignator>(d).member;
+      const std::vector<MemberInfo>& members = types.find(tag_of(t))->members;
+      while (members.at(k).name != member) {
+        ++k;
+      }
+      if (asdl::isa<ir::Union>(t)) {
+        const auto held = at->kind == ValueTree::Kind::kUnion ? static_cast<std::size_t>(at->member)
+                                                               : std::size_t{0};
+        if (i + 1 == designators.size()) {
+          *at = k == 0 ? tree_tuple({std::move(value)}) : tree_union(as_int(k), std::move(value));
+          return;
+        }
+        if (k != held) {
+          fail("the initializer of a static object sets part of member " +
+               pyrepr::string(member_name(member)) +
+               " of a union, and the constant that initializes the whole union before that sets "
+               "another member. c6502 doesn't work out the rest of the member from the bytes of "
+               "the other one, so initialize the whole member instead");
+        }
+        k = 0;
+      }
+    }
+    at = &at->items.at(k);
+    t = strip_quals(designators::designated_type(t, {d}, types));
+  }
+  *at = std::move(value);
+}
+
+}  // namespace
+
 ValueTree const_init_aggregate(const Exp& init, const Type& var_type0, const std::string& name,
                                const SymbolTable* symbols, const TypeTable* types) {
   const Type& var_type = strip_quals(var_type0);
@@ -865,6 +910,19 @@ ValueTree const_init_aggregate(const Exp& init, const Type& var_type0, const std
     return tree_tuple(std::move(items));
   }
   if (asdl::isa<ir::Structure, ir::Union>(var_type)) {
+    if (const auto* update = std::get_if<ir::StructUpdate>(&init)) {
+      if (types == nullptr) {
+        throw InternalError("const_init_aggregate: a StructUpdate without the struct's layout");
+      }
+      ValueTree value = const_init_aggregate(*update->base, var_type, name, symbols, types);
+      for (const Exp& item : update->updates) {
+        const auto& u = std::get<ir::Designation>(item);
+        const Type t = designators::designated_type(var_type, u.designators, *types);
+        replace_subobject(value, var_type, u.designators, *types,
+                          const_init_aggregate(*u.init, t, name, symbols, types));
+      }
+      return value;
+    }
     const auto* list = std::get_if<ir::InitList>(&init);
     if (list == nullptr) {
       // A structure or union constant (C23 §6.6p13), such as a
@@ -1374,6 +1432,16 @@ void TypeChecker::check_constexpr_init(const Exp& init, const Type& t, const std
     return;
   }
   if (asdl::isa<ir::Structure, ir::Union>(st)) {
+    if (const auto* update = std::get_if<ir::StructUpdate>(&init)) {
+      // The base needn't be checked, because it's a named constant whose
+      // values were checked against its members' types when it was
+      // recorded in `constexpr_values`.
+      for (const Exp& item : update->updates) {
+        const auto& u = std::get<ir::Designation>(item);
+        check_constexpr_init(*u.init, designators::designated_type(st, u.designators, types), name);
+      }
+      return;
+    }
     const StructLayout* found = types.find(tag_of(st));
     const auto* list = std::get_if<ir::InitList>(&init);
     if (list == nullptr || found == nullptr) {
@@ -1520,11 +1588,58 @@ void TypeChecker::check_struct_item(Exp& item, const Type& t, const std::string&
     check_struct_init_list(*list, t, what);
     return;
   }
+  if (auto* update = std::get_if<ir::StructUpdate>(&item)) {
+    check_struct_item(*update->base, t, what);
+    for (Exp& e : update->updates) {
+      auto& u = std::get<ir::Designation>(e);
+      std::string spelled;
+      for (const ir::Type_designator& d : u.designators) {
+        if (const auto* index = std::get_if<ir::IndexDesignator>(&d)) {
+          spelled += "[" + asdl::int_to_string(index->index) + "]";
+        } else {
+          spelled += "." + member_name(std::get<ir::MemberDesignator>(d).member);
+        }
+      }
+      check_init_item(*u.init, designators::designated_type(t, u.designators, types),
+                      ItemNames{.object = what,
+                                .subobject = what + spelled,
+                                .kind = "member",
+                                .which = pyrepr::string(spelled.substr(1))});
+    }
+    return;
+  }
   check_exp(item);
   const std::optional<Type> item_t = data_type_of(item);
   if (!item_t || !types_equal(strip_quals(*item_t), strip_quals(t))) {
     fail("struct/union " + pyrepr::string(what) + ": initializer has type " +
          repr_or_none(item_t) + ", expected " + asdl::py_repr(t));
+  }
+}
+
+void TypeChecker::check_init_item(Exp& item, const Type& t, const ItemNames& names) {
+  if (const auto* arr = std::get_if<ir::Array>(&strip_quals(t))) {
+    if (auto* s = std::get_if<ir::String>(&item); s != nullptr &&
+                                                  is_char_element(*arr->element_type)) {
+      check_string_array_init(*s, *arr, names.subobject);
+      return;
+    }
+    auto* list = std::get_if<ir::InitList>(&item);
+    if (list == nullptr) {
+      fail("expected nested initializer (`{...}`) " +
+           std::string(names.kind == "element" ? "at index " : "for member ") + names.which +
+           " of " + pyrepr::string(names.object) + "; " + names.kind + " type is " +
+           asdl::py_repr(t));
+    }
+    check_array_init_list(*list, *arr, names.object);
+  } else if (asdl::isa<ir::Structure, ir::Union>(strip_quals(t))) {
+    check_struct_item(item, t, names.subobject);
+  } else {
+    Exp scalar = unbrace_scalar_init(std::move(item), t,
+                                     names.kind + " " + names.which + " of " +
+                                         pyrepr::string(display_name(names.object)));
+    check_exp(scalar);
+    scalar = decay_if_array(std::move(scalar));
+    item = convert_to(std::move(scalar), t);
   }
 }
 
@@ -1562,32 +1677,12 @@ void TypeChecker::check_struct_init_list(ir::InitList& init, const Type& struct_
     if (i >= members.size()) {
       throw InternalError("check_struct_init_list: more items than members");
     }
-    const MemberInfo& m = members[i];
-    const Type& elem_type = m.type;
-    const std::string shown = member_name(m.name);
-    Exp& item = init.items[i];
-    if (const auto* arr = std::get_if<ir::Array>(&strip_quals(elem_type))) {
-      if (auto* s = std::get_if<ir::String>(&item); s != nullptr &&
-                                                    is_char_element(*arr->element_type)) {
-        check_string_array_init(*s, *arr, var_name + "." + shown);
-        continue;
-      }
-      auto* list = std::get_if<ir::InitList>(&item);
-      if (list == nullptr) {
-        fail("expected nested initializer (`{...}`) for member " + pyrepr::string(shown) +
-             " of " + pyrepr::string(var_name) + "; member type is " + asdl::py_repr(elem_type));
-      }
-      check_array_init_list(*list, *arr, var_name);
-    } else if (asdl::isa<ir::Structure, ir::Union>(strip_quals(elem_type))) {
-      check_struct_item(item, elem_type, var_name + "." + shown);
-    } else {
-      Exp scalar = unbrace_scalar_init(
-          std::move(item), elem_type,
-          "member " + pyrepr::string(shown) + " of " + pyrepr::string(display_name(var_name)));
-      check_exp(scalar);
-      scalar = decay_if_array(std::move(scalar));
-      init.items[i] = convert_to(std::move(scalar), elem_type);
-    }
+    const std::string shown = member_name(members[i].name);
+    check_init_item(init.items[i], members[i].type,
+                    ItemNames{.object = var_name,
+                              .subobject = var_name + "." + shown,
+                              .kind = "member",
+                              .which = pyrepr::string(shown)});
   }
   init.data_type = struct_type;
 }
@@ -1601,32 +1696,13 @@ void TypeChecker::check_array_init_list(ir::InitList& init, const ir::Array& arr
          asdl::int_to_string(arr_type.size) + " element" +
          (arr_type.size != Int(1) ? "s" : ""));
   }
-  const Type& elem_type = *arr_type.element_type;
   for (std::size_t i = 0; i < init.items.size(); ++i) {
-    Exp& item = init.items[i];
     const std::string index = std::to_string(i);
-    if (const auto* elem_arr = std::get_if<ir::Array>(&elem_type)) {
-      if (auto* s = std::get_if<ir::String>(&item); s != nullptr &&
-                                                    is_char_element(*elem_arr->element_type)) {
-        check_string_array_init(*s, *elem_arr, var_name + "[" + index + "]");
-        continue;
-      }
-      auto* list = std::get_if<ir::InitList>(&item);
-      if (list == nullptr) {
-        fail("expected nested initializer (`{...}`) at index " + index + " of " +
-             pyrepr::string(var_name) + "; element type is " + asdl::py_repr(elem_type));
-      }
-      check_array_init_list(*list, *elem_arr, var_name);
-    } else if (asdl::isa<ir::Structure, ir::Union>(strip_quals(elem_type))) {
-      check_struct_item(item, elem_type, var_name + "[" + index + "]");
-    } else {
-      Exp scalar = unbrace_scalar_init(
-          std::move(item), elem_type,
-          "element " + index + " of " + pyrepr::string(display_name(var_name)));
-      check_exp(scalar);
-      scalar = decay_if_array(std::move(scalar));
-      init.items[i] = convert_to(std::move(scalar), elem_type);
-    }
+    check_init_item(init.items[i], *arr_type.element_type,
+                    ItemNames{.object = var_name,
+                              .subobject = var_name + "[" + index + "]",
+                              .kind = "element",
+                              .which = index});
   }
   init.data_type = Type(arr_type);
 }

@@ -570,6 +570,14 @@ class Walker {
       case ir::Kind_exp::Designation:
         exp(*std::get<ir::Designation>(e).init);
         return;
+      case ir::Kind_exp::StructUpdate: {
+        auto& u = std::get<ir::StructUpdate>(e);
+        exp(*u.base);
+        for (auto& update : u.updates) {
+          exp(update);
+        }
+        return;
+      }
       case ir::Kind_exp::SizeOfExp:
         exp(*std::get<ir::SizeOfExp>(e).exp);
         return;

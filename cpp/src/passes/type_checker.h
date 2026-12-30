@@ -53,11 +53,11 @@ class TooLargeError : public TypeCheckError {
 std::string repr_or_none(const std::optional<Type>& t);
 std::string c_type_or_none(const std::optional<Type>& t);
 
-// Returns the `data_type` field of `exp`, which a `String` and a
-// `Designation` don't have, so they give none.
+// Returns the `data_type` field of `exp`, or none for a `String`, a
+// `Designation`, or a `StructUpdate`, which have no such field.
 const std::optional<Type>& data_type_of(const Exp& exp);
 // Returns the `data_type` field of `exp` to stamp, or null for a
-// `String` or a `Designation`.
+// `String`, a `Designation`, or a `StructUpdate`.
 std::optional<Type>* data_type_slot(Exp& exp);
 
 // Returns whether the unqualified `t` is a type the type-generic
@@ -406,9 +406,27 @@ class TypeChecker {
   void check_string_array_init(c99_ast::String& init, const c99_ast::Array& arr_type,
                                const std::string& name);
   // Checks `item`, which initializes a subobject of the struct or union
-  // type `t` and has to be a braced list or an expression whose type is
-  // `t` or compatible with it. `what` names the subobject in messages.
+  // type `t` and has to be a braced list, a `StructUpdate`, or an
+  // expression whose type is `t` or compatible with it. `what` names the
+  // subobject in messages.
   void check_struct_item(Exp& item, const Type& t, const std::string& what);
+  // How messages name an item of a braced list or an update of a
+  // `StructUpdate`.
+  struct ItemNames {
+    // The object that the list or the `StructUpdate` initializes, and the
+    // subobject of that object that the item or update initializes, as in
+    // `v` and `v.m`.
+    std::string object;
+    std::string subobject;
+    // `member` and the member's name in quotation marks, or `element` and
+    // the element's index. An update has `member` and the path of its
+    // subobject in quotation marks, as in `'a[1].x'`.
+    std::string kind;
+    std::string which;
+  };
+  // Checks `item`, which initializes a subobject of type `t`, and converts
+  // it to `t` when `t` is a scalar type.
+  void check_init_item(Exp& item, const Type& t, const ItemNames& names);
   void check_struct_init_list(c99_ast::InitList& init, const Type& struct_type,
                               const std::string& var_name);
   void check_array_init_list(c99_ast::InitList& init, const c99_ast::Array& arr_type,

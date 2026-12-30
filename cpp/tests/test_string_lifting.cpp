@@ -355,8 +355,20 @@ const Case kCases[] = {
   ]) FunType([] Int) None None [] false None [] None false))
 ])
 )~~",
-     false,
-     R"~~(a designator overrides part of `v.a`, which an expression initializes, and c6502 can only override part of a subobject that a braced list initializes. Initialize `v.a` with a braced list instead)~~"},
+     true,
+     R"~~(Program([
+  StructDecl(struct_decl("p" false [member_decl("x" Int) member_decl("y" Int)]))
+  StructDecl(struct_decl("s" false [member_decl("n" Char) member_decl("pt" Array(Structure("p") 2)) member_decl("name" Array(Char 4))]))
+  StructDecl(struct_decl("u" true [member_decl("c" Char) member_decl("l" Long) member_decl("i" Int)]))
+  StructDecl(struct_decl("w" false [member_decl("tag" Int) member_decl("v" Union("u"))]))
+  VarDecl(var_decl("p0" None Structure("p") None None None None false))
+  StructDecl(struct_decl("q" false [member_decl("a" Structure("p"))]))
+  FunctionDecl(function_decl("g" [] Block([
+    D(VarDecl(var_decl("@0.v" InitList([StructUpdate(Var("p0" None) [Designation([MemberDesignator("y")] Constant(ConstInt(2) None))])] None None) Structure("q") None None None None false)))
+    S(Return(Constant(ConstInt(0) None)))
+  ]) FunType([] Int) None None [] false None [] None false))
+])
+)~~"},
     {R"~~(Program([
   StructDecl(struct_decl("p" false [member_decl("x" Int) member_decl("y" Int)]))
   StructDecl(struct_decl("s" false [member_decl("n" Char) member_decl("pt" Array(Structure("p") 2)) member_decl("name" Array(Char 4))]))

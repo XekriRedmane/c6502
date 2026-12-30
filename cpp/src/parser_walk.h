@@ -101,6 +101,14 @@ void walk_exp(E& exp, F&& f) {
     case ir::Kind_exp::Designation:
       walk_exp(*get.template operator()<ir::Designation>().init, f);
       break;
+    case ir::Kind_exp::StructUpdate: {
+      auto& u = get.template operator()<ir::StructUpdate>();
+      walk_exp(*u.base, f);
+      for (auto& update : u.updates) {
+        walk_exp(update, f);
+      }
+      break;
+    }
     case ir::Kind_exp::SizeOfExp:
       walk_exp(*get.template operator()<ir::SizeOfExp>().exp, f);
       break;

@@ -126,13 +126,14 @@ const std::optional<Type>& data_type_of(const Exp& exp) {
       return std::get<ir::CompoundLiteral>(exp).data_type;
     case E::String:
     case E::Designation:
+    case E::StructUpdate:
       return kNone;
   }
   return kNone;
 }
 
 std::optional<Type>* data_type_slot(Exp& exp) {
-  if (asdl::isa<ir::String, ir::Designation>(exp)) {
+  if (asdl::isa<ir::String, ir::Designation, ir::StructUpdate>(exp)) {
     return nullptr;
   }
   return const_cast<std::optional<Type>*>(&data_type_of(exp));

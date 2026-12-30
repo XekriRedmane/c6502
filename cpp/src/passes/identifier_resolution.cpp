@@ -726,6 +726,14 @@ class Resolver {
       case ir::Kind_exp::Designation:
         resolve_exp(*std::get<ir::Designation>(exp).init, scope);
         return;
+      case ir::Kind_exp::StructUpdate: {
+        auto& u = std::get<ir::StructUpdate>(exp);
+        resolve_exp(*u.base, scope);
+        for (auto& update : u.updates) {
+          resolve_exp(update, scope);
+        }
+        return;
+      }
       case ir::Kind_exp::SizeOfExp: {
         auto& s = std::get<ir::SizeOfExp>(exp);
         resolve_exp(*s.exp, scope);

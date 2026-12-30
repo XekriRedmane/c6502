@@ -6,6 +6,9 @@
 // `InitList.union_member` names the member. That is, the rewrite follows
 // the designators (`[2] = v`, `.x = v`, `.a[2].b = v`), and it adds the
 // braces that the program left out, as in `int a[2][2] = {1, 2, 3, 4};`.
+// When an item initializes part of a struct or union that an expression
+// initialized before it, as in `{.t = s, .t.x = 1}`, the item for the
+// struct or union is a `StructUpdate`.
 #pragma once
 
 #include <functional>
@@ -41,6 +44,13 @@ struct Lookup {
 std::vector<std::string> anonymous_path(const c99_ast::Type_data_type& t, std::string_view member,
                                         const TypeTable& types);
 
+// Returns the type of the subobject of an object of type `t` that
+// `designators` name. They come from an update in a `StructUpdate`, so
+// they name every anonymous member they go through.
+c99_ast::Type_data_type designated_type(const c99_ast::Type_data_type& t,
+                                        const std::vector<c99_ast::Type_designator>& designators,
+                                        const TypeTable& types);
+
 // Returns whether the braced list `init`, or a list nested in it, has a
 // designation.
 bool has_designation(const c99_ast::Type_exp& init);
@@ -52,9 +62,9 @@ bool has_designation(const c99_ast::Type_exp& init);
 // compound literal, which the messages call `(T){...}`. Throws
 // TypeCheckError for a designator that doesn't fit the type it applies
 // to, an array index past the end, an item with no subobject left to
-// initialize, an overridden initializer with side effects, and a
-// designator or item that overrides part of what a string or another
-// single expression initializes.
+// initialize, a string that's longer than its array when a later item
+// initializes an element of the array, and an overridden initializer with
+// side effects.
 c99_ast::Type_exp normalize_initializer(c99_ast::Type_exp init, const c99_ast::Type_data_type& t,
                                         const Lookup& lookup,
                                         const std::optional<std::string>& what);

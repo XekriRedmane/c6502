@@ -92,13 +92,20 @@ the one that the item before it initialized. The item after `.pt[1].y =
 last member. An array of unknown size is as long as its largest index
 plus one. A later initializer of a subobject replaces an earlier one,
 and a designator that reaches inside a subaggregate replaces only the
-part it names. `union u x = {.l = 5};` initializes the member `l`, and
-the union's other bytes are zero.
+part it names, even when a string or an expression of struct or union
+type initialized the subaggregate. In `struct s v = {.t = x, .t.l =
+41};`, every member of `v.t` but `l` has its value from `x`. When a
+constant initializes a union in a static object, a later designator in
+the same list can't replace part of a member other than the one the
+constant sets, and the compiler reports an error for such a designator.
+`union u x = {.l = 5};` initializes the member `l`, and the union's other
+bytes are zero.
 
-The compiler never evaluates an initializer that a later one replaces,
-and it rejects one that assigns, increments, decrements, or calls a
-function, since C leaves it unspecified whether those side effects
-happen.
+The compiler never evaluates an initializer that a later one replaces
+entirely, and it rejects such an initializer when it assigns,
+increments, decrements, or calls a function, since C leaves it
+unspecified whether those side effects happen. An expression that later
+initializers replace only parts of is evaluated once.
 
 ## Structs and unions inside others
 

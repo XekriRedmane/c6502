@@ -69,7 +69,9 @@ constexpr const char* kUsage =
     "on leave out some of their braces. Those from 7000000000 on define struct\n"
     "tags in the types of parameters and in the first clause of a for too, and\n"
     "define some structs twice in one scope. Those from 8000000000 on use structs\n"
-    "of one tag and the same members from different scopes for each other.\n";
+    "of one tag and the same members from different scopes for each other, and\n"
+    "the initializers of those from 9000000000 on override part of what a string\n"
+    "or a struct expression initializes.\n";
 
 enum class Generator { kExprs, kCalls, kStmts, kLoops, kMixed, kAggregates, kSplit, kYarpgen };
 

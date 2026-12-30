@@ -47,8 +47,9 @@ using Val = tac::Type_val;
 
 // --- Queries on c99 types and expressions ---
 
-// Returns the type checker's `data_type` of `exp`, which `String` and
-// `Designation` don't have, as none.
+// Returns the type checker's `data_type` of `exp`, or none for a
+// `String`, a `Designation`, or a `StructUpdate`, which have no such
+// field.
 const std::optional<Type>& data_type_of(const Exp& exp);
 
 // Returns `t` without the `const` and `volatile` around it, as a

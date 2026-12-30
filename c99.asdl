@@ -263,9 +263,20 @@ module C99 {
         -- An item of an InitList with designators (C99 §6.7.8, C23
         -- §6.7.11): `[2] = v`, `.x = v`, or a chain such as
         -- `.a[2].b = v`. `init` is an expression or another InitList.
-        -- Only valid as an item of an InitList. passes/designators.h
-        -- replaces every one before the type checker checks the list.
+        -- Only valid as an item of an InitList, where
+        -- passes/designators.h replaces every one before the type
+        -- checker checks the list, and as an update of a
+        -- `StructUpdate`.
         | Designation(designator* designators, exp init)
+        -- The value of the struct or union expression `base` with some
+        -- of its subobjects replaced, as `{.t = s, .t.x = 1}`
+        -- initializes `t`. Only valid as an item of an InitList or as
+        -- the `init` of another StructUpdate's update, and made only
+        -- by passes/designators.h. Each of `updates` is a
+        -- `Designation` whose designators start at `base`, and each
+        -- names every member it goes through, anonymous ones too.
+        -- `base` is evaluated once, whatever the updates replace.
+        | StructUpdate(exp base, exp* updates)
         -- `sizeof e` (operator on an expression) and `sizeof (T)`
         -- (operator on a type-name). Per C99 §6.5.3.4.2 the
         -- operand is not evaluated — only its type matters; the

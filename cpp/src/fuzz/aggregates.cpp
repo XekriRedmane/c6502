@@ -1232,6 +1232,9 @@ std::string Generator::prog() {
 }  // namespace
 
 GeneratedProgram make_program(asdl::Int seed) {
+  if (seed >= kUpdateSeeds) {
+    return {initializer_braces::program(seed, initializer_braces::Overrides::kAny), 0};
+  }
   if (seed >= kCompatibleSeeds) {
     return {compatible_structs::program(seed), 0};
   }
@@ -1239,7 +1242,7 @@ GeneratedProgram make_program(asdl::Int seed) {
     return {struct_tags::program(seed, struct_tags::Places::kAllForms), std::nullopt};
   }
   if (seed >= kBraceSeeds) {
-    return {initializer_braces::program(seed), 0};
+    return {initializer_braces::program(seed, initializer_braces::Overrides::kBraced), 0};
   }
   if (seed >= kAnonymousSeeds) {
     return {anonymous_members::program(seed), 0};

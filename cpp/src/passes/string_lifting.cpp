@@ -101,6 +101,15 @@ class Lifter {
         (declared == nullptr || is_char_array(declared))) {
       return;
     }
+    if (auto* update = std::get_if<ir::StructUpdate>(&e); update != nullptr && declared != nullptr) {
+      exp(*update->base);
+      for (auto& item : update->updates) {
+        auto& u = std::get<ir::Designation>(item);
+        const Type t = designators::designated_type(*declared, u.designators, structs_);
+        init(*u.init, &t);
+      }
+      return;
+    }
     auto* list = std::get_if<ir::InitList>(&e);
     if (list == nullptr) {
       exp(e);
@@ -356,6 +365,14 @@ class Lifter {
       case ir::Kind_exp::Designation:
         exp(*std::get<ir::Designation>(e).init);
         return;
+      case ir::Kind_exp::StructUpdate: {
+        auto& u = std::get<ir::StructUpdate>(e);
+        exp(*u.base);
+        for (auto& update : u.updates) {
+          exp(update);
+        }
+        return;
+      }
       case ir::Kind_exp::SizeOfExp:
         exp(*std::get<ir::SizeOfExp>(e).exp);
         return;

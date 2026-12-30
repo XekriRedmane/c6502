@@ -41,7 +41,10 @@ register allocator.
   is one of cpp/src/fuzz/struct_tags.h again, with struct tags also
   defined in the types of parameters and in the first clause of a `for`
   and some structs defined twice in one scope, and `--start 7000000000`
-  runs those.
+  runs those. From `aggregates::kCompatibleSeeds` on, a program defines
+  the same struct or union in many scopes and uses one of the types where
+  another is required (cpp/src/fuzz/compatible_structs.h), and `--start
+  8000000000` runs those.
 - `calls` puts `register` only on the functions that
   `soft_stack_functions` (cpp/src/fuzz/calls.cpp) leaves off the soft
   stack, which it computes from the compiler's zp_abi rules. If the

@@ -421,16 +421,26 @@ namespace {
 struct MemberInfoC {
   using type = passes::MemberInfo;
   static type decode(const Value& v) {
-    const Value& f = object_fields(v, tc("MemberInfo"), {"name", "type", "byte_offset"});
+    // `alignment` is written only when it isn't 0 (`encode`).
+    const Value* fields = v.get("fields");
+    const bool aligned =
+        fields != nullptr && fields->kind == Kind::kObject && fields->keys.size() == 4;
+    const Value& f =
+        aligned ? object_fields(v, tc("MemberInfo"), {"name", "type", "byte_offset", "alignment"})
+                : object_fields(v, tc("MemberInfo"), {"name", "type", "byte_offset"});
     return passes::MemberInfo{.name = Str::decode(at(f, 0)),
                               .type = C99TypeC::decode(at(f, 1)),
-                              .byte_offset = IntC::decode(at(f, 2))};
+                              .byte_offset = IntC::decode(at(f, 2)),
+                              .alignment = aligned ? IntC::decode(at(f, 3)) : asdl::Int(0)};
   }
   static void encode(std::string& out, const type& x) {
     ObjectWriter w(out, tc("MemberInfo"));
     Str::encode(w.field("name"), x.name);
     C99TypeC::encode(w.field("type"), x.type);
     IntC::encode(w.field("byte_offset"), x.byte_offset);
+    if (x.alignment != 0) {
+      IntC::encode(w.field("alignment"), x.alignment);
+    }
   }
 };
 

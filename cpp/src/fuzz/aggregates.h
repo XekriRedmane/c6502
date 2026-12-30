@@ -96,9 +96,14 @@ constexpr asdl::Int kBraceSeeds = 6'000'000'000;
 // scope. `c6502cpp fuzz aggregates --start 7000000000` reaches them.
 constexpr asdl::Int kEveryTagSeeds = 7'000'000'000;
 
+// The first seed whose programs are those of compatible_structs.h, whose
+// `main` returns 0. `c6502cpp fuzz aggregates --start 8000000000` reaches
+// them.
+constexpr asdl::Int kCompatibleSeeds = 8'000'000'000;
+
 // Returns the program for `seed`. A program has an expected return only
 // when its seed is at least `kAnonymousSeeds` and less than
-// `kEveryTagSeeds`.
+// `kEveryTagSeeds`, or at least `kCompatibleSeeds`.
 GeneratedProgram make_program(asdl::Int seed);
 
 }  // namespace c6502::fuzz::aggregates

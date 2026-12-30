@@ -3212,8 +3212,8 @@ stderr "tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/ass
 end
 job tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/return_type_mismatch.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/return_type_mismatch.c", "--tac", "-o", "out.txt"]
-status 1
-stderr "tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/return_type_mismatch.c: error: return value type Union(tag='@0.u') doesn't match declared return type Union(tag='u')\n"
+status 0
+file out.txt sha256 49db8b9987ba4717d8e05aa577d859f5d42cbe794134143715f55a344e9c46c2 603
 end
 job tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/union_branch_mismatch.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/union_branch_mismatch.c", "--tac", "-o", "out.txt"]
@@ -3417,8 +3417,8 @@ stderr "tests/chapter_18/invalid_types/extra_credit/union_struct_conflicts/union
 end
 job tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/address_of_wrong_union_type.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/address_of_wrong_union_type.c", "--tac", "-o", "out.txt"]
-status 1
-stderr "tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/address_of_wrong_union_type.c: error: cannot implicitly convert Pointer(referenced_type=Union(tag='u')) to Pointer(referenced_type=Union(tag='@1.u')); pointer-to-pointer assignment requires matching pointee types per C99 \u00a76.5.16.1.1\n"
+status 0
+file out.txt sha256 0dd1c81ca894a660594bfd3dad2666ecb5c927129ebf31c73ddfbf8a84af808f 921
 end
 job tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/compare_struct_and_union_ptrs.c
 run ["c6502", "tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/compare_struct_and_union_ptrs.c", "--tac", "-o", "out.txt"]
@@ -3812,8 +3812,8 @@ stderr "tests/chapter_18/invalid_types/scalar_required/subscript_struct.c: error
 end
 job tests/chapter_18/invalid_types/tag_resolution/address_of_wrong_type.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/address_of_wrong_type.c", "--tac", "-o", "out.txt"]
-status 1
-stderr "tests/chapter_18/invalid_types/tag_resolution/address_of_wrong_type.c: error: cannot implicitly convert Pointer(referenced_type=Structure(tag='s')) to Pointer(referenced_type=Structure(tag='@1.s')); pointer-to-pointer assignment requires matching pointee types per C99 \u00a76.5.16.1.1\n"
+status 0
+file out.txt sha256 0dd1c81ca894a660594bfd3dad2666ecb5c927129ebf31c73ddfbf8a84af808f 921
 end
 job tests/chapter_18/invalid_types/tag_resolution/conflicting_fun_param_types.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/conflicting_fun_param_types.c", "--tac", "-o", "out.txt"]
@@ -3857,8 +3857,8 @@ stderr "tests/chapter_18/invalid_types/tag_resolution/member_name_wrong_scope_ne
 end
 job tests/chapter_18/invalid_types/tag_resolution/mismatched_return_type.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/mismatched_return_type.c", "--tac", "-o", "out.txt"]
-status 1
-stderr "tests/chapter_18/invalid_types/tag_resolution/mismatched_return_type.c: error: return value type Structure(tag='@0.s') doesn't match declared return type Structure(tag='s')\n"
+status 0
+file out.txt sha256 a6bf05ee69a824dcfb5b48a1a635acfdbc21295dfc71df7d708b39a1985255ee 1271
 end
 job tests/chapter_18/invalid_types/tag_resolution/shadow_struct.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/shadow_struct.c", "--tac", "-o", "out.txt"]
@@ -3867,8 +3867,8 @@ stderr "tests/chapter_18/invalid_types/tag_resolution/shadow_struct.c: error: co
 end
 job tests/chapter_18/invalid_types/tag_resolution/shadowed_tag_branch_mismatch.c
 run ["c6502", "tests/chapter_18/invalid_types/tag_resolution/shadowed_tag_branch_mismatch.c", "--tac", "-o", "out.txt"]
-status 1
-stderr "tests/chapter_18/invalid_types/tag_resolution/shadowed_tag_branch_mismatch.c: error: conditional branches must have matching struct/union type; got Structure(tag='@0.s') vs Structure(tag='@2.s')\n"
+status 0
+file out.txt sha256 9893db250a6dedc694c8c972ed1de481936461d7e3776e5ba3909f5550ccf2eb 1636
 end
 job tests/chapter_18/valid/extra_credit/libraries/classify_unions.c
 run ["c6502", "tests/chapter_18/valid/extra_credit/libraries/classify_unions.c", "--tac", "-o", "out.txt"]

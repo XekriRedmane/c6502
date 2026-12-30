@@ -3124,7 +3124,8 @@ front {"type": "TypeCheckError", "message": "struct/union assignment between dis
 end
 job tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/return_type_mismatch.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/return_type_mismatch.c"]
-front {"type": "TypeCheckError", "message": "return value type Union(tag='@0.u') doesn't match declared return type Union(tag='u')"}
+result {"error": {"type": "TacSimError", "message": "unknown function: 'main'"}}
+found null
 end
 job tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/union_branch_mismatch.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/incompatible_union_types/union_branch_mismatch.c"]
@@ -3288,7 +3289,9 @@ front {"type": "TypeCheckError", "message": "object '@2.x': tag 'tag' declared a
 end
 job tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/address_of_wrong_union_type.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/address_of_wrong_union_type.c"]
-front {"type": "TypeCheckError", "message": "cannot implicitly convert Pointer(referenced_type=Union(tag='u')) to Pointer(referenced_type=Union(tag='@1.u')); pointer-to-pointer assignment requires matching pointee types per C99 \u00a76.5.16.1.1"}
+result {"value": 0}
+optimized {"value": 0}
+found null
 end
 job tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/compare_struct_and_union_ptrs.c
 tacsim ["tests/chapter_18/invalid_types/extra_credit/union_tag_resolution/compare_struct_and_union_ptrs.c"]
@@ -3606,7 +3609,9 @@ front {"type": "TypeCheckError", "message": "subscript needs a pointer/array ope
 end
 job tests/chapter_18/invalid_types/tag_resolution/address_of_wrong_type.c
 tacsim ["tests/chapter_18/invalid_types/tag_resolution/address_of_wrong_type.c"]
-front {"type": "TypeCheckError", "message": "cannot implicitly convert Pointer(referenced_type=Structure(tag='s')) to Pointer(referenced_type=Structure(tag='@1.s')); pointer-to-pointer assignment requires matching pointee types per C99 \u00a76.5.16.1.1"}
+result {"value": 0}
+optimized {"value": 0}
+found null
 end
 job tests/chapter_18/invalid_types/tag_resolution/conflicting_fun_param_types.c
 tacsim ["tests/chapter_18/invalid_types/tag_resolution/conflicting_fun_param_types.c"]
@@ -3642,7 +3647,8 @@ front {"type": "TypeCheckError", "message": "member access '.b': 'struct s' has 
 end
 job tests/chapter_18/invalid_types/tag_resolution/mismatched_return_type.c
 tacsim ["tests/chapter_18/invalid_types/tag_resolution/mismatched_return_type.c"]
-front {"type": "TypeCheckError", "message": "return value type Structure(tag='@0.s') doesn't match declared return type Structure(tag='s')"}
+result {"error": {"type": "TacSimError", "message": "unknown function: 'main'"}}
+found null
 end
 job tests/chapter_18/invalid_types/tag_resolution/shadow_struct.c
 tacsim ["tests/chapter_18/invalid_types/tag_resolution/shadow_struct.c"]
@@ -3650,7 +3656,9 @@ front {"type": "TypeCheckError", "message": "comparison of distinct pointer type
 end
 job tests/chapter_18/invalid_types/tag_resolution/shadowed_tag_branch_mismatch.c
 tacsim ["tests/chapter_18/invalid_types/tag_resolution/shadowed_tag_branch_mismatch.c"]
-front {"type": "TypeCheckError", "message": "conditional branches must have matching struct/union type; got Structure(tag='@0.s') vs Structure(tag='@2.s')"}
+result {"value": 0}
+optimized {"value": 0}
+found null
 end
 job tests/chapter_18/valid/extra_credit/libraries/classify_unions.c
 tacsim ["tests/chapter_18/valid/extra_credit/libraries/classify_unions.c"]

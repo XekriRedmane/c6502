@@ -673,7 +673,7 @@ Type check_arrow(TypeChecker& tc, Exp& exp) {
   const std::string where = "member access '->" + e.member + "'";
   if (is_struct_or_union(pointee)) {
     const std::vector<std::string> path =
-        designators::anonymous_path(pointee, e.member, tc.layouts());
+        designators::anonymous_path(pointee, e.member, tc.types);
     if (!path.empty()) {
       const std::string member = e.member;
       const Type outer = propagate_quals(tc.lookup_member(pointee, path.front(), where).type, pointee);

@@ -123,10 +123,13 @@ tc::TypeChecker Descent::checker_with_named_constants(const Exp& exp) {
   tc::TypeChecker checker;
   // Each tag's latest body from the scope that declares the tag, in the
   // order those bodies were parsed. A body whose scope has ended would
-  // give the wrong layout to a later tag of the same name.
+  // give the wrong layout to a later tag of the same name. The bodies in
+  // parameter lists stay after their scopes end, since a function's type
+  // names their tags wherever the function is in scope, and
+  // `declare_tag` gives each of those tags a name that no other tag has.
   OrderedMap<std::string, const ir::Type_struct_decl*> visible;
   for (const auto& [scope, sd] : ctx_.struct_bodies) {
-    if (scope != ctx_.tag_scope(sd.tag)) {
+    if (scope != ctx_.tag_scope(sd.tag) && !(scope != nullptr && scope->prototype)) {
       continue;
     }
     visible.erase(sd.tag);

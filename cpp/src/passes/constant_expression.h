@@ -40,10 +40,11 @@ using NamedConstantResolver =
     std::function<std::optional<NamedConstant>(const c99_ast::Type_exp&)>;
 
 // Makes `resolver` give the values of named constants, and `types` the
-// layouts that `sizeof` of a structure or union reads, for as long as
-// the object lives. The stack of resolvers is kept per thread, and the
-// innermost one is used. When `types` is null, `sizeof` of a structure
-// or union throws ConstantExpressionError.
+// layouts that `sizeof` of a structure or union and `types_equal`
+// (type_checker.h) read, for as long as the object lives. The stack of
+// resolvers is kept per thread, and the innermost one is used. When
+// `types` is null, `sizeof` of a structure or union throws
+// ConstantExpressionError.
 class NamedConstants {
  public:
   NamedConstants(NamedConstantResolver resolver, const TypeTable* types);
@@ -51,6 +52,10 @@ class NamedConstants {
   NamedConstants(const NamedConstants&) = delete;
   NamedConstants& operator=(const NamedConstants&) = delete;
 };
+
+// Returns the `types` of the innermost `NamedConstants`, or null when
+// there is no `NamedConstants`.
+const TypeTable* installed_types();
 
 // Returns the type and value of `exp` when it is a named constant, a
 // compound literal constant, or a `.` member of one, from the innermost

@@ -18,7 +18,6 @@ namespace ir = ::c6502::c99_ast;
 
 using Exp = ir::Type_exp;
 using Type = ir::Type_data_type;
-using designators::Members;
 
 using type_checking::display_name;
 using type_checking::strip_quals;
@@ -61,11 +60,12 @@ class Lifter {
       case ir::Kind_declaration::StructDecl: {
         const auto& sd = std::get<ir::StructDecl>(decl).struct_decl;
         if (!sd.members.empty()) {
-          Members members;
+          StructLayout layout{.tag = sd.tag, .is_union = sd.is_union, .complete = true};
           for (const auto& m : sd.members) {
-            members.emplace_back(m.name, m.data_type);
+            layout.members.push_back(
+                MemberInfo{.name = m.name, .type = m.data_type, .alignment = m.alignment});
           }
-          struct_members_[sd.tag] = std::move(members);
+          structs_.insert_or_assign(sd.tag, std::move(layout));
         }
         return;
       }
@@ -85,13 +85,11 @@ class Lifter {
     if (!std::holds_alternative<ir::InitList>(e)) {
       return;
     }
-    const auto find = [](const auto& map, std::string_view name) {
-      const auto it = map.find(std::string(name));
-      return it == map.end() ? std::nullopt : std::optional(it->second);
-    };
     const designators::Lookup lookup{
-        .layout_of = [&](std::string_view tag) { return find(struct_members_, tag); },
-        .type_of = [&](const std::string& name) { return find(types_, name); }};
+        .types = structs_, .type_of = [&](const std::string& name) {
+          const auto it = types_.find(name);
+          return it == types_.end() ? std::nullopt : std::optional(it->second);
+        }};
     e = designators::normalize_initializer(std::move(e), t, lookup, what);
   }
 
@@ -146,12 +144,12 @@ class Lifter {
     const std::string& tag = std::holds_alternative<ir::Structure>(declared)
                                  ? std::get<ir::Structure>(declared).tag
                                  : std::get<ir::Union>(declared).tag;
-    auto it = struct_members_.find(tag);
-    const Members* members = it == struct_members_.end() ? nullptr : &it->second;
-    Members chosen;
+    const StructLayout* layout = structs_.find(tag);
+    const std::vector<MemberInfo>* members = layout == nullptr ? nullptr : &layout->members;
+    std::vector<MemberInfo> chosen;
     if (members != nullptr && std::holds_alternative<ir::Union>(declared)) {
       for (const auto& m : *members) {
-        if (list.union_member && m.first == *list.union_member) {
+        if (list.union_member && m.name == *list.union_member) {
           chosen.push_back(m);
         }
       }
@@ -162,7 +160,7 @@ class Lifter {
     }
     for (std::size_t i = 0; i < list.items.size(); ++i) {
       const Type* m_type =
-          members != nullptr && i < members->size() ? &(*members)[i].second : nullptr;
+          members != nullptr && i < members->size() ? &(*members)[i].type : nullptr;
       init(list.items[i], m_type);
     }
   }
@@ -393,7 +391,9 @@ class Lifter {
 
   int counter_ = 0;
   std::vector<ir::Type_declaration> lifted_;
-  std::unordered_map<std::string, Members> struct_members_;
+  // The structs and unions with a body seen so far, without their sizes
+  // and offsets.
+  TypeTable structs_;
   // The declared types of the objects, parameters, and functions seen so
   // far. Identifier resolution has given each a name of its own.
   std::unordered_map<std::string, Type> types_;

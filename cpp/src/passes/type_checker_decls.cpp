@@ -259,7 +259,8 @@ StructLayout TypeChecker::compute_layout(const ir::Type_struct_decl& sd) {
     if (!sd.is_union) {
       offset = round_up(offset, malign);
     }
-    members.push_back(MemberInfo{.name = m.name, .type = mtype, .byte_offset = offset});
+    members.push_back(MemberInfo{
+        .name = m.name, .type = mtype, .byte_offset = offset, .alignment = m.alignment});
     if (!sd.is_union) {
       offset += msize;
     }
@@ -311,9 +312,6 @@ MemberInfo TypeChecker::lookup_member(const Type& type, const std::string& membe
     fail(w + ": operand has non-struct/union type " + asdl::py_repr(t));
   }
   const std::string kw = kw_of(asdl::isa<ir::Union>(t));
-  if (!tag_visible(tag_of(t))) {
-    fail(w + ": '" + kw + " " + tag_of(t) + "' is not in scope");
-  }
   const StructLayout* layout = types.find(tag_of(t));
   if (layout == nullptr || !layout->complete) {
     fail(w + ": incomplete type '" + kw + " " + tag_of(t) + "'");
@@ -330,7 +328,7 @@ Exp TypeChecker::through_anonymous(Exp operand, Type& t, const std::string& memb
   if (!is_struct_or_union(t)) {
     return operand;
   }
-  for (const std::string& name : designators::anonymous_path(t, member, layouts())) {
+  for (const std::string& name : designators::anonymous_path(t, member, types)) {
     const Type inner = propagate_quals(lookup_member(t, name, "member access").type, t);
     operand = ir::Dot{.operand = std::move(operand), .member = name, .data_type = inner};
     t = inner;

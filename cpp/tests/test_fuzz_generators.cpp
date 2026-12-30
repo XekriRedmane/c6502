@@ -12,6 +12,7 @@
 #include "fuzz/anonymous_members.h"
 #include "fuzz/calls.h"
 #include "fuzz/exprs.h"
+#include "fuzz/compatible_structs.h"
 #include "fuzz/initializer_braces.h"
 #include "fuzz/loops.h"
 #include "fuzz/mixed.h"
@@ -145,6 +146,14 @@ TEST_CASE("fuzz: the split generator writes golden/fuzz/'s programs") {
 TEST_CASE("fuzz: types with anonymous members match their twins") {
   for (int seed = 0; seed < 40; ++seed) {
     const std::string source = fuzz::anonymous_members::program(seed);
+    INFO("seed " << seed << "\n" << source);
+    CHECK(c6502::suite::build_sim(source, true).run().return_int_signed() == 0);
+  }
+}
+
+TEST_CASE("fuzz: a struct defined in many scopes matches its twin") {
+  for (int seed = 0; seed < 40; ++seed) {
+    const std::string source = fuzz::compatible_structs::program(seed);
     INFO("seed " << seed << "\n" << source);
     CHECK(c6502::suite::build_sim(source, true).run().return_int_signed() == 0);
   }

@@ -91,7 +91,7 @@ int main(void) {
 
 TEST_CASE("hidden tags: the inner struct isn't the outer one") {
   const Error e = compile_error(Stage::kCodegen, R"(struct s { char a, b; } g;
-int main(void) { struct s { char a, b; } x; x = g; return x.a; }
+int main(void) { struct s { char a, c; } x; x = g; return x.a; }
 )");
   CHECK(e.type == "TypeCheckError");
 }

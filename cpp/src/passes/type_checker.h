@@ -69,6 +69,14 @@ bool is_stdbit_generic_type(const Type& t);
 // `suffix` ("uc", "us", "ui", "ul", or "ull").
 Type stdbit_parameter_type(std::string_view suffix);
 
+// Returns whether `a` and `b` are the same type, or differ only where
+// one names a struct or union and the other names a compatible one from
+// another scope. Two such types are compatible once both are complete, if
+// they have the same tag and members (C23 §6.2.7p1). `types` gives the
+// members. The overload without `types` takes the members from the
+// innermost `NamedConstants` (constant_expression.h). When that gives no
+// layouts, two different tags in the AST always name different types.
+bool types_equal(const Type& a, const Type& b, const TypeTable& types);
 bool types_equal(const Type& a, const Type& b);
 
 std::string value_str(const ValueTree& value);
@@ -398,8 +406,8 @@ class TypeChecker {
   void check_string_array_init(c99_ast::String& init, const c99_ast::Array& arr_type,
                                const std::string& name);
   // Checks `item`, which initializes a subobject of the struct or union
-  // type `t` and has to be a braced list or an expression of type `t`.
-  // `what` names the subobject in messages.
+  // type `t` and has to be a braced list or an expression whose type is
+  // `t` or compatible with it. `what` names the subobject in messages.
   void check_struct_item(Exp& item, const Type& t, const std::string& what);
   void check_struct_init_list(c99_ast::InitList& init, const Type& struct_type,
                               const std::string& var_name);
@@ -416,9 +424,6 @@ class TypeChecker {
   // for each anonymous struct or union through which `t` has the member
   // `member`, and sets `t` to the type of the result.
   Exp through_anonymous(Exp operand, Type& t, const std::string& member) const;
-  // Returns a function that looks up the members of a complete struct or
-  // union in `types`. It refers to this checker, so it can't outlive it.
-  designators::LayoutOf layouts() const;
   void check_file_scope_var_well_formed(c99_ast::Type_var_decl& vd);
   void check_file_scope_var(c99_ast::Type_var_decl& vd);
   void check_file_scope_var_body(c99_ast::Type_var_decl& vd);

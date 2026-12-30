@@ -12,20 +12,12 @@
 #include <optional>
 #include <string>
 #include <string_view>
-#include <utility>
 #include <vector>
 
 #include "c99_ast.h"
+#include "passes/type_checking.h"
 
 namespace c6502::passes::designators {
-
-// The members of a struct or union as `(name, type)` pairs, in
-// declaration order.
-using Members = std::vector<std::pair<std::string, c99_ast::Type_data_type>>;
-
-// Returns the members of the struct or union `tag`, or none when the tag
-// has no body.
-using LayoutOf = std::function<std::optional<Members>(std::string_view tag)>;
 
 // Returns the declared type of the object or function `name`, or none
 // when there is no declaration of it.
@@ -35,7 +27,9 @@ using TypeOf = std::function<std::optional<c99_ast::Type_data_type>(const std::s
 // `{s, 1}` initializes a struct or the struct's first member depends on
 // the type of `s`.
 struct Lookup {
-  LayoutOf layout_of;
+  // The structs and unions declared so far. The functions here don't read
+  // the sizes and offsets, which string_lifting.cpp leaves at 0.
+  const TypeTable& types;
   TypeOf type_of;
 };
 
@@ -45,7 +39,7 @@ struct Lookup {
 // type that holds it (C23 §6.7.3.2). The path is empty when `member` is
 // one of `t`'s own members, and when `t` has no such member.
 std::vector<std::string> anonymous_path(const c99_ast::Type_data_type& t, std::string_view member,
-                                        const LayoutOf& layout_of);
+                                        const TypeTable& types);
 
 // Returns whether the braced list `init`, or a list nested in it, has a
 // designation.

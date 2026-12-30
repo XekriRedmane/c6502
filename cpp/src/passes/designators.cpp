@@ -49,9 +49,27 @@ std::string spell(const std::vector<ir::Type_designator>& designators) {
   return out;
 }
 
-bool find_member(const Type& t, std::string_view member, const LayoutOf& layout_of,
+// The members of a struct or union as `(name, type)` pairs, in
+// declaration order.
+using Members = std::vector<std::pair<std::string, Type>>;
+
+// Returns the members of the struct or union `tag`, or none when it has
+// no body.
+std::optional<Members> members_in(const TypeTable& types, const std::string& tag) {
+  const StructLayout* layout = types.find(tag);
+  if (layout == nullptr || !layout->complete) {
+    return std::nullopt;
+  }
+  Members members;
+  for (const MemberInfo& m : layout->members) {
+    members.emplace_back(m.name, m.type);
+  }
+  return members;
+}
+
+bool find_member(const Type& t, std::string_view member, const TypeTable& types,
                  std::vector<std::string>& path) {
-  const auto members = layout_of(tag_of(strip_quals(t)));
+  const auto members = members_in(types, tag_of(strip_quals(t)));
   if (!members) {
     return false;
   }
@@ -63,7 +81,7 @@ bool find_member(const Type& t, std::string_view member, const LayoutOf& layout_
   for (const auto& [name, type] : *members) {
     if (is_anonymous_member(name)) {
       path.push_back(name);
-      if (find_member(type, member, layout_of, path)) {
+      if (find_member(type, member, types, path)) {
         return true;
       }
       path.pop_back();
@@ -106,10 +124,10 @@ std::optional<Type> derived_type(const Exp& e, const Lookup& lookup) {
     if (!t || !is_struct_or_union(*t)) {
       return std::nullopt;
     }
-    std::vector<std::string> path = anonymous_path(*t, name, lookup.layout_of);
+    std::vector<std::string> path = anonymous_path(*t, name, lookup.types);
     path.push_back(name);
     for (const std::string& step : path) {
-      const auto members = lookup.layout_of(tag_of(strip_quals(*t)));
+      const auto members = members_in(lookup.types, tag_of(strip_quals(*t)));
       if (!members) {
         return std::nullopt;
       }
@@ -191,7 +209,7 @@ bool initializes_whole(const Exp& item, const Type& t, const Lookup& lookup) {
            asdl::isa<ir::Char, ir::SChar, ir::UChar>(strip_quals(*a->element_type));
   }
   const auto item_type = derived_type(item, lookup);
-  return item_type && strip_quals(*item_type) == u;
+  return item_type && type_checking::types_equal(strip_quals(*item_type), u, lookup.types);
 }
 
 // Returns whether the braced list `init` of an object of type `t`, or a
@@ -213,7 +231,7 @@ bool leaves_out_braces(const ir::InitList& init, const Type& t, const Lookup& lo
   if (!is_struct_or_union(u) || init.items.empty()) {
     return false;
   }
-  const auto members = lookup.layout_of(tag_of(u));
+  const auto members = members_in(lookup.types, tag_of(u));
   if (!members) {
     return false;
   }
@@ -330,7 +348,7 @@ bool has_side_effects(const Exp& node) {
 
 class Normalizer {
  public:
-  explicit Normalizer(const Lookup& lookup) : lookup_(lookup), layout_of_(lookup.layout_of) {}
+  explicit Normalizer(const Lookup& lookup) : lookup_(lookup) {}
 
   Exp list(const ir::InitList& init, const Type& t, const std::string& path) {
     const Type& t_unq = strip_quals(t);
@@ -470,7 +488,7 @@ class Normalizer {
       }
       const auto* named = std::get_if<ir::MemberDesignator>(&d);
       if (at && named != nullptr && is_struct_or_union(*at)) {
-        for (const std::string& name : anonymous_path(*at, named->member, layout_of_)) {
+        for (const std::string& name : anonymous_path(*at, named->member, lookup_.types)) {
           out.push_back(ir::MemberDesignator{.member = name});
           at = type_at(*at, out.back());
         }
@@ -496,7 +514,7 @@ class Normalizer {
     if (!is_struct_or_union(t_unq)) {
       return std::nullopt;
     }
-    if (const auto members = layout_of_(tag_of(t_unq))) {
+    if (const auto members = members_in(lookup_.types, tag_of(t_unq))) {
       for (const auto& [name, type] : *members) {
         if (name == named->member) {
           return type;
@@ -527,7 +545,7 @@ class Normalizer {
   Members members(const Partial& partial) { return members_of(partial.t, partial.path); }
 
   Members members_of(const Type& t, const std::string& path) {
-    auto members = layout_of_(tag_of(t));
+    auto members = members_in(lookup_.types, tag_of(t));
     if (!members) {
       const std::string kw = asdl::isa<ir::Union>(t) ? "union" : "struct";
       error("`" + path + "` has the incomplete type `" + kw + " " + tag_of(t) +
@@ -718,15 +736,14 @@ class Normalizer {
   }
 
   const Lookup& lookup_;
-  const LayoutOf& layout_of_;
 };
 
 }  // namespace
 
 std::vector<std::string> anonymous_path(const Type& t, std::string_view member,
-                                        const LayoutOf& layout_of) {
+                                        const TypeTable& types) {
   std::vector<std::string> path;
-  find_member(t, member, layout_of, path);
+  find_member(t, member, types, path);
   return path;
 }
 

@@ -147,10 +147,25 @@ struct point { int x, y; } origin;   // the same type
 The members of a struct or union must have the same names, types,
 alignment specifiers, and order. The constants of an enum must have the
 same names and values, in any order, and both definitions must give the
-same underlying type or none. A definition in another scope makes another
-type. C23 makes two structs or two unions from different scopes compatible
-when they have the same tag and members (§6.2.7p1), but c6502 rejects a
-use of one where the other is required.
+same underlying type or none.
+
+## The same struct in two scopes
+
+A definition in another scope makes another type. Two structs or two
+unions from different scopes are compatible when they have the same tag
+and members (C23 §6.2.7p1), so one can be used where the other is
+required. The members are compared by the rules above for definitions
+repeated in one scope. A function's declaration and its definition can
+therefore each define the type of a parameter.
+
+```c
+int sum(struct pair {int a, b;} *p);
+int sum(struct pair {int a, b;} *p) { return p->a + p->b; }
+```
+
+The two types are compatible only where both are complete. Two
+definitions without a tag always make different, incompatible types,
+except that an anonymous member is compared by its own members.
 
 ## Binary constants and digit separators
 

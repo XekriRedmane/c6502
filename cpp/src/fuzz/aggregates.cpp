@@ -12,6 +12,7 @@
 #include "fuzz/aligned_automatic.h"
 #include "fuzz/anonymous_members.h"
 #include "fuzz/bit_precise_types.h"
+#include "fuzz/compatible_structs.h"
 #include "fuzz/initializer_braces.h"
 #include "fuzz/struct_tags.h"
 #include "py_random.h"
@@ -1231,6 +1232,9 @@ std::string Generator::prog() {
 }  // namespace
 
 GeneratedProgram make_program(asdl::Int seed) {
+  if (seed >= kCompatibleSeeds) {
+    return {compatible_structs::program(seed), 0};
+  }
   if (seed >= kEveryTagSeeds) {
     return {struct_tags::program(seed, struct_tags::Places::kAllForms), std::nullopt};
   }

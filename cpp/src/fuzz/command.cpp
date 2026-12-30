@@ -68,7 +68,8 @@ constexpr const char* kUsage =
     "whose members all have names, and the initializers of those from 6000000000\n"
     "on leave out some of their braces. Those from 7000000000 on define struct\n"
     "tags in the types of parameters and in the first clause of a for too, and\n"
-    "define some structs twice in one scope.\n";
+    "define some structs twice in one scope. Those from 8000000000 on use structs\n"
+    "of one tag and the same members from different scopes for each other.\n";
 
 enum class Generator { kExprs, kCalls, kStmts, kLoops, kMixed, kAggregates, kSplit, kYarpgen };
 

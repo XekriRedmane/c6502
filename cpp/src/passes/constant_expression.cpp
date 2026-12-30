@@ -435,6 +435,10 @@ NamedConstants::NamedConstants(NamedConstantResolver resolver,
 
 NamedConstants::~NamedConstants() { resolvers().pop_back(); }
 
+const TypeTable* installed_types() {
+  return resolvers().empty() ? nullptr : resolvers().back().types;
+}
+
 std::optional<NamedConstant> named_constant(const Exp& exp) {
   if (resolvers().empty() || !asdl::isa<ir::Var, ir::Dot, ir::CompoundLiteral>(exp)) {
     return std::nullopt;

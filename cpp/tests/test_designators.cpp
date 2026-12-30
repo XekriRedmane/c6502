@@ -2,7 +2,6 @@
 // the initializer's and the type's dumps, the name the messages use,
 // the members of the tags that the result depends on, and the result's
 // dump or the error's class and message.
-#include <map>
 #include <optional>
 #include <string>
 
@@ -345,29 +344,22 @@ TEST_CASE("designators gives Python's results on the unit tests' calls") {
     if (v.get("what")->kind == json::Value::Kind::kString) {
       what = v.get("what")->string;
     }
-    std::map<std::string, std::optional<d::Members>> layouts;
+    passes::TypeTable types;
     const json::Value* recorded = v.get("layouts");
     for (std::size_t i = 0; i < recorded->keys.size(); ++i) {
       const json::Value& members = recorded->items[i];
       if (members.kind == json::Value::Kind::kNull) {
-        layouts[recorded->keys[i]] = std::nullopt;
         continue;
       }
-      d::Members ms;
+      passes::StructLayout layout{.tag = recorded->keys[i], .complete = true};
       for (const json::Value& m : members.items) {
-        ms.emplace_back(m.items[0].string,
-                        asdl::load<c99_ast::Type_data_type>(m.items[1].string));
+        layout.members.push_back(passes::MemberInfo{
+            .name = m.items[0].string,
+            .type = asdl::load<c99_ast::Type_data_type>(m.items[1].string)});
       }
-      layouts[recorded->keys[i]] = std::move(ms);
+      types.insert_or_assign(recorded->keys[i], std::move(layout));
     }
-    const d::LayoutOf layout_of = [&](std::string_view tag) -> std::optional<d::Members> {
-      const auto it = layouts.find(std::string(tag));
-      if (it == layouts.end()) {
-        return std::nullopt;
-      }
-      return it->second;
-    };
-    const d::Lookup lookup{.layout_of = layout_of,
+    const d::Lookup lookup{.types = types,
                            .type_of = [](const std::string&) { return std::nullopt; }};
     std::string got;
     try {

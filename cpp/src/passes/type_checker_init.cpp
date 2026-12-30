@@ -958,27 +958,13 @@ void TypeChecker::check_block_declaration(ir::Type_declaration& decl) {
   }
 }
 
-designators::LayoutOf TypeChecker::layouts() const {
-  return [this](std::string_view tag) -> std::optional<designators::Members> {
-    const StructLayout* layout = types.find(std::string(tag));
-    if (layout == nullptr || !layout->complete) {
-      return std::nullopt;
-    }
-    designators::Members members;
-    for (const MemberInfo& m : layout->members) {
-      members.emplace_back(m.name, m.type);
-    }
-    return members;
-  };
-}
-
 Exp TypeChecker::normalize_init(Exp init, const Type& t, const std::optional<std::string>& name) {
   std::optional<std::string> what;
   if (name) {
     what = display_name(*name);
   }
   const designators::Lookup lookup{
-      .layout_of = layouts(), .type_of = [&](const std::string& n) -> std::optional<Type> {
+      .types = types, .type_of = [&](const std::string& n) -> std::optional<Type> {
         const Symbol* symbol = symbols.find(n);
         if (symbol != nullptr) {
           return symbol->type;

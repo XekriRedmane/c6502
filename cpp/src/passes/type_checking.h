@@ -133,6 +133,9 @@ struct MemberInfo {
   std::string name;
   c99_ast::Type_data_type type;
   asdl::Int byte_offset = 0;
+  // The alignment that the member's alignment specifiers give, or 0 when
+  // it has none.
+  asdl::Int alignment = 0;
   bool operator==(const MemberInfo&) const = default;
 };
 

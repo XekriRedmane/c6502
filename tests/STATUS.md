@@ -90,11 +90,19 @@ largest value of c6502's 16-bit `size_t`.
 
 Upstream's corpus is written for C17, which has neither the empty
 initializer `{}` (C23 §6.7.11) nor a second definition of the same type
-in one scope (C23 §6.7.3.4p1).
+in one scope (C23 §6.7.3.4p1). Two structs or unions defined in
+different scopes of one unit are never compatible in C17, and C23 makes
+them compatible when their tags and members are the same (C23
+§6.2.7p1).
 
 - `invalid_parse/empty_initializer_list.c`
 - `invalid_parse/extra_credit/union_empty_initializer.c`
+- `invalid_types/extra_credit/incompatible_union_types/return_type_mismatch.c`
+- `invalid_types/extra_credit/union_tag_resolution/address_of_wrong_union_type.c`
 - `invalid_types/extra_credit/union_type_declarations/duplicate_union_def.c`
+- `invalid_types/tag_resolution/address_of_wrong_type.c`
+- `invalid_types/tag_resolution/mismatched_return_type.c`
+- `invalid_types/tag_resolution/shadowed_tag_branch_mismatch.c`
 
 ## The halves of two-unit programs (chapter_18 `libraries/`, rejected alone)
 

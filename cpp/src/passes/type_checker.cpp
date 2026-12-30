@@ -165,7 +165,109 @@ Type stdbit_parameter_type(std::string_view suffix) {
   throw InternalError("stdbit_parameter_type: no <stdbit.h> suffix " + pyrepr::string(suffix));
 }
 
-bool types_equal(const Type& a, const Type& b) { return a == b; }
+namespace {
+
+// Pairs of struct or union tags whose members have been compared or are
+// being compared.
+using TagPairs = std::vector<std::pair<std::string, std::string>>;
+
+bool compatible(const Type& a, const Type& b, const TypeTable& types, TagPairs& pairs);
+
+// Returns whether the struct or union types `a` and `b` are complete and
+// have the same members in the same order. A pair of tags already in
+// `pairs` counts as compatible, which ends the recursion for a type that
+// points to itself, as in `struct s {struct s *next;}`. If the members of
+// that pair differ, the call that added the pair returns false, and then
+// so does the whole comparison.
+bool compatible_members(const StructLayout& a, const StructLayout& b, const TypeTable& types,
+                        TagPairs& pairs) {
+  if (!a.complete || !b.complete || a.is_union != b.is_union ||
+      a.members.size() != b.members.size()) {
+    return false;
+  }
+  if (std::find(pairs.begin(), pairs.end(), std::pair(a.tag, b.tag)) != pairs.end()) {
+    return true;
+  }
+  pairs.emplace_back(a.tag, b.tag);
+  for (std::size_t i = 0; i < a.members.size(); ++i) {
+    const MemberInfo& m = a.members[i];
+    const MemberInfo& n = b.members[i];
+    if (m.name != n.name || m.alignment != n.alignment) {
+      return false;
+    }
+    if (!is_anonymous_member(m.name)) {
+      if (!compatible(m.type, n.type, types, pairs)) {
+        return false;
+      }
+      continue;
+    }
+    // Each anonymous struct or union has a tag of its own, so only its
+    // members are compared.
+    const StructLayout* inner_a = types.find(tag_of(strip_quals(m.type)));
+    const StructLayout* inner_b = types.find(tag_of(strip_quals(n.type)));
+    if (is_const_qualified(m.type) != is_const_qualified(n.type) ||
+        is_volatile_qualified(m.type) != is_volatile_qualified(n.type) || inner_a == nullptr ||
+        inner_b == nullptr || !compatible_members(*inner_a, *inner_b, types, pairs)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool compatible(const Type& a, const Type& b, const TypeTable& types, TagPairs& pairs) {
+  if (a == b) {
+    return true;
+  }
+  if (ir::kind(a) != ir::kind(b)) {
+    return false;
+  }
+  switch (ir::kind(a)) {
+    case K::Const:
+      return compatible(*std::get<ir::Const>(a).referenced_type,
+                        *std::get<ir::Const>(b).referenced_type, types, pairs);
+    case K::Volatile:
+      return compatible(*std::get<ir::Volatile>(a).referenced_type,
+                        *std::get<ir::Volatile>(b).referenced_type, types, pairs);
+    case K::Pointer:
+      return compatible(*std::get<ir::Pointer>(a).referenced_type,
+                        *std::get<ir::Pointer>(b).referenced_type, types, pairs);
+    case K::Array: {
+      const auto& x = std::get<ir::Array>(a);
+      const auto& y = std::get<ir::Array>(b);
+      return x.size == y.size && compatible(*x.element_type, *y.element_type, types, pairs);
+    }
+    case K::FunType: {
+      const auto& f = std::get<ir::FunType>(a);
+      const auto& g = std::get<ir::FunType>(b);
+      return compatible(*f.ret, *g.ret, types, pairs) &&
+             std::equal(f.params.begin(), f.params.end(), g.params.begin(), g.params.end(),
+                        [&](const Type& p, const Type& q) {
+                          return compatible(p, q, types, pairs);
+                        });
+    }
+    case K::Structure:
+    case K::Union: {
+      const StructLayout* x = types.find(tag_of(a));
+      const StructLayout* y = types.find(tag_of(b));
+      return x != nullptr && y != nullptr && display_name(x->tag) == display_name(y->tag) &&
+             compatible_members(*x, *y, types, pairs);
+    }
+    default:
+      return false;
+  }
+}
+
+}  // namespace
+
+bool types_equal(const Type& a, const Type& b, const TypeTable& types) {
+  TagPairs pairs;
+  return compatible(a, b, types, pairs);
+}
+
+bool types_equal(const Type& a, const Type& b) {
+  const TypeTable* types = constant_expression::installed_types();
+  return types == nullptr ? a == b : types_equal(a, b, *types);
+}
 
 std::string value_str(const ValueTree& value) { return repr_tree(value); }
 

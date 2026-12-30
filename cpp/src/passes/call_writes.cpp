@@ -257,18 +257,23 @@ void check_call_writes(const ir::Program& prog, const CallWrites& promised) {
 
 namespace {
 
+// Each function of a unit with the objects (`slot_object`) whose address
+// it takes.
+using TakenObjects = std::vector<std::pair<std::string, NameSet>>;
+
 // Throws when a call or tail call in `fn` may find one of the callee's
 // parameter bytes that `fn` stores changed since the store
 // (`check_call_args`).
-void check_args_of(const ir::Function& fn, const AsmContext& ctx, const SymbolAddrs& slot_symbols,
-                   const CallWrites& summaries, const NameSet& defined) {
+void check_args_of(const ir::Function& fn, const AsmContext& unit_ctx,
+                   const SymbolAddrs& slot_symbols, const CallWrites& summaries,
+                   const TakenObjects& taken_objects) {
   const Instrs instrs(fn.instructions);
   const std::string own = zpabi_slot_prefix(fn.name);
   // The other functions' parameter bytes that `fn` stores, other than
   // the bytes of a share, whose holder keeps a value across a call by
   // the rules in slot_sharing.cpp, which the linker checks again.
   const auto in_share = [&](const std::string& name) {
-    return ctx.share_users != nullptr && ctx.share_users->contains(name);
+    return unit_ctx.share_users != nullptr && unit_ctx.share_users->contains(name);
   };
   std::vector<std::string> bytes;
   for (const auto& ins : instrs) {
@@ -291,25 +296,25 @@ void check_args_of(const ir::Function& fn, const AsmContext& ctx, const SymbolAd
                                 .local_prefix = local_prefix,
                                 .address_taken = &taken,
                                 .call_writes = &summaries};
-  // A pointer can hold the address of a parameter byte of a function
-  // that another unit defines when that function takes the address,
-  // which is valid only while it runs, or when `fn` takes it. The callee
-  // isn't running while `fn` stores its arguments, since the linker
-  // rejects a cycle of calls between units, so a store through a
-  // pointer leaves those bytes alone unless `fn` takes their address.
-  // A cycle through hand-written assembly is outside the linker's call
-  // graph, the limit that docs/calling_conventions.md gives under
-  // Limits.
-  // The pointer proof covers the slots of the functions this unit
-  // defines (`unreachable_by_pointer`).
-  const auto out_of_reach = [&](const MemLoc& w, const std::string& byte) {
-    if (w.kind != MemLoc::Kind::kOperand ||
-        !isa<ir::Indirect, ir::IndirectY, ir::IndirectZp, ir::IndirectZpY>(w.op) || taken.contains(byte)) {
-      return false;
+  // An address that a callee takes of its own parameter is valid only
+  // while the callee runs. The callee isn't running while `fn` stores the
+  // callee's arguments, since a function with parameter slots is on no
+  // cycle of the call graph (abi_selection.cpp checks the unit's graph,
+  // and the linker the program's). So a store through a pointer leaves
+  // the bytes alone unless another function takes their address. The
+  // graph has no edge for a call from hand-written assembly (Limits in
+  // docs/calling_conventions.md) or for a call that abandons its caller
+  // (call_edges.h), so a cycle through either isn't accounted for.
+  NameSet proof;
+  for (const std::string& byte : bytes) {
+    if (std::none_of(taken_objects.begin(), taken_objects.end(), [&](const auto& entry) {
+          const auto& [f, objects] = entry;
+          return !byte.starts_with(zpabi_slot_prefix(f)) && objects.contains(slot_object(byte));
+        })) {
+      proof.insert(byte);
     }
-    return std::none_of(defined.begin(), defined.end(),
-                        [&](const std::string& f) { return byte.starts_with(zpabi_slot_prefix(f)); });
-  };
+  }
+  const AsmContext ctx = unit_ctx.with_pointer_proof(std::move(proof));
   // What each instruction stores and what it may change, by byte.
   std::vector<std::vector<bool>> stores(instrs.size(), std::vector<bool>(n));
   std::vector<std::vector<bool>> changes(instrs.size(), std::vector<bool>(n));
@@ -319,8 +324,7 @@ void check_args_of(const ir::Function& fn, const AsmContext& ctx, const SymbolAd
       for (std::size_t b = 0; b < n; ++b) {
         if (d != nullptr && d->offset == 0 && d->name == bytes[b]) {
           stores[k][b] = true;
-        } else if (!out_of_reach(w, bytes[b]) &&
-                   may_alias(w, ir::Data{.name = bytes[b], .offset = 0}, ctx, options)) {
+        } else if (may_alias(w, ir::Data{.name = bytes[b], .offset = 0}, ctx, options)) {
           changes[k][b] = true;
         }
       }
@@ -443,16 +447,20 @@ void check_args_of(const ir::Function& fn, const AsmContext& ctx, const SymbolAd
 void check_call_args(const ir::Program& prog, const AsmContext& ctx,
                      const SymbolAddrs& slot_symbols, const NameSet& noreturn) {
   const CallWrites summaries = call_writes(prog, noreturn);
-  // A store through a pointer reaches no slot whose address the unit
-  // never takes.
-  const AsmContext proven = ctx.with_pointer_proof_of(prog);
-  NameSet defined;
+  TakenObjects taken_objects;
   for (const auto& tl : prog.top_level) {
-    if (const auto* fn = as<ir::Function>(tl)) defined.insert(fn->name);
+    if (const auto* fn = as<ir::Function>(tl)) {
+      NameSet objects;
+      for (const std::string& name :
+           asm_dead_store::collect_address_taken_names(Instrs(fn->instructions))) {
+        objects.insert(std::string(slot_object(name)));
+      }
+      taken_objects.emplace_back(fn->name, std::move(objects));
+    }
   }
   for (const auto& tl : prog.top_level) {
     if (const auto* fn = as<ir::Function>(tl)) {
-      check_args_of(*fn, proven, slot_symbols, summaries, defined);
+      check_args_of(*fn, ctx, slot_symbols, summaries, taken_objects);
     }
   }
 }

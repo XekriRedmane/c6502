@@ -222,3 +222,31 @@ TEST_CASE("call_writes: a store through a pointer before a call of another unit'
   const ir::Type_instruction take = ir::LoadAddress{.src = v, .dst = ir::Data{.name = "__zpabi_f2__p", .offset = 0}};
   CHECK_THROWS_AS(check_call_args(program({take}), ctx, slots, {}), c6502::InternalError);
 }
+
+TEST_CASE("call_writes: a store through a pointer before a call of a function that takes its parameter's address") {
+  // f2's pointer p, at $82, can't hold the address that f1 takes of its
+  // own v, since that address is valid only while f1 runs, and f1 doesn't
+  // run before f2 calls it.
+  const ir::Type_operand v0 = ir::Data{.name = "__zpabi_f1__v_0", .offset = 0};
+  const ir::Type_operand v1 = ir::Data{.name = "__zpabi_f1__v_1", .offset = 0};
+  const SymbolAddrs slots{{"__zpabi_f1__v_0", 0x80}, {"__zpabi_f1__v_1", 0x81},
+                          {"__zpabi_f2__p", 0x82}};
+  const auto address_to = [&](const std::string& pointer) {
+    return ir::LoadAddress{.src = v0, .dst = ir::Data{.name = pointer, .offset = 0}};
+  };
+  const auto program = [&](std::vector<ir::Type_instruction> f3) {
+    return ir::Program{
+        .top_level = {function_of("f2", {store(v0), store(v1), store(ir::IndirectZpY{.address = 0x82}),
+                                         ir::Call{.name = "f1"}, ir::Return{}}),
+                      function_of("f1", {address_to("__local_f1__0"), ir::Return{}}),
+                      function_of("f3", std::move(f3))}};
+  };
+  AsmContext ctx;
+  ctx.reaches = std::make_shared<const Reaches>(
+      Reaches{{"f2", {"f1"}}, {"f1", {}}, {"f3", {}}});
+  CHECK_NOTHROW(check_call_args(program({ir::Return{}}), ctx, slots, {}));
+  // The address that f3 takes of v's bytes isn't tied to a run of f1, so
+  // f2's pointer may hold it.
+  CHECK_THROWS_AS(check_call_args(program({address_to("p"), ir::Return{}}), ctx, slots, {}),
+                  c6502::InternalError);
+}

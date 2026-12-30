@@ -497,7 +497,7 @@ front {"type": "TypeCheckError", "message": "linkage of 'x' disagrees with prior
 end
 job tests/chapter_10/invalid_types/extern_for_loop_counter.c
 tacsim ["tests/chapter_10/invalid_types/extern_for_loop_counter.c"]
-front {"type": "ParserError", "message": "storage class 'extern' isn't permitted on a for-loop initializer (C99 \u00a76.8.5.3 \u2014 only auto / register)"}
+front {"type": "TypeCheckError", "message": "block-scope `extern` declaration of 'i' may not have an initializer"}
 end
 job tests/chapter_10/invalid_types/extern_variable_initializer.c
 tacsim ["tests/chapter_10/invalid_types/extern_variable_initializer.c"]
@@ -533,7 +533,9 @@ front {"type": "IdentifierResolutionError", "message": "static is not allowed on
 end
 job tests/chapter_10/invalid_types/static_for_loop_counter.c
 tacsim ["tests/chapter_10/invalid_types/static_for_loop_counter.c"]
-front {"type": "ParserError", "message": "storage class 'static' isn't permitted on a for-loop initializer (C99 \u00a76.8.5.3 \u2014 only auto / register)"}
+result {"value": 10}
+optimized {"value": 10}
+found null
 end
 job tests/chapter_10/invalid_types/use_file_scope_variable_as_fun.c
 tacsim ["tests/chapter_10/invalid_types/use_file_scope_variable_as_fun.c"]
@@ -7267,7 +7269,9 @@ front {"type": "UnexpectedToken", "message": "Unexpected token Token('RBRACE', '
 end
 job tests/chapter_9/invalid_parse/fun_decl_for_loop.c
 tacsim ["tests/chapter_9/invalid_parse/fun_decl_for_loop.c"]
-front {"type": "ParserError", "message": "function declarations aren't permitted in a for-loop initializer (C99 \u00a76.8.5.3)"}
+result {"value": 0}
+optimized {"value": 0}
+found null
 end
 job tests/chapter_9/invalid_parse/funcall_wrong_closing_delim.c
 tacsim ["tests/chapter_9/invalid_parse/funcall_wrong_closing_delim.c"]

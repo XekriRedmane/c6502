@@ -577,8 +577,9 @@ class Resolver {
   void resolve_for_init(ir::Type_for_init& init, Scope& scope) {
     switch (ir::kind(init)) {
       case ir::Kind_for_init::InitDecl:
-        // A for-init declaration may have only the storage class `auto`
-        // or `register` (C99 §6.8.5p3).
+        // The parser puts a clause that declares a `static` or `extern`
+        // object in a block around the loop, so an `InitDecl` holds only
+        // automatic objects.
         for (auto& vd : std::get<ir::InitDecl>(init).var_decls) {
           if (vd.storage_class && !std::holds_alternative<ir::Register>(*vd.storage_class)) {
             fail("storage-class specifier not allowed on a for-init declaration: " +

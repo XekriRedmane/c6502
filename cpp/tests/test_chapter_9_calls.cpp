@@ -39,8 +39,17 @@ TEST_CASE("parse: test_chapter_9.py::TestChapter9InvalidParse::test_parse_fails 
       "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
       "input-json\n"
       "\"int main(void) {\\n\\n    for (int f(void); ; ) {\\n        return 0;\\n    }\\n}\\n\"\n"
-      "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"function declarations aren't permitted in a for-loop initializer (C99 \\u00a76.8.5.3)\"}\n");
+      "output\n"
+      "Program([\n"
+      "  FunctionDecl(function_decl(\"main\" [] Block([\n"
+      "    S(Compound(Block([\n"
+      "      D(FunctionDecl(function_decl(\"f\" [] None FunType([] Int) None None [] false None [] None false)))\n"
+      "      S(ForStmt(InitExp(None) None None Compound(Block([\n"
+      "        S(Return(Constant(ConstInt(0) None)))\n"
+      "      ])) \"\" None))\n"
+      "    ])))\n"
+      "  ]) FunType([] Int) None None [] false None [] None false))\n"
+      "])\n");
 }
 
 TEST_CASE("parse: test_chapter_9.py::TestChapter9InvalidParse::test_parse_fails (call 4)") {

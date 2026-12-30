@@ -140,13 +140,12 @@ struct Attributes {
 
 // The value of a `declaration` or a `var_decl`: the c99 declarations it
 // gives, apart from the `StructDecl` of each body in it, which goes in
-// `ParseContext::struct_decls`, whether it declares typedef names, and
-// whether `[[c6502::save_hardware_stack]]` came before it. A block marks
-// the calls in such a declaration, and the file scope and a `for`
-// statement's first clause reject it.
+// `ParseContext::struct_decls`, and whether
+// `[[c6502::save_hardware_stack]]` came before the declaration. A block
+// marks the calls in a declaration with that attribute, and the file
+// scope and a `for` statement's first clause reject one.
 struct DeclList {
   std::vector<c99_ast::Type_declaration> decls;
-  bool is_typedef = false;
   bool hw_stack_save = false;
 };
 

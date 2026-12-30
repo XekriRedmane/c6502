@@ -1803,7 +1803,6 @@ DeclList Declarations::var_decl_action(std::optional<Attributes> prefix,
                         storage_name(split.storage) + "` (C23 §6.7.6p2)");
     }
     if (split.storage == Storage::kTypedef) {
-      out.is_typedef = true;
       if (split.is_inline) {
         throw ParserError("`inline` can't go on a typedef declaration, since a function "
                           "specifier goes only on the declaration of a function (C23 §6.7.5p2)");

@@ -632,19 +632,6 @@ TEST_CASE("parse: test_typedef.py::TestTypedefErrors::test_typedef_combined_with
       "{\"type\": \"ParserError\", \"message\": \"typedef name 'T' cannot combine with another type specifier\"}\n");
 }
 
-TEST_CASE("parse: test_typedef.py::TestTypedefErrors::test_typedef_in_for_initializer (call 1)") {
-  c6502::testing::check_record(
-      "c6502-capture 2\n"
-      "pass parse\n"
-      "source tests/test_typedef.py::TestTypedefErrors::test_typedef_in_for_initializer\n"
-      "args {\"args\": [], \"kwargs\": {}}\n"
-      "context {\"layout\":[0,2,4,32,36],\"user_zp_globals\":[],\"user_zp_bytes\":[]}\n"
-      "input-json\n"
-      "\"int main(void) { for (typedef int T;;) ; }\"\n"
-      "output-error\n"
-      "{\"type\": \"ParserError\", \"message\": \"a for-loop initializer can't declare a typedef (C99 \\u00a76.8.5.3 \\u2014 only auto / register)\"}\n");
-}
-
 TEST_CASE("parse: test_typedef.py::TestTypedefErrors::test_typedef_name_out_of_scope (call 1)") {
   c6502::testing::check_record(
       "c6502-capture 2\n"

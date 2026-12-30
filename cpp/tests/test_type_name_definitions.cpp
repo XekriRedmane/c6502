@@ -342,8 +342,8 @@ int main(void) {
 }
 )",
           267);
-  // A clause may declare only a tag or an enumeration constant, and the
-  // loop still runs.
+  // The loop runs when its clause declares a tag or an enumeration
+  // constant and no object.
   returns(R"(int main(void) {
     int n = 0;
     for (struct s { char c[5]; }; n < 3 * sizeof(struct s); n += sizeof(struct s)) ;
@@ -354,8 +354,6 @@ int main(void) {
 )",
           33);
   CHECK(incomplete("int f(void) { for (struct s {char c;} x; ; ) break; return sizeof(struct s); }\n"));
-  CHECK(message("int f(void) { for (typedef struct s {char c;} T; ; ) ; }\n") ==
-        "a for-loop initializer can't declare a typedef (C99 §6.8.5.3 — only auto / register)");
   CHECK(message("int f(void) { for (struct s {char c; int c;} x; ; ) ; }\n") ==
         "duplicate member 'c' in struct/union 's'");
 }

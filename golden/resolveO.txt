@@ -527,8 +527,8 @@ file out.txt sha256 e505ae1b9ab5f6e46c209d7868b1f947f1781b94d46c45707f37b6db72e7
 end
 job tests/chapter_10/invalid_types/extern_for_loop_counter.c
 run ["c6502", "tests/chapter_10/invalid_types/extern_for_loop_counter.c", "--resolve", "-O", "-o", "out.txt"]
-status 1
-stderr "tests/chapter_10/invalid_types/extern_for_loop_counter.c: error: storage class 'extern' isn't permitted on a for-loop initializer (C99 \u00a76.8.5.3 \u2014 only auto / register)\n"
+status 0
+file out.txt sha256 21f4b8d81a55ec27cf675e24f36b17ead599d898e8a3e2f7c9252bd33f27753a 5171
 end
 job tests/chapter_10/invalid_types/extern_variable_initializer.c
 run ["c6502", "tests/chapter_10/invalid_types/extern_variable_initializer.c", "--resolve", "-O", "-o", "out.txt"]
@@ -572,8 +572,8 @@ stderr "tests/chapter_10/invalid_types/static_block_scope_function_declaration.c
 end
 job tests/chapter_10/invalid_types/static_for_loop_counter.c
 run ["c6502", "tests/chapter_10/invalid_types/static_for_loop_counter.c", "--resolve", "-O", "-o", "out.txt"]
-status 1
-stderr "tests/chapter_10/invalid_types/static_for_loop_counter.c: error: storage class 'static' isn't permitted on a for-loop initializer (C99 \u00a76.8.5.3 \u2014 only auto / register)\n"
+status 0
+file out.txt sha256 d84d4c8d7fefb2ed1b70ea6cfce7e51f38414e124828b31421a3992d1fe87c7b 5183
 end
 job tests/chapter_10/invalid_types/use_file_scope_variable_as_fun.c
 run ["c6502", "tests/chapter_10/invalid_types/use_file_scope_variable_as_fun.c", "--resolve", "-O", "-o", "out.txt"]
@@ -7202,8 +7202,8 @@ stderr "tests/chapter_9/invalid_parse/decl_wrong_closing_delim.c: error: Unexpec
 end
 job tests/chapter_9/invalid_parse/fun_decl_for_loop.c
 run ["c6502", "tests/chapter_9/invalid_parse/fun_decl_for_loop.c", "--resolve", "-O", "-o", "out.txt"]
-status 1
-stderr "tests/chapter_9/invalid_parse/fun_decl_for_loop.c: error: function declarations aren't permitted in a for-loop initializer (C99 \u00a76.8.5.3)\n"
+status 0
+file out.txt sha256 5fbb8ee3f70bba3f0aa6bd83ccd888f4c6e6a72ef8b96d82b59d3e84f6974989 2503
 end
 job tests/chapter_9/invalid_parse/funcall_wrong_closing_delim.c
 run ["c6502", "tests/chapter_9/invalid_parse/funcall_wrong_closing_delim.c", "--resolve", "-O", "-o", "out.txt"]

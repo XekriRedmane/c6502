@@ -86,23 +86,26 @@ largest value of c6502's 16-bit `size_t`.
   `sizeof(int[4294967297L][100000000])`, whose element type
   `int[100000000]` is already 200000000 bytes.
 
-## Valid in C23 (chapter_18, compiled)
+## Valid in C23 (chapters 9, 10, and 18, compiled)
 
 Upstream's corpus is written for C17, which has neither the empty
 initializer `{}` (C23 §6.7.11) nor a second definition of the same type
 in one scope (C23 §6.7.3.4p1). Two structs or unions defined in
 different scopes of one unit are never compatible in C17, and C23 makes
 them compatible when their tags and members are the same (C23
-§6.2.7p1).
+§6.2.7p1). C17 allows only automatic objects in the first clause of a
+`for` (C17 §6.8.5p3), and C23 has no such constraint.
 
-- `invalid_parse/empty_initializer_list.c`
-- `invalid_parse/extra_credit/union_empty_initializer.c`
-- `invalid_types/extra_credit/incompatible_union_types/return_type_mismatch.c`
-- `invalid_types/extra_credit/union_tag_resolution/address_of_wrong_union_type.c`
-- `invalid_types/extra_credit/union_type_declarations/duplicate_union_def.c`
-- `invalid_types/tag_resolution/address_of_wrong_type.c`
-- `invalid_types/tag_resolution/mismatched_return_type.c`
-- `invalid_types/tag_resolution/shadowed_tag_branch_mismatch.c`
+- chapter_9: `invalid_parse/fun_decl_for_loop.c`
+- chapter_10: `invalid_types/static_for_loop_counter.c`
+- chapter_18: `invalid_parse/empty_initializer_list.c`,
+  `invalid_parse/extra_credit/union_empty_initializer.c`,
+  `invalid_types/extra_credit/incompatible_union_types/return_type_mismatch.c`,
+  `invalid_types/extra_credit/union_tag_resolution/address_of_wrong_union_type.c`,
+  `invalid_types/extra_credit/union_type_declarations/duplicate_union_def.c`,
+  `invalid_types/tag_resolution/address_of_wrong_type.c`,
+  `invalid_types/tag_resolution/mismatched_return_type.c`,
+  `invalid_types/tag_resolution/shadowed_tag_branch_mismatch.c`
 
 ## The halves of two-unit programs (chapter_18 `libraries/`, rejected alone)
 

@@ -32,7 +32,9 @@ struct Recorded {
 
 // The parser's action at the end of a `for` statement, for a stream
 // that no parser drives: the end of the loop's scope and the retyping
-// of the lookahead, at the reduction by a `for_stmt` rule.
+// of the lookahead, at the reduction by a `for_stmt` rule. A typedef
+// name that the loop's first clause declared isn't made an identifier
+// again here, as it is in `TokenStream::end_for_scope`.
 struct ForHook : lark::Recognizer::ReduceHook {
   parser::TokenStream* stream = nullptr;
 

@@ -346,10 +346,10 @@ class TokenStream;
 
 // What the checks of recorded token streams replace in a TokenStream.
 struct StreamHooks {
-  // Returns whether `name` names a typedef in scope, which the lexer
-  // asks at each identifier (`retyping` false) and `retype_lookahead` at
-  // the end of a `for` (`retyping` true), with the stream it asks for.
-  // Empty, the stream looks the name up in the context.
+  // Returns whether `name` names a typedef in scope. The stream passes
+  // itself and calls this at each identifier it lexes (`retyping` false),
+  // and for the lookahead when a scope ends before it (`retyping` true).
+  // When this is empty, the stream looks the name up in the context.
   std::function<bool(const TokenStream& stream, std::string_view name, bool retyping)>
       typedef_query;
   // Called at each reduction of a token `take` feeds.
@@ -385,25 +385,24 @@ class TokenStream {
   // the parse.
   lark::Token take();
 
-  // The end of a `for` statement, which the action of `for_stmt` gives.
-  // The loop is over, so the scope the lexer pushed at its `for` ends,
-  // after the lexer has already lexed the token that follows. That
-  // token was lexed while the loop's scope was still open, and the
-  // name it spells may be a typedef name again, so the recognizer makes
-  // the lookahead's reductions through the loop's (the reduction to
-  // `unlabeled_stmt` by a `for_stmt` rule), and the lookahead is
-  // retyped there (`retype_lookahead`). The rest of its reductions
-  // happen when it is taken.
+  // Pops the scope of the `for` statement that the lookahead follows,
+  // and corrects the lookahead's type, since the lexer lexed the
+  // lookahead while the loop's scope was still open. A typedef name that
+  // only the loop's first clause declared becomes an identifier. The
+  // recognizer then makes the lookahead's reductions through the loop's
+  // (the reduction to `unlabeled_stmt` by a `for_stmt` rule), and an
+  // identifier that is a typedef name again is retyped there
+  // (`retype_lookahead`). The rest of the lookahead's reductions happen
+  // when the lookahead is taken.
   void end_for_scope();
   // Pops the scope of the `for` statement that the lookahead follows.
   void pop_for_scope();
 
-  // Lexes the lookahead again as a rule that reduces on seeing it, and
-  // makes the nonterminal `rule_origin`, ends a scope. The recognizer's
-  // `stack` is the one the reduction leaves after popping the rule's
-  // states, before the goto on `rule_origin`. Only an identifier that
-  // becomes a typedef name can need it: a scope that ends can hide a
-  // typedef name but can't declare one the token could be.
+  // Retypes the lookahead when it's an identifier that is a typedef name
+  // again, because a rule that reduces on seeing the lookahead, and makes
+  // the nonterminal `rule_origin`, ends a scope. The recognizer's `stack`
+  // is the one the reduction leaves after popping the rule's states,
+  // before the goto on `rule_origin`.
   void retype_lookahead(int rule_origin, const std::vector<std::uint16_t>& stack);
 
   // Retypes the lookahead, an identifier lexed before the parser popped a

@@ -448,6 +448,10 @@ void TokenStream::end_for_scope() {
   if (at_end_) {
     return;
   }
+  if (lookahead_.type == typedef_name_ && !hooks_.typedef_query(*this, lookahead_.value, true)) {
+    lookahead_.type = identifier_;
+    lexer_.set_last_token_type(identifier_);
+  }
   // Lark makes one rule of each form of the loop, with and without its
   // condition and its step, and gives each the alias `for_stmt`.
   int for_rule = -1;

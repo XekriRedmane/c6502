@@ -19,6 +19,34 @@ namespace c6502::parser {
 
 namespace ir = c99_ast;
 
+namespace {
+
+// Returns false when the declaration `d` in a `for` statement's first
+// clause has to go in a block around the loop. An `InitDecl` holds
+// automatic objects only, and a `StructDecl` goes in
+// `ParseContext::struct_decls`.
+bool fits_init_decl(const ir::Type_declaration& d) {
+  if (std::holds_alternative<ir::StructDecl>(d)) {
+    return true;
+  }
+  const auto* var = std::get_if<ir::VarDecl>(&d);
+  return var != nullptr && (!var->var_decl.storage_class ||
+                            std::holds_alternative<ir::Register>(*var->var_decl.storage_class));
+}
+
+// Returns the loop in `stmt`, the result of `parse_for_statement`. The
+// result is the loop, or a block that holds the declarations of the
+// loop's first clause and then the loop.
+ir::Type_statement& for_loop(ir::Type_statement& stmt) {
+  auto* block = std::get_if<ir::Compound>(&stmt);
+  if (block == nullptr) {
+    return stmt;
+  }
+  return *std::get<ir::S>(std::get<ir::Block>(*block->block).block_item.back()).statement;
+}
+
+}  // namespace
+
 // --- Blocks ---
 
 c99_ast::Block Descent::parse_block() {
@@ -121,11 +149,13 @@ c99_ast::Type_statement Descent::parse_statement_after(std::optional<Attributes>
     take();
     return ir::Null{};
   }
+  const bool is_for = !pending_primary && at(t.FOR);
   ir::Type_statement stmt = parse_unlabeled_statement();
   if (attrs) {
     // Attributes before a statement (C23 §6.8), which a declaration's
     // leading attributes are not.
-    action("attributed_stmt", [&] { apply_statement_attributes(*attrs, stmt); });
+    action("attributed_stmt",
+           [&] { apply_statement_attributes(*attrs, is_for ? for_loop(stmt) : stmt); });
   }
   return stmt;
 }
@@ -247,18 +277,21 @@ c99_ast::Type_statement Descent::parse_for_statement() {
   expect(t.FOR);
   expect(t.LPAREN);
   ir::Type_for_init init;
+  std::vector<ir::Type_block_item> before;
   if (at(t.ATTR_OPEN) || at_declaration_specifier()) {
     std::optional<Attributes> attrs;
     if (at(t.ATTR_OPEN)) {
       attrs = parse_attribute_specifier_seq();
     }
     DeclList decls = parse_var_decl(std::move(attrs));
-    // `for_init: var_decl`. None of the declarations may declare a
-    // function or a typedef name, and none may have a storage class other
-    // than `register`. These are the rules of C99 §6.8.5p3, which permits
-    // only `auto` and `register`, and C23 has no such constraint. A clause
-    // that declares no object, as in `for (struct s; ...)`, runs no code,
-    // so it becomes an empty clause.
+    // `for_init: var_decl`. The clause may declare anything that a
+    // block's declaration may, since C23 §6.8.6 doesn't have the
+    // constraint of C99 §6.8.5p3, which permits only automatic objects.
+    // When the clause declares a function or a `static` or `extern`
+    // object, all of its declarations go in a block around the loop, in
+    // order, since a later initializer can use an earlier declaration. A
+    // clause that declares only types, as in `for (struct s; ...)`, runs
+    // no code, so it becomes an empty clause.
     init = action("for_init", [&]() -> ir::Type_for_init {
       if (decls.hw_stack_save) {
         throw ParserError(
@@ -266,10 +299,11 @@ c99_ast::Type_statement Descent::parse_for_statement() {
             "statement's first clause. It goes before an expression statement, a `return` "
             "statement, or a declaration in a block");
       }
-      if (decls.is_typedef) {
-        throw ParserError(
-            "a for-loop initializer can't declare a typedef (C99 §6.8.5.3 — only auto / "
-            "register)");
+      if (!std::ranges::all_of(decls.decls, fits_init_decl)) {
+        for (ir::Type_declaration& d : decls.decls) {
+          before.push_back(ir::D{.declaration = std::move(d)});
+        }
+        return ir::InitExp{};
       }
       ir::InitDecl out;
       for (ir::Type_declaration& d : decls.decls) {
@@ -277,20 +311,7 @@ c99_ast::Type_statement Descent::parse_for_statement() {
           ctx_.struct_decls.push_back(std::move(d));
           continue;
         }
-        if (std::holds_alternative<ir::FunctionDecl>(d)) {
-          throw ParserError(
-              "function declarations aren't permitted in a for-loop initializer (C99 "
-              "§6.8.5.3)");
-        }
-        ir::Type_var_decl& vd = std::get<ir::VarDecl>(d).var_decl;
-        if (vd.storage_class && !std::holds_alternative<ir::Register>(*vd.storage_class)) {
-          const char* name =
-              std::holds_alternative<ir::Static>(*vd.storage_class) ? "static" : "extern";
-          throw ParserError("storage class " + pyrepr::string(name) +
-                            " isn't permitted on a for-loop initializer (C99 §6.8.5.3 — only "
-                            "auto / register)");
-        }
-        out.var_decls.push_back(std::move(vd));
+        out.var_decls.push_back(std::move(std::get<ir::VarDecl>(d).var_decl));
       }
       if (out.var_decls.empty()) {
         return ir::InitExp{};
@@ -316,15 +337,17 @@ c99_ast::Type_statement Descent::parse_for_statement() {
   }
   expect(t.RPAREN);
   ir::Type_statement body = parse_secondary_block();
-  // `for_stmt`. The loop is over, so its scope ends, after the lexer has
-  // already lexed the token that follows, which is retyped if the end
-  // of the scope uncovers a typedef name.
   stream().end_for_scope();
-  return ir::ForStmt{.init = std::move(init),
-                     .condition = std::move(condition),
-                     .post_clause = std::move(post_clause),
-                     .body = std::move(body),
-                     .label = ""};
+  ir::Type_statement loop = ir::ForStmt{.init = std::move(init),
+                                        .condition = std::move(condition),
+                                        .post_clause = std::move(post_clause),
+                                        .body = std::move(body),
+                                        .label = ""};
+  if (before.empty()) {
+    return loop;
+  }
+  before.push_back(ir::S{.statement = std::move(loop)});
+  return ir::Compound{.block = ir::Block{.block_item = std::move(before)}};
 }
 
 // --- Initializers ---

@@ -1441,7 +1441,7 @@ grows with the number of iterations.
 
 The loop has to have a simple shape the compiler can count:
 
-- The `for` declares one integer variable, initialized to a
+- The `for` declares one automatic integer variable, initialized to a
   constant.
 - The condition compares that variable with a constant using `<`,
   `<=`, `>`, or `>=`.

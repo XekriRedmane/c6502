@@ -7,6 +7,6 @@
   - An `R_MOS_PCREL_8` relocation carries an addend of -1, so 1 goes back on a branch's addend before the target piece is looked up. The graph at 9dc69abd4 missed a branch's callback because of it.
   - At an address with an addend, both the piece at that place and the piece of the symbol count.
   - A local label such as `.x:` at a routine's end runs on into the next routine.
-- The rules that keep a value in shared bytes (rule 3 in cpp/src/passes/slot_sharing.cpp), the argument check's reasoning about pointers (`check_args_of` in cpp/src/passes/call_writes.cpp), and ret_slot_coalescing all take every cycle to be one the linker rejects. A cycle through assembly isn't in the graph, so a graph that sees callbacks makes those rules sound for such programs too.
+- The rules that keep a value in shared bytes (rule 3 in cpp/src/passes/slot_sharing.cpp), the argument check's reasoning about pointers (`check_args_of` in cpp/src/passes/call_writes.cpp), and ret_slot_coalescing all take every cycle to be one the linker rejects. A cycle through assembly isn't in the graph, so a graph that sees callbacks makes those rules sound for such programs too. The graph also has no edge for a call of a `[[noreturn]]` function without arguments (`abandons_caller` in cpp/src/passes/call_edges.cpp), so a cycle through one is missing from it as well (found by reading on 30 Dec 2026, with no program tried).
 
 Related: [[codebase/placement-of-statics]], [[codebase/fuzzers]]

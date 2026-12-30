@@ -87,31 +87,16 @@ std::string member_name(const std::string& name) {
   return is_anonymous_member(name) ? "<anonymous>" : name;
 }
 
-std::string c_type(const Type& t) {
+namespace {
+
+// Returns the type specifiers that name `t`, which has no qualifiers and
+// isn't a pointer, an array, or a function.
+std::string type_specifier(const Type& t) {
   switch (ir::kind(t)) {
-    case K::Const:
-      return "const " + c_type(*std::get<ir::Const>(t).referenced_type);
-    case K::Volatile:
-      return "volatile " + c_type(*std::get<ir::Volatile>(t).referenced_type);
-    case K::Pointer:
-      return c_type(*std::get<ir::Pointer>(t).referenced_type) + " *";
-    case K::Array: {
-      // C writes the outermost dimension first, so an array of 3 arrays
-      // of 4 ints is `int[3][4]`.
-      std::string dims;
-      const Type* element = &t;
-      while (const auto* a = std::get_if<ir::Array>(element)) {
-        dims += "[" + asdl::int_to_string(a->size) + "]";
-        element = &*a->element_type;
-      }
-      return c_type(*element) + dims;
-    }
     case K::Structure:
       return "struct " + display_name(std::get<ir::Structure>(t).tag);
     case K::Union:
       return "union " + display_name(std::get<ir::Union>(t).tag);
-    case K::FunType:
-      return "a function type";
     case K::BitInt: {
       const auto& b = std::get<ir::BitInt>(t);
       return std::string(b.is_signed ? "" : "unsigned ") + "_BitInt(" +
@@ -149,9 +134,61 @@ std::string c_type(const Type& t) {
       return "double";
     case K::Void:
       return "void";
+    default:
+      throw InternalError("c_type: unknown type");
   }
-  throw InternalError("c_type: unknown type");
 }
+
+// Returns the type name of `t` around `declarator`, the part of the
+// abstract declarator that's already written. A declarator is written
+// from the inside out, so for a pointer to an array of 3 ints, the calls
+// get the declarators "", "(*)", and "(*)[3]", and the result is
+// `int (*)[3]`. `quals` holds the qualifiers of the arrays that `t` is
+// an element of, each followed by a space. They're written on the
+// element type, since a qualifier of an array also qualifies its
+// elements (C23 §6.7.4.1p10).
+std::string type_name(const Type& t, std::string declarator, std::string quals) {
+  const Type* bare = &t;
+  while (true) {
+    if (const auto* c = std::get_if<ir::Const>(bare)) {
+      quals += "const ";
+      bare = &*c->referenced_type;
+    } else if (const auto* v = std::get_if<ir::Volatile>(bare)) {
+      quals += "volatile ";
+      bare = &*v->referenced_type;
+    } else {
+      break;
+    }
+  }
+  if (const auto* p = std::get_if<ir::Pointer>(bare)) {
+    if (declarator.empty() || declarator.starts_with('[')) {
+      quals = quals.substr(0, quals.find_last_not_of(' ') + 1);
+    }
+    declarator = "*" + quals + declarator;
+    if (asdl::isa<ir::Array, ir::FunType>(strip_quals(*p->referenced_type))) {
+      declarator = "(" + declarator + ")";
+    }
+    return type_name(*p->referenced_type, std::move(declarator), "");
+  }
+  if (const auto* a = std::get_if<ir::Array>(bare)) {
+    // The parser gives an array of unknown size the size 0.
+    declarator += a->size == 0 ? "[]" : "[" + asdl::int_to_string(a->size) + "]";
+    return type_name(*a->element_type, std::move(declarator), std::move(quals));
+  }
+  if (const auto* f = std::get_if<ir::FunType>(bare)) {
+    std::string params;
+    for (const Type& p : f->params) {
+      params += (params.empty() ? "" : ", ") + c_type(p);
+    }
+    return type_name(*f->ret, declarator + "(" + (params.empty() ? "void" : params) + ")", "");
+  }
+  const bool spaced = !declarator.empty() && !declarator.starts_with('[');
+  return quals + type_specifier(*bare) + (spaced ? " " : "") + declarator;
+}
+
+}  // namespace
+
+std::string c_type(const Type& t) { return type_name(t, "", ""); }
 
 int int_width(const Type& t) {
   const Type& s = strip_quals(t);

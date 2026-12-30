@@ -46,9 +46,9 @@ bool is_anonymous_member(std::string_view name);
 // `<anonymous>` for an anonymous struct or union.
 std::string member_name(const std::string& name);
 
-// Returns `t` spelled the way C writes it, for error messages: `const
-// char *`, `int[3]`, `struct s`, `unsigned _BitInt(5)`, or "a function
-// type".
+// Returns `t` spelled as a C type name for error messages, such as
+// `const char *`, `char *const`, `int[3]`, `int (*)[]`, `int (*)(void)`,
+// `struct s`, or `unsigned _BitInt(5)`.
 std::string c_type(const Type& t);
 
 // Returns the size in bytes of the integer type `t`. Throws

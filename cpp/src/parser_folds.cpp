@@ -218,14 +218,7 @@ asdl::Int Descent::alignof_type(const Type& target, std::string_view keyword) {
     throw ParserError("`" + k + "` can't be applied to a function type (C23 §6.5.4.4p1)");
   }
   const auto* array = std::get_if<ir::Array>(&bare);
-  // The parser gives an array of unknown size the size 0, which
-  // `c_type` writes as `[0]`.
-  std::string name = tc::c_type(target);
-  if (array != nullptr && array->size == 0) {
-    if (const std::size_t at = name.find("[0]"); at != std::string::npos) {
-      name.replace(at, 3, "[]");
-    }
-  }
+  const std::string name = tc::c_type(target);
   const auto incomplete = [&]() {
     return ParserError("`" + k + "` can't be applied to an incomplete type, and `" + name +
                        "` is one (C23 §6.5.4.4p1)");

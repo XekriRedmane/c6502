@@ -422,9 +422,6 @@ diagrams legible.
   `double` compares bit patterns, so `0.0 == -0.0` is false.
 - **Rejected language features.** Variadic functions, bit-fields,
   variable-length arrays, `inline`, and `_Complex` are rejected.
-- **Initializer forms.** The flat list for a nested array (`int
-  a[2][3] = {1, 2, 3, 4, 5, 6};`) and a struct member initialized by
-  an expression of struct type are rejected. Designated initializers
-  work, but without brace elision, so an item without a designator
-  can't follow a chain such as `.a.x = 1`, and an overridden
-  initializer with side effects is rejected.
+- **Initializer forms.** An initializer with side effects is rejected
+  when a later designator overrides it, as in `int a[3] = {[0] = f(),
+  [0] = 2};`.

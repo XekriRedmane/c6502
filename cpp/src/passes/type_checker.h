@@ -69,15 +69,20 @@ bool is_stdbit_generic_type(const Type& t);
 // `suffix` ("uc", "us", "ui", "ul", or "ull").
 Type stdbit_parameter_type(std::string_view suffix);
 
-// Returns whether `a` and `b` are the same type, or differ only in two
+// Returns whether `a` and `b` are the same type, or differ only in three
 // ways. Where one has an array of unknown size, the other can have an
-// array of any size (C23 §6.7.7.3p6). Where one names a struct or union,
-// the other can name a compatible one from another scope. Two structs or
-// two unions are compatible once both are complete, if they have the same
-// tag, and the same members with compatible types (C23 §6.2.7p1). `types`
-// gives the members. The overload without `types` takes the members from
-// the innermost `NamedConstants` (constant_expression.h). When that gives
-// no layouts, the overload returns true only for identical types.
+// array of any size (C23 §6.7.7.3p6). The parameters of two function
+// types can differ in their own qualifiers (C23 §6.7.7.4p14), as in
+// `void (const int)` and `void (int)`. A qualifier of the type a
+// parameter points to counts, so `void (const int *)` and `void (int *)`
+// aren't compatible. Where one type names a struct or union, the other
+// can name a compatible one from another scope. Two structs or two
+// unions are compatible once both are complete, if they have the same
+// tag, and the same members with compatible types (C23 §6.2.7p1).
+// `types` gives the members. The overload without `types` takes the
+// members from the innermost `NamedConstants` (constant_expression.h).
+// When that gives no layouts, the overload returns true only for
+// identical types.
 bool types_equal(const Type& a, const Type& b, const TypeTable& types);
 bool types_equal(const Type& a, const Type& b);
 

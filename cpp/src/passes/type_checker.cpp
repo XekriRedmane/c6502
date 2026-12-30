@@ -245,7 +245,9 @@ bool compatible(const Type& a, const Type& b, const TypeTable& types, TagPairs& 
       return compatible(*f.ret, *g.ret, types, pairs) &&
              std::equal(f.params.begin(), f.params.end(), g.params.begin(), g.params.end(),
                         [&](const Type& p, const Type& q) {
-                          return compatible(p, q, types, pairs);
+                          // Each parameter is taken as unqualified in this
+                          // comparison (C23 §6.7.7.4p14).
+                          return compatible(strip_quals(p), strip_quals(q), types, pairs);
                         });
     }
     case K::Structure:
@@ -296,9 +298,10 @@ Type composite_type(const Type& a, const Type& b) {
       const auto& g = std::get<ir::FunType>(b);
       *out.ret = composite_type(*out.ret, *g.ret);
       for (std::size_t i = 0; i < out.params.size(); ++i) {
-        // Two declarations of a function can differ in a parameter's own
+        // Two compatible function types can differ in a parameter's own
         // qualifiers (C23 §6.7.7.4p14). The composite type keeps the
-        // qualifiers in `a`.
+        // qualifiers in `a`, although the standard takes the parameters
+        // as unqualified here too.
         Type& p = out.params[i];
         p = propagate_quals(composite_type(strip_quals(p), strip_quals(g.params[i])), p);
       }

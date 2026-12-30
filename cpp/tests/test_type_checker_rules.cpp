@@ -194,13 +194,20 @@ TEST_CASE("type checker: a constexpr or auto object can't name itself in its ini
             .find("the initializer of `auto` object `y` uses the name `y`") != std::string::npos);
 }
 
-// A parameter's own qualifiers aren't part of the function's type (C23
-// 6.7.7.4), so a declaration and a definition may differ in them. A
-// qualifier in the pointed-to type is part of the type.
+// A parameter's own qualifiers don't affect whether two function types
+// are compatible (C23 §6.7.7.4p14), so a declaration and a definition
+// may differ in them. A qualifier in the pointed-to type does matter.
 TEST_CASE("type checker: declarations of a function may qualify a parameter differently") {
   CHECK(error_of("void f(const int x); void f(int x) { (void)x; }") == "no error");
   CHECK(error_of("int g(int y); int g(const int y) { return y; } int g(volatile int);") ==
         "no error");
+  // Both rules apply to a function type inside another type too.
+  CHECK(error_of("int f(int (*g)(int *const)); int f(int (*g)(int *)) { return g(0); }") ==
+        "no error");
+  CHECK(error_of("extern void (*p)(const char, int); void (*p)(char, volatile int);") ==
+        "no error");
+  CHECK(error_of("extern void (*p)(const char *); void (*p)(char *);")
+            .find("incompatible redeclaration") != std::string::npos);
   CHECK(error_of("void h(const int *p); void h(int *p) { (void)p; }")
             .find("incompatible redeclaration of 'h'") != std::string::npos);
 }

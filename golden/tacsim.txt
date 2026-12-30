@@ -3479,7 +3479,7 @@ front {"type": "TypeCheckError", "message": "member access '.a': incomplete type
 end
 job tests/chapter_18/invalid_types/invalid_incomplete_structs/incomplete_subscript.c
 tacsim ["tests/chapter_18/invalid_types/invalid_incomplete_structs/incomplete_subscript.c"]
-front {"type": "TypeCheckError", "message": "expression statement: incomplete type 'struct s' (C99 \u00a76.7.2.1.8)"}
+front {"type": "TypeCheckError", "message": "subscript is not defined on a pointer to the incomplete type 'struct s' (C99 \u00a76.5.6)"}
 end
 job tests/chapter_18/invalid_types/invalid_incomplete_structs/incomplete_tentative_def.c
 tacsim ["tests/chapter_18/invalid_types/invalid_incomplete_structs/incomplete_tentative_def.c"]
